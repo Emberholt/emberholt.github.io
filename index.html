@@ -97,12 +97,13 @@ ol,ul{list-style:none}
 .slot .top{display:flex;align-items:center;gap:3px}
 .slot b{font-family:var(--f-display);font-weight:400;font-size:19px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .dense .slot b{font-size:14px}.dense .slot .top{gap:1px}.dense .slot i{font-size:11px}
+@media (max-width:390px){.dense .slot b{font-size:12px}.dense .slot .ic{width:12px;height:12px}}
 .slot i{font-style:normal;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .slot i.up{color:#3f6a1c}.slot i.dn{color:var(--rubric2)}
 
 #main{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-block:20px 16px}
 .view{display:grid;gap:12px;align-content:start}
-#v-build{padding-top:16px}/* room for the house ribbon hanging under the top bar, which sat over the first heading */
+#v-build,#v-folk,#v-house:has(.hpback){padding-top:16px}/* room for the house ribbon hanging under the top bar, which sat over the first heading, Folk chips and House back bar */
 .sh{font-family:var(--f-display);font-weight:400;font-size:16px;letter-spacing:.07em;color:var(--rubric)}
 .hh{font-family:var(--f-display);font-weight:400;font-size:17px;letter-spacing:.08em;color:#e5cf9a}
 .sub{font-size:15.5px;color:#d3bf8f;font-style:italic}
@@ -369,7 +370,7 @@ canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100
 .fring{width:11px;height:11px;margin:18px -1px 0 3px;border:2px solid #c99a3c;border-radius:50%;flex:none;box-shadow:-5px 0 0 -2px #c99a3c}
 .fsp{position:relative;width:32px;height:32px;border-radius:50%;flex:none;margin:4px 0 0 5px;box-shadow:0 0 0 2px #c9a35a,0 0 0 3px #6a4a22}
 .fsp+.fsp{margin-left:9px}
-.fsp i{position:absolute;top:36px;left:50%;transform:translateX(-50%);max-width:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:normal 11px/13px var(--f-display);color:var(--ink2)}
+.fsp i{position:absolute;top:36px;left:50%;transform:translateX(-50%);max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:normal 11px/13px var(--f-display);color:var(--ink2)}
 .fsp.gone svg.pt{filter:sepia(.4) saturate(.75)}
 .fp .cr{position:absolute;top:-9px;left:-9px;color:#8a6a1e;background:#f1dc94;border-radius:50%;padding:2px;box-shadow:0 0 0 1.5px #8a6a1e}
 .fno{position:absolute;top:-6px;right:-7px;min-width:19px;height:19px;border-radius:50%;background:var(--lapis);color:#f3e6c2;font:normal 12px/19px var(--f-display);box-shadow:0 0 0 1.5px #f1dc94}
@@ -429,6 +430,7 @@ canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100
 @keyframes tutp{0%,100%{box-shadow:0 0 0 0 rgba(224,185,84,0)}50%{box-shadow:0 0 0 6px rgba(224,185,84,.75)}}
 .tipbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tip .tskip{display:block;margin:2px auto 0;padding:4px 10px;background:none;border:0;box-shadow:none;font:italic 14px var(--f-body);color:var(--ink2);text-decoration:underline;cursor:pointer}.tipbtn .btn{padding:7px 10px;font-size:15px}
 body.tipon .toast{bottom:calc(94px + var(--tiph,112px) + env(safe-area-inset-bottom,0px))}
+body.tipon:has(.maudmed) .toast{bottom:calc(112px + var(--tiph,112px) + env(safe-area-inset-bottom,0px))}
 body.tipon #main{padding-bottom:150px}
 #tabs button.nudge .seal{animation:nudge 1.2s ease-in-out infinite}
 @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(224,185,84,0)}50%{box-shadow:0 0 0 5px rgba(224,185,84,.8)}}
@@ -567,7 +569,7 @@ canvas#map{touch-action:pan-x pan-y}canvas#map.zoomed{touch-action:none}
 .fixnote .x{position:absolute;top:2px;right:2px;width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--ink,#3b2a1a);cursor:pointer}
 /* event cards and building boxes open below the top bar, so the stores stay in sight while you choose (--toph = the bar's bottom edge, set from 10-screen.js) */
 #modal,#binfo{padding-top:calc(var(--toph,0px) + 4px)}
-#modal .sheet,#binfo .sheet{max-height:calc(100vh - 150px - var(--toph,0px));max-height:calc(100dvh - 150px - var(--toph,0px))}
+#modal .sheet,#binfo .sheet{max-height:calc(100vh - 52px - var(--toph,0px));max-height:calc(100dvh - 52px - var(--toph,0px))}
 body:has(#modal:not([hidden])) #top,body:has(#binfo:not([hidden])) #top{z-index:26;pointer-events:none}
 body:has(#modal:not([hidden])) #top .ribbon,body:has(#binfo:not([hidden])) #top .ribbon{visibility:hidden}
 body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .seg{opacity:.45}
@@ -970,7 +972,7 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
    illuminated drop letter on the gold divider, a painted picture in the map's frame (bookb + vine corners), red-gem section headings
    (h2.hh), and Maud's word at the foot (vend). Cards inside the page stay plain. */
 .sheet.illum{gap:12px}.illumf{position:relative;width:auto;max-width:520px}
-.sheet.illum .bhead h3{font-family:var(--f-display);font-weight:400;font-size:24px;margin:0}
+.sheet.illum .bhead h3{font-family:var(--f-display);font-weight:400;font-size:24px;margin:0;flex:1;min-width:0;text-align:left}
 .sheet.illum .kind{margin-bottom:-6px}
 .ihead{padding:7px;width:min(100%,400px);box-sizing:border-box;justify-self:center}.ihead>svg{display:block;width:100%;height:auto;border-radius:2px}
 .illum h2.hh{margin:6px 0 0;font-size:18px}
@@ -985,7 +987,7 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
 .cfell{display:flex;align-items:center;gap:5px;font-size:14px;color:#6e1e12}.cskull{width:16px;height:16px;flex:none}
 .crelic{justify-self:start;display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:10px;background:rgba(224,185,84,.28);font-size:13.5px;color:#6a4a10}
 /* the template's seal beside the title, and a building page's picture (bldScene): the building big on a strip of sky and grass */
-.illum .bhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.iseal{flex:none;display:flex}
+.illum .bhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}.iseal{flex:none;display:flex}
 .ihead>img,.ihead .bscn{display:block;width:100%}
 .bscn{display:block;border-radius:2px;background:linear-gradient(180deg,#9fd0ec,#e2f1f6 62%,#9bbf6a 62%,#7fa552)}
 .bscn.s2{background:linear-gradient(180deg,#b9cfe0,#f1e3c0 62%,#b8a35a 62%,#9a8640)}.bscn.s3{background:linear-gradient(180deg,#b8c6d2,#eef2f4 62%,#e8eef2 62%,#cdd8de)}
@@ -1051,7 +1053,7 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
 .ht{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 7px;min-width:0;border-radius:6px;color:var(--ink);text-align:center;cursor:pointer;
   background-image:var(--paper),radial-gradient(ellipse at 30% 20%,#f3e6c2,#e2cd9c 60%,#d4bb84);border:1px solid var(--edge);border-bottom:3px solid #6b3f78;box-shadow:inset 0 0 12px rgba(120,80,30,.4),0 2px 3px rgba(0,0,0,.4);transition:transform .12s}
 .ht:active{transform:translateY(1px) scale(.98)}
-.ht .hp{min-width:64px;max-width:100%;height:56px;display:grid;place-items:center;overflow:hidden;border-radius:4px}
+.ht .hp{width:100%;min-width:64px;max-width:100%;height:56px;display:grid;place-items:center;overflow:hidden;border-radius:4px}
 .ht .hp>img{display:block}
 .ht b{font-family:var(--f-display);font-weight:400;font-size:15px;line-height:1.1;margin-top:2px}
 .ht small{font-size:12.5px;line-height:1.15;color:var(--ink2);font-style:italic}
@@ -1059,7 +1061,7 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
 .ht.bad small{color:var(--rubric);font-weight:600}
 .ht.good{box-shadow:inset 0 0 12px rgba(120,80,30,.4),0 0 7px 1px rgba(240,200,90,.75)}
 .ht .hpn{position:absolute;top:4px;right:5px;min-width:18px;background:var(--rubric);color:#fff;border-radius:9px;font-size:11.5px;line-height:18px;padding:0 5px;font-weight:700}
-.ht .ndot{position:absolute;top:5px;right:6px;margin:0;width:10px;height:10px}
+.ht .ndot{position:absolute;top:4px;right:5px;margin:0;width:12px;height:12px;background:#f4cf58;border:2px solid #2a190c;box-shadow:0 0 0 1px rgba(244,207,88,.7),0 2px 4px rgba(0,0,0,.6)}
 .ht .medal.hpm{width:44px;height:44px}
 /* a House page in the tab: the page template, with a Back bar above it instead of a Close button */
 .hpback{display:inline-flex;align-items:center;gap:4px;margin:2px 2px 8px;padding:6px 12px;min-height:36px;border-radius:5px;font-family:var(--f-display);font-size:15px;letter-spacing:.03em;color:#f3e2b4;background:linear-gradient(180deg,#2b4a8a,#23386a);border:1px solid #e0b954}
@@ -1103,16 +1105,17 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
    Title: the lettering sits over the sky (.tt) with clouds, birds and a lantern drifting (.cl, .bd, .lant; the global reduced-motion rule stills them). Founder: the throne room with the founder seated on the throne (hpScene crown). Sigil: the great hall, your shield on the swaying middle banner (.bsway). */
 #start .unroll>.sheet{background:none;box-shadow:none;border:0;padding:0}
 #start .illumf.stf{margin:10px 8px;width:auto;max-width:none}
-#start .stf>.sheet.illum{padding:16px 14px 16px;gap:10px;justify-items:center}
-#start .stf .spage{gap:10px}
+#start .stf>.sheet.illum{padding:12px 14px 12px;gap:8px;justify-items:center}
+#start .stf .spage{gap:8px}
 #start .stf .bhead,#start .stf .ihead,#start .stf h2.hh,#start .stf .kind{width:100%}
 #start .stf .ihead{position:relative;box-sizing:border-box}
 #start .stf .ihead .dice{position:absolute;right:16px;bottom:16px;width:40px;height:40px;padding:0;border-radius:8px;display:grid;place-items:center;background:linear-gradient(180deg,#6a4426,#43291a);border:1px solid #2a190c;box-shadow:0 2px 3px rgba(0,0,0,.35);z-index:2}
 #start .stf .ihead .dice svg{width:26px;height:26px}
 #start .stf .stpic{margin:0;width:100%}
-#start .stf .stpic .stsky{position:relative;height:min(250px,33vh)}
+#start .stf .stpic .stsky{position:relative;height:min(218px,27vh)}
 .dv{display:block;width:100%;height:14px;background:var(--divider) center/min(300px,100%) 14px no-repeat}
-.stsky .tt{position:absolute;left:0;right:0;top:10px;text-align:center;z-index:2;pointer-events:none;display:grid;gap:2px;justify-items:center}
+.stsky::after{content:"";position:absolute;inset:0 0 auto 0;height:54%;background:linear-gradient(180deg,rgba(22,16,42,.62) 0%,rgba(22,16,42,.26) 65%,rgba(22,16,42,0) 100%);pointer-events:none;z-index:1}
+.stsky .tt{position:absolute;left:0;right:0;top:6px;text-align:center;z-index:2;pointer-events:none;display:grid;gap:2px;justify-items:center}
 .stsky .tt .eyebrow{margin:0;color:#f4d98a;text-shadow:0 1px 0 #3b2614}
 .stsky .tt .title{margin:0;color:#f8ecc6;text-shadow:0 2px 0 #3b2614,0 0 16px rgba(0,0,0,.65)}
 .stsky .cl{position:absolute;left:0;height:12px;border-radius:12px;background:rgba(250,236,215,.5);filter:blur(1px);animation:stcld 46s linear infinite}
@@ -1126,10 +1129,10 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
 .bsway{transform-box:fill-box;transform-origin:50% 0;animation:bsw 3.6s ease-in-out infinite}
 @keyframes bsw{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
 /* a short computer window (the itch.io box, 940x620): the poster picture smaller and the Maud line and dividers left out, so Found the hold shows */
-@media (min-width:900px) and (min-height:500px) and (orientation:landscape) and (max-height:760px){#start .stf .stpic .stsky{height:150px}#startMaud,.stsky .tt .dv{display:none}.stsky .tt .title{font-size:40px}#start .illumf.stf{margin-block:4px}}
+@media (min-width:900px) and (min-height:500px) and (orientation:landscape) and (max-height:760px){#start .stf .stpic .stsky{height:122px}#startMaud,.stsky .tt .dv{display:none}.stsky .tt .title{font-size:38px}#start .illumf.stf{margin-block:4px}}
 /* short windows (a small phone, the itch.io box): the painted header smaller and the extras left out, so Next and Take the high seat stay in view as before */
-@media (max-height:700px){#start .stf .ihead{width:min(100%,230px);padding:5px}#start .stf>.sheet.illum{padding-block:10px;gap:6px}#start .stf .spage{gap:6px}#start .stf .vend:not(#startMaud),#start .stf .sigtip,#start .stf .kind{display:none}#start .stf .fpt .pt{width:84px;height:84px}#start .stf .bhead h3{font-size:21px}#start .stf h2.hh{margin-top:2px;font-size:16px}}
-@media (max-height:700px){#start .stf .stpic .stsky{height:150px}#startMaud{display:none}.stsky .tt .title{font-size:42px}}
+@media (max-height:700px){#start .stf .ihead{width:min(100%,230px);padding:5px}#start .stf>.sheet.illum{padding-block:8px;gap:5px}#start .stf .spage{gap:5px}#start .stf .vend:not(#startMaud),#start .stf .sigtip,#start .stf .kind{display:none}#start .stf .fpt .pt{width:84px;height:84px}#start .stf .bhead h3{font-size:21px}#start .stf h2.hh{margin-top:2px;font-size:16px}}
+@media (max-height:700px){#start .stf .stpic .stsky{height:122px}#startMaud{display:none}.stsky .tt .title{font-size:38px}}
 .stsky .tt .eyebrow{white-space:nowrap}@media (max-width:380px){.stsky .tt .eyebrow{font-size:12.5px;letter-spacing:.08em}}
 
 /* the Hold tab's shortcut row (from year 3; two rows of House-board tiles: Always here / Right now) */
@@ -1351,66 +1354,66 @@ BCAT.bridge=BCAT.lists=BCAT.palace=BCAT.cathedral=BCAT.gwall=BCAT.statue=BCAT.ha
 const OUTER=['mine','pasture','fishery','orchard','lists'];
 SLOTTED.push('guildhall','stables','bakery','brewery','sawmill','smithy','barracks','market','mill','infirmary','library','dungeon');
 const FLAV=[
-  {t:(a,b)=>`${a.name} named a pig after ${b.name}. ${b.name} is not sure how to feel.`,fx:(a,b)=>bump(b,a,-2)},
-  {t:(a)=>`${a.name} found a perfectly round stone and now refuses to work without it.`},
-  {t:(a)=>`${a.name} was bitten by a goose and has sworn vengeance on the entire flock.`},
-  {t:(a,b)=>`${a.name} tried to teach ${b.name} a song. It is now stuck in everyone's head.`,fx:(a,b)=>bump2(a,b,2)},
-  {t:(a)=>`${a.name} swears the well water tasted of cinnamon this morning.`},
-  {t:(a,b)=>`${a.name} and ${b.name} spent the evening arguing whether a barrel is a kind of boat.`},
+  {t:(a,b)=>`${a.name} christened a prize hog after ${b.name}, who has chosen to take it as an honour until Michaelmas.`,fx:(a,b)=>bump(b,a,-2)},
+  {t:(a)=>`${a.name} found a river pebble shaped like a bishop's nose and keeps it in the work apron for luck.`},
+  {t:(a)=>`${a.name} was chased across the green by an angry gander and has drawn up a formal grievance against all waterfowl.`},
+  {t:(a,b)=>`${a.name} taught ${b.name} an old drover's chorus that the smithy cannot stop hammering in time to.`,fx:(a,b)=>bump2(a,b,2)},
+  {t:(a)=>`${a.name} swears the well water tasted of cinnamon at dawn and wants the bucket blessed.`},
+  {t:(a,b)=>`${a.name} and ${b.name} spent half the evening debating whether a cider cask counts as a seaworthy vessel.`},
   {t:(a)=>`${a.name} lost a boot in the mud and was last seen hopping toward the hall.`},
-  {t:(a)=>`${a.name} dreamed of a golden cow and told everyone. Twice.`},
-  {t:(a)=>`A crow stole ${a.name}'s hat. ${a.name} has taken it personally.`},
-  {t:(a,b)=>`${a.name} baked something. ${b.name} ate it anyway, out of kindness.`,fx:(a,b)=>bump(b,a,3)},
-  {t:(a,b)=>`${a.name} claims to have seen a wolf wearing a cloak. ${b.name} suggests less ale.`},
-  {t:(a,b)=>`${a.name} carved a small wooden duck and gave it to ${b.name}. No explanation was offered.`,fx:(a,b)=>bump(b,a,4)},
-  {t:(a)=>`${a.name} spent the afternoon staring at the horizon and muttering about taxes.`},
-  {t:(a,b)=>`${a.name} told ${b.name} a joke so bad that a nearby cow left.`,fx:(a,b)=>bump(b,a,-2)},
-  {t:(a)=>`${a.name} was overheard humming a lullaby to the turnips.`},
-  {t:(a)=>`${a.name} has started counting the days since it last rained. It rained.`},
-  {t:(a,b)=>`${a.name} challenged ${b.name} to a staring contest. A fly won.`},
-  {t:(a)=>`${a.name} tried to milk the wrong end of a goat, and has asked that it not be spoken of.`},
-  {t:(a)=>`${a.name} has named every chicken in the hold. The chickens have not returned the favour.`},
-  {t:(a,b)=>`${a.name} lent ${b.name} a spoon three winters ago and has started to mention it.`},
-  {t:(a)=>gx(`${a.name} insists the moon followed them home last night.`,a)},
-  {t:(a,b)=>`${a.name} and ${b.name} both swear they saw the ghost first. It was a sheet on the line.`,fx:(a,b)=>bump2(a,b,2)},
-  {t:(a)=>`${a.name} sneezed during the blessing and is now sure it means something.`},
-  {t:(a,b)=>`${a.name} wrote ${b.name} a poem. It rhymed "turnip" with "turnip".`,fx:(a,b)=>bump(b,a,3)},
-  {t:(a)=>`${a.name} has taken up the lute. The dog has taken up howling.`},
-  {t:(a)=>`${a.name} found a coin in a loaf of bread and is now suspicious of all bread.`},
-  {t:(a,b)=>`${a.name} beat ${b.name} at knucklebones and will not stop saying so.`,fx:(a,b)=>bump(b,a,-2)},
-  {t:(a)=>`${a.name} was seen having a long, serious talk with a scarecrow.`},
-  {t:(a)=>`${a.name} has decided that Tuesdays are unlucky, and stays in bed for them.`},
-  {t:(a,b)=>`${a.name} cut ${b.name}'s hair. ${b.name} now wears a hat, even indoors.`,fx:(a,b)=>bump(b,a,-2)},
-  {t:(a)=>`${a.name} tried to count the stars and got as far as eleven.`},
-  {t:(a,b)=>`${a.name} and ${b.name} raced snails at noon. Both snails left.`,fx:(a,b)=>bump2(a,b,2)},
-  {t:(a)=>`A goat ate ${a.name}'s left sock. Only the left one. Folk are talking.`},
-  {t:(a)=>`${a.name} has built a tiny bridge over a puddle and charges the ducks a toll.`},
-  {t:(a,b)=>`${a.name} swapped ${b.name}'s ale for water as a joke. ${b.name} did not laugh.`,fx:(a,b)=>bump(b,a,-3)},
-  {t:(a)=>gx(`${a.name} swears an old song about the hold's founder is mostly about them.`,a)},
-  {t:(a,b)=>`${a.name} taught ${b.name} to whistle with two fingers. The hold regrets it.`,fx:(a,b)=>bump2(a,b,2)},
+  {t:(a)=>`${a.name} dreamed of a three-legged calf and spent breakfast explaining what it bodes for the barley.`},
+  {t:(a)=>`A jackdaw made off with ${a.name}'s brass buckle, and ${a.name} has been shouting up into the elms since noon.`},
+  {t:(a,b)=>`${a.name} tried a new recipe for plum loaf; ${b.name} ate two slices without flinching, which may count as heroism.`,fx:(a,b)=>bump(b,a,3)},
+  {t:(a,b)=>`${a.name} swears a badger in a woollen cloak passed the gate at dusk; ${b.name} advised less cider before vespers.`},
+  {t:(a,b)=>`${a.name} whittled a tiny wooden owl and left it on ${b.name}'s sill without a word.`,fx:(a,b)=>bump(b,a,4)},
+  {t:(a)=>`${a.name} stood by the fence post for an hour muttering sums about the salt tax.`},
+  {t:(a,b)=>`${a.name} told ${b.name} a riddle so dull that three sheep wandered out of earshot.`,fx:(a,b)=>bump(b,a,-2)},
+  {t:(a)=>`${a.name} was caught humming a hymn to the cabbages to encourage them along.`},
+  {t:(a)=>`${a.name} hung a dried herring by the lintel to foretell rain; the herring grew damp, then fell in the porridge.`},
+  {t:(a,b)=>`${a.name} challenged ${b.name} to see who could hold their breath longest until both went the colour of damsons.`},
+  {t:(a)=>`${a.name} tried to shear a hedge-ram before breakfast and has asked that the matter be dropped.`},
+  {t:(a)=>`${a.name} gave every hen in the coop a saint's name, which has made Sunday broth a delicate business.`},
+  {t:(a,b)=>`${a.name} lent ${b.name} a copper kettle three winters back and now mentions copper whenever they pass.`},
+  {t:(a)=>gx(`${a.name} insists the moon followed them all the way back from the ford.`,a)},
+  {t:(a,b)=>`${a.name} and ${b.name} crept out to face the lane ghost, armed with a broom, and routed a damp bedsheet.`,fx:(a,b)=>bump2(a,b,2)},
+  {t:(a)=>`${a.name} sneezed right in the middle of grace and spent the afternoon checking the sky for omens.`},
+  {t:(a,b)=>`${a.name} composed a love ballad for ${b.name} in which "meadow" rhymed with "turnip" by sheer force of will.`,fx:(a,b)=>bump(b,a,3)},
+  {t:(a)=>`${a.name} has taken up the pipe and tabor; the village hounds have taken up sleeping in the next parish.`},
+  {t:(a)=>`${a.name} bit into a silver farthing baked inside a rye loaf and now taps every crust with a knife first.`},
+  {t:(a,b)=>`${a.name} beat ${b.name} three games running at nine-men's-morris and has not let the subject cool.`,fx:(a,b)=>bump(b,a,-2)},
+  {t:(a)=>`${a.name} was spotted consulting the scarecrow over the state of the oats.`},
+  {t:(a)=>`${a.name} announced that Thursdays are unlucky for digging and spent the morning sharpening the same spade.`},
+  {t:(a,b)=>`${a.name} trimmed ${b.name}'s fringe with sheep-shears; ${b.name} has taken to wearing a hood indoors.`,fx:(a,b)=>bump(b,a,-2)},
+  {t:(a)=>`${a.name} set out to count the stars above the roof and lost heart somewhere around fourteen.`},
+  {t:(a,b)=>`${a.name} and ${b.name} spent an hour wagering pennies on two snails until the parish hen settled all bets.`,fx:(a,b)=>bump2(a,b,2)},
+  {t:(a)=>`A wandering calf chewed the heel clean off ${a.name}'s left stocking, leaving the right untouched out of spite.`},
+  {t:(a)=>`${a.name} laid two planks over a rain puddle and demanded a farthing toll from everyone who crossed.`},
+  {t:(a,b)=>`${a.name} poured ditch-water into ${b.name}'s tankard as a jest and is now eating supper on the far bench.`,fx:(a,b)=>bump(b,a,-3)},
+  {t:(a)=>gx(`${a.name} insists the old ballad about the hold's founding has a verse about their grandfather.`,a)},
+  {t:(a,b)=>`${a.name} taught ${b.name} to whistle through a blade of grass, to the quiet despair of the yard.`,fx:(a,b)=>bump2(a,b,2)},
   {t:(a)=>`${a.name} fell asleep in the hay cart and woke up halfway to market.`},
-  {t:(a)=>gx(`${a.name} has started a list of everyone who owes them an apple. It is long.`,a)},
-  {t:(a,b)=>`${a.name} told ${b.name} the well is haunted. ${b.name} now fetches water at a run.`},
-  {t:(a)=>`${a.name} tried to teach the dog to fetch ale. The dog has learned to drink it.`},
-  {t:(a)=>`${a.name} has named every hen. Supper is now a very sad affair.`},
-  {t:(a)=>`${a.name} lost a staring match to a cow. A rematch is set for Sunday.`},
-  {t:(a)=>`${a.name} found a coin in the mud and has been looking at the mud hopefully ever since.`},
-  {t:(a,b)=>`${a.name} and ${b.name} argued for an hour over whether a duck is a small goose.`},
-  {t:(a)=>`${a.name} wore a bucket as a helmet all day. Nobody had the heart to say.`},
-  {t:(a)=>`${a.name} carved a spoon. Then a smaller spoon. There are now eleven spoons.`},
-  {t:(a)=>`${a.name} sneezed during the prayers and has now been blessed by everyone, twice.`},
-  {t:(a)=>`${a.name} is sure the old oak is watching. The old oak has not said.`},
-  {t:(a,b)=>`${a.name} challenged ${b.name} to an arm-wrestle and lost to the left arm.`,fx:(a,b)=>bump2(a,b,1)},
+  {t:(a)=>gx(`${a.name} keeps a chalk tally behind the door of every neighbour who owes them a favour.`,a)},
+  {t:(a,b)=>`${a.name} told ${b.name} a boggart lives down the well, so ${b.name} now hauls water at a brisk trot.`},
+  {t:(a)=>`${a.name} tried to train a hound to fetch ale from the cellar, and instead raised a hound with expensive tastes.`},
+  {t:(a)=>`${a.name} painted a tiny door at the foot of the elder tree, just in case the hill-folk prefer manners.`},
+  {t:(a)=>`${a.name} lost a staring match to an elderly ox and has demanded a rematch after vespers.`},
+  {t:(a)=>`${a.name} found an old Roman coin in the ditch and has been poking every molehill since Tuesday.`},
+  {t:(a,b)=>`${a.name} and ${b.name} argued past curfew over whether a ferryman counts as a sailor.`},
+  {t:(a)=>`${a.name} marched round the yard wearing a copper cauldron as a helm to test the weight of knighthood.`},
+  {t:(a)=>`${a.name} began whittling a soup ladle and kept shaving it down until it was a toothpick.`},
+  {t:(a)=>`${a.name} cracked a looking-glass by the well and has been crossing fingers with both hands ever since.`},
+  {t:(a)=>`${a.name} is convinced the boundary oak leans closer every winter when nobody is looking.`},
+  {t:(a,b)=>`${a.name} challenged ${b.name} to a wrist-wrestle and was pinned cleanly by ${b.name}'s weaker hand.`,fx:(a,b)=>bump2(a,b,1)},
   {t:(a)=>`${a.name} slept in the hayloft and woke up wearing a cat.`},
-  {t:(a)=>`${a.name} whistled at the geese. The geese whistled back, louder.`},
-  {t:(a,b)=>`${a.name} and ${b.name} shared a pie and are still arguing over who had the bigger half.`,fx:(a,b)=>bump2(a,b,-1)},
+  {t:(a)=>`${a.name} tried to bargain with the rooks for the cherry tree; the rooks kept the cherries.`},
+  {t:(a,b)=>`${a.name} and ${b.name} split a mutton pie and are still measuring the crusts to see who was cheated.`,fx:(a,b)=>bump2(a,b,-1)},
   {t:(a)=>`${a.name} fell in the river, climbed out, and went back in for the shoe.`},
-  {t:(a)=>`${a.name} has a new hat. It is mostly feathers. The ducks are nervous.`},
-  {t:(a,b)=>`${a.name} bet ${b.name} a turnip it would rain. It did not. The turnip has changed hands.`},
-  {t:(a)=>`${a.name} tried to count the hens and got a different number each time.`},
-  {t:(a,b)=>`${a.name} hummed the same tune all day. ${b.name} now hums it too, and is furious about it.`},
-  {t:(a)=>`${a.name} made a scarecrow so good that two crows asked it for directions.`},
-  {t:(a,b)=>`${a.name} lent ${b.name} a ladder. ${b.name} has not come down yet, out of pride.`}
+  {t:(a)=>`${a.name} stitched peacock feathers onto a work cap and now walks through doorways sideways.`},
+  {t:(a,b)=>`${a.name} wagered ${b.name} a pickled onion that frost would hold till noon, and lost before breakfast.`},
+  {t:(a)=>`${a.name} counted the flock three times, got three answers, and blamed a particularly shifty ewe.`},
+  {t:(a,b)=>`${a.name} whistled the same tavern jig from dawn till dusk until ${b.name} caught it and swore revenge.`},
+  {t:(a)=>`${a.name} dressed the scarecrow in an old bailiff's coat, which startled the crows and half the parish.`},
+  {t:(a,b)=>`${a.name} lent ${b.name} a ladder and then took it away to prove a point; ${b.name} stayed on the thatch out of pride.`}
 ];
 
 // a computer screen (wide and landscape): the map stands on the left on every tab (layout A, his pick 2026-11-09; style.css "computer screens", placeMap in 10-screen.js)
@@ -1627,36 +1630,36 @@ function allBuff(l,v,days){G.settlers.forEach(s=>addBuff(s,l,v,days))}
 const SCARFELL=['troll','wyrm','boar','crusade','battle','war'];
 const SCARW={boar:'a boar',troll:'a troll',wyrm:'the wyrm',wolf:'the wolves',battle:'a raid',war:'the war',crusade:'the crusade',blade:'a blade in the dark',fall:'a fall in the dark',quest:'a quest',wound:'a bad wound'};
 // the diary line when it happens ({c} the cause); SCARBY adds lines that only fit one cause
-const SCARLIFE=['Comes away with a scar from {c}, and a story to go with it.','Heals, mostly. The scar from {c} stays, and so does the story.','Gets a scar from {c}, and already tells it better than it happened.',
-    'Gets up from the sickbed with a scar from {c} and a new way of standing in doorways.','Keeps a scar from {c}. Has started describing it as \'a scratch\', loudly.','Mends, with a scar from {c} to show for it. Shows it, often.'],
-  EYELIFE=['Loses an eye to {c}. Takes to an eyepatch at once, and to winking.','Comes away from {c} short an eye. The eyepatch is a great success.','Loses an eye to {c}, and gains an eyepatch, a squint and a great deal of respect.'];
-const SCARBY={boar:['Has a scar from a boar, and has never looked a pork pie in the eye since.','Wears a boar\'s tusk-mark, and swears the boar came off worse. It did not.'],
-  troll:['Has a scar from a troll, and a story that begins "It was THIS big".','Was swatted by a troll and lived. Mentions this whenever anyone complains.'],
-  wyrm:['Wears a burn-scar from the wyrm, and will not sit near the fire.','Has a scar from the wyrm, and smells faintly of smoke when it rains.'],
-  wolf:['Has a scar from the wolves, and now howls back at night, just to be sure.','Wears the wolves\' teeth-marks, and has opinions on dogs.'],
-  battle:['Has a scar from a raid, and stands a little closer to the gate than anyone asked.','Wears a raider\'s mark, and has worked out what to say next time.'],
-  war:['Came home from the war with a scar, and tells it differently every time.','Has a scar from the war, and a song about how it happened. The song is worse.'],
-  crusade:['Brought home a scar from the crusade, and a tale nobody here can check.','Has a scar from the crusade, and says it was a Saracen. The cook says it was a cart.'],
-  blade:['Has a scar from a blade in the dark, and now sleeps facing the door.','Wears a knife-scar, and asks very pointed questions of strangers.'],
-  fall:['Has a scar from a fall in the dark, and now carries two candles everywhere.','Wears a scar from a fall, and tells it as a fight. Nobody has the heart.'],
-  quest:['Came home from a quest with a scar instead of glory. Tells it as glory anyway.','Has a scar from a quest, and an answer ready for anyone who asks.']};
+const SCARLIFE=['Comes away with a scar from {c}, and a story to go with it.','Mends after {c}, leaving a pale seam across the jaw and a habit of tapping it mid-argument.','Gets a scar from {c}, and already tells it better than it happened.',
+    'Rises from the sickbed with a scar from {c} and a grand new way of leaning in doorways.','Keeps a jagged mark from {c}, which is described to all comers as a mere flesh wound.','Mends with a scar from {c}, and rolls up the sleeve before anyone even asks.'],
+  EYELIFE=['Loses an eye to {c}, takes to an eyepatch at once, and begins practising a brooding squint.','Comes away from {c} short an eye; the black patch wins instant standing at the tavern.','Loses an eye to {c} and gains a leather patch, a squint, and the quiet seat by the hearth.'];
+const SCARBY={boar:['Has a scar from a boar, and has never looked a pork pie in the eye since.','Carries a boar\'s tusk-mark on the calf and insists the beast fled in disgrace, though the ham was never found.'],
+  troll:['Has a scar from a troll, and a story that begins "It was THIS big".','Was swatted into a ditch by a troll and brings it up whenever the soup is cold.'],
+  wyrm:['Wears a burn-scar from the wyrm, and will not sit near the hearth.','Carries a scorch-mark from the wyrm that smells faintly of brimstone before rain.'],
+  wolf:['Has a scar from the wolves, and howls back at the treeline on moonlit nights.','Wears wolf-teeth marks on the forearm and inspects every hound in the yard like a magistrate.'],
+  battle:['Has a scar from a raid, and now stands closer to the gate than the watchmen.','Wears a raider\'s notch on the cheek and has rehearsed six sharper retorts for next time.'],
+  war:['Came home from the war with a scar, and tells it differently every season.','Carries a war scar and an eight-verse ballad about it; the hold prefers the scar.'],
+  crusade:['Brought home a scar from the crusade, and a tale nobody here can check.','Has a scar from the crusade and credits a Saracen knight; the camp cook credits a stubborn mule.'],
+  blade:['Has a scar from a blade in the dark, and now sleeps facing the door.','Wears a knife-scar along the ribs and asks travellers their business before offering bread.'],
+  fall:['Has a scar from a fall in the dark, and now carries two candles everywhere.','Carries a scar from a tumble down the cellar steps, passed off as an ambush on the bridge.'],
+  quest:['Came home from a quest with a scar instead of a banner, and hangs the story on the wall instead.','Bears a scar from a quest and a rehearsed sigh ready for anyone who asks.']};
 function injure(s,days,cause){s.hurt=G.day+days;if(days<7)return;cause=SCARW[cause]?cause:'wound';
   const eye=!s.eye&&SCARFELL.includes(cause)&&chance(.07),sc=!eye&&!s.scar&&chance(days>=12?.5:.25);if(!eye&&!sc)return;
   if(eye)s.eye=1;if(!s.scar||eye)s.scar=cause;life(s,pick(eye?EYELIFE:SCARLIFE).replace('{c}',SCARW[cause]))}
 // the line on a scarred one's card: the same one each time for a person (gh), from a pool by the eye, age, sex and cause, so folk differ;
 // a crusader home again says where they went
 function scarCard(s){const a=age(s),c=SCARW[s.scar]||SCARW.wound,k=gh(s,42),f=s.sex==='f';let t='';
-  if(s.eye)t=pk3(k,[`Lost an eye to ${c}. They say they see twice as hard with the other.`,'Wears an eyepatch, and a look that dares you to ask.',`Lost an eye to ${c}, and found a great many stories.`,
-    'Winks with the good eye at everyone. A few take it the wrong way.','Has a black patch over one eye, and a spare in case of feasts.',`Lost an eye to ${c}, and aims rather better with the other, ${f?'she':'he'} claims.`,
-    a>=50?'Wears an eyepatch, and blames it for every dropped stitch and missed step.':'Wears an eyepatch, and the children of the hold think it is the finest thing they ever saw.']);
-  else if(s.scar)t=a>=60?pk3(k,['An old scar, and a story that gets longer every year.',`An old scar from ${c}. It aches before rain, which is useful.`,'Shows the young ones an old scar and tells them they have it easy.',`An old scar from ${c}. The ${['boar','troll','wyrm','wolf'].includes(s.scar)?'beast':'tale'} gets bigger every telling.`])
-    :a<20?pk3(k,['A scar already, and not yet twenty. Very proud of it.','Young for a scar, and polishes the story daily.','Has a scar, and is quietly hoping it makes them look older. It does not.'])
-    :pk3(k,['Has a scar, and a story about it they tell too often.',`Wears a scar from ${c}, and shows it to anyone who sits still.`,`The scar from ${c} aches before rain. Better than any weathervane.`,
-      'Has a scar, and three different stories about how it happened.','Has a scar, and rubs it thoughtfully whenever there is a decision to be made.',
-      f?`Has a scar from ${c}, and a look that ends any teasing about it.`:`Has a scar from ${c}, and says it improves his looks. Opinions differ.`,
-      f?'Has a scar, and the sharpest answer in the hold for anyone who stares.':'Has a scar, and grows his hair over it, which fools nobody.'].concat(SCARBY[s.scar]||[]));
+  if(s.eye)t=pk3(k,[`Lost an eye to ${c}, and swears the other sees twice as sharp.`,'Wears an eyepatch and a sideways glare that settles arguments before they begin.',`Lost an eye to ${c} and traded it for half a dozen tavern tales.`,
+    'Winks with the good eye at half the hold, causing no small confusion.','Keeps a plain leather patch for workdays and a stitched velvet one for feast days.',`Lost an eye to ${c} and claims ${f?'her':'his'} aim has improved since.`,
+    a>=50?'Wears an eyepatch and blames it for every dropped stitch, missed nail and bad throw.':'Wears an eyepatch, to the speechless envy of every child in the hold.']);
+  else if(s.scar)t=a>=60?pk3(k,['An old scar, and a story that gets longer every year.',`An old scar from ${c} that aches before rain, which beats any weathervane.`,'Shows the young ones an old scar and tells them they have it easy.',`An old scar from ${c}. The ${['boar','troll','wyrm','wolf'].includes(s.scar)?'beast':'tale'} gets bigger every telling.`])
+    :a<20?pk3(k,['Not yet twenty and already scarred, to the quiet envy of the yard.','Young for a scar, and polishes the tale every market day.','Carries a fresh scar and hopes it lends a seasoned air, despite the peach-fuzz.'])
+    :pk3(k,['Has a scar and a habit of rolling up the sleeve when newcomers visit.',`Wears a scar from ${c}, shown freely to anyone trapped on the same bench.`,`The scar from ${c} throbs before rain, which beats the parish weathercock.`,
+      'Has a scar and three competing versions of how it was won.','Has a scar and strokes it darkly whenever a council decision is discussed.',
+      f?`Has a scar from ${c} and a flat stare that ends any teasing.`:`Has a scar from ${c} and considers it rugged; the barber does not.`,
+      f?'Has a scar and the sharpest tongue in the hold for anyone who stares.':'Has a scar and combs his hair sideways over it with touching optimism.'].concat(SCARBY[s.scar]||[]));
   if(s.cv)t+=(t?' ':'')+pk3(k>>>3,[`Took the cross for ${s.cv} and came home. The red cross stays on their tunic.`,`Home from the crusade to ${s.cv}, and the red cross is never coming off.`,
-    `Wears the red cross of ${s.cv} on their tunic, washed carefully and often.`,`Came back from ${s.cv} with a red cross on the chest and a great many opinions about foreign food.`]);
+    `Wears the red cross of ${s.cv} on their tunic, washed carefully and often.`,`Came back from ${s.cv} with a red cross on the chest and loud views on foreign porridge.`]);
   return gx(t,s)}
 const pk3=(k,a)=>a[k%a.length];
 function guardCount(){return G.settlers.filter(s=>active(s,'guard')).length}
@@ -1933,7 +1936,7 @@ const CHEND={age:['{n} died in bed in {y}, aged {a}, of {ow}.','In {y} {n} died 
   strife:['{n} was killed in {y}, aged {a}, when the hold turned on itself.','In {y} {n} fell in the strife between neighbours, at {a}, and nobody was proud of it.'],
   chill:['In {y} {n} met a wraith in the fields, aged {a}, and came home cold, then not at all.','{n} was taken by a pale thing in the mist in {y}, at {a}. The dogs had gone quiet, and the dogs were right.'],
   hunt:['In {y} a boar brought the reign of {n} to an end, at {a}. The boar was not sorry.','{n} was killed on the hunt in {y}, aged {a}.'],
-  murder:['In {y} {n} was murdered, aged {a}. Several people have very detailed alibis.','{n} was found murdered in {y}, at {a}. Nobody saw a thing, or so the hold says.'],
+  murder:['In {y} {n} was murdered, aged {a}. Several neighbours could say where they were that night to the hour, before anyone asked.','{n} was found murdered in {y}, at {a}. Nobody saw a thing, or so the hold says.'],
   spy:['{n} was hanged as a spy in {y}, aged {a}. Awkward, for a ruler.'],
   crusade:['{n} fell on crusade in {y}, aged {a}, far from home and further from dry socks.'],
   war:['{n} fell in battle in {y}, aged {a}, at the head of the host and slightly ahead of it.','In {y} {n} rode to war at {a} and came home on a shield.'],
@@ -1942,9 +1945,9 @@ const CHEND={age:['{n} died in bed in {y}, aged {a}, of {ow}.','In {y} {n} died 
   deposed:['In {y} {n} was driven from the high seat and out of the gate, with no time to pack.','{n} lost the high seat in {y}, to a crowd with torches and strong views.'],
   cast:['In {y} a rival claim pushed {n} from the high seat, and {he} found a smaller chair.'],
   gone:['In {y} {n} left the high seat behind, and the hold carried on.']};
-const CHOVER={line:['And so, in {y}, the line of House {h} ran dry. Folk still live in the hold, but none of them carry the blood, and the banner was folded away.','In {y} the last of the blood was gone, and House {h} with it. The hold went on under other names, and kept the good chairs.'],
+const CHOVER={line:['And so, in {y}, the line of House {h} ran dry. Folk still live in the hold, but none of them carry the blood, and the banner was folded away.','In {y} the last of the blood was gone, and House {h} with it. The hold went on under other names, and the bread was no worse for it.'],
   overthrown:['In {y} {l} was driven from the high seat, and no one of the blood was left to take it. So ended House {h}.'],
-  conquered:['In {y} House {h} rose once too often against House {o}, and lost. House {o} took the hall and the high seat, and moved the good chairs in by nightfall.','In {y} the banner of House {o} went up over the hall of House {h}, and ours came down, and was folded very small. We had knelt to them before. This time they kept the knee.'],
+  conquered:['In {y} House {h} rose once too often against House {o}, and lost. House {o} took the hall and the high seat, and had their own hounds in the kennels by nightfall.','In {y} the banner of House {o} went up over the hall of House {h}, and ours came down, and was folded very small. We had knelt to them before. This time they kept the knee.'],
   deposed:['In {y} {l} was driven out, and the victors sent the whole blood of House {h} packing after. The banner went too.'],
   golden:['In {y} House {h} had held its crown ten years, and the hold was fat and merry and mostly sober. And I, seeing nothing left to sigh about, set down my quill while things were good.','By {y} the granaries were full, the neighbours were polite, and {l} had not been poisoned once in ages. Folk called it a Golden Age, and the chronicle ends there, smiling.'],
   valley:['In {y} the last seat in the valley bent to House {h}, and from the ford to the far woods every banner was ours, or our kin\'s, or knew better. {l} sat in the high seat and looked out over all of it, and I put down my quill while it was still true.','By {y} House {h} held the whole valley: three seats that paid, or wrote home, or both. {l} was hailed {lv} of the Valley, and wore it as if it had always fitted. I end the chronicle here, at the very top, where the view is best.'],
@@ -2285,7 +2288,7 @@ const BONDEND={died:{n:'Grieving',v:-18,d:14},castout:{n:'Cast out',v:-10,d:12},
 function wedLink(a,b){a.spouse=b.id;b.spouse=a.id}
 function endBond(s,why,wi){const sp=s.spouse!=null&&byId(s.spouse);if(!sp||sp.spouse!==s.id||(wi&&wi.includes(sp)))return null;sp.spouse=null;const b=BONDEND[why]||BONDEND.left;addBuff(sp,b.n,b.v,b.d);return sp}
 function marry(a,b){a.wed=b.wed=G?G.day:0;{const w=a.sex==='f'?a:b.sex==='f'?b:null;if(w&&G&&!w.wb)w.wb=1+R(5)}// a bride's wedding beads, worn for life (garb); the founders' too
-  if(a.of&&a.of.i===b.id)delete a.of;if(b.of&&b.of.i===a.id)delete b.of;if(G&&G.day>0){const j=pick(['','',' Everyone cries, some from the onions.',' The dancing goes on far too long.',' Nobody objects, though one goose tries.']);life(a,`Weds ${b.name}.${j}`);life(b,`Weds ${a.name}.${j}`)}if(G&&G.day>0){auPlay('wedding');annal(`${a.name} weds ${b.name}.`,'good');try{if(weddingScene(a,b))GATHER=0}catch(e){}}wedLink(a,b);addBuff(a,'Newly wed',12,10);addBuff(b,'Newly wed',12,10);bump2(a,b,15)}
+  if(a.of&&a.of.i===b.id)delete a.of;if(b.of&&b.of.i===a.id)delete b.of;if(G&&G.day>0){const j=pick(['','',' The bride\'s mother weeps through the vows and blames the incense.',' The dancing goes on far too long.',' Nobody objects, though the miller clears his throat at the wrong moment.']);life(a,`Weds ${b.name}.${j}`);life(b,`Weds ${a.name}.${j}`)}if(G&&G.day>0){auPlay('wedding');annal(`${a.name} weds ${b.name}.`,'good');try{if(weddingScene(a,b))GATHER=0}catch(e){}}wedLink(a,b);addBuff(a,'Newly wed',12,10);addBuff(b,'Newly wed',12,10);bump2(a,b,15)}
 let overAt=0;// when the end screen opened: the achievement banner waits until it has rolled out (achBusy)
 function gameOver(){
   try{const L=legacy(),b=+localStorage.getItem('emberholt.best')||0;G.best=Math.max(L,b);G.nb=L>b?1:0;if(L>b)localStorage.setItem('emberholt.best',String(L))}catch(e){}
@@ -2768,20 +2771,22 @@ function glowSprite(r0,c0,c1){const S=128,cv=document.createElement('canvas');cv
 function drawNight(ctx,now,W,H){
   if(DUSK>.02){ctx.fillStyle=`rgba(255,120,40,${.25*DUSK})`;ctx.fillRect(0,0,W,H)}
   if(DARK<.02)return;
-  if(!NC){NC=document.createElement('canvas');NC.width=W;NC.height=H}
+  // soft night darkness and warm glow drawn at half resolution (4x fewer pixels) and stretched smoothly
+  const nw=W>>1,nh=H>>1;
+  if(!NC||NC.width!==nw||NC.height!==nh){NC=document.createElement('canvas');NC.width=nw;NC.height=nh}
   const n=NC.getContext('2d'),L=lightList(now);
-  n.globalCompositeOperation='source-over';n.clearRect(0,0,W,H);
-  n.fillStyle=`rgba(8,16,50,${.66*DARK})`;n.fillRect(0,0,W,H);
+  n.globalCompositeOperation='source-over';n.clearRect(0,0,nw,nh);
+  n.fillStyle=`rgba(8,16,50,${.66*DARK})`;n.fillRect(0,0,nw,nh);
   n.globalCompositeOperation='destination-out';
   if(!LSPR)LSPR=[glowSprite(.1,'rgba(0,0,0,.92)','rgba(0,0,0,0)'),glowSprite(0,'rgba(255,170,70,.3)','rgba(255,170,70,0)')];
-  L.forEach((l,i)=>{const r=l[2]*(1+.05*Math.sin(now/140+i*2.1));n.globalAlpha=l[3];n.drawImage(LSPR[0],l[0]-r,l[1]-r,r*2,r*2)});n.globalAlpha=1;
+  L.forEach((l,i)=>{const r=l[2]*(.5+.025*Math.sin(now/140+i*2.1)),lx=l[0]*.5,ly=l[1]*.5;n.globalAlpha=l[3];n.drawImage(LSPR[0],lx-r,ly-r,r*2,r*2)});n.globalAlpha=1;
   n.globalCompositeOperation='source-over';
-  ctx.drawImage(NC,0,0);
+  ctx.drawImage(NC,0,0,W,H);
   // the warm glow: gathered on its own layer first, so overlapping lights blend instead of adding up to white, then added once
-  if(!WC||WC.width!==W||WC.height!==H){WC=document.createElement('canvas');WC.width=W;WC.height=H}
-  const w=WC.getContext('2d');w.clearRect(0,0,W,H);
-  L.forEach(l=>{const r=l[2]*.8;w.globalAlpha=l[3];w.drawImage(LSPR[1],l[0]-r,l[1]-r,r*2,r*2)});w.globalAlpha=1;
-  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=DARK*.7;ctx.drawImage(WC,0,0);ctx.globalAlpha=1;
+  if(!WC||WC.width!==nw||WC.height!==nh){WC=document.createElement('canvas');WC.width=nw;WC.height=nh}
+  const w=WC.getContext('2d');w.clearRect(0,0,nw,nh);
+  L.forEach(l=>{const r=l[2]*.4,lx=l[0]*.5,ly=l[1]*.5;w.globalAlpha=l[3];w.drawImage(LSPR[1],lx-r,ly-r,r*2,r*2)});w.globalAlpha=1;
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=DARK*.7;ctx.drawImage(WC,0,0,W,H);ctx.globalAlpha=1;
   ctx.globalCompositeOperation='source-over';
 }
 
@@ -4160,12 +4165,22 @@ const HELMS=['hood','helm','cone','kettle'],PLUMEOK=['straw','felt','floppy','by
 // patches gather from a year after the last New clothes (G.clothDay; none yet is the game's start), one more every 36-60 days, at most 3;
 // for the New clothes mood buff folk wear a gold trim instead. The ruler gets a fur collar from Village and a house-colour cloak from Earldom.
 const GB0={neck:null,ear:null,chain:false,hat:null,scarf:null,patch:[],trim:false,collar:0,cloak:null,noble:false,over:false,plume:null,flower:null,cross:null,purse:false,shawl:null,sleepy:false,nap:false,bonnet:null};
+let GARBK='',GARBM=new Map();
 function garb(s,a){
-  const o={neck:null,ear:null,chain:false,hat:null,scarf:null,patch:[],trim:false,collar:0,cloak:null,noble:false,over:false,plume:null,flower:null,cross:null,purse:false,shawl:null,sleepy:false,nap:false,bonnet:null};if(!G||!G.settlers)return o;
+  if(!G||!G.settlers)return GB0;
+  // cached per world state (day, weather, winter, holidays, rank, pop) and per person without per-frame string allocations
+  const wwin=wintry(),wwx=weatherNow(),wk=G.seed+'|'+G.day+'|'+G.rank+'|'+(G.clothDay||0)+'|'+(G.drought>G.day?1:0)+'|'+G.settlers.length+'|'+(wwin?1:0)+'|'+wwx+'|'+(MAYV?1:0)+'|'+(WEDV?WEDV.a+','+WEDV.b:0)+'|'+houseCol();
+  if(wk!==GARBK){GARBK=wk;GARBM.clear()}
+  const gn=!!s.gone,ch=a<14,fa=a|0,tr=s.traits||[],n0=!gn&&AN.get(s.id),nap=!!(tr.includes('lazy')&&n0&&!n0.moving&&n0.pose==='nap');
+  const trim=(s.buffs||[]).some(b=>b.l==='New clothes'&&b.until>G.day),fst=!gn&&feasting(s),R=!!s.ruler;
+  const c0=GARBM.get(s.id);
+  if(c0&&!(ch&&a>=3&&a<10)&&c0.gn===gn&&c0.fa===fa&&c0.j===s.job&&c0.r===R&&c0.sx===s.sex&&c0.lk===s.lk&&c0.cv===!!s.cv&&c0.wb===s.wb&&c0.np===nap&&c0.fs===fst&&c0.tm===trim&&c0.tl===tr.length)return c0.o;
+  const o={neck:null,ear:null,chain:false,hat:null,scarf:null,patch:[],trim:false,collar:0,cloak:null,noble:false,over:false,plume:null,flower:null,cross:null,purse:false,shawl:null,sleepy:false,nap:false,bonnet:null};
   // the dead and departed in the kin book (s.gone, kinFace) keep a plain look: no weather, holiday or patches, only their marks and beads
-  const gn=!!s.gone,ch=a<14,win=!gn&&wintry(),R=s.ruler,tr=s.traits||[],gd=!ch&&s.job==='guard';o.noble=!R&&!gn&&nobleIds().includes(s.id);
+  const win=!gn&&wwin,gd=!ch&&s.job==='guard';o.noble=!R&&!gn&&nobleIds().includes(s.id);
+  const put=()=>{if(!(ch&&a>=3&&a<10))GARBM.set(s.id,{gn,fa,j:s.job,r:R,sx:s.sex,lk:s.lk,cv:!!s.cv,wb:s.wb,np:nap,fs:fst,tm:trim,tl:tr.length,o});return o};
   // a baby wears a bonnet in one of four colours, and nothing else from here
-  if(a<2){o.bonnet=gLay('bonnet',BONC[gh(s,27)%BONC.length]);return o}
+  if(a<2){o.bonnet=gLay('bonnet',BONC[gh(s,27)%BONC.length]);return put()}
   const head=!ch&&isHead(s);
   let hat=ch?null:jobHat(s);
   // small children (3-9), one in three, wear a little copy of a parent's job hat
@@ -4178,15 +4193,15 @@ function garb(s,a){
   }
   // weather: two in three put a hood up in the rain; in a summer drought (the heatwave) two in three wear a straw hat with a ribbon
   // (helmets stay on; a woodcutter's hood comes off for the straw hat)
-  if(!gn&&!head&&!win&&(!hat||!HELMS.includes(hat[0])||hat[0]==='hood')){const w=weatherNow();
+  if(!gn&&!head&&!win&&(!hat||!HELMS.includes(hat[0])||hat[0]==='hood')){const w=wwx;
     if(w==='rain'||w==='storm'){if(gh(s,21)%3&&(!hat||hat[0]!=='hood'))hat=['hood',gDk(CLOAK[s.job]||'#7a6a52')]}
     else if(seasonIdx()===1&&G.drought>G.day&&gh(s,22)%3&&(!hat||hat[0]!=='straw'))hat=['straw',RIBBON[gh(s,23)%RIBBON.length]]}
   // holidays (not on guards, who keep watch): May Day flower crowns on three in four, paper hats on four in five while a feast cheer lasts
   if(!gd&&!gn){
     if(MAYV&&gh(s,24)%4){hat=['flowers',String(gh(s,25)%6)];o.over=true}
-    else if(feasting(s)&&gh(s,26)%5){const k=gh(s,28);hat=[k%2?'partys':'partyd',PARTYC[k%6],PARTYC[(k%6+1+(k>>>4)%5)%6]];o.over=true}}
+    else if(fst&&gh(s,26)%5){const k=gh(s,28);hat=[k%2?'partys':'partyd',PARTYC[k%6],PARTYC[(k%6+1+(k>>>4)%5)%6]];o.over=true}}
   // a lazy soul napping on the map wears a nightcap
-  {const n=!gn&&AN.get(s.id);if(tr.includes('lazy')&&n&&!n.moving&&n.pose==='nap'){hat=['night',NIGHTC[gh(s,29)%NIGHTC.length]];o.over=true;o.nap=true}}
+  if(nap){hat=['night',NIGHTC[gh(s,29)%NIGHTC.length]];o.over=true;o.nap=true}
   const hatK=hat?hat[0]:null;
   if(hat&&!R&&!o.noble){o.hat=gLay(hat[0],hat[1],hat[2]);
     // a charmer (one in two) tucks a feather in a brimmed or banded hat
@@ -4218,12 +4233,12 @@ function garb(s,a){
         o.neck=t===0?['cord',pc]:t===1?['beads',c1,c2===c1?BEADC[((k>>>9)+3)%BEADC.length]:c2]:t===2?['stone',pc,c1]:f?['beads',c1,'#efe6d2']:['tooth','#f2ead6']}}
     if(!EARHID.includes(hatK)&&(f?(k>>>20)%(o.noble?2:5)===0:tr.includes('charming')&&(k>>>20)%3===0))
       o.ear=[(k>>>23)%2?'hoop':'drop',o.noble||R?'#e0b954':EARC[(k>>>25)%EARC.length],GEMC[(k>>>27)%GEMC.length]]}
-  if((s.buffs||[]).some(b=>b.l==='New clothes'&&b.until>G.day))o.trim=true;
+  if(trim)o.trim=true;
   // patches (never on the ruler, spouse or heir: patched cloth under an ermine collar looked wrong, nor on the dead in the kin book)
   else if(!R&&!o.noble&&!gn){const since=G.day-(G.clothDay||0)-48-gh(s,12)%30;
     if(since>=0){const n=Math.min(3,1+Math.floor(since/(36+gh(s,6)%24))),st=gh(s,13)%6,step=gh(s,14)%2?1:5;
       for(let i=0;i<n;i++)o.patch.push([(st+i*step)%6,PATCHC[(gh(s,17)+i*3)%PATCHC.length]])}}
-  return o;
+  return put();
 }
 const GPATH=new Map();
 // a path string to absolute [op, numbers...] steps, read once
@@ -4496,13 +4511,13 @@ const bubOn=s=>{const b=BUB.get(s.id);return !!b&&SCLK-b.t0<BUBLEN};
 // a master of their job swings quicker, a novice slower (map only)
 const swP=(s,per)=>{const k=!isChild(s)&&JOBSKILL[s.job],v=k?s.skills[k]:5;return per*(v>=9?.68:v<=2?1.3:1)};
 // now and then a novice fumbles: a stuck axe, a sore thumb (an angry bubble that says why)
-const FUMW={farm:'Hoed a row of turnips. The wrong row.',wood:'Axe stuck in the trunk. Again.',stone:'Hit their own thumb. Stone 1, thumb 0.',build:'Hammered a thumb instead of a nail.'};
+const FUMW={farm:'Hoed clean through the wrong row of beans.',wood:'Wedged the axe fast in an oak knot.',stone:'Hit their own thumb and addressed the stone by its Christian name.',build:'Hammered a thumb instead of a nail.'};
 function fumble(s,q){const k=!isChild(s)&&JOBSKILL[s.job];if(k&&FUMW[s.job]&&s.skills[k]<=2&&chance(.18))q.push({fin:()=>think(s,'angry',0,0,FUMW[s.job])},{act:'look',t:1.4})}
 function think(s,ic,delay,idle,why){if(!s||!ic||(idle&&bubOn(s)))return;BUB.set(s.id,{ic,t0:SCLK+(delay||0),why})}
-const THINKW={heart:['Thinking soft thoughts','Hums a love song, badly','Has written a poem. It does not rhyme'],tear:['Has had a little weep','Feeling it all today','Pretending it is just the onions'],coin:['Counting coins in their head','Wondering what things cost','Has a coin hidden in a shoe, and is thinking about it'],
-  crown:['Dreams of grand things','Practising a wave, just in case','Wonders how heavy a crown is'],joy:['Rather pleased with life','All smiles today','Would hug a goat right now'],sad:['Feeling low','Sighing at the sky','Even the weather seems to know'],angry:['Fuming quietly','Muttering something rude','Rehearsing what they should have said'],
-  food:['Thinking about supper. Again','Their stomach is talking','Dreaming of pie. Any pie'],mug:['Could murder an ale','Thinking fondly of the tavern','Is sure one small ale never hurt anyone'],cross:['Saying a quiet prayer','Wondering if the saints are listening','Asking heaven for a small favour, and a big one'],
-  hammer:['Proud of the work','Admiring a straight beam','Has hit their thumb only twice today'],star:['Feels a bit more capable','Has got the knack of it','Suspects they are rather good at this']};
+const THINKW={heart:['Thinking soft thoughts','Humming a love ballad slightly off-key','Trying to rhyme "barley" with "darling"'],tear:['Had a quiet weep behind the barn','Heart heavy today','Blaming the woodsmoke for wet eyes'],coin:['Counting coppers in their head','Pricing the neighbours\' roofs','Thinking of the silver shilling hidden in a boot'],
+  crown:['Dreams of grand things','Practising a noble nod by the well','Wondering how heavy a crown sits'],joy:['Rather pleased with life','All smiles today','In fine spirits and humming to the sky'],sad:['Feeling low','Sighing at the clouds','Even the drizzle feels personal today'],angry:['Fuming quietly','Muttering dark curses under their breath','Rehearsing the speech they should have made'],
+  food:['Thinking about supper already','Stomach grumbling louder than the mill','Dreaming of hot mutton pie'],mug:['Could murder a tankard of ale','Thinking fondly of the tavern hearth','Convinced one small mug will steady the hands'],cross:['Saying a quiet prayer','Wondering if Saint Aldric is listening','Asking heaven for a mild winter and a fat pig'],
+  hammer:['Proud of the work','Admiring a dead-level beam','Hit their own thumb only twice all morning'],star:['Feels a bit more capable','Has got the knack of it','Suspects they could teach the master a trick or two']};
 // the person whose bubble shows (or just faded) nearest a tap, in tiles; the bubble floats about a tile over the head
 function bubNear(px,py){let best=null,bd=1.1;
   for(const s of G.settlers){const b=BUB.get(s.id),an=AN.get(s.id),t=b?SCLK-b.t0:-1;if(!b||!b.why||t<0||t>BUBLEN+1.5||!an||an.in)continue;
@@ -4604,8 +4619,8 @@ function drawMonster(c,type,now){
   c.restore();
 }
 /* Contents of 05-life.js: Life on the map: who walks where and why, and the scenes (memory only, never saved).
-   - life on the map: AN, POPB (a finished building's squash and pop: popBuild, popDraw), SCLK, weather, funerals, births, weddings, crusaders marching, animals, bells, chats, trait habits, river, night, festivals, zoom (MZ), HOUR, route (walk, wetLen, keepDry, blocks, clearOf, segIn, stepRound: round buildings, the wall and the river), boatReach, fishSpots, monX (beasts outside the wall), behind/clipBehind (folk hidden behind a building; trees and wall pieces in FRONT, 04, painted again over them)
-   - households: hhKey, households, homeOf, sceneNow, riotRoles (REVB), roleOf, plan, animate, drawSite, Great Works on the map (gwCrane, drawOpening, sentry, drawQuintain, drawCathLife, drawPigeon, hboat, drawHarbourLife, drawWorks), drawMap, frontOver, mapGap, frame
+   - life on the map: AN, POPB (a finished building's squash and pop: popBuild, popDraw), SCLK, weather, funerals, births, weddings, crusaders marching, crew walk-out (CRWOUT, crewWalkOut), coin & perk bursts (COINQ, coinPuff, PERKQ, perkPuff), animals, bells, chats, trait habits, river, night, festivals, zoom (MZ), HOUR, route (walk, wetLen, keepDry, blocks, BXH, clearOf, segIn, stepRound: round buildings, the wall and the river), boatReach, fishSpots, monX (beasts outside the wall), behind/clipBehind (folk hidden behind a building; trees and wall pieces in FRONT, 04, painted again over them)
+   - households: hhKey, households, homeOf, sceneNow, riotRoles (REVB), roleOf, plan, animate, drawSite, Great Works on the map (gwCrane, drawOpening, sentry, drawQuintain, drawCathLife, drawPigeon, hboat, drawHarbourLife, drawWorks), drawMap, frontOver, mapHid, mapGap, frame
    - More: docs/map.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
 /* ---------- life on the map (cosmetic only, kept in memory, never saved) ----------
@@ -4617,7 +4632,7 @@ let AN=new Map(),PARTS=[],BIRDS=[],CLOUDS=[],CART=null,RAID=null,MONV=null,GATHE
 // crusaders marching out (MARCH) and home again (MARCHIN). SMITH is whoever works the forge today.
 // POPB a just-finished building or upgrade: left out of the saved map picture for half a second and drawn here with a squash and a pop (popDraw)
 let POPB=null;
-let SCLK=0,FUN=null,BIRTHV=null,MARCH=null,MARCHIN=null,SMITH=0,FORGET=-1e9,BARE=null;
+let SCLK=0,FUN=null,BIRTHV=null,MARCH=null,MARCHIN=null,CRWOUT=null,COINQ=0,PERKQ=[],SMITH=0,FORGET=-1e9,BARE=null;
 // weather you can see. It is worked out from the day, so nothing needs saving.
 let WX='clear',WXI=0,SNI=0,SNOWV=-1,RAIN=[],SPLASH=[],FLASH=0;
 function wxDay(d){
@@ -4672,6 +4687,9 @@ function birthScene(f,m){
   BIRTHV={ids,mom:f.id,home:homeOf(f),end:SCLK+26};think(f,'heart',2,0,'A new baby');think(m,'heart',2.5,0,'A new baby');
 }
 function marchOut(id){if(!MARCH||SCLK>MARCH.go)MARCH={ids:[],go:SCLK+5,end:SCLK+42};MARCH.ids.push(id)}
+function crewWalkOut(ids){if(!ids||!ids.length)return;CRWOUT={ids:ids.slice(),go:SCLK+3,end:SCLK+32}}
+function coinPuff(){COINQ=1}
+function perkPuff(s,n){if(s)PERKQ.push({id:s.id,n})}
 // more life on the map, all cosmetic and kept in memory:
 // FIREB burning building (bucket line), SCORCH soot for a few days after, RIDER an envoy or herald at the gate,
 // RANKV a rank-up: the hold gathers before the hall, the old banner comes down and the new one goes up (at RANKV.up);
@@ -4698,10 +4716,10 @@ function drawMinstrel(c,now){
   c.strokeStyle=SKIN[1];c.lineWidth=2;c.beginPath();c.moveTo(px-4,py-19);c.lineTo(px+2,py-15+st*1.2);c.stroke();
   const t=(now/1000)%1;c.globalAlpha=1-t;c.fillStyle='#3a2a5a';c.font='12px Georgia,serif';c.textAlign='center';c.fillText('♪',px+10+t*8,py-30-t*16);c.fillText('♫',px-8-t*6,py-36-((t+.5)%1)*14);c.globalAlpha=1;
 }
-const MKTW=['Bought three onions and an opinion.','Haggled over a turnip, and won.','Came for bread. Left with a hat.','Just looking. Bought a goose.','Paid too much for cheese. Regrets nothing.'];
-const READW=['Reading about a man who walked to the edge of the world. He fell off.','Has read the same page four times. It is a good page.','Learning the names of the stars. Has made up three.','A book of herbs. Now suspects everything is poisonous.','A book of maps. Emberholt is not on any of them.'];
-const GUILDW=['Haggling over the price of nails.','Arguing whether a plank is a board.','Setting the price of rope. Again.','A long talk about the proper weight of a brick.'];
-const BRIDGEW=['Leaning on the bridge, watching the water go by.','Dropped a stick off one side, ran to the other. Lost.','Counting fish from the bridge. Up to two.'];
+const MKTW=['Bought three onions and a fresh scandal.','Haggled over a brass pot until the tinker sighed.','Came for salt, left with a painted lute.','Went only to browse, came back leading a spotted piglet.','Paid twice what the cheese was worth, solely to spite the miller\'s wife.'];
+const READW=['Reading about a sailor who reached the rim of the sea and fell off.','Reading the same page a fourth time to savour the good bit.','Learning the names of the stars, and inventing three of their own.','Reading a herbal; now eyes the turnip stew with deep suspicion.','Poring over an old atlas that leaves Emberholt off entirely.'];
+const GUILDW=['Haggling over the proper price of nails.','Debating whether a thick plank counts as a beam.','Fixing the parish rate for hempen rope.','Settling the legal weight of a decent brick.'];
+const BRIDGEW=['Leaning on the parapet, watching the current carry twigs past.','Dropped a stick upstream and raced it to the far arch.','Counting trout from the bridge; reached two before they moved.'];
 const HOUR=()=>CLK*24;
 const bOf=t=>G.bld.find(b=>b.type===t);
 const doorOf=b=>[b.x,b.y+.32];
@@ -5243,9 +5261,11 @@ function keepSide(a,ps,b,inn){
    fence) are walked round, and so are the foot of each tree and rock (soft: a spot by one is not moved off it). */
 let BXK='',BX=[];
 const BXOPEN=['palisade','gwall','field','orchard','bridge','lists','harbour','statue','fishery','mine'],BXWIDE={hall:20,keep:20,palace:24,cathedral:-4,market:-6,pasture:-3};
+let BXH=[];
 function blocks(){
   const k=G.seed+'|'+G.bld.map(b=>b.type[0]+b.x+','+b.y).join(';')+'|'+(G.yard||'')+'|'+G.trees.length+'|'+G.rocks.length;if(k===BXK)return BX;BXK=k;
   BX=G.bld.filter(b=>!BXOPEN.includes(b.type)).map(b=>{const w=BXWIDE[b.type]!=null?-BXWIDE[b.type]:8;return {x0:b.x*TS+w,x1:b.x*TS+TS-w,y0:b.y*TS+(w<0?4:12),y1:b.y*TS+44,t:b.type,bx:b.x,by:b.y}});
+  BXH=BX.filter(B=>B.t!=='pasture');
   if(G.yard)BX.push({x0:G.yard[0]*TS+4,x1:G.yard[0]*TS+TS-4,y0:G.yard[1]*TS+10,y1:G.yard[1]*TS+44,yard:1});
   for(const t of G.trees)BX.push({x0:t[0]*TS+16,x1:t[0]*TS+40,y0:t[1]*TS+30,y1:t[1]*TS+52,soft:1});
   for(const t of G.rocks)BX.push({x0:t[0]*TS+10,x1:t[0]*TS+46,y0:t[1]*TS+30,y1:t[1]*TS+54,soft:1});
@@ -5253,7 +5273,7 @@ function blocks(){
 }
 // someone just behind a building (feet above its front) is drawn clipped round its outline (walls and a roof), so the building
 // hides them and only what shows above its roof is seen; a few rectangles a frame, only for those standing there
-function behind(s){const f=footOf([s.x,s.y]),o=[];for(const B of blocks()){if(B.soft||B.yard||B.t==="pasture")continue;const y=B.by*TS+48;if(f[1]<y-8&&f[1]>y-90&&f[0]>B.x0-16&&f[0]<B.x1+16)o.push(B)}return o}
+function behind(s,bh){const fx=(s.x+.5)*TS,fy=(s.y+.5)*TS+12,list=bh||(blocks(),BXH);let o=null;for(let i=0;i<list.length;i++){const B=list[i],y=B.by*TS+48;if(fy<y-8&&fy>y-90&&fx>B.x0-16&&fx<B.x1+16){if(!o)o=[];o.push(B)}}return o||[]}
 function clipBehind(c,o){c.beginPath();c.rect(-9999,-9999,29999,29999);for(const B of o){const px=B.bx*TS,py=B.by*TS,w=B.t==='hall'||B.t==='keep'||B.t==='palace'?20:B.t==='market'?2:-4,x0=px-w,x1=px+TS+w,cx=px+TS/2;
   c.moveTo(x0,py+48);c.lineTo(x0,py+24);c.lineTo(cx,py+(B.t==='market'?20:6));c.lineTo(x1,py+24);c.lineTo(x1,py+48);c.closePath()}c.clip('evenodd')}
 const footOf=p=>[(p[0]+.5)*TS,(p[1]+.5)*TS+12],inBox=(f,B)=>f[0]>B.x0&&f[0]<B.x1&&f[1]>B.y0&&f[1]<B.y1;
@@ -5352,7 +5372,7 @@ function sceneNow(){
   return null;
 }
 function roleOf(s){
-  if(away(s))return MARCH&&MARCH.ids.includes(s.id)?'march':'away';if(sick(s))return 'bed';
+  if(away(s))return MARCH&&MARCH.ids.includes(s.id)?'march':CRWOUT&&CRWOUT.ids.includes(s.id)?'crewout':'away';if(sick(s))return 'bed';
   const ch=isChild(s),gd=!ch&&s.job==='guard';
   if(SCENE&&SCENE.k==='alarm')return gd?'alarm':'hide';
   if(SCENE&&SCENE.k==='fire')return ch?'hide':'fire';
@@ -5462,6 +5482,10 @@ function plan(s,a,r){
     if(r==='march'){q.push({go:col},{act:'stand',at:L.go+i*.55,face:1},{go:[fx,ROWS+.8],pace:.8},{hide:1,t:1e9});return}
     if(L.go==null)L.go=SCLK+1;s.x=fx;s.y=ROWS+.8+Math.floor(i/2)*.5;
     q.push({act:'stand',at:L.go+i*.55},{go:col,pace:.8},{act:'cheer',t:3.5},{fin:()=>{if(!L.done.includes(id)){L.done.push(id);if(L.win&&!L.cheer){L.cheer=1;auPlay('fanfare')}}}});return;
+  }
+  if(r==='crewout'){
+    const L=CRWOUT,i=Math.max(0,L.ids.indexOf(id)),fx=HX+.2+(i%2?.25:-.25),col=[fx,HY+1.5-Math.floor(i/2)*.4],pk=['plank','stone','sack'][i%3];
+    q.push({carry:pk},{go:col},{fin:()=>think(s,'hammer',0,0,'Off with the crew')},{act:'stand',at:L.go+i*.5,face:1},{go:[fx,ROWS+.8],pace:.85},{carry:null},{hide:1,t:1e9});return;
   }
   if(r==='mourn'){
     const L=FUN,i=Math.max(0,L.ids.indexOf(id)),n=L.ids.length,g=L.at,row=i<6?0:1,k=row?i-6:i,m=row?n-6:Math.min(6,n),
@@ -5696,7 +5720,7 @@ function animate(dt,now){
    const off=v=>v&&(SCLK>v.end||G.day>=v.d);if(off(MAYV))MAYV=null;if(off(BONV))BONV=null;if(off(CANDV))CANDV=null;
    const h=HOUR();lanterns();if(h>6&&h<17)LANT.forEach(l=>{l.lit=0});
    LAMPER=h>=17&&h<21?((G.settlers.filter(s=>!isChild(s)&&!away(s)&&!sick(s)&&s.job!=='guard'&&!s.ruler).sort((a,b)=>age(b)-age(a))[0])||{id:0}).id:0}
-  if(FUN&&SCLK>FUN.end)FUN=null;if(BIRTHV&&SCLK>BIRTHV.end)BIRTHV=null;if(MARCH&&SCLK>MARCH.end)MARCH=null;
+  if(FUN&&SCLK>FUN.end)FUN=null;if(BIRTHV&&SCLK>BIRTHV.end)BIRTHV=null;if(MARCH&&SCLK>MARCH.end)MARCH=null;if(CRWOUT&&SCLK>CRWOUT.end)CRWOUT=null;
   if(MARCHIN&&(G.day>MARCHIN.day+3||MARCHIN.done.length>=MARCHIN.ids.length&&SCLK>(MARCHIN.fin||(MARCHIN.fin=SCLK+6))))MARCHIN=null;
   SMITH=smithOf();
   for(const s of G.settlers){let a=AN.get(s.id);if(!a){a={q:[],face:1};AN.set(s.id,a);if(s.x<.7){s.x=HX+.2;s.y=ROWS-.4}}stepPerson(s,a,dt)}
@@ -5746,7 +5770,7 @@ function workHit(s,a,act,hx,hy){
 function watchMaster(s,q){
   const k=!isChild(s)&&JOBSKILL[s.job];if(!k||s.skills[k]>2||!chance(.12))return false;
   const m=G.settlers.find(o=>o!==s&&o.job===s.job&&!isChild(o)&&o.skills[k]>=9&&AN.get(o.id)&&!AN.get(o.id).in&&AN.get(o.id).role===s.job);if(!m)return false;
-  q.push({chase:m.id,t:5+rnd()*3,off:[-.62,.16],tag:1},{fin:()=>think(s,'star',0,0,`Watching ${m.name} work. Taking notes, in a manner of speaking.`)},{act:'look',t:1.5+rnd(),faceTo:[m.x,m.y]});return true;
+  q.push({chase:m.id,t:5+rnd()*3,off:[-.62,.16],tag:1},{fin:()=>think(s,'star',0,0,`Watching ${m.name} work, and quietly nicking the trick of it.`)},{act:'look',t:1.5+rnd(),faceTo:[m.x,m.y]});return true;
 }
 // two guards spar with wooden swords on the road below the hall (between the fields); the better fighter (plus luck) wins
 let SPAR=0;
@@ -5786,9 +5810,9 @@ function fishSpots(){const fk=bOf('fishery'),bk=bOf('bridge'),key=G.seed+'|'+G.b
     for(const f of [-1,1]){if(G.map[y][x+f]!=='w')continue;const fx=(x+.5+f*.2)*TS,fy=(y+.62)*TS+12;if(ok(fx,fy,f))o.push({at:sPt(fx,fy),f,d:Math.hypot(x-near[0],y-near[1])})}}
   FISHS=o.sort((p,q)=>p.d-q.d).slice(0,3);return FISHS}
 function fishSpot(s){const F=fishSpots();if(!F.length)return null;let b=F[0];for(const f of F)if((f.u||0)<(b.u||0))b=f;b.u=SCLK+1e-6;return b}
-const FISHW=['Caught a fish. It was this big.','Caught a fish, and named it.','Caught a boot. Counts it as a fish.','Caught a fish. The fish seems as surprised as anyone.'];
+const FISHW=['Landed a perch and stretched both arms to prove its size.','Caught a river eel and briefly considered keeping it as a pet.','Reeled in a sodden leather boot and called it a fair catch.','Landed a fat trout that looked deeply offended by the hook.'];
 // the midday break: those at one job sit down together for bread (once a map day, around noon)
-const LUNCHW=['Bread and cheese. The best part of the day.','Lunch. Nobody talks about work. Everybody talks about work.','Shares an onion. Regrets nothing.','Swaps a crust for gossip. A fair trade.'];
+const LUNCHW=['Bread and hard cheese by the ditch—the finest hour of the day.','Midday break: everyone swears off work talk, then talks of nothing else.','Sharing pickled onions without a shred of shame.','Trading half a crust for the latest tavern gossip.'];
 function lunch(s,a,q,r){
   const h=HOUR();if(isChild(s)||h<11||h>14||a.lunch===VDAY||!chance(.6))return false;a.lunch=VDAY;
   let c=null;if(r==='wood'&&G.trees.length){const t=nearList(workTrees(),1)[0];c=[t[0]+.1,t[1]+.95]}
@@ -5799,7 +5823,7 @@ function lunch(s,a,q,r){
   q.push({go:sp},{act:'sit',t:8+rnd()*4,faceTo:c});if(chance(.3))q.splice(q.length-1,0,{fin:()=>think(s,'food',0,0,pick(LUNCHW))});return true;
 }
 // summer afternoons: a sweat drop and a walk to the well for a drink
-const HEATW=['Hot work. Off to the well for a drink.','Sweating like a smith. Water!','It is too hot to be this useful.'];
+const HEATW=['Hot work—off to the well for a dipper.','Sweating like a blacksmith in July.','Swears the sun is doing this on purpose.'];
 function heat(s,a,q){
   const h=HOUR();if(isChild(s)||seasonIdx()!==1||h<13||h>17||a.heat===VDAY||!chance(.12))return false;a.heat=VDAY;const w=WELL();
   q.push({fin:()=>think(s,'tear',0,0,pick(HEATW))},{go:[w[0]+.45,w[1]+.3]},{act:'look',t:2.5,faceTo:w});return true;
@@ -6117,10 +6141,18 @@ function drawMap(now){
   for(const b of G.bld)if(b.type==='pasture')drawSheep(ctx,b.x*TS,b.y*TS,b.x,b.y,now);
   if(SCENE&&SCENE.k==='gather')drawBunting(ctx,now);
   drawWorks(ctx,now);
+  blocks();
   const order=G.settlers.slice().sort((a,b)=>a.y-b.y);
-  for(const s of order){const o=behind(s);if(o.length){ctx.save();clipBehind(ctx,o);drawPerson(ctx,s,now);ctx.restore()}else drawPerson(ctx,s,now);
+  for(const s of order){const a=AN.get(s.id);if(a&&a.in)continue;const o=behind(s,BXH);if(o.length){ctx.save();clipBehind(ctx,o);drawPerson(ctx,s,now);ctx.restore()}else drawPerson(ctx,s,now);
     frontOver(ctx,s)}
   drawPrisoner(ctx,now);drawRider(ctx,now);drawJoust(ctx,now);drawMinstrel(ctx,now);
+  // queued cosmetic bursts (sell goods coins, perk learned sparkle), played on the first frame the map is back in view
+  if(COINQ&&!G.modal){COINQ=0;const b=bOf('market')||{x:HX,y:HY},cx=(b.x+.5)*TS,cy=b.y*TS+18;
+    for(let i=0;i<10;i++)PARTS.push({x:cx+(rnd()-.5)*22,y:cy+(rnd()-.5)*6,vx:(rnd()-.5)*46,vy:-55-rnd()*50,g:130,life:.65+rnd()*.35,t:0,col:i%3?'#f4cf58':'#fff2b2',r:2.1+rnd()*.9})}
+  if(PERKQ.length&&!G.modal&&!BI){const q=PERKQ.splice(0);for(const o of q){const s=byId(o.id),a=s&&AN.get(s.id);if(!s||away(s)||(a&&a.in))continue;
+    const px=(s.x+.5)*TS,py=(s.y+.5)*TS-10;
+    for(let i=0;i<14;i++){const an=i/14*6.283,sp=32+rnd()*36;PARTS.push({x:px,y:py,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-35,g:85,life:.7+rnd()*.35,t:0,col:i%3===0?'#fff6d8':i%2?'#f4cf58':'#e0b954',r:1.8+rnd()*1.1})}
+    think(s,'star',0,0,'Learned '+o.n)}}
   drawRaiders(ctx,now);drawCart(ctx,now);if(HCART)drawCart(ctx,now,HCART);if(BCART)drawCart(ctx,now,BCART);drawParts(ctx);
   drawBeast(ctx,now);
   drawFX(ctx,si,dt,now);
@@ -6143,22 +6175,26 @@ function drawMap(now){
 // set it over its neighbours in the wall (they overlap) and over folk beside it, so the wall and crowds by it blinked as
 // people moved (his report, 2026-11-24). FRONT is sorted by y (drawMap in 04-art.js).
 function frontOver(c,s){
-  const f=footOf([s.x,s.y]),x=f[0],y=f[1];
-  if(!FRONT.some(F=>F.y>y+1&&F.y-F.h<y&&Math.abs(F.x-x)<F.w/2+9))return;
-  const x0=x-15,x1=x+15,y0=y-50,y1=y+4,P=FRONT.filter(F=>F.y>y+1&&F.y-F.h<y1&&Math.abs(F.x-x)<F.w/2+15);
-  c.save();c.beginPath();c.rect(x0,y0,x1-x0,y1-y0);c.clip();NOSHAD=1;
-  try{for(const F of P)F.f(c)}finally{NOSHAD=0;c.restore()}
+  const x=(s.x+.5)*TS,y=(s.y+.5)*TS+12,y1=y+4;
+  let hit=false;
+  for(let i=0;i<FRONT.length;i++){const F=FRONT[i];if(F.y>y+1&&F.y-F.h<y&&Math.abs(F.x-x)<F.w*.5+9){hit=true;break}}
+  if(!hit)return;
+  c.save();c.beginPath();c.rect(x-15,y-50,30,54);c.clip();NOSHAD=1;
+  try{for(let i=0;i<FRONT.length;i++){const F=FRONT[i];if(F.y>y+1&&F.y-F.h<y1&&Math.abs(F.x-x)<F.w*.5+15)F.f(c)}}finally{NOSHAD=0;c.restore()}
 }
-// how often the map is drawn (ms between frames): about 20 a second under an open card (dimmed and mostly hidden; saves a phone's battery,
+// true while a full-screen overlay completely hides the map, so frame() skips redraws and saves phone battery
+function mapHid(){for(const id of ['#start','#over','#tree','#saga','#share','#achv']){const e=$(id);if(e&&!e.hidden)return true}return false}
+// how often the map is drawn (ms between frames): about 20 a second under an open card or box (dimmed and mostly hidden; saves a phone's battery,
 // and the card unrolls smoothly), but full speed while a raid or the like plays before its card (#modal.pre) and under the wraith;
 // about 30 a second in a hold of over 50 folk, where drawing everyone every frame made a phone stutter (animation hunt, 2026-11-23)
 function mapGap(){if(G.modal&&!G.modal.monster){const m=$('#modal');if(m&&!m.hidden&&!m.classList.contains('pre'))return 45}
+  for(const id of ['#binfo','#xfer','#namer']){const e=$(id);if(e&&!e.hidden)return 45}
   return G.settlers.length>50?30:10}
 function frame(now){
   const dt=Math.min(.1,((now-lastF)/1000)||0);lastF=now;
   if(G&&!G.over&&speed>0&&!G.modal&&$('#start').hidden)CLK=(CLK+dt*SPM[speed]/60)%1;
   lightState();updateTod();
-  if(G&&mapOn()&&$('#start').hidden&&now-lastD>=mapGap()){lastD=now;drawMap(now)}
+  if(G&&mapOn()&&!mapHid()&&now-lastD>=mapGap()){lastD=now;drawMap(now)}
   requestAnimationFrame(frame);
 }
 
@@ -6634,7 +6670,7 @@ function work(si){
     for(const s of G.settlers){if(!ok(s))continue;const k=JOBSKILL[s.job],v=s.skills[k];
       if(v<10&&chance(.012*lib*(1.5-.1*v)*(top[s.job]>=v+3?1.5:1))){s.skills[k]++;if(G.ssn)(G.ssn.sk||(G.ssn.sk=[])).push([s.name,k]);think(s,'star',0,1,`${k==='farm'?foodL(s,2):SKL[k]} up to ${v+1}`);// a gold star over the worker on the map (unless a bubble is up)
         
-        if(v+1===9){life(s,`Becomes a master of ${k==='farm'?foodL(s,2).toLowerCase():SKN[k]}. ${pick(['Others come to watch.','Has opinions about it now, and shares every one.',s.ruler?'The hold pretends not to notice the ruler in the mud.':'Now has an eye on the feathered cap.','Takes it very seriously indeed.'])}`)}}}}
+        if(v+1===9){life(s,`Becomes a master of ${k==='farm'?foodL(s,2).toLowerCase():SKN[k]}. ${pick(['Others come to watch.','Now corrects the work of everyone else, unasked.',s.ruler?'The hold pretends not to notice the ruler in the mud.':'Now has an eye on the feathered cap.','Takes it very seriously indeed.'])}`)}}}}
   for(const s of G.settlers){if(!isChild(s)&&!sick(s)&&!away(s)&&s.job!=='rest')addXp(s,1)}
   G.gold+=taxHead()+taxMul()*((.5+.5*lv('tavern'))*G.built.tavern+G.built.hall+(1.5+up('market',1,1.5))*(G.built.market||0)+(G.built.keep||0)+(2+up('guildhall',1,0))*(G.built.guildhall||0)+2*(G.built.bridge||0)+2*(G.built.palace||0)+2*(G.built.harbour||0)+.5*relicN());
   {const pa=(G.built.pasture||0)*1.5**lv('pasture');G.wool+=pa;G.food+=.4*pa;fsr('pasture',.4*pa)}
@@ -6642,8 +6678,8 @@ function work(si){
   {const ff=(G.built.fishery||0)*(si===3?.5:1)*1.5**lv('fishery')*(G.nobite>G.day?.5:1)+(G.built.harbour?(si===3?1:2):0),fo=(.5+up('orchard',.25,0))*(G.built.orchard||0);G.food+=ff+fo;fsr('fishery',ff);fsr('orchard',fo)}
   if(G.built.orchard){const d0=doy()-2*DPS;
     if(si===2){const a=(20+up('orchard',10,10))*G.built.orchard*(G.frost?.5:1)/DPS;G.food+=a;fsr('orchard',a);G.apl=(G.apl||0)+a+(fwk.by.orchard||0);
-      if(d0===0){G.apl=a+(fwk.by.orchard||0);log(G.frost?'The apple picking begins, a thin crop after the frost.':'The apple picking begins. Ladders everywhere, and the smell of cider.','good')}
-      if(d0===DPS-1){log(`Apple picking is done: the orchards gave ${Math.round(G.apl)} food this autumn. Ladders are put away, sticky hands are washed.`,'good');G.apl=0;G.frost=0}}}
+      if(d0===0){G.apl=a+(fwk.by.orchard||0);log(G.frost?pick(['The apple picking begins, a thin crop after the frost.','The apple picking begins, though the late frost left half the boughs bare.','The apple picking begins; small, tart apples this year after the frost.','The apple picking begins, a modest basket or two after the spring frost.']):pick(['The apple picking begins. Ladders everywhere, and the smell of cider.','The apple picking begins, under the eye of three hundred wasps who regard the orchard as freehold.','The apple picking begins. Boughs hang low and every apron is a basket.','The apple picking begins. Half go into the sacks and the other half into the pickers.']),'good')}
+      if(d0===DPS-1){log(`Apple picking is done: the orchards gave ${Math.round(G.apl)} food this autumn. `+pick(['Ladders are put away, sticky hands are washed.','The whole hold smells of cider, and the pigs have been at the windfalls.','The storeroom smells like a pie waiting to happen.','Only one ladder fell into a hedge, which counts as a record.']),'good');G.apl=0;G.frost=0}}}
   {const w=wages();if(w){if(G.gold>=w)G.gold-=w;else{G.gold=0;G.unpaid=G.day+2;allBuff('Wages unpaid',-12,2)}}}
   lawDay();
   G.renown+=.05+(.3+up('chapel',.2,.3))*G.built.chapel+.6*G.built.hall+(.2+up('library',.1,.1))*(G.built.library||0)+.6*(G.built.keep||0)+(G.built.cathedral||0)+.3*(G.built.guildhall||0)+.4*(G.built.bridge||0)+.5*(G.built.lists||0)+(G.built.palace||0)+.4*(G.built.gwall||0)+.3*(G.built.statue||0)+.2*(G.built.harbour||0);
@@ -6691,8 +6727,8 @@ function relations(){
     if(dlt>0&&G.built.tavern)dlt+=1;
     bump2(a,b,dlt);
     const tot=getOp(a,b)+getOp(b,a),key='f'+Math.min(a.id,b.id)+'-'+Math.max(a.id,b.id);
-    if(tot>=70&&!G.flags[key]){G.flags[key]=1;log(`${a.name} and ${b.name} have become fast friends.`,'good')}
-    if(tot<=-60&&!G.flags['r'+key]){G.flags['r'+key]=1;log(`${a.name} and ${b.name} are bitter rivals now.`,'bad')}
+    if(tot>=70&&!G.flags[key]){G.flags[key]=1;log(`${a.name} and ${b.name} `+pick(['have become fast friends.','are rarely seen apart now, and always laughing at something nobody else gets.','share a bench at supper every night and finish each other\'s complaints.','have struck up a warm friendship, mostly over shared distrust of the weather.','are thick as thieves now, though nothing has gone missing yet.']),'good')}
+    if(tot<=-60&&!G.flags['r'+key]){G.flags['r'+key]=1;log(`${a.name} and ${b.name} `+pick(['are bitter rivals now.','can barely share the same yard without scowling.','have fallen out properly, and everyone else has to hear about it.','cross the lane to avoid each other, loudly.','are at daggers drawn, figuratively, for now.']),'bad')}
   }
 }
 function births(){
@@ -6847,8 +6883,8 @@ const RISEW=['','Nothing looks any different, but everyone stands a little talle
   'A crown! A real one, a little too big. {n} rules a kingdom that began as four people and a muddy field.'];
 // the summer tourney: most years the best free guard rides for the house against a visiting knight (fight skill helps); flavour only
 const TOURK=['Sir Wendel the Unbent','Dame Isolde Ironheel','Sir Osric of the Long Lance','Sir Bartholomew the Twice-Knighted','Dame Agnes of the Nine Shields','Sir Percival the Slightly Damp','Sir Gunther the Breakfast Champion','Dame Mirabel, the Terror of Hay Bales'];
-const TOURW={win:['{g} rides for House {h} at the summer tourney and knocks {k} clean out of the saddle. The hold talks of nothing else.','{g} breaks three lances on {k} and wins the summer tourney for House {h}. Someone has already written a song. It is not a good song.','At the summer tourney {g} unhorses {k} on the third pass. {k} takes it well, from the sand.'],
-  lose:['{g} rides for House {h} at the summer tourney, meets {k}\'s lance and spends the afternoon looking at the sky. The crowd cheers anyway.','At the summer tourney {g} is unhorsed by {k} on the third pass and insists the horse slipped. The horse disagrees.','{k} knocks {g} into the sand at the summer tourney. {g} bows to the stand from the ground, which wins more cheers than winning would have.'],
+const TOURW={win:['{g} rides for House {h} at the summer tourney and knocks {k} clean out of the saddle. The hold talks of nothing else.','{g} breaks three lances on {k} and wins the summer tourney for House {h}. Someone has already written a song. It is not a good song.','At the summer tourney {g} unhorses {k} on the third pass. {k} takes it well, from the sand.','{g} sends {k} tumbling into the rail at the summer tourney, and lifts a helm to the cheering benches.','At the summer tourney {g} rides rings round {k} and takes the garland for House {h}. The horse looks even prouder than {g}.'],
+  lose:['{g} rides for House {h} at the summer tourney, meets {k}\'s lance and spends the afternoon looking at the sky. The crowd cheers anyway.','At the summer tourney {g} is unhorsed by {k} on the third pass and insists the horse slipped. The horse disagrees.','{k} knocks {g} into the sand at the summer tourney. {g} bows to the stand from the ground, which wins more cheers than winning would have.','{g} takes a heavy pass from {k} at the summer tourney and lands in a cloud of straw, dignity mostly intact.','At the summer tourney {k} edges {g} on the final tilt. Both share a jug of ale afterward and agree the sun was in everyone\'s eyes.'],
   none:['Knights ride in from three counties for House {h}\'s summer tourney. Lances break, the crowd roars, and the hold talks of nothing else.','{k} wins House {h}\'s summer tourney and is sick in the river after the feast. A grand day.','The summer tourney comes to House {h}. {k} wins it, three lances break and one very brave goose is chased off the field.']};
 const DOGN=['Rufus','Biscuit','Bran','Mabel','Pudding','Gelert','Turnip','Nell','Barnaby','Crumb','Wolf, who is not one','Sausage'];
 const DOGEPI=['Chased every cart. Caught one.','A good dog. The best dog.','Never once stole a sausage, that anyone could prove.','Barked at every raider and most of the geese.','Slept by the hall fire for thirteen winters.'];
@@ -6978,7 +7014,7 @@ function choose(i){
   ev.res={t:c.t,text:txt,dl};try{floatRes(dl)}catch(e){}
   if(['Revolt','Succession','Pretender'].includes(ev.kind)&&G.rulerId===rid)rc('rv');
   // the news line keeps the event, so tapping it on the Hold tab reopens it (pastHTML)
-  if(!G.over){auPlay('seal');if((dl.gold||0)>=10)auPlay('coin');log(txt,'story');G.evn=(G.evn||0)+1;G.log[0].ev={n:G.evn,k:ev.kind,ti:ev.title,x:ev.text,c:c.t,dl,w:(ev.who||[]).filter(s=>s&&s.id!=null).map(s=>[s.id,s.name])};renderModal()}
+  if(!G.over){auPlay('seal');if((dl.gold||0)>=10){auPlay('coin');coinPuff()}log(txt,'story');G.evn=(G.evn||0)+1;G.log[0].ev={n:G.evn,k:ev.kind,ti:ev.title,x:ev.text,c:c.t,dl,w:(ev.who||[]).filter(s=>s&&s.id!=null).map(s=>[s.id,s.name])};renderModal()}
 }
 function cont(){
   if(!G.modal)return;
@@ -7008,7 +7044,7 @@ function evWanderer(){
   const best=bestSkill(p),cr=!barn&&G.settlers.length>=housing(),ta=thWant();// ta: a cold house's agent, maybe (intrigue part 3)
   const he=p.sex==='m'?'He':'She';
   return {who:[p],kind:'Visitor',newc:1,title:`${p.name} asks for shelter`,
-    text:`A ${p.sex==='m'?'man':'woman'} of ${age(p)} winters stands at the edge of your fields, hat in hand. ${he} is ${p.traits.map(t=>t==='drunkard'?'fond of drink':TRAITS[t].n.toLowerCase()).join(' and ')}, and handy with ${SKN[best]}.${barn?` Sister Maud sighs: the cottage is not ready, so ${he.toLowerCase()} will sleep in the barn, and I shall write it down kindly.`:''}`,
+    text:`A ${p.sex==='m'?'man':'woman'} of ${age(p)} winters stands at the edge of your fields, hat in hand. ${he} is ${p.traits.map(t=>t==='drunkard'?'fond of drink':TRAITS[t].n.toLowerCase()).join(' and ')}, and handy with ${SKN[best]}.${barn?` Sister Maud sighs. "The cottage is not ready, so ${he.toLowerCase()} will sleep in the barn, and I shall write it down kindly."`:''}`,
     choices:[
       {t:gx('Welcome them',p),d:gx((barn?'A bed in the barn for now. One more pair of hands.':cr?'No room left. Everyone will feel the crowding.':'One more mouth, one more pair of hands.')+REM,p),fn(){addSettler(p,true,pick(["Turns up at the gate with a pack and a story, most of it true.","Asks for shelter for a night. Stays for good."]));remember('welcomed',p,{used:1});p.job=jobFor(best);if(ta>=0)thPlant(ta,p);return `${p.name} joins the hold${cr?', though it is cramped':''}.`}},
       {t:gx('Send them on',p),d:gx('Nothing gained, nothing lost.'+REM,p),fn(){remember('snub',p,{via:'wanderer'});return `${p.name} shoulders a pack and walks on.`}}
@@ -7301,7 +7337,7 @@ function addXp(s,n){
     const pk=PERKLV.includes(s.lvl);
     if(pk){s.perkPts++;t+=' and can learn a perk'}
     // a perk is told with a note that can be tapped straight to the perk sheet
-    if(pk){log(t+'.','good');noteHTML(`${t}.<br><button class="cgo" data-act="perks">Choose a perk ›</button>`)}else if(G.ssn)(G.ssn.lv||(G.ssn.lv=[])).push(s.name);auPlay('levelup');think(s,'star',0,0,'Reached level '+s.lvl);if(s.lvl===5)life(s,'Reaches level 5. '+gx(pick(['Starting to know what they are doing.','Has stopped asking where the tools go.','Now gives advice nobody asked for.']),s));if(s.lvl===10){G.m10=(G.m10||0)+1;life(s,'Reaches level 10. '+gx(pick(['Insufferable about it.','Tells the young ones how it was done in their day.','Could do the work asleep, and sometimes does.']),s))}
+    if(pk){log(t+'.','good');noteHTML(`${t}.<br><button class="cgo" data-act="perks">Choose a perk ›</button>`)}else if(G.ssn)(G.ssn.lv||(G.ssn.lv=[])).push(s.name);auPlay('levelup');think(s,'star',0,0,'Reached level '+s.lvl);if(s.lvl===5)life(s,'Reaches level 5. '+gx(pick(['Starting to know what they are doing.','Has stopped asking where the tools go.','Now gives advice nobody asked for.','Handles the work without swearing at it, mostly.','Younger hands now watch to see how it is done.','Has a favourite spot and defends it quietly.']),s));if(s.lvl===10){G.m10=(G.m10||0)+1;life(s,'Reaches level 10. '+gx(pick(['Insufferable about it.','Tells the young ones how it was done in their day.','Could do the work asleep, and sometimes does.','Makes hard work look easy, which annoys everyone else.','A master of the craft, and well aware of it.','Other holds have heard the name, or so the boast goes.']),s))}
   }
 }
 function guardsXp(n){G.settlers.forEach(s=>{if(isChild(s)||sick(s)||away(s))return;addXp(s,s.job==='guard'?n:Math.round(n/3))})}
@@ -7327,11 +7363,11 @@ function perkOffer(s){
 }
 function learnPerk(s,k){
   if(!s||!(s.perkPts>0)||!PERKS[k]||s.perks.includes(k)||!perkOffer(s).includes(k))return;
-  s.perkPts--;s.perks.push(k);s.po=null;auPlay('levelup');think(s,'star',0,0,'Learned '+PERKS[k].n);
+  s.perkPts--;s.perks.push(k);s.po=null;auPlay('levelup');think(s,'star',0,0,'Learned '+PERKS[k].n);perkPuff(s,PERKS[k].n);
   // adjective perks read 'turns frugal', not 'becomes a frugal'
   const bw={frugal:'turns frugal',hardy:'grows hardy',cheerful:'turns cheerful'}[k]||`becomes ${/^[aeiou]/i.test(PERKS[k].n)?'an':'a'} ${PERKS[k].n.toLowerCase()}`;
   log(`${s.name} ${bw}.`,'good');
-  if(s.perks.length===2)life(s,`${bw[0].toUpperCase()+bw.slice(1)}. Mentions it often.`);
+  if(s.perks.length===2)life(s,`${bw[0].toUpperCase()+bw.slice(1)}. `+pick(['Mentions it often.','Has already bought a hat to suit it.','Will gladly explain how it is done, at length.','Quietly proud, and not all that quiet.','Swears anyone could learn it, while clearly believing otherwise.','Keeps the tools cleaner than the house.']));
 }
 
 const strHint=(p,str)=>!guardCount()?'You have no guards, only willing hands.':p>=str*1.25?'You look strong enough.':p>=str*.9?'It could go either way.':'You look outmatched.';
@@ -7450,7 +7486,7 @@ function evMinstrel(){
 const FLOODO=[
   [()=>1,()=>'Three days of rain and the river is brown, fast and climbing the bank toward the lower fields.'],
   [()=>1,()=>'The snow on the hills has melted all at once, and every drop of it seems to be coming this way. The river is over the reeds and still rising.'],
-  [()=>1,()=>'Rain all week, and now the river is talking to itself in a low, unfriendly voice. The ducks have moved up the hill. The ducks know things.']
+  [()=>1,()=>'Rain all week, and now the river is talking to itself in a low, unfriendly voice. The water-rats have taken rooms uphill, and they are rarely wrong.']
 ];
 const DROUGHTO=[
   [()=>1,()=>'The sky has been hard and blue for weeks. The barley is yellowing at the edges and the old women are looking at the clouds like creditors.'],
@@ -8268,7 +8304,7 @@ function evRivalRaid(){
       {t:'Bar the gates',d:G.built.palisade?`Walls and guards: ~${Math.round(gp)}.${kn?' '+strHint(gp,str*.8):''}`:'You have no palisade.',dis:!G.built.palisade,why:'Needs a palisade',fn(){
         if(fightPower({gates:true})*(.8+rnd()*.4)>=str*.8){const l=Math.round(G.food*.05);G.food-=l;moveAtt(rv,5);return `They ride around the walls, burn a haystack and go home. You lose ${l} food.`}
         const lf=Math.round(G.food*.15),lw=Math.min(Math.round(G.wood*.1),30+10*(G.rank||0));G.food-=lf;G.wood-=lw;allBuff('Besieged',-4,6);moveAtt(rv,10);return `The walls hold, but the fields are stripped (${andW([lf&&'-'+lf+' food',lw&&'-'+lw+' wood'].filter(Boolean))||'nothing worth the walk'}).`}},
-      {t:'Pay them off',d:`${pay} gold. -2 renown. They will think better of you.`,dis:G.gold<pay,why:'Not enough gold',fn(){G.gold-=pay;G.renown-=2;moveAtt(rv,20);return `You send ${pay} gold down the road. The banners turn around.`}}
+      {t:'Pay them off',d:`${pay} gold. -2 renown. It buys peace, and cools their temper.`,dis:G.gold<pay,why:'Not enough gold',fn(){G.gold-=pay;G.renown-=2;moveAtt(rv,20);return `You send ${pay} gold down the road. The banners turn around.`}}
     ]};
 }
 function evRivalDemand(){
@@ -8537,7 +8573,7 @@ function pwStart(i,m,ind){
 // the three beats of a battle, told in turn on the scene: the field, the fight (by stance), how it ended
 const PWB1=['Your host reaches {p} at dawn, boots full of river and opinions.','The banners go up at {p}. Somebody has sewn yours on upside down, and nobody says so.','The two hosts meet at {p}, stare at each other for a long while, then remember why they came.','Rain at {p}, of course. Even the horns sound wet.','At {p} the lines form up in a field a farmer will be complaining about for years.','Your host comes over the rise at {p} singing, mostly in tune.'];
 const PWBL=['{r} rides to {p} at the head of the host, helmet slightly too big.','{r} leads the host to {p}, very upright in the saddle, waving at nobody in particular.','{r} rides out in front at {p}, and the host follows, partly from loyalty and partly to watch.'];
-const PWB2={p:['Your guards charge before the horn has quite finished.','You press hard. The spearmen of House {h} give a step, then another.','Straight up the slope, shields high, nobody stopping to think. That is the plan, and it is a plan.','Your host goes in like a door kicked open.'],
+const PWB2={p:['Your guards charge before the horn has quite finished.','You press hard. The spearmen of House {h} give a step, then another.','Straight up the slope behind the shields, on the grounds that clever plans only confuse the spears.','Your host goes in like a door kicked open.'],
   h:['Your guards plant their shields and wait. And wait. Somebody eats an apple.','You hold your ground at {p}. House {h} tries it three times, and goes home muddier each time.','Shield to shield, nobody moves. A crow lands between the lines to watch.','Your line stands firm and lets House {h} do all the running about.']};
 const PWB3={1:['The line breaks. Somebody drops a banner. It is theirs.','House {h} falls back to its hall, and your guards come home muddy, loud and mostly whole.','By noon the field is yours, and so are three of their horses and a very good tent.','Their host runs for home. One of them stops to wave, which is either brave or rude.'],
   '-1':['Your line bends, then breaks. The walk home is long, and nobody sings.','House {h} was ready for you. Your guards come home slower than they left.','The day goes badly, then worse. Your banner comes home, but only just.','They outnumber you two to one, and somebody taught them to count.'],
@@ -8665,7 +8701,7 @@ function pwCrush(w,rv){if(w.cr==null)w.cr=w.sc<=-2&&G.diff!==0&&G.day>=4*DPY&&pw
 const pwKnee=(w,rv)=>rv.trait==='proud'||rv.trait==='warlike'||rv.trait==='sly'&&(w.d+rv.id)%2===0;
 const CRUSHW='They end it two wins ahead and are clearly stronger';
 function evPwLose(w,rv){const cr=pwCrush(w,rv),g0=Math.round(15+rivalStr(rv)),g=cr?Math.round(g0*1.5):g0,pay=Math.min(Math.floor(G.gold),g),fd=g*2,rn=cr?10:6,He=rv.sex==='m'?'He':'She';
-  if(w.ind==='me'&&cr&&G.diff===2&&(G.ovn||0)>=1)return {kind:'War',title:`House ${rv.house} takes your seat`,text:`${pwHead(w)} Your rising is crushed, and ${lordOf(rv)} has had quite enough of a vassal who keeps getting up again. ${He} takes the hall, the high seat and, worst of all, the good chairs.`,post:pwSoFar()+`<p class="fs">${CRUSHW}, and you were already their vassal. On Hard that ends your house.</p>`,
+  if(w.ind==='me'&&cr&&G.diff===2&&(G.ovn||0)>=1)return {kind:'War',title:`House ${rv.house} takes your seat`,text:`${pwHead(w)} Your rising is crushed, and ${lordOf(rv)} has had quite enough of a vassal who keeps getting up again. ${He} takes the hall, the high seat and, worst of all, the cushions your grandmother embroidered.`,post:pwSoFar()+`<p class="fs">${CRUSHW}, and you were already their vassal. On Hard that ends your house.</p>`,
     choices:[{t:`So ends House ${G.house}`,d:'This ends your house.',fn(){return pwEnd('lose',{out:'end',rn:0})}}]};
   if((!w.ind||w.ind==='them')&&cr&&G.ov==null&&pwKnee(w,rv))return {kind:'War',title:'A crushing defeat',text:`${pwHead(w)} Two battles lost, and the host comes home in pieces. ${lordOf(rv)} rides up to your gate, looks at it, and is not impressed. ${He} wants your knee.`,post:pwSoFar()+`<p class="fs">${CRUSHW}, so House ${rv.house} makes you its vassal.</p>`,
     choices:[{t:'Bend the knee',d:`You pay House ${rv.house} about ${ovTrb()} gold every year and may not make war on them. -8 renown. You may rise later${G.diff<2?", and the oath lasts only while you both live":""}.${G.diff===2?' On Hard, a second crushing defeat by them ends your house.':''}`,fn(){return pwEnd('lose',{out:'knee',rn:8})}}]};
@@ -9029,7 +9065,7 @@ const EXB1=['The exiles come over the hill at dawn behind the old banner of Hous
 const EXB2=['{l} rides out with the household to meet them, and the cook comes too, with a ladle.','The gates open, and out comes everyone in the hall who can hold a spear.'];
 const EXB2G=['Your guards come up the road just in time, out of breath and spoiling for it.','Your guards arrive at {p} in the nick of time, which they will mention for years.'];
 const EXB3={1:['The hired swords decide they were not paid enough for this, and go home. The claim goes with them.','The old banner of House {x} goes down in the mud at {p}, and does not come up again.'],
-  '-1':['The household breaks at {p}. By evening the old banner of House {x} flies over the hall again.','Somebody inside opens the back gate. By supper the exiles are sitting in the good chairs.']};
+  '-1':['The household breaks at {p}. By evening the old banner of House {x} flies over the hall again.','A scullion unbars the postern for a silver penny. By supper the exiles are eating off their own plate again.']};
 function rvExFight(i,m){const rv=rivals()[i],ex=rv.ex;delete rv.pend;if(!ex)return 'Nobody comes after all.';
   const gs=guardsFree().sort((a,b)=>pwMan(b)-pwMan(a)),host=m==='n'?[]:m==='h'?gs.slice(0,Math.ceil(gs.length/2)):gs;
   const my=(pwStr(host,0,m==='w')+rvExSeat(rv))*(.6+rnd()*.8),th=rvExThem(rv)*(.6+rnd()*.8),r=my>=th?1:-1,bx=batTake(pick(BATN));
@@ -9065,7 +9101,7 @@ function heldSeason(rv,i){const l=heldLoy(rv);rv.loy=clamp(l+(heldAim(rv)-l)*.12
 const KINHN=['Westerly','Underhill','Marchmont','Fairholm','Netherby','Ashcombe','Greystoke','Hawkridge','Coldwater','Brightwell'];
 function kinHouse(){const used=[G.house].concat((G.rivals||[]).map(x=>x.house),(G.rivals||[]).flatMap(x=>x.oh||[]));const f=KINHN.filter(h=>!used.includes(h));return f.length?pick(f):pick(KINHN.filter(h=>!(G.rivals||[]).some(x=>x.house===h)))}
 function evHeldBreak(i){const rv=rivals()[i];if(!rv.held)return null;const nn=rv.bkn||(rv.bkn=kinHouse()),ex=rv.ex;
-  return {kind:'Vassal',title:`${lordOf(rv)} breaks away`,text:`A letter comes from the seat of House ${rv.house} under a new seal. ${lordOf(rv)} thanks House ${G.house} for everything, especially the chairs, and will rule from now on as House ${nn}: kin to you, and nobody's vassal.${ex?` Over the hills, the exiles of House ${ex.house} hear of it and give up their claim.`:''}`,
+  return {kind:'Vassal',title:`${lordOf(rv)} breaks away`,text:`A letter comes from the seat of House ${rv.house} under a new seal. ${lordOf(rv)} thanks House ${G.house} for everything, especially the loan of the tapestries, and will rule from now on as House ${nn}: kin to you, and nobody's vassal.${ex?` Over the hills, the exiles of House ${ex.house} hear of it and give up their claim.`:''}`,
     choices:[
       {t:'Wish them well',d:'Free. Kin is kin. They will think well of you.',fn(){return heldBreak(i,1)}},
       {t:'Send a stiff letter',d:'Free. The hold grumbles about ingratitude. They will be cooler.',fn(){return heldBreak(i,0)}}
@@ -9123,7 +9159,7 @@ function nbSeat(win,lo){const rs=rivals(),W=rs[win],L=rs[lo],old=lordOf(L),H=vHe
   L.lord=pick(pool);L.sex=sex;rlord(L,22+R(18));L.att=clamp(Math.round(W.att*.7),-100,100);L.nhb={by:win,d:G.day,h:W.house,g:0};L.intel=0;
   vNudge(L,-.05,-.1,-.1);vNudge(W,.03,.05,.1);
   annal(`House ${W.house} takes the seat of House ${L.house}. ${old} flees into exile.`,'story');cqlAdd('nseat',L.house,W.house);
-  log(`${old} goes out by the back gate of House ${L.house} into exile, with ${vChr(L).n} and the good spoons. ${lordOf(L)}, kin of ${lordOf(W)}, sits in the high seat now, and holds it for House ${W.house}.`,'story',true)}
+  log(`${old} goes out by the back gate of House ${L.house} into exile, with ${vChr(L).n} and the chapel candlesticks. ${lordOf(L)}, kin of ${lordOf(W)}, sits in the high seat now, and holds it for House ${W.house}.`,'story',true)}
 function nbBurn(win,lo){const rs=rivals(),W=rs[win],L=rs[lo],old=lordOf(L),h=L.house;
   L.burnt=G.day;L.bbh=W.house;L.nwd=G.day+2*DPY+R(DPS*2);(L.past||(L.past=[])).push({lord:L.lord,sex:L.sex,ep:'the Burned Out',rf:L.from,rt:G.day});if(L.past.length>4)L.past.shift();
   for(const x of ['ov','loy','trb','held','ex','pend','dfs','wn','trbc','rdd','exb','bkn','kin','nov','nloy','novd','nhb'])delete L[x];L.att=0;L.intel=0;
@@ -9168,7 +9204,7 @@ const NBLET={
   ag:{vas:[['House {h} has agreed to send House {o} a small yearly gift, out of courtesy. Some are calling it tribute. Some are very common.','It is tribute. I have looked the word up in three books.'],
       ['{lord} knelt to House {o} after {B}, but only on one knee, and on a cushion we brought.','A cushion. I would give a good deal to have seen it.']],
     seat:[['I write from a cottage, for the present. House {o} has borrowed our hall, and its kin are sitting in our chairs, wrongly.','Borrowed. She will be asking for it back for forty years.'],
-      ['We have left our hall to House {o} for now, as one leaves a coat with a servant. We shall want it back brushed.','Agatha in exile. I have sent her a blanket and a dictionary, open at "for now".']],
+      ['We have left our hall to House {o} for now, as one leaves a coat with a servant. We shall want it back brushed.','Agatha in exile. I have sent her a blanket and a psalter, with a ribbon at the verse on patience.']],
     burn:[['Our hall is gone, burned by House {o} after {B}. I saved the book, the gold ink and my dignity. Two of those are singed.','I hope the book was not one of them. I shall never ask.'],
       ['House {o} has burned our hall, which was the finest in the valley, and is now the flattest.','Even her ashes are the finest. I find I cannot laugh, which surprises me.']]},
   os:{vas:[['We have knelt to House {o}. {lord} took it badly. I took it better. Folk are alive, and that is something.','Folk are alive. He always finds the thing that matters. It is very annoying, and quite right.'],
@@ -9519,15 +9555,15 @@ const LIFEDIE={age:['Dies of old age, mid-complaint.','Dies peacefully of old ag
   strife:['Falls in the strife within the hold. Nobody is proud of that day.','Killed when neighbours took up arms. The hold does not talk about it much.'],
   chill:['Taken by the cold of the wraith. The dogs had gone quiet, and the dogs were right.','Goes out into the mist and does not wake. The lamps burned all night.'],
   hunt:['Gored on the hunt. The boar was not sorry.','Killed on the hunt. The boar went on to a long life.'],
-  murder:['Murdered in the night. Nobody saw a thing, or so the hold says.','Found murdered. Several people have alibis that are very detailed.'],
+  murder:['Murdered in the night. Nobody saw a thing, or so the hold says.','Found dead in the ditch. Six neighbours swore at once they were nowhere near the ditch, before anyone had mentioned a ditch.'],
   spy:['Hanged as a spy. Denied it to the last, and so did the knot.','Hanged as a spy. Took the secret to the grave, whatever it was.'],
   crusade:['Falls on crusade, far from home and further from dry socks.','Falls on crusade, facing the right way.'],
   war:['Falls in battle, under the banner of the house.','Falls in battle, facing the enemy, which is the right way round.'],
   childbirth:['Dies in childbirth.'],
   feud:['Killed in a feud over something nobody can quite remember.','Killed by an old enemy. The feud is over, at least.'],
   hanged:['Hanged for a killing. Said the ewe did it, to the last.','Hanged for a killing. Asked for a last meal, and then seconds.']};
-const LIFEHINT={amb:['Caught measuring the high seat with a bit of string.','Practises a royal wave when no one is looking. Someone is always looking.','Asks a lot of questions about how crowns are sized.','Has been heard saying "when I rule", then "if I ruled", rather fast.','Sits in the high seat when the hall is empty. Fits it well, and knows it.','Keeps a list of what would change. It is a long list, and growing.','Writes the house name in the margins of things, very grandly.','Has been asking the old folk how rulers come to power, and taking notes.','Bows to the ruler a little less deeply each month. Someone is measuring.','Has picked out a seat at the high table, and a better one after that.','Practises a stern face in the well. The frogs are impressed.'],
-  hate:['Names a pig after the ruler. The pig is not flattered.','Spits whenever the ruler is mentioned, mostly onto the nearest boots.','Has stopped bowing. Now just nods, slightly.','Toasts the ruler at supper, with water, pointedly.','Hums a rude song about the high seat, and stops whenever the ruler walks past.','Has taught the goose to hiss at the hall door.','Calls the ruler "your grace" in a voice that means something else.','Laughs a little too long at the ruler\'s jokes, then not at all.','Was seen drawing the ruler on the privy wall. Not kindly.','Sits at the far end of every table, facing away.','Wishes the ruler good health in a way that sounds like a curse.'],
+const LIFEHINT={amb:['Caught measuring the high seat with a bit of string.','Practises a royal wave when no one is looking, which in this hold is never.','Asks a lot of questions about how crowns are sized.','Has been heard saying "when I rule", then "if I ruled", rather fast.','Sits in the high seat when the hall is empty. Fits it well, and knows it.','Keeps a list of what would change. It is a long list, and growing.','Writes the house name in the margins of things, very grandly.','Has been asking the old folk how rulers come to power, and taking notes.','Bows to the ruler a little less deeply each month, by about a barleycorn.','Has picked out a seat at the high table, and a better one after that.','Practises a stern face in the well, and has frightened off the frogs.'],
+  hate:['Has named the dung heap after the ruler, and tends it with great care.','Spits whenever the ruler is mentioned, mostly onto the nearest boots.','Has stopped bowing. Now just nods, slightly.','Toasts the ruler at supper, with water, pointedly.','Hums a rude song about the high seat, and stops whenever the ruler walks past.','Has taught the goose to hiss at the hall door.','Calls the ruler "your grace" in a voice that means something else.','Laughs a little too long at the ruler\'s jokes, then not at all.','Was seen drawing the ruler on the privy wall, with the ears of a donkey.','Sits at the far end of every table, facing away.','Wishes the ruler good health in a way that sounds like a curse.'],
   reg:['Has started wearing the ruler\'s spare cloak.','Signs the regent\'s letters with a very large flourish.']};
 // each season: someone who could plot gets a teasing line, at most once every two years (honest: plotters are drawn from just these people)
 // the last hint lines told anywhere in the hold (memory only), so neighbours do not keep the same diary
@@ -9559,7 +9595,8 @@ function seasonDiary(){
   const c=[];for(const s of G.settlers){if(away(s))continue;for(const x of s.life||[]){const [d,t]=x;if(!lifeHid(x)&&d>G.day-DPS-1&&d>(s.told==null?-1:s.told)&&!LIFESAD.test(t)&&!/^(His|Her|Their) /.test(t))c.push([s,d,t])}}
   if(!c.length)return '';const f=c.filter(x=>lifeFun(x[2])),[s,d,t]=pick(f.length?f:c);s.told=d;
   const w=t.split(' ')[0],nm=G.settlers.some(o=>o.name===w)||/^[A-Z]{2}|^I /.test(t);
-  return ` Meanwhile, ${s.name} ${nm?t:t.charAt(0).toLowerCase()+t.slice(1)}`;
+  const pre=/^(Spared|Pardoned|Flogged|Put |Ruled |Nursed |Caught |Blamed |Styled |Given |Taken |Named |Passed |Let out )/.test(t)?'was ':/^The /.test(t)?'is ':'';
+  return ` Meanwhile, ${s.name} ${pre}${nm?t:t.charAt(0).toLowerCase()+t.slice(1)}`;
 }
 // the line carved on a gravestone (kept on the grave record, since the dead leave the hold): a funny one if there is one
 function graveLine(s){const l=(s.life||[]).slice(0,-1).filter(x=>!lifeHid(x)).map(x=>x[1]).filter(t=>!LIFESAD.test(t)||/^Born /.test(t)),f=l.filter(lifeFun);return l.length?pick(f.length?f:l):''}
@@ -10290,7 +10327,7 @@ function treeFit(x){const b=$('#tree .ftbox');if(!b||!b.getBoundingClientRect)re
   if(!wide){treeZ=0;return}
   if(treeZ){const k=b.clientWidth/ft.scrollWidth;ft.style.transform=`scale(${k})`;ft.style.marginBottom=`${-(ft.offsetHeight*(1-k))}px`;b.scrollLeft=0;return}
   if(x!=null){b.scrollLeft=x;return}const big=b.scrollWidth>2*b.clientWidth,n=big&&b.querySelector('.fn.now .fp')||b.querySelector('.fp');if(!n)return;
-  if(big&&n.closest('.now')){const go=()=>{const t=$('#tree');if(!t.hidden&&!treeZ&&n.isConnected){const tr=t.getBoundingClientRect(),nr=n.getBoundingClientRect();t.scrollTop+=nr.top-tr.top-tr.height*.3}},u=$('#tree .unroll.fresh');if(u)u.addEventListener('animationend',go,{once:true});else go()}
+  if(big&&n.closest('.now')){const go=()=>{const t=$('#tree');if(!t.hidden&&!treeZ&&n.isConnected){const tr=t.getBoundingClientRect(),nr=n.getBoundingClientRect();if(nr.top-tr.top>tr.height*.55)t.scrollTop+=nr.top-tr.top-tr.height*.3}},u=$('#tree .unroll.fresh');if(u)u.addEventListener('animationend',go,{once:true});else go()}
   const br=b.getBoundingClientRect(),nr=n.getBoundingClientRect();b.scrollLeft+=nr.left+nr.width/2-(br.left+br.width/2)}
 // whole tree <-> close up; zooming in from a tap (fx: where across the shrunken tree, 0-1) brings that spot to the middle, and the tapped face (el) into view
 function treeZoom(on,fx,el){const b=$('#tree .ftbox');treeZ=on?1:0;const t=$('#tree .ftzoom');if(t)t.textContent=on?'Close up':'Whole tree';if(b){b[on?'setAttribute':'removeAttribute']('data-act','treein');b.classList.toggle('ftz',!!on)}
@@ -10342,7 +10379,7 @@ const ACH=[
   {id:'dynasty3',g:'crown2',n:'Older Than the Hills',d:'Have seven rulers of the same line.',ok:()=>rulersN()>=7},
   {id:'cellar',n:'A Full Cellar',d:'Keep 3 prisoners at once.',ok:()=>prisoners().length>=3,p:()=>prisoners().length},
   {id:'cellar2',g:'cellar',n:'Cosy Down Below',d:'Keep 5 prisoners at once.',ok:()=>prisoners().length>=5},
-  {id:'cellar3',g:'cellar',n:'The Gaoler Wants a Raise',d:'Keep 8 prisoners at once.',ok:()=>prisoners().length>=8},
+  {id:'cellar3',g:'cellar',n:'The Gaoler Asks for a Bigger Key-Ring',d:'Keep 8 prisoners at once.',ok:()=>prisoners().length>=8},
   {id:'friend',n:'Sworn Friends',d:'Win a rival house over to sworn friendship.',ok:()=>friendsN()>=1,p:()=>friendsN()},
   {id:'friend2',g:'friend',n:'Two Cups Raised',d:'Have two rival houses sworn to you at once.',ok:()=>friendsN()>=2},
   {id:'friend3',g:'friend',n:'Nobody Left to Fight',d:'Have all three rival houses sworn to you at once.',ok:()=>friendsN()>=3},
@@ -10357,7 +10394,7 @@ const ACH=[
   {id:'host3',g:'host',need:15,n:'Banners for Bedsheets',d:'Break 15 rival hosts, across all your holds.'},
   {id:'tribute',tk:'tribute',need:1,n:'Pay Up',d:'Make a rival house pay you tribute.'},
   {id:'tribute2',g:'tribute',need:5,n:'Pay Up Again',d:'Take tribute 5 times, across all your holds.'},
-  {id:'tribute3',g:'tribute',need:15,n:'Regular Customers',d:'Take tribute 15 times, across all your holds.'},
+  {id:'tribute3',g:'tribute',need:15,n:'They Bring It Without Being Asked',d:'Take tribute 15 times, across all your holds.'},
   {id:'pact',tk:'pact',need:1,n:'A Marriage of Houses',d:'Seal a pact with a rival through a wedding.'},
   {id:'pact2',g:'pact',need:3,n:'Wedding Season',d:'Seal 3 marriage pacts, across all your holds.'},
   {id:'pact3',g:'pact',need:8,n:'Everyone\'s an In-Law',d:'Seal 8 marriage pacts, across all your holds.'},
@@ -10393,7 +10430,7 @@ const ACH=[
   {id:'town',n:'A Town of Your Own',d:'Finish a daughter hold: all six buildings raised by your crews.',ok:()=>lands().some(l=>l.ttl)},
   {id:'fallen',tk:'fallen',need:1,n:'All Things End',d:'See a house fall.'},
   {id:'fallen2',g:'fallen',need:5,n:'Rise and Fall, Repeat',d:'See 5 houses fall.'},
-  {id:'fallen3',g:'fallen',need:13,n:'Professional Ruin',d:'See 13 houses fall.'}
+  {id:'fallen3',g:'fallen',need:13,n:'Old Hands at Ruin',d:'See 13 houses fall.'}
 ];
 const masters=()=>Math.max(G.m10||0,G.settlers.filter(s=>s.lvl>=10).length);
 const rulersN=()=>Object.values(kinBook()).filter(k=>k.ruled).length;
@@ -11446,7 +11483,7 @@ function evRegency(r){
     choices:[
       {t:par?`${par.name}, ${r.name}'s ${par.sex==='m'?'father':'mother'}`:'A parent',d:par?'Loyal to the child. Keeps the hold steady.':'No parent to take it.',dis:!par,why:'No living parent',fn(){set(par,'kin');allBuff('Steady hands',3,8);addBuff(par,'Regent',6,20);return `${par.name} takes up the seal of the house and keeps ${r.name} close.`}},
       {t:able?`${able.name}, the ablest in the hold`:'The ablest in the hold',d:able?`Speech ${able.skills.charm}. ${able.traits.includes('ambitious')?'Clever, and ambitious.':'Clever and loyal.'} +2 renown.`:'No one fit.',dis:!able,why:'No one fit',fn(){set(able,'able');G.renown+=2;addBuff(able,'Regent',8,20);return `${able.name} rules in ${r.name}'s name. The neighbours take note of a capable hand.`}},
-      {t:'A council of elders',d:'No one person holds power. The young ruler learns more slowly.',fn(){set(null,'council');allBuff('Rule by committee',-2,8);return 'The elders meet every morning and argue until noon. Nothing is done quickly, but nothing is stolen either.'}}
+      {t:'A council of elders',d:'No one person holds power. The young ruler learns more slowly.',fn(){set(null,'council');allBuff('Rule by the elders',-2,8);return 'The elders meet every morning and argue until noon. Nothing is done quickly, but nothing is stolen either.'}}
     ]};
 }
 function matchHTML(){
@@ -11849,11 +11886,11 @@ const landFace=l=>Object.assign({mood:65,traits:[],parents:[],children:[]},l.f);
 // a family writes "we"; a farmstead of one soul writes "I" (only the lines that fit it)
 const L1=l=>l.n===1,LN=l=>l.n>1;
 const LANDGIFT=[
-  [l=>LN(l)&&seasonIdx()<2,(l,a)=>`Dear all at the hold. The barley is up, the goat is in charge, and we have grown a turnip the size of a baby. We are sending it, with friends. It is not a baby. Love, ${l.hn}.`,'food'],
-  [l=>LN(l)&&seasonIdx()===2,(l,a)=>`We have more apples than mouths this year, so here are some of the apples. Do not give any to the steward. He knows what he did. Love, ${l.hn}.`,'food'],
+  [l=>LN(l)&&seasonIdx()<2,(l,a)=>`Dear all at the hold. The barley came up thick enough to hide a pony, and we dug a turnip with a strong look of Great-Uncle Aldred. It is coming down on the cart, with friends, so you can judge. Love, ${l.hn}.`,'food'],
+  [l=>LN(l)&&seasonIdx()===2,(l,a)=>{const st=councillor('steward'),he=st?(st.sex==='f'?'She knows what she did.':'He knows what he did.'):'They know what they did.';return `We have more apples than mouths this year, so here are some of the apples. Do not give any to the steward. ${he} Love, ${l.hn}.`},'food'],
   [LN,(l,a)=>`We cleared the last of the big oaks. Here is a cartload for your fires. The oak did not go quietly, and nor did I. Yours, ${l.hn}.`,'wood'],
   [LN,(l,a)=>`The new barn is up and there was timber left over, so it is coming to you. Some of it was the old barn. It is fine. Love, ${l.hn}.`,'wood'],
-  [LN,(l,a)=>`We sold a calf at market for more than it was worth. Here is your share. The calf was very surprised. Your loving ${l.hn}.`,'gold'],
+  [LN,(l,a)=>`We sold a calf at market for more than it was worth, and left before the buyer looked at it twice. Here is your share. Your loving ${l.hn}.`,'gold'],
   [L1,(l,a)=>`Just me and the goat out here, and more turnips than the two of us can eat. Here are some. The goat chose them, so mind the bites. Love, ${l.hn}.`,'food'],
   [L1,(l,a)=>`I felled a great oak all on my own. It took a week and most of my words. Here is a cartload for your fires. Yours, ${l.hn}.`,'wood'],
   [L1,(l,a)=>`I sold the goat's cheese at market. Here is your share. The goat thinks it should all be hers. Your loving ${l.hn}.`,'gold'],
@@ -11861,20 +11898,20 @@ const LANDGIFT=[
   [LN,(l,a)=>`The boats came in so full of herring we had to tread on them to get ashore. Here are some, salted. Mind the eyes. Love, ${l.hn}.`,'food','shore'],
   [LN,(l,a)=>`A storm threw a whole cart of crabs up the shingle, and they were very cross about it. Here are the ones we could catch. Love, ${l.hn}.`,'food','shore'],
   [LN,(l,a)=>`The woods out here go on for ever, and we have only cut a corner. Here is the corner. Yours, ${l.hn}.`,'wood','forest'],
-  [LN,(l,a)=>`An old beech came down in the wind and missed the cottage by a goat's length. The goat is fine. Here is the beech. Love, ${l.hn}.`,'wood','forest'],
+  [LN,(l,a)=>`An old beech came down in the wind and missed the cottage by a hand's breadth. We have all been to chapel since. Here is the beech. Love, ${l.hn}.`,'wood','forest'],
   [LN,(l,a)=>`We dug a new field and found more stone than soil, so here is the stone. The field is mostly a hole now. Love, ${l.hn}.`,'stone','hills'],
   [LN,(l,a)=>`The old quarry face slid down in the thaw, all on its own, very helpfully. Here is a cartload, already broken. Yours, ${l.hn}.`,'stone','hills'],
   [LN,(l,a)=>`The sheep have done well on the heather and look like clouds with legs. Here is their wool. They did not want to give it. Love, ${l.hn}.`,'wool','moor'],
   [LN,(l,a)=>`Grouse eggs and moor honey, packed in heather so nothing breaks. Something will have broken. Love, ${l.hn}.`,'food','moor'],
   [LN,(l,a)=>`The river gave us eels by the bucket this year. Here are some, smoked. They are still a little surprised. Love, ${l.hn}.`,'food','river'],
-  [LN,(l,a)=>`The meadow hay is in, and so are the geese, fat as abbots. Here is one goose. It knows. Love, ${l.hn}.`,'food','river']];
+  [LN,(l,a)=>`The meadow hay is in, and so are the geese, fat as abbots. Here is one goose. The others have been told it went to court. Love, ${l.hn}.`,'food','river']];
 const LANDNEWS=[
   [l=>l.n>=2&&G.day-l.d>=DPY,(l,a)=>`A baby! A girl, loud, with a good strong chin, God help her. We have named her after the hold, more or less. Love, ${l.hn}.`,1],
-  [l=>l.n>=3&&G.day-l.d>=3*DPY,(l,a)=>`Our eldest has wed the miller's lad from over the hill. He is kind, and has a cart. Mostly a cart. Love, ${l.hn}.`,1],
-  [LN,(l,a)=>`The goat has eaten the scarecrow. The crows are delighted. Otherwise all well, and we think of you at supper. Love, ${l.hn}.`,0],
+  [l=>l.n>=3&&G.day-l.d>=3*DPY,(l,a)=>`Our eldest has wed the miller's lad from over the hill. He is kind, and owns half a cart, which is more than most. Love, ${l.hn}.`,1],
+  [LN,(l,a)=>`The donkey has eaten the scarecrow, hat and all, and the crows have moved into the barn to celebrate. Otherwise all well, and we think of you at supper. Love, ${l.hn}.`,0],
   [LN,(l,a)=>`We dug a well and found water, which is the main thing with wells. We also found a boot. Nobody knows whose. Yours, ${l.hn}.`,0],
   [l=>LN(l)&&seasonIdx()<3,(l,a)=>`A bear came by in the night and ate all the honey. We have a new rule about honey. All well otherwise. Love, ${l.hn}.`,0],
-  [l=>LN(l)&&seasonIdx()===3,(l,a)=>`Snowed in to the shutters. We are warm, we are fed, and we have played every game we know. Twice. Love, ${l.hn}.`,0],
+  [l=>LN(l)&&seasonIdx()===3,(l,a)=>`Snowed in to the shutters. We are warm, we are fed, and we have played every game we know until the dice are worn smooth. Love, ${l.hn}.`,0],
   [L1,(l,a)=>`It is quiet out here, just me and the goat. The goat sends her regards. I made that up. She sends nothing. Yours, ${l.hn}.`,0],
   [L1,(l,a)=>`I talk to the goat in the evenings. She never answers, which makes her the best listener in the valley. All well. Yours, ${l.hn}.`,0],
   [LN,(l,a)=>`A seal came up the shingle and slept by our door all day. We have named him Bishop. He has not said yes. Love, ${l.hn}.`,0,'shore'],
@@ -11894,8 +11931,8 @@ const LANDPLEA=[
   [L1,(l,a)=>`The rain got into my seed store and the seed got into the rats. Could you spare ${a} food to see me through? I will pay it back in turnips. Love, ${l.hn}.`,'food'],
   [L1,(l,a)=>`The wind took half my roof and put it in the duck pond. Could you spare ${a} wood? The ducks like the roof. I would like it back. Yours, ${l.hn}.`,'wood'],
   [L1,(l,a)=>`The goat is poorly, and the goat doctor wants ${a} gold, which I do not have, and nor does the goat. Could you help? Love, ${l.hn} (and the goat).`,'gold']];
-// the old writer dies: their eldest (a new face, the family's surname) takes up the letters; os is the old writer's sex, read before the swap
-const LANDOLD=(l,o,os)=>`${o} has died, old and content, in ${os==='m'?'his':'her'} own bed, with the goat looking on. We buried ${os==='m'?'him':'her'} under the pear tree. I am ${os==='m'?'his':'her'} eldest, ${l.hn}, and I keep the letters now. Love, ${l.hn.split(" ")[0]}.`;
+// the old writer dies: their eldest (or a cousin, if they lived alone) takes up the letters; os is the old writer's sex, read before the swap
+const LANDOLD=(l,o,os)=>l.n===1?`${o} has died, old and content, in ${os==='m'?'his':'her'} own bed, with the goat looking on. I am a cousin, ${l.hn}, come out to mind the cottage and the goat. The goat is still in charge. Love, ${l.hn.split(" ")[0]}.`:`${o} has died, old and content, in ${os==='m'?'his':'her'} own bed, with the goat looking on. We buried ${os==='m'?'him':'her'} under the pear tree. I am ${os==='m'?'his':'her'} eldest, ${l.hn}, and I keep the letters now. Love, ${l.hn.split(" ")[0]}.`;
 // a letter that fits this farmstead and is not already waiting on the post card (k: the list's key), else one that fits, else any
 // a line tagged with a land kind (x[3]) only fits a place of that kind; kd: half the time a gift or news line keeps to the land's own lines (colonies part 2)
 const landPick=(L,l,k,kd)=>{const used=(G.post||[]).filter(p=>p.tp&&p.tp[0]===k).map(p=>p.tp[1]),fit=L.filter(x=>x[0](l)&&(!x[3]||x[3]===landKind(l))),own=kd?fit.filter(x=>x[3]):[],ok=own.length?own:fit,fr=ok.filter(x=>!used.includes(L.indexOf(x))),x=pick(fr.length?fr:ok.length?ok:L);return [x,[k,L.indexOf(x)]]};
@@ -11908,8 +11945,8 @@ function landLetter(l,plea){
   if(r<.6){const [x,tp]=landPick(LANDGIFT,l,'g',chance(.5)),a=Math.round((LANDAMT[x[2]][0]+R(LANDAMT[x[2]][1]))*(clHas(l,'clmarket')?1.5:1));/* a Market: gifts half as big again */return {t:'gift',lid:l.id,tp,txt:x[1](l,a),g:{[x[2]]:a}}}
   const [x,tp]=landPick(LANDNEWS,l,'n',chance(.5));if(x[2]&&l.n<14)l.n+=x[2];return {t:'news',lid:l.id,tp,txt:x[1](l,0)};
 }
-// a cool hold (loyalty under 40) signs off "Yours", not "Love" (who built it: a break-away seen coming)
-const landCool=(l,x)=>{if(x&&l.hold&&!l.free&&(l.loy==null?70:l.loy)<40&&x.txt)x.txt=x.txt.replace(/Love, /g,'Yours, ');return x};
+// a cool hold (loyalty under 40) signs off "Yours", not "Love" or "Your loving" (who built it: a break-away seen coming)
+const landCool=(l,x)=>{if(x&&l.hold&&!l.free&&(l.loy==null?70:l.loy)<40&&x.txt)x.txt=x.txt.replace(/Love, |Your loving /g,'Yours, ');return x};
 /* daughter holds (conquest part 4): after about eight years a thriving farmstead (4 souls or more, never left wanting) may grow into a hold of
    its own (l.hold the day, l.nm its new name, l.hh the house name it would take): a small food and wood tithe each New Year (landTithe, l.ty the
    year paid), a loyalty word (l.loy, l.dfs) settling lower as the years go by, higher for every plea you answered (gv). Broken, it breaks away
@@ -11917,8 +11954,8 @@ const landCool=(l,x)=>{if(x&&l.hold&&!l.free&&(l.loy==null?70:l.loy)<40&&x.txt)x
    l.att -40). A free farmstead still writes, and moves into the next burned seat as a full neighbour (vNew in 07, l.nb the row's id). */
 const LANDH=[['Little Ashford','Ashford'],['Brookend','Brookend'],['Low Tarrow','Tarrow'],['Nettlecombe','Nettlecombe'],['Whinmoor','Whinmoor'],['Copsey Green','Copsey'],['Hartsfold','Hartsfold'],['Kettlewick','Kettlewick']];
 const landOn=l=>l.nb==null;// still one of your lands (not moved into a neighbour's seat)
-// a Mill makes the tithe a quarter bigger; a Market adds 2 gold (colonies)
-const landTithe=l=>{const m=(clHas(l,'clmill')?1.25:1)*(l.dt>Math.floor(G.day/DPY)?2:1),t={food:Math.round((3+l.n*.5)*m),wood:Math.round((2+l.n*.4)*m)};if(clHas(l,'clmarket'))t.gold=2;return t};
+// a Mill makes the tithe a quarter bigger; a Market adds 2 gold (doubled too while a break-away penalty runs)
+const landTithe=l=>{const db=l.dt>Math.floor(G.day/DPY)?2:1,m=(clHas(l,'clmill')?1.25:1)*db,t={food:Math.round((3+l.n*.5)*m),wood:Math.round((2+l.n*.4)*m)};if(clHas(l,'clmarket'))t.gold=2*db;return t};
 const titheW=t=>`${t.food} food${t.gold?', ':' and '}${t.wood} wood${t.gold?` and ${t.gold} gold`:''}`;
 // a Chapel and a Hall each settle its loyalty 10 higher (colonies)
 // who built it: each building the place raised itself (clSelf) settles it CLPRIDE lower, and a Chapel or Hall it raised itself gives no +10 (proud, not grateful); crew-raised ones keep theirs
@@ -12056,6 +12093,7 @@ function crewSend(lid,k,ids){const l=lands().find(x=>x.id===lid),b=CLB[k];
   return `${capW(g.length)} of your folk load the carts with ${b.w} wood and ${b.s} stone and set off for ${l.nm} to raise a ${b.n.toLowerCase()}. ${firstName(g[0])} has the plans, and has already lost them once. Home in a season.`}
 // they ride out (G.crew set): away until it is back; one sent with a spouse or a small child at home misses home all season, and the spouse grumbles (part 2)
 function crewOff(g,why){const back=G.crew.back;
+  crewWalkOut(g.map(s=>s.id));
   for(const s of g){s.away=back;life(s,why);if(!crewRel(s))continue;addBuff(s,'Missed home',-6,DPS);const sp=s.spouse!=null&&byId(s.spouse);
     if(sp&&G.settlers.includes(sp))addBuff(sp,sp.sex==='f'?'Husband away':'Wife away',-3,DPS)}}
 // what the crew is doing there, in words ('found': clearing a new farmstead)
@@ -12175,7 +12213,7 @@ const FDDRAWP=.75,FDGAPX=1.5,FDDRAWT=[
 function fdDraw(){if(!(G.fdGap>0))return;const free=housing()-G.settlers.length;if(free<1){G.fdGap=0;return}if(free<2||!chance(FDDRAWP))return;
   const L=lands().filter(landOn),l=L.length?pick(L):null,p=l?l.nm:'your farmsteads',n=Math.min(free-1,3,G.fdGap),who=[];
   for(let i=0;i<n;i++){const s=mkSettler({sex:chance(.5)?'m':'f',age:16+R(14)});s.job=jobFor(bestSkill(s));addSettler(s,true,`Heard on the road that ${p} had left beds empty here, and came to fill one.`);who.push(s.name)}
-  log(pick(FDDRAWT)(who.join(' and '),p,n>1),'good')}
+  log(pick(FDDRAWT)(andW(who),p,n>1),'good')}
 // each season: farmsteads may write (one in about eight seasons each, a year apart at least), and the post card comes if anything waits
 function postSeason(){
   try{
@@ -12189,7 +12227,7 @@ function postSeason(){
     queueEvent(evPost());
   }catch(e){VERR=e}
 }
-const POSTIN=['The carrier comes up the road with a satchel, a limp, and a story about a dog.','Letters! A boy on a pony brings them, and stays for a bowl of soup and a second bowl.','The post has come, with mud on it, as the post does.','A satchel of letters by the carter, who has read none of them, he says, and liked the one about the goat.'];
+const POSTIN=['The carrier comes up the road with a satchel, a limp, and a story about a dog.','Letters! A boy on a pony brings them, and stays for a bowl of soup and a second bowl.','The post has come, with mud on it, as the post does.','A satchel of letters by the carter, who has read none of them, he says, and liked the one about the goat.','A pedlar leaves a tied bundle of letters at the gate, plus half an onion he dropped by mistake.','The mail pouch arrives dry for once. Nobody quite trusts it.','A rider tosses the post satchel over the gate and gallops off before anyone can offer him broth.','Letters from down the road, sealed with wax, twine, and what looks suspiciously like beeswax from a candle stub.'];
 const postRes=o=>Object.entries(o).map(([k,v])=>`${v} ${k}`).join(', ');
 function evPost(){
   const it=(G.post||[]).slice(),L=lands(),lf=id=>L.find(l=>l.id===id),farm=it.filter(x=>x.lid!=null&&lf(x.lid)),war=it.filter(x=>x.t==='war'),cart=it.filter(x=>x.t==='cart');
@@ -12212,9 +12250,9 @@ function evPost(){
     ch.push({t:`Send ${pland.hn} what they ask`,d:`${pa} ${lab}. +1 renown: word gets about.${gT}`,dis:G[pk]<pa,why:`Needs ${pa} ${lab}`,fn(){const t=done();G[pk]=Math.max(0,G[pk]-pa);G.renown+=1;pland.gv=(pland.gv||0)+1;return `A cart goes out past the far woods with ${pa} ${lab} and a note in Maud's best hand.`+t}});
     ch.push({t:'Send a kind letter instead',d:`Free. ${pland.hn} will understand, mostly.${gT}`,fn(){const t=done();pland.gv=(pland.gv||0)-1;return `Maud writes a letter so warm it could heat the cottage. It cannot, but it is the thought.`+t}});
   }else{
-    ch.push({t:'Read them out in the hall',d:`Free. The hold likes news.${gT}`,fn(){const t=done();allBuff('News from afar',1,4);return `The hall goes quiet for the letters, and loud for the goat.`+t}});
-    if(farm.length)ch.push({t:'Send a little something back',d:`5 food. +1 renown.${gT}`,dis:G.food<5,why:'Needs 5 food',fn(){const t=done();G.food=Math.max(0,G.food-5);G.renown+=1;for(const x of farm)lf(x.lid).gv=(lf(x.lid).gv||0)+1;return 'A basket of bread and cheese goes back up the road, with a ribbon on it.'+t}});
-    else ch.push({t:'Give them to Maud',d:`Free. For the Chronicle.${gT}`,fn(){const t=done();return 'Maud reads them twice, sniffs at one, and files them all.'+t}});
+    ch.push({t:'Read them out in the hall',d:`Free. The hold likes news.${gT}`,fn(){const t=done();allBuff('News from afar',1,4);return pick(farm.length?['The hall goes quiet for the letters, and loud for the goat.','Someone reads them out by the hearth, doing all the voices. The voices are terrible.','The hall listens to every word, argues over the handwriting, and cheers the goat.','Supper goes cold while everyone passes the letters round to look at the mud on the seals.']:['The hall listens in a rare hush, and then argues about the valley until the fire dies down.','Someone reads the letters aloud in a very grand voice. Half the bench applauds.','The letters go round the hall twice, once for the news and once to laugh at the spelling.','Everyone leans in by the hearth. News from over the ridge always tastes better with ale.'])+t}});
+    if(farm.length)ch.push({t:'Send a little something back',d:`5 food. +1 renown.${gT}`,dis:G.food<5,why:'Needs 5 food',fn(){const t=done();G.food=Math.max(0,G.food-5);G.renown+=1;for(const x of farm)lf(x.lid).gv=(lf(x.lid).gv||0)+1;return pick(['A basket of bread and cheese goes back up the road, with a ribbon on it.','A bundle of fresh loaves, salt pork and a warm note goes back with the carrier.','Two cheeses, a jar of honey and a stout sack of meal ride back down the lane.','The carter takes back a basket of pies, after promising firmly not to eat the small one.'])+t}});
+    else ch.push({t:'Give them to Maud',d:`Free. For the Chronicle.${gT}`,fn(){const t=done();return pick(['Maud reads them twice, sniffs at one, and files them all.','Maud adjusts her spectacles, corrects two spellings in the margin, and ties them with red twine.','Maud files them under Matters of State, which is a box under her desk.','Maud reads them without a change of face, then reaches for a fresh quill.'])+t}});
   }
   return {kind:farm.length?'Your lands':'Letters',isPost:1,title,text,choices:ch};
 }
@@ -12223,36 +12261,47 @@ const ALW=()=>1,chapW=()=>G.built.cathedral?'cathedral':'chapel';
 const TOOLSL=[
   [ALW,()=>'The smith works through a stack of blunt sickles and cracked axes. Everything comes back sharp.'],
   [ALW,()=>'The smithy rings from dawn to dusk. New axe heads, new sickles, and one very fine poker nobody asked for.'],
-  [ALW,()=>'Eight bars of iron go in at the smithy door and come out as tools. Everyone tests an edge with a thumb, and then wishes they had not.']
+  [ALW,()=>'Eight bars of iron go in at the smithy door and come out as tools. Everyone tests an edge with a thumb, and then wishes they had not.'],
+  [ALW,()=>'Fresh iron on every handle. The woodcutters look at the trees with a new and troubling enthusiasm.'],
+  [ALW,()=>'New spades, new wedges, new picks. The old blunt ones are retired to propping up wobbly benches.']
 ];
 const CLOTHL=[
   [ALW,()=>'The looms have been busy. For a few weeks the whole hold walks about like visiting gentry.'],
   [ALW,()=>'New cloaks and new hose all round, with no holes in any of them yet. Everyone keeps touching their own sleeves.'],
-  [ALW,()=>'Bolts of new cloth, and every needle in the hold at work by the fire. By the end of the week even the dogs look smarter, somehow.']
+  [ALW,()=>'Bolts of new cloth, and every needle in the hold at work by the fire. By the end of the week even the dogs look smarter, somehow.'],
+  [ALW,()=>'Fresh woollen cloaks all round. Half the hold immediately invents errands just to walk past each other in them.'],
+  [ALW,()=>'Warm tunics, dry boots and stout hems. The moths in the old chests look deeply betrayed.']
 ];
 const HUNTW=[
   [ALW,f=>`The hunt returns with game (+${f} food).`],
   [()=>seasonIdx()===3,f=>`Tracks in the snow, a long cold wait, and the hunt comes home with game slung on a pole (+${f} food).`],
   [()=>seasonIdx()!==3,f=>`The hunters come back muddy to the knee and very pleased with themselves (+${f} food).`],
-  [ALW,f=>`The hunt brings back a stag, and a story about a bigger one that got away (+${f} food).`]
+  [ALW,f=>`The hunt brings back a stag, and a story about a bigger one that got away (+${f} food).`],
+  [ALW,f=>`Good sport past the ridge: the hunters return laden, with twigs in their hair and smiles on their faces (+${f} food).`]
 ];
 const HUNTL=[
   [ALW,()=>'The hunt comes back empty-handed and in a mood.'],
   [ALW,()=>'The hunters saw a deer, the deer saw the hunters, and that was that.'],
-  [ALW,()=>'Nothing but wet feet and an argument about whose fault it was.']
+  [ALW,()=>'Nothing but wet feet and an argument about whose fault it was.'],
+  [ALW,()=>'A whole afternoon in the brush, and the only thing caught was a cold and a very annoyed badger they wisely let go.'],
+  [ALW,()=>'The woods kept their secrets today. The hunters blame the wind, the dogs, and each other, in that order.']
 ];
 const HUNTH=[
   [ALW,n=>`The hunt comes back empty, and ${n} limps.`],
-  [ALW,n=>`${n} finds a rabbit hole with one foot. The hunt comes home slowly, and empty.`]
+  [ALW,n=>`${n} finds a rabbit hole with one foot. The hunt comes home slowly, and empty.`],
+  [ALW,n=>`A briar patch wins the day; ${n} comes home scratched, limping, and refusing to discuss the hare.`]
 ];
 const VIGILL=[
   [ALW,()=>'Candles all night. The hold feels lighter.'],
   [ALW,()=>`The whole hold kneels in the ${chapW()} till the candles gutter. Knees ache, hearts are lighter.`],
-  [ALW,()=>'Hymns, candles and one very long prayer from the oldest in the hold. Everyone comes out blinking and kind.']
+  [ALW,()=>'Hymns, candles and one very long prayer from the oldest in the hold. Everyone comes out blinking and kind.'],
+  [ALW,()=>`The ${chapW()} smells of beeswax and rain until sunrise. Nobody quarrels all morning.`],
+  [ALW,()=>'A quiet night of singing, a little snoring in the back pew, and a gentler mood come dawn.']
 ];
 const VIGILW=[
   [ALW,()=>'Candles all night. By dawn, the fever has broken in the sickroom.'],
-  [ALW,()=>'Prayers until dawn, and at dawn a voice from the sickroom asking for soup. The fever has broken.']
+  [ALW,()=>'Prayers until dawn, and at dawn a voice from the sickroom asking for soup. The fever has broken.'],
+  [ALW,()=>'Before the last candle burns down, the chills pass in the sickroom. Someone credits heaven; the apothecary points quietly at the empty herb bowls.']
 ];
 const ACTS={
   court:{n:'Hold court',d:'Call the council. Each adviser makes their case; heed one, or none.',cd:DPS,need:()=>{councilFill();return !councilSeated()?'No council yet':!councilAsks().length?'The council is content':''},fn(){queueEvent(evSitting());return 'You call the council to the hall.'}},
@@ -12267,10 +12316,10 @@ const ACTS={
       if(G.settlers.length>=housing())return !F.length?'No family can go':(G.food<10||G.wood<10)&&fdWhy(fdFams()[0])?'Needs 10 food and 10 wood':'';
       const c=fdCost();if(!F.length||G.wood<c.wood/2||G.stone<c.stone/2)return 'There is room enough';return fdWhy(fdFams()[0])},
     fn(){queueEvent(evSettle());return G.settlers.length<housing()?'Word goes round that the hold means to found a farmstead, and the carters start looking busy.':'Word goes round that there is land to be had past the far woods.'}},
-  feast:{n:'Hold a feast',d:'20 food, 4 gold. Everyone cheers and your name spreads.',cd:14,need:()=>G.food<20?'Needs 20 food':G.gold<4?'Needs 4 gold':'',fn(){G.food-=20;G.gold-=4;allBuff('Feast',10,6);G.renown+=3;return pick(['The long tables come out. By midnight someone is singing on one.','A pig, two barrels and a fiddler. Nobody remembers the end of the evening.','The hall roars till dawn. The dogs eat better than they have all year.'])}},
+  feast:{n:'Hold a feast',d:'20 food, 4 gold. Everyone cheers and your name spreads.',cd:14,need:()=>G.food<20?'Needs 20 food':G.gold<4?'Needs 4 gold':'',fn(){G.food-=20;G.gold-=4;allBuff('Feast',10,6);G.renown+=3;return pick(['The long tables come out. By midnight someone is singing on one.','A pig, two barrels and a fiddler. Nobody remembers the end of the evening.','The hall roars till dawn. The dogs eat better than they have all year.','Roast meats, spiced ale and three separate toasts to the roof. Even the grumpy ones grin.','Lanterns in the yard, pies on the boards, and a dance that knocks over two benches.','The kitchen empties itself onto the high table. Everyone goes home full and fond of each other.'])}},
   sell:{n:'Sell goods',get d(){const p=sellPlan();if(p.g<1)return 'Sell what the hold can spare for gold.';return G.built.market?`The cart takes ${sellList(p)} to market for ${p.g} gold.`:`A pedlar would give ${p.g} gold for ${sellList(p)}. A market pays better.`},cd:8,need:()=>sellPlan().g<1?'Nothing spare to sell':'',fn(){
-    const p=sellPlan(),l=sellList(p);for(const k of SELLK)G[k]-=p.n[k];G.gold+=p.g;auPlay('coin');
-    return G.built.market?`The cart goes to market with ${l} and comes back with ${p.g} gold.`:`A pedlar haggles over ${l}, sighs a great deal, and pays ${p.g} gold.`}},
+    const p=sellPlan(),l=sellList(p);for(const k of SELLK)G[k]-=p.n[k];G.gold+=p.g;auPlay('coin');coinPuff();
+    return G.built.market?pick([`The cart goes to market with ${l} and comes back with ${p.g} gold.`,`Market day: ${l} sold for ${p.g} gold, plus a heated argument over the price of turnips.`,`The cart rolls back from market lighter by ${l} and heavier by ${p.g} gold.`,`Good trade at the cross: ${l} brings in ${p.g} gold and a very smug carter.`,`The market stalls clear out ${l} before noon, leaving ${p.g} gold in the purse.`]):pick([`A pedlar haggles over ${l}, sighs a great deal, and pays ${p.g} gold.`,`A travelling pedlar swears ${l} is barely worth carrying, then buys the lot for ${p.g} gold.`,`The pedlar counts out ${p.g} gold for ${l} coin by coin, hoping someone will soften. Nobody does.`,`A passing trader loads up ${l} and leaves ${p.g} gold, grumbling all the way down the lane.`])}},
   tools:{n:'New tools',d:'8 iron. +20% farming, wood and stone for 40 days.',cd:40,need:()=>!G.built.smithy?'Needs a smithy':(G.iron||0)<8?'Needs 8 iron':G.tools>G.day?'Tools are still sharp':'',fn(){G.iron-=8;G.tools=G.day+40;return pickLine(TOOLSL,'tools')}},
   clothes:{n:'New clothes',get d(){return `${clothWool()} wool. New cloaks and hose for everyone: +6 mood for 24 days.`},cd:36,need:()=>(G.wool||0)<clothWool()?'Needs '+clothWool()+' wool':'',fn(){G.wool-=clothWool();G.clothDay=G.day;allBuff('New clothes',6,24);return pickLine(CLOTHL,'cloth')}},
   hunt:{n:'Call a hunt',d:'Send the best fighters out. Food, or a limp.',cd:6,need:()=>homeAd().length<2?'Needs two grown-ups at home':'',fn(){
@@ -12574,7 +12623,14 @@ function agLetter(i,a){const rv=rivals()[i],str=Math.round(rivalStr(rv)*(a.bot?.
 // the news line only when something changed since the last one (strength by a tenth, their mood, a new lord or heir); the full letter is always on the card
 const agNews=(i,a)=>{const rv=rivals()[i],st=Math.round(rivalStr(rv)*(a.bot?.6:1)),b=pwOn(i)?4:rv.att<=-50?3:rv.att<=-20?2:rv.att>=20?0:1,o=a.nw,nx=a.nwx;a.nwx=0;
   if(o&&o.b===b&&Math.abs(st-o.s)<Math.max(2,o.s*.1)&&!nx)return '';a.nw={s:st,b};
-  return `${agName(a)} writes from House ${rv.house}: about ${st} under arms, ${['and they speak well of you','and no talk of war','and they grumble about you','and they talk of you, none of it kind','and the war is all they talk of'][b]}.`};
+  const agT=[
+    ['and they speak well of you','and your house gets a warm toast at supper','and nobody has a bad word for you','and even the guards nod kindly at your name'],
+    ['and no talk of war','and the spears are leaning in the corner gathering dust','and they have their own roof to worry about','and the yard is quiet enough to hear the hens'],
+    ['and they grumble about you','and they mutter over their ale whenever your house comes up','and nobody is polishing spears yet, only scowls','and they speak of you the way folk speak of bad weather'],
+    ['and they talk of you, none of it kind','and your name gets thrown in the fire twice a night','and the sharpening stones have not cooled all week','and even their cook has picked out a room in your hall'],
+    ['and the war is all they talk of','and the smithy never stops ringing','and every lad in the yard is marching with a stick','and they count your walls over every meal']
+  ];
+  return `${agName(a)} writes from House ${rv.house}: about ${st} under arms, ${pick(agT[b])}.`};
 // the early war warning: a season or more before "spoiling for war" shows (dwSeason in 07), with the real numbers
 function agWarn(i,a){const rv=rivals()[i];if(a.bot||!rvFree(i)||rv.dww||atWar(i)||pwPeace(rv)||G.day<4*DPY-DPS||G.tut>=0)return;if(a.ww&&G.day-a.ww<DPY)return;
   const fp=fightPower(),str=rivalStr(rv);if(rv.att>-40||str<.85*(G.diff===0?1.6:1.3)*fp)return;a.ww=G.day;
@@ -12593,15 +12649,15 @@ function igDay(){if(!G||G.over)return;const A=ig().ag,rs=rivals(),r=ruler(),h=r&
     for(const s of G.settlers)if(s.ta!=null&&!(T[s.ta]&&T[s.ta].sid===s.id))delete s.ta}
   scDay()}
 // the Spymaster's rumour for the season: wry, about one neighbour, now and then useful
-const RUMS=[[rv=>1,rv=>`House ${rv.house}'s cook talks in her sleep. Loudly.`],[rv=>1,(rv,L)=>`${L} has bought a new horse, and cannot ride it.`],
+const RUMS=[[rv=>1,rv=>`House ${rv.house}'s cook talks in her sleep, and the whole kitchen now knows where the silver is hidden.`],[rv=>1,(rv,L)=>`${L} has bought a new horse, and cannot ride it.`],
   [rv=>1,(rv,L,s)=>`House ${rv.house} is short of salt. Nobody knows why. ${s.name} intends to.`],[rv=>1,(rv,L)=>`${L} has written three letters to the Abbot this month. The Abbot has answered none.`],
   [rv=>vHeir(rv).age>=14,(rv,L)=>`${L}'s heir has been seen practising a speech in the mirror.`],[rv=>rv.att<=-50,rv=>`House ${rv.house} talks about you a great deal, and none of it is kind.`],
   [rv=>!!rv.dww,(rv,L,s)=>`House ${rv.house} is sharpening things. ${s.name} would like you to know that.`],[rv=>rage(rv)>=58,(rv,L)=>`${L} has taken to napping after breakfast as well as after dinner.`],
   [rv=>rv.att>=20,(rv,L)=>`${L} drank your health at supper. Twice. The second time, ${rv.sex==='m'?'he':'she'} meant it.`],
-  [rv=>1,(rv,L)=>`${L} ${rv.sex==='m'?'has started a beard. It is not going well.':'has had a new gown made, and wears it to the stables.'}`],
-  [rv=>1,rv=>`House ${rv.house}'s steward has lost the key to the cellar, and nobody has looked very hard for it.`],[rv=>1,(rv,L)=>`${L} plays chess with the chaplain every night, and loses on purpose. The chaplain knows.`],
+  [rv=>1,(rv,L)=>`${L} ${rv.sex==='m'?'has started a beard, which so far looks like something the cat dragged in.':'has had a new gown made, and wears it to the stables.'}`],
+  [rv=>1,rv=>`House ${rv.house}'s steward has lost the key to the cellar, and nobody has looked very hard for it.`],[rv=>1,(rv,L)=>`${L} plays chess with the chaplain every night and loses on purpose, which the chaplain has begun to take as an insult.`],
   [rv=>1,rv=>`House ${rv.house} has a new dog. It bites everyone but the cook, so they think it is a good judge.`],[rv=>1,(rv,L,s)=>`${L} is learning to write. ${s.name} has seen the letters, and is not worried yet.`],
-  [rv=>1,rv=>`Half of House ${rv.house} is not speaking to the other half, over a pie.`],[rv=>rage(rv)<30,(rv,L)=>`${L} has taken up the lute. The whole house has taken up earplugs.`],
+  [rv=>1,rv=>`Half of House ${rv.house} is not speaking to the other half, over a pie.`],[rv=>rage(rv)<30,(rv,L)=>`${L} has taken up the lute. The whole house has taken to stuffing wool in its ears.`],
   [rv=>1,(rv,L)=>`${L} sends the same letter to three bishops, hoping one of them answers.`]];
 function igSeason(){if(!G||G.over)return;igDay();const A=ig().ag,rs=rivals();
   for(const k of Object.keys(A)){const a=A[k],i=rs.findIndex(x=>x.id==k),rv=rs[i];if(!rv)continue;const s=a.own?byId(a.sid):null,nm=agName(a);
@@ -13270,7 +13326,7 @@ function jobTiles(cnt,kids){
   if(JTK!==k){JTK=k;const P=Object.assign({},JPIC,{build:pt,beds:'hut'});setH($('#jtpics'),Object.keys(P).map(j=>{const u=bPic(P[j],null,64,52);return u?`.jp.p-${j}{background-image:url(${u})}`:''}).join(''))}
   const t=(j,l,n,st,act,ex)=>`<button class="jt${st?' '+st:''}${n||st==='bad'?'':' none'}" data-j="${j}" data-act="${act}" data-k="${j}" aria-label="${l} ${n}"><i class="jp p-${j}"></i>${ex||''}<span class="jn">${l} <b>${n}</b></span></button>`;
   const pop=G.settlers.length,hs=housing();
-  return JOBS.map(([j,l])=>t(j,l,cnt[j],jobState(j,cnt[j]),'jobgo')).join('')+t('kids','Children',kids,'','jobgo')+t('beds','Beds',pop+'/'+hs,pop>hs?'bad':'','bedgo',`<span class="bedb">${ic('bed',13)}</span>`);
+  return JOBS.map(([j,l])=>t(j,l,cnt[j],j==='build'&&!G.proj?'':jobState(j,cnt[j]),'jobgo')).join('')+t('kids','Children',kids,'','jobgo')+t('beds','Beds',pop+'/'+hs,pop>hs?'bad':'','bedgo',`<span class="bedb">${ic('bed',13)}</span>`);
 }
 // the shortcut row (his pick, 2026-11-26: "the tiles should be shortcuts to other parts of the game ... fixed plus changing"): from year 3 the job
 // tiles give way to two rows of tiles. "Always here" never moves, the things played all the time in general terms (his note: the Chronicle and the Family
@@ -13283,7 +13339,7 @@ const hhArt=k=>`<span class="hpwin art">${hpArt(k,70,40)}</span>`;
 let HRK={d:-1,k:[]},HRP={d:-1,p:{}};
 const hhPic=(k,f)=>{if(HRP.d!==G.day)HRP={d:G.day,p:{}};return HRP.p[k]||(HRP.p[k]=f())};
 // a neighbour who is only hostile is amber and ranks lower; red is for war and for things you can act on now (measured 2026-11-26: red on most days made it mean nothing)
-const hhNb=x=>{if(x&&x[1].st==='bad'&&!/war/i.test(x[1].w)){x[1].st='warn';x[0]=55}return x};
+const hhNb=x=>{if(x&&x[1].st==='warn')x[0]=55;return x};
 function hhCands(cnt){
   const pop=G.settlers.length,hs=housing(),hp=k=>{const p=ruler()&&hpOf(k);return p&&p.on()?p.st():null},bad=a=>a&&a[1]==='bad';
   const nb=hp('nb'),cn=hp('council'),he=hp('heir'),cr=hp('crown'),cl=hp('cellar');
@@ -13632,7 +13688,7 @@ function bPic(t,L,w,h,dy,bare){
   return BPIC[k]=u;
 }
 // the art that is bigger than one tile, and where its middle is
-const PICBIG={hall:2,keep:2,palace:2.4,cathedral:1.5,bridge:1.2,lists:1.6,harbour:2.6,gwall:1.2,statue:1.9},PICX={hall:.5,keep:.5,palace:.5,harbour:-.05};
+const PICBIG={hall:2,keep:2,palace:2.4,cathedral:2,bridge:1.2,lists:1.6,harbour:2.6,gwall:1.2,statue:1.9},PICX={hall:.5,keep:.5,palace:.5,harbour:-.05};
 function picWall(c,l){const sk=l?stoneSeg:stake,gp=l?stoneGate:gatePost;for(const x of [6,16,40,50])sk(c,x,50);gp(c,24,50);gp(c,33,50)}
 const picImg=(t,L,w,h,cl)=>{const u=bPic(t,L,w,h);return u?`<img class="${cl}" src="${u}" alt="" width="${w}" height="${h}">`:`<span class="${cl} noimg">${ic(t,30)}</span>`};
 // a tile: picture, name, what it does, how many, cost and the Build button
@@ -13721,10 +13777,10 @@ function shareSVG(fonts){
   s+=svgAt(shield(G.house,52),12,116,52,60);
   s+=`<text x="72" y="182" font-family="${FB}" font-weight="700" font-size="30" fill="${ink}"${tl}>${xesc(nm)}</text><text x="72" y="200" font-family="${FD}" font-size="13.5" fill="${red}">${xesc(sub+(rs.length>4?' · '+rs.length+' rulers':''))}</text>`;
   s+=`<rect x="14" y="209" width="332" height="46" rx="6" fill="${red}"/><rect x="17.5" y="212.5" width="325" height="39" rx="4" fill="none" stroke="#e0b860" stroke-opacity=".55"/>`+
-    `<text x="32" y="238" font-family="${FD}" font-size="14" letter-spacing="2.5" fill="#f4e6c0">LEGACY</text><text x="180" y="245" text-anchor="middle" font-family="${FD}" font-size="36" fill="#fff3cf">${fmt(legacy())}</text><text x="328" y="238" text-anchor="end" font-family="${FD}" font-size="14" letter-spacing="1" fill="#f4e6c0">${xesc(dn)}</text>`;
+    `<text x="32" y="238" font-family="${FD}" font-size="14" letter-spacing="2.5" fill="#f4e6c0">LEGACY</text><text x="180" y="239" text-anchor="middle" font-family="${FD}" font-size="32" fill="#fff3cf">${fmt(legacy())}</text><text x="328" y="238" text-anchor="end" font-family="${FD}" font-size="14" letter-spacing="1" fill="#f4e6c0">${xesc(dn)}</text>`;
   const sw=84,x0=180-show.length*sw/2;
   show.forEach((k,i)=>{const cx=x0+sw*i+sw/2,ep=k.ep||(G.over?'the last':'rules still');
-    s+=svgAt(kinFace(k,64),cx-32,264,64,64)+`<text x="${cx}" y="342" text-anchor="middle" font-family="${FT}" font-weight="600" font-size="13" fill="${ink}">${xesc(k.name)}</text><text x="${cx}" y="355" text-anchor="middle" font-family="${FT}" font-style="italic" font-size="11.5" fill="${brown}"${ep.length>15?` textLength="${sw-4}" lengthAdjust="spacingAndGlyphs"`:''}>${xesc(ep)}</text>`});
+    s+=`<defs><clipPath id="shc${i}"><circle cx="${cx}" cy="296" r="32"/></clipPath></defs><g clip-path="url(#shc${i})">${svgAt(kinFace(k,64),cx-32,264,64,64)}</g><text x="${cx}" y="342" text-anchor="middle" font-family="${FT}" font-weight="600" font-size="13" fill="${ink}">${xesc(k.name)}</text><text x="${cx}" y="355" text-anchor="middle" font-family="${FT}" font-style="italic" font-size="11.5" fill="${brown}"${ep.length>15?` textLength="${sw-4}" lengthAdjust="spacingAndGlyphs"`:''}>${xesc(ep)}</text>`});
   if(ln){const L=wrapW('“'+ln.t+'”',"italic 14px 'Crimson Pro', Georgia, serif",316).slice(0,3),y0=L.length>2?373:380;
     L.forEach((l,i)=>{s+=`<text x="180" y="${y0+i*15}" text-anchor="middle" font-family="${FT}" font-style="italic" font-size="14" fill="${ink}">${xesc(l)}</text>`});
     s+=`<text x="180" y="${y0+L.length*15}" text-anchor="middle" font-family="${FT}" font-size="11" fill="${brown}">${xesc(ln.by)}</text>`}
@@ -13820,7 +13876,7 @@ const HPT=[
   {k:'cellar',sec:'Rule',n:'The Cellar',on:()=>prisoners().length>0,pic:()=>hpWinT('cellar'),st:()=>{const n=prisoners().length;return [`${n} to judge`,'bad',n]},
     title:'The Cellar',pic2:()=>hpScene('cellar'),maud:['sigh','They eat half rations and complain at full volume.'],body:()=>cellarHTML()},
   {k:'nb',sec:'Court',n:'Neighbours',on:()=>rivals().length>0,note:'rivals',pic:()=>{const i=hpNb();return i>=0?hpWinS(holdPic(Object.assign(nbSnap(i),{lf:0}))):hpArt('palisade')},
-    st:()=>{const R=rivals(),w=R.filter(r=>r.war||r.pend).length,h=R.filter(r=>r.att<=-50).length;return w?['At war','bad']:h?[`${h} hostile`,'bad']:[R.some(r=>r.att>=50)?'Friends nearby':'At peace','']},
+    st:()=>{const R=rivals(),w=R.filter(r=>r.war||r.pend).length,h=R.filter(r=>r.att<=-50).length;return w?['At war','bad']:h?[`${h} hostile`,'warn']:[R.some(r=>r.att>=50)?'Friends nearby':'At peace','']},
     title:'Neighbours',pic2:()=>{const i=hpNb();return i>=0?holdPic(Object.assign(nbSnap(i),{lf:0})):''},maud:['smile','Three houses, three opinions of us, and all of them wrong in different ways.'],
     body:()=>{G.rk=1;return houseNote('rivals')+rivalsHTML()}},
   {k:'hall',sec:'Court',n:'Lord’s Hall',on:()=>!!G.built.hall,later:'the Lord’s Hall, once you build a great hall',note:'hall',pic:()=>hpWinT('hall'),
@@ -13876,7 +13932,7 @@ function setHTML(){let h=`<h2 class="hh">Difficulty</h2><div class="diffs dk">${
 // one page of the House tab: the page template in the tab, a Back bar on top (no Close: it is not a pop-up)
 function hpPageHTML(p){const pic=p.pic2?p.pic2():'';
   return `<button class="hpback" data-act="hpo" data-k="">‹ House ${G.house}</button><div class="illumf hpwrap"><div class="sheet parch illum hpage"><div class="kind">House ${G.house}</div><div class="bhead"><h3>${p.title}</h3><span class="iseal">${shield(G.house,40)}</span></div>`
-    +(pic?`<div class="bookb ihead">${pic}${VNS}</div>`:'')+illumHs(p.body()).replace(new RegExp('^((?:<div class="parch card hnote">[sS]*?</button></div>)?)<h2 class="hh">'+p.title.replace(/[’']/g,".")+'</h2>','i'),'$1')+(p.maud?`<div class="vend">${maudPic(32,p.maud[0])}<i>${p.maud[1]}</i></div>`:'')+'</div></div>'}
+    +(pic?`<div class="bookb ihead">${pic}${VNS}</div>`:'')+illumHs(p.body()).replace(new RegExp('^((?:<div class="parch card hnote">[\\s\\S]*?</button></div>)?)<h2 class="hh">'+p.title.replace(/[’']/g,".")+'</h2>','i'),'$1')+(p.maud?`<div class="vend">${maudPic(32,p.maud[0])}<i>${p.maud[1]}</i></div>`:'')+'</div></div>'}
 function renderHouse(){
   const r=ruler();if(!r){$('#v-house').innerHTML='';return}
   const p=UI.hp&&hpOf(UI.hp);
@@ -14246,10 +14302,10 @@ function setSpeed(n){
   if(G)renderTop();
 }
 function begin(fresh){
-  FSNAP=null;FV='people';JP=null;ALO=CHO=false;
+  FSNAP=null;FV='people';JP=null;ALO=CHO=false;for(const k in PS)delete PS[k];if(fresh)PLAYSEEN=0;
   TUTF={};HO={law:null,rv:-1,les:0};if(fresh){G.tut=G.diff===2?-1:0;G.gd=G.tut>=0?1:0}else if(G.tut>=0)G.tut=-1;
   if(BI){BI=null;$('#binfo').hidden=true}
-  mzReset();AN=new Map();PARTS=[];FELL.clear();FALL=null;FELLAT=-99;CROWS=[];SPAR=0;HAY.clear();CART=null;RAID=MONV=null;BIRDS=[];GATHER=0;FUN=BIRTHV=MARCH=MARCHIN=null;SNOWV=-1;RAIN=[];SPLASH=[];
+  mzReset();AN=new Map();PARTS=[];FELL.clear();FALL=null;FELLAT=-99;CROWS=[];SPAR=0;HAY.clear();CART=null;RAID=MONV=null;BIRDS=[];GATHER=0;FUN=BIRTHV=MARCH=MARCHIN=CRWOUT=null;COINQ=0;PERKQ=[];SNOWV=-1;RAIN=[];SPLASH=[];
   CROWNQ=0;POPB=FIREB=SCORCH=RIDER=TOURV=WEDV=RANKV=OPENV=BCART=HUNTV=PRISV=HCART=DOG=null;PAIR=OWL=SHOOT=BOAT=DUCKS=MAYV=BONV=CANDV=BRAWL=null;FLOES=[];FLOOD=0;holLast=-1;lantKey='';FISHK='';BRK='';
   PREVRES={};PREVRANK=null;CHTOP=null;
   resetNamer();$('#start').hidden=true;$('#over').hidden=true;
@@ -14377,10 +14433,13 @@ function renderDiffs(){
   $('#dfold').innerHTML=`<span><span class="k">Difficulty</span><b>${d.n}</b><small> · ${d.q.toLowerCase()}</small></span><span class="ar" aria-hidden="true">›</span>`;
 }
 // minutes of play in one sitting (itch.io only): counted every 10 seconds while a hold is on screen and the page is in view, menus too
-let PLAYT=0,PLAYN=0;const PLAYM=[5,15,30,60];
+let PLAYT=0,PLAYN=0,PLAYSEEN=0;const PLAYM=[5,15,30,60];
+if(ITCH)setInterval(()=>{if(!document.hidden&&G&&!G.over&&$('#start').hidden)PLAYSEEN++},1000);// seconds of play seen this visit, for awayIn
 if(ITCH)setInterval(()=>{if(document.hidden||!G||G.over||!$('#start').hidden)return;PLAYT+=10;while(PLAYN<PLAYM.length&&PLAYT>=PLAYM[PLAYN]*60)tally('play-'+PLAYM[PLAYN++]+'m')},10000);
 // put away before year 1 (itch.io only, once per visit): where a new player was when they hid or closed the page: the guide step, or the season of year 1
-let AWAY=0;if(ITCH&&typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(!document.hidden||AWAY||!G||G.over||G.day>=DPY||!$('#start').hidden)return;AWAY=1;psSend('y0',1);tally(G.tut>=0&&TUT[G.tut]?'away-guide-'+TUT[G.tut].id:'away-y0-'+SEASONS[Math.floor(G.day/DPS)%4].toLowerCase(),1)});
+let AWAY=0;if(ITCH&&typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(!document.hidden||AWAY||!G||G.over||G.day>=DPY||!$('#start').hidden)return;AWAY=1;psSend('y0',1);const w=G.tut>=0&&TUT[G.tut]?'guide-'+TUT[G.tut].id:'y0-'+SEASONS[Math.floor(G.day/DPS)%4].toLowerCase();tally('away-'+w,1);tally('awayin-'+w+'-'+awayIn(),1)});
+// how long the player had been playing (seen, not on the start pages) when they put the hold away: under 30 s, under 2 min, or longer (his OK 2026-11-27, to tell a quick look from being stuck)
+const awayIn=()=>PLAYSEEN<30?'30s':PLAYSEEN<120?'2m':'more';
 let TLT=0;// the title page counted once per visit (itch.io only), so visitors who never start show up
 function showStart(){
   if(!TLT){TLT=1;tally('title')}
@@ -14415,7 +14474,7 @@ document.addEventListener('click',e=>{
     // one job group open at a time: opening one folds the others and closes any open card
     if(!o&&k.startsWith('g:')){for(const [j] of JOBS.concat([['kids']]))if('g:'+j!==k)FO['g:'+j]=false;expanded=selected=JP=null}if(o&&k.startsWith('g:')){const g=t.closest('.fgrp'),ids=g?[...g.querySelectorAll('[data-act="open"]')].map(e=>+e.dataset.id):[];if(ids.includes(expanded))expanded=null;if(ids.includes(selected))selected=null;if(ids.includes(JP))JP=null}renderFolk()}
   else if(a==='open'){const id=+t.dataset.id;expanded=expanded===id?null:id;selected=id;JP=null;refresh()}
-  else if(a==='build'){const ok=canBuild(t.dataset.b).ok;if(ok)sealFx(t);startBuild(t.dataset.b);refresh()}
+  else if(a==='build'){const ok=canBuild(t.dataset.b).ok;if(ok)sealFx(t);startBuild(t.dataset.b);refresh();if(ok&&$('#main'))$('#main').scrollTop=0}
   else if(a==='bfold'){uiSet('bl',!UI.bl);renderBuild()}
   else if(a==='bmore'){BMORE=!BMORE;renderBuild()}
   else if(a==='bshow'){const k=t.dataset.k,b=G.bld.find(b=>b.type===k);openBinfo({t:k,x:b?b.x:HX,y:b?b.y:HY})}
@@ -14624,7 +14683,7 @@ const VNS='<i class="vn vtl"></i><i class="vn vtr"></i><i class="vn vbl"></i><i 
 // headings written the old way (h3) turned into the template's red-gem headings
 const illumHs=x=>x.replace(/<h3 class="sh">/g,'<h2 class="hh">').replace(/<h3>/g,'<h2 class="hh">').replace(/<\/h3>/g,'</h2>');
 // a building's picture for its page: the building as on the Build tab, big, on a strip of sky and grass in the season
-const bldScene=(t,L)=>{const u=bPic(t,L,340,130);return u?`<span class="bscn s${seasonIdx()}"><img src="${u}" alt=""></span>`:''};
+const bldScene=(t,L)=>{const bt=t==='chapel'&&G.built.cathedral?'cathedral':t,dy=bt==='palace'?.52:bt==='cathedral'?.46:bt==='keep'?.42:bt==='hall'?.36:0,u=bPic(bt,L,340,130,dy,1);return u?`<span class="bscn s${seasonIdx()}"><img src="${u}" alt=""></span>`:''};
 const illumH=t=>`<h2 class="hh">${t}</h2>`;
 function illumPage(o){return `<div class="scroll illumf"><div class="sheet parch illum${o.cls?' '+o.cls:''}">${o.kind?`<div class="kind">${o.kind}</div>`:''}<div class="bhead"><h3>${o.title}</h3>${o.seal?`<span class="iseal">${o.seal}</span>`:''}</div>`
   +(o.pic?`<div class="bookb ihead">${o.pic}${VNS}</div>`:'')+(o.body||'')+(o.maud?`<div class="vend">${maudPic(32,o.maud[0])}<i>${o.maud[1]}</i></div>`:'')
@@ -15088,7 +15147,7 @@ const FOODK={field:['Grain and greens','field'],fishery:['Fish','fishery'],orcha
 // apples, each as big as its share of what came in (this year, or last year's in a new year's first fortnight), the count on a tag; the store is one pile underneath
 const fsrcNow=()=>{const dy=doy(),early=dy<12&&G.fsrcL,f=(early?G.fsrcL:G.fsrc)||{},days=early?DPY:Math.max(1,dy),tot=FOODP.reduce((a,t)=>a+(f[t]||0),0);
   return {early,f,days,tot,rows:FOODP.filter(t=>(f[t]||0)>=.5).sort((a,b)=>f[b]-f[a])}};
-const FOODMAUD={field:'Bread, porridge, then more bread. Nobody has complained to my face.',pasture:'Mutton again. The sheep have started avoiding my eye.',fishery:'Fish on Friday, and on most other days besides.',orchard:'Apples in everything. The cook has opinions.'};
+const FOODMAUD={field:'Bread, porridge, then more bread. Nobody has complained to my face.',pasture:'Mutton again. The sheep have started avoiding my eye.',fishery:'Fish on Friday, and on most other days besides.',orchard:'Apples in everything; the cook has started hiding them in the bread.'};
 const LSACK=(x,w)=>{const h=w*.95;return `<g transform="translate(${x},${118-h})"><path d="M${w*.32} ${h*.18} C${w*.05} ${h*.3} 0 ${h*.75} ${w*.08} ${h} H${w*.92} C${w} ${h*.75} ${w*.95} ${h*.3} ${w*.68} ${h*.18}Z" fill="#e6d0a0" stroke="#5e4520" stroke-width="2"/><path d="M${w*.3} ${h*.18} L${w*.38} 0 H${w*.62} L${w*.7} ${h*.18}" fill="#e6d0a0" stroke="#5e4520" stroke-width="2"/><path d="M${w*.3} ${h*.2} Q${w*.5} ${h*.27} ${w*.7} ${h*.2}" stroke="#8a5a2a" stroke-width="4" fill="none"/><circle cx="${w*.5}" cy="${h*.62}" r="${w*.14}" fill="none" stroke="#a07a3a" stroke-width="2"/><path d="M${w*.5} ${h*.52}v${h*.2}M${w*.43} ${h*.6}l${w*.07} ${h*.04} ${w*.07} -${h*.04}" stroke="#a07a3a" stroke-width="2" fill="none"/></g>`};
 const LBARREL=(x,w)=>{const h=w*1.2;return `<g transform="translate(${x},${118-h})"><rect x="0" y="0" width="${w}" height="${h}" rx="${w*.25}" fill="#a0683a" stroke="#5e3a1a" stroke-width="2"/><path d="M${w*.33} 2v${h-4}M${w*.66} 2v${h-4}" stroke="#7a4a24" stroke-width="1.5"/><path d="M0 ${h*.25}H${w}M0 ${h*.75}H${w}" stroke="#4a4a4a" stroke-width="3"/></g>`};
 const LCRATE=(x,w)=>{const h=w*.7;let fi='';for(let i=0;i<3;i++)fi+=`<path d="M${w*.15} ${8+i*h*.25} q${w*.3} -7 ${w*.55} 0 l${w*.12} -5 v10 l${-w*.12} -5 q${-w*.25} 7 ${-w*.55} 0z" fill="#8fb6d4" stroke="#2c4e6c" stroke-width="1"/>`;return `<g transform="translate(${x},${118-h})"><rect x="0" y="0" width="${w}" height="${h}" fill="#c69a5e" stroke="#5e4520" stroke-width="2"/><path d="M0 ${h/2}H${w}" stroke="#5e4520" stroke-width="2"/>${fi}</g>`};
@@ -15181,7 +15240,7 @@ let tutSeen='',MAUDSTEP='';// MAUDSTEP: the hold and guide step her bust last le
 let IDLE0=0;// when the cottage-is-up tip first became due: it waits about 2 s so the finished toast is read first
 const LSGAP=90000;let LSMS=45000;// ms of running time until the next pop-up may show (not saved: a reload waits 45s again)
 const LESSONS=[
-  {id:"idle",urg:1,mv:()=>{if(maudCan())return null;const b=G.settlers.find(s=>active(s,"build"));return b?[b,G.settlers.some(s=>active(s,"wood"))&&G.food<foodCap()?"farm":"wood"]:null},ok:()=>{if(maudCan()||!(G.built.hut&&!G.proj&&!nq().length&&G.settlers.some(s=>active(s,"build")))){IDLE0=0;return false}if(!IDLE0){IDLE0=Date.now();setTimeout(()=>{try{renderTip()}catch(e){}},2100)}return Date.now()-IDLE0>=2000},k:()=>G.settlers.some(s=>active(s,"wood"))&&G.food<foodCap()?"j:farm":"j:wood",t:()=>{const b=G.settlers.find(s=>active(s,"build")),w=!G.settlers.some(s=>active(s,"wood"))||G.food>=foodCap();return gx(`The cottage is up, and ${b?b.name:"your builder"} has nothing to build. Put them to work in ${w?"the woods":"the fields"}, or pick a new building.`,b)}},
+  {id:"idle",urg:1,mv:()=>{if(maudCan())return null;const b=G.settlers.find(s=>active(s,"build"));return b?[b,G.settlers.some(s=>active(s,"wood"))&&G.food<foodCap()?"farm":"wood"]:null},ok:()=>{if(maudCan()||G.day>=DPY||!(G.built.hut&&!G.proj&&!nq().length&&G.settlers.some(s=>active(s,"build")))){IDLE0=0;return false}if(!IDLE0){IDLE0=Date.now();setTimeout(()=>{try{renderTip()}catch(e){}},2100)}return Date.now()-IDLE0>=2000},k:()=>G.settlers.some(s=>active(s,"wood"))&&G.food<foodCap()?"j:farm":"j:wood",t:()=>{const b=G.settlers.find(s=>active(s,"build")),w=!G.settlers.some(s=>active(s,"wood"))||G.food>=foodCap();return gx(`The cottage is up, and ${b?b.name:"your builder"} has nothing to build. Put them to work in ${w?"the woods":"the fields"}, or pick a new building.`,b)}},
   {id:"food",urg:1,mv:()=>{if(maudCan())return null;const p=farmHand();return p?[p,"farm"]:null},ok:()=>{const d=G.dl.food||0;return G.starve>0||(d<-.05&&G.food/-d<15)},k:"j:farm",t:()=>maudCan()?"<b>Food is running low.</b> "+(G.settlers.filter(s=>s.job==="farm"&&!isChild(s)).length>=wpTotal()?"Maud has every field full of hands. Another field plot would help.":"Maud is putting more hands on the farms. Everyone eats every day: if it runs out, people starve."):"<b>Food is running low.</b> "+((G.built.fishery||G.built.orchard||G.built.pasture)?"Farm hands bring it in from the fields, the fish, the apples and the sheep":"Farmers grow it")+", and everyone eats every day: if it runs out, people starve. About half your grown-ups should farm."},
   {id:"winter",urg:1,now:1,ok:()=>G.day>=2*DPS&&G.day<3*DPS,k:"j:wood",t:"<b>Winter comes after this season.</b> Fields barely grow in the cold and fires burn wood, so stock up on <b>food</b> and <b>wood</b> now."},
   {id:"row",ok:()=>G.day>=2*DPY,t:"<b>The tiles under the map</b> are shortcuts now. The top three never move: <b>Work</b>, <b>Build</b> and <b>Folk</b>. The bottom three change with the news, a hostile neighbour, a quarrel, a full house. Tap one to go straight there."},
@@ -15196,7 +15255,7 @@ const LESSONS=[
 const lsGate=()=>G&&G.diff!==2&&!(G.tut>=0)&&!G.over;// G.gd (the guide ran, not skipped) gates the gentle tips and the House notes only: the urgent ones still come after a skip (first spring, 2026-11-21)
 let LSHOLD=null;// an urgent pop-up stays up at least 25 s even when its cause eases (the low-food tip was gone in about 7 s)
 const lessonOn=()=>{if(!lsGate())return null;const h=LSHOLD&&Date.now()<LSHOLD.u&&!(UI.ls||{})[LSHOLD.id]?LESSONS.find(l=>l.id===LSHOLD.id):null;return h||lessonOn0()};
-const lessonOn0=()=>LESSONS.find(l=>!l.at&&(G.gd||l.urg)&&(l.now||G.day-(G.lsD||0)>=12)&&!(UI.ls||{})[l.id]&&(l.urg||LSMS<=0&&!(G.day<DPY&&Y1Q>0))&&l.ok());
+const lessonOn0=()=>LESSONS.find(l=>!l.at&&(G.gd||l.urg)&&(l.now||G.lsD==null||G.day-G.lsD>=12)&&!(UI.ls||{})[l.id]&&(l.urg||LSMS<=0&&!(G.day<DPY&&Y1Q>0))&&l.ok());
 function lessonGot(go,id,mv){const l=lessonOn();if(!l||id&&l.id!==id)return;const m=mv&&l.mv&&l.mv();uiSet("ls",Object.assign({},UI.ls,{[l.id]:1}));G.lsD=G.day;LSMS=LSGAP;Y1Q=Y1GAP;if(m){moveTo(m[0],m[1]);maudPin(m[0]);go=0}if(go&&l.k){const k=typeof l.k==="function"?l.k():l.k;if(k==="tree")openTree();else goFix(k);if(view!=='hold'&&!wide())toast('Time waits while you look.')}renderTip()}
 // the House note waiting now (the first ready one in LESSONS order), and its card, drawn above what it explains
 const noteOn=()=>lsGate()&&G.gd&&LESSONS.find(l=>l.at&&!(UI.ls||{})[l.id]&&l.ok())||null;
@@ -15228,7 +15287,7 @@ function renderTip(){
   el.hidden=false;el.innerHTML=`<span class="maudmed">${maudPic(46,last?'smile':'sigh')}</span><div class="tiptx"><small>Step ${G.tut+1} of ${TUT.length} · ${MAUD}</small>${tx}</div>${bs.length?`<div class="tipbtn${bs.length>1?'':' one'}">${bs.join('')}</div>`:''}${last?'':'<button class="tskip" data-act="tipskip">Skip the guide</button>'}`;
   // point at the exact button once the player is on the right tab; scroll it into view when the step first shows there
   const sel=s.ptr&&(!s.tab||view===s.tab)?s.ptr():null,tg=sel&&document.querySelector(sel),key=G.tut+view;
-  if(tg&&tg.classList){tg.classList.add('tutp');if(tutSeen!==key&&$('#main').contains(tg)&&tg.scrollIntoView)tg.scrollIntoView({block:'center',behavior:'smooth'})}
+  if(tg&&tg.classList){tg.classList.add('tutp');if(tutSeen!==key&&$('#main').contains(tg)&&tg.scrollIntoView){const m=$('#main'),mr=m.getBoundingClientRect&&m.getBoundingClientRect(),tr=tg.getBoundingClientRect&&tg.getBoundingClientRect(),tb=el.getBoundingClientRect&&el.getBoundingClientRect();const bot=mr&&tb&&tb.top>mr.top&&tb.left<mr.right&&tb.right>mr.left?Math.min(mr.bottom,tb.top-8):mr?mr.bottom:0;if(!mr||!tr||tr.top<mr.top||tr.bottom>bot)tg.scrollIntoView({block:'nearest',behavior:'smooth'})}}
   if(MAUDSTEP!==G.seed+':'+G.tut){MAUDSTEP=G.seed+':'+G.tut;maudLean(last?'smile':'sigh')}
   tutSeen=key;
 }
@@ -15241,10 +15300,10 @@ const silverLine=s=>s.ag?` Silver found ${s.ag===1?"once":s.ag+" times"} (+${s.a
 // who got better at their work this season: "Agnes (farming), Hugh (stonework) and 3 more"
 function skillGains(l){if(!l||!l.length)return '';const m=new Map();for(const [n,k] of l)if(!m.has(n))m.set(n,k);const a=[...m].map(([n,k])=>{const o=k==='farm'&&G.settlers.find(x=>x.name===n);return `${n} (${o?foodL(o,2).toLowerCase():SKN[k]})`}),x=a.length-3;
   return ` Better at their work: ${x>0?a.slice(0,3).join(', ')+` and ${x} more`:a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]}.`}
-const SSNQ={Spring:['The lambs were loud and the mud was deep.','Everyone sneezed at the blossom, and blamed each other.','The geese came back, and complained about everything.'],
-  Summer:['The flies had a wonderful time.','It was hot, and the well was very popular.','Someone fell asleep in the hayfield and was nearly baled.'],
-  Autumn:['The leaves fell, and so did a few apple-pickers.','The pigs grew fat, and suspicious.','The hold put up jam until nobody could look at a plum.'],
-  Winter:['It was cold enough to freeze an opinion.','Everyone sat too close to the fire and argued about it.','The snow came, and the children were delighted, and nobody else was.']};
+const SSNQ={Spring:['The lambs were loud and the lane was ankle-deep in mire.','Blossom blew into every stewpot and half the yard sneezed through April.','The migrating geese returned and immediately picked fights with the dogs.','Every boot in the hold gained a pound of grey clay.','Thrushes started singing before dawn with no regard for sleeping folk.','March gales tidied the roofs by taking half the loose thatch with them.'],
+  Summer:['The horseflies had a glorious season.','The well rope frayed from too many thirsty hands.','Someone dozed off in the hayfield and was nearly bound into a sheaf.','The cool strip under the hall eaves saw more trade than the market cross.','Old hands swore it was the hottest summer since the last hottest summer.','A sudden thunderclap emptied the yard faster than a horn at the gate.'],
+  Autumn:['The leaves came down, along with two incautious apple-pickers.','The hogs grew sleek and eyed the butcher with growing unease.','The kitchens put up plum jam until nobody could face purple.','Woodsmoke hung low over the thatch and smelled of roasting chestnuts.','Bold squirrels began storing acorns inside the granary itself.','Every barn door groaned under the harvest and the rising gale.'],
+  Winter:['Cold enough to freeze a sermon mid-sentence.','Everyone edged closer to the hearth until tempers warmed faster than shins.','Deep snow delighted the children and offended every pair of knees over forty.','Icicles hung from the eaves like wolves\' teeth and dripped straight down collars.','The stewpot never left the hearth, growing thicker and stranger by the week.','Breath hung white on the lane and errands were run at a trot.']};
 function seasonReport(){
   const s=G.ssn;G.ssn=seasonSnap();if(!s)return;
   const ps=SEASONS[(seasonIdx()+3)%4];

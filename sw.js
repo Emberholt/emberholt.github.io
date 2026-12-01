@@ -2,7 +2,7 @@
 // plays offline, and picks up new versions by itself: the build stamps VERSION with a fingerprint of the game, so a new
 // game means a new sw.js; the phone notices on its next online start, fetches the new files in the background, and the
 // next start after that plays the new version. Saves live in localStorage, which this never touches.
-const VERSION = 'd85b912473c0';
+const VERSION = 'e329cdd6c1b8';
 const CACHE = 'emberholt-' + VERSION, FONTS = 'emberholt-fonts';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'];
 
@@ -19,10 +19,11 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET') return;
-  // the game's own files: from the cache first (starts at once, works offline), else the network
+  // the game's own files: from the cache first (starts at once, works offline), else the network. A page address with
+  // no file name gets the game; a named page the cache lacks (privacy.html) comes from the network
   if (u.origin === location.origin) {
     e.respondWith(caches.open(CACHE).then(c => c.match(r, { ignoreSearch: true })
-      .then(hit => hit || (r.mode === 'navigate' ? c.match('./index.html') : null))
+      .then(hit => hit || (r.mode === 'navigate' && !/\.[a-z]+$/i.test(u.pathname) ? c.match('./index.html') : null))
       .then(hit => hit || fetch(r))));
     return;
   }
