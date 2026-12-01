@@ -431,7 +431,7 @@ canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100
 .tipbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tip .tskip{display:block;margin:2px auto 0;padding:4px 10px;background:none;border:0;box-shadow:none;font:italic 14px var(--f-body);color:var(--ink2);text-decoration:underline;cursor:pointer}.tipbtn .btn{padding:7px 10px;font-size:15px}
 body.tipon .toast{bottom:calc(94px + var(--tiph,112px) + env(safe-area-inset-bottom,0px))}
 body.tipon:has(.maudmed) .toast{bottom:calc(112px + var(--tiph,112px) + env(safe-area-inset-bottom,0px))}
-body.tipon #main{padding-bottom:150px}
+body.tipon #main{padding-bottom:max(150px,calc(var(--tiph,110px) + 40px))}
 #tabs button.nudge .seal{animation:nudge 1.2s ease-in-out infinite}
 @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(224,185,84,0)}50%{box-shadow:0 0 0 5px rgba(224,185,84,.8)}}
 /* House notes: told when that part of the House tab is opened; a soft dot shows where one waits (not the pulsing nudge) */
@@ -570,6 +570,11 @@ canvas#map{touch-action:pan-x pan-y}canvas#map.zoomed{touch-action:none}
 /* event cards and building boxes open below the top bar, so the stores stay in sight while you choose (--toph = the bar's bottom edge, set from 10-screen.js) */
 #modal,#binfo{padding-top:calc(var(--toph,0px) + 4px)}
 #modal .sheet,#binfo .sheet{max-height:calc(100vh - 52px - var(--toph,0px));max-height:calc(100dvh - 52px - var(--toph,0px))}
+/* short phone screens (a phone browser with its bars showing is about 640-760 px tall): while a card or building box is open the top bar folds to its
+   stores row, so the card starts higher and its choices come into view (playtest 2026-11-30: at 390x664 the first card showed no choice at all) */
+@media (max-width:700px) and (max-height:760px){
+  body:has(#modal:not([hidden])) #top :is(.row1,.row2),body:has(#binfo:not([hidden])) #top :is(.row1,.row2){display:none}
+}
 body:has(#modal:not([hidden])) #top,body:has(#binfo:not([hidden])) #top{z-index:26;pointer-events:none}
 body:has(#modal:not([hidden])) #top .ribbon,body:has(#binfo:not([hidden])) #top .ribbon{visibility:hidden}
 body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .seg{opacity:.45}
@@ -652,6 +657,10 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 @keyframes waxseal{0%{transform:scale(2.4);opacity:0}18%{transform:scale(.92);opacity:1}26%{transform:scale(1)}75%{opacity:1}100%{transform:scale(1);opacity:0}}
 #tabs button{position:relative}
 .tbadge{position:absolute;top:-4px;left:calc(50% + 10px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--gold2);color:#3a2606;font-family:var(--f-display);font-weight:400;font-size:12.5px;line-height:19px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+/* a warning to fix on that tab, years 1-2 (tabWarn, 10-screen.js): a red dot on the left of the seal; the gold count (.tbadge) sits on the right */
+.twarn{position:absolute;top:0;left:calc(50% - 25px);width:11px;height:11px;border-radius:50%;background:#c43d2a;box-shadow:0 0 0 2px #2a1a0c,0 0 7px 1px rgba(214,70,48,.85);pointer-events:none;animation:twarn 1.8s ease-in-out infinite}
+@keyframes twarn{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.twarn{animation:none}}
 /* folded House-tab rows: a law or a neighbour on one line, tap to open (HO in 08-story.js) */
 .lrow{display:block;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lrow .lhead{min-height:42px}.law .lhead[data-act]{cursor:pointer}
@@ -817,8 +826,8 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 .shnote{font-size:15.5px;line-height:1.4;margin:4px 0 10px;text-align:center}.shpic .shnote{padding:0 20px;font-style:italic}
 .shpic{width:100%;max-width:340px;margin:6px auto 8px;aspect-ratio:4/5;display:grid;place-items:center;border-radius:8px;background:rgba(106,74,34,.12)}.shpic img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.35);-webkit-touch-callout:default}
 .hcpick{display:grid;gap:6px;width:100%}.hcpick[hidden]{display:none}.hcpick input{background:rgba(255,255,255,.35);color:var(--ink);border:1px solid var(--edge);border-radius:4px;padding:8px 12px;box-shadow:inset 0 1px 3px rgba(60,35,10,.35);font-family:var(--f-display);font-size:20px;letter-spacing:.12em;text-transform:uppercase;text-align:center}.hcpick small{color:var(--ink2);font-size:14px}.hcpick small.bad{color:var(--rubric)}
-.irow{display:flex;justify-content:center;gap:26px;width:100%}
-.irow button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;min-height:44px;padding:0;background:none;border:0;color:#5a3a1e;font-family:var(--f-display);font-size:13px;letter-spacing:.05em;cursor:pointer}
+.irow{display:flex;justify-content:space-evenly;gap:8px;width:100%;padding-inline:4px}
+.irow button{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 1 0;min-width:0;max-width:86px;min-height:44px;padding:0;background:none;border:0;color:#5a3a1e;font-family:var(--f-display);font-size:12.5px;letter-spacing:.04em;text-align:center;line-height:1.15;cursor:pointer}
 .irow i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,#6a4426,#3e2614);color:#f3e2b8;box-shadow:0 2px 5px rgba(0,0,0,.35),inset 0 0 0 2px rgba(201,162,58,.6)}.irow i svg{width:22px;height:22px}
 .stpast{width:100%;display:grid;gap:6px}.stpast[hidden]{display:none}
 .pfold{font-family:var(--f-display);font-size:17px;letter-spacing:.06em;color:#5a3a1e}.pfold .pbest{display:block;font-family:var(--f-body);font-size:14px;letter-spacing:0;color:var(--ink2)}
@@ -971,7 +980,9 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
    Every pop-up page (a sheet in #binfo) built with illumPage wears the card look: the book-of-hours border with vines, the title's
    illuminated drop letter on the gold divider, a painted picture in the map's frame (bookb + vine corners), red-gem section headings
    (h2.hh), and Maud's word at the foot (vend). Cards inside the page stay plain. */
-.sheet.illum{gap:12px}.illumf{position:relative;width:auto;max-width:520px}
+.sheet.illum{gap:12px}
+/* the page template's corner close (illumPage): above the corner ornaments, clear of the title's seal */
+.sheet.illum{position:relative}.sheet.illum>.ix{position:absolute;top:2px;right:2px;z-index:3;width:40px;height:40px;padding:0;border:0;background:none;box-shadow:none;font:26px/1 var(--f-body);color:#7a5a32;cursor:pointer}.illumf{position:relative;width:auto;max-width:520px}
 .sheet.illum .bhead h3{font-family:var(--f-display);font-weight:400;font-size:24px;margin:0;flex:1;min-width:0;text-align:left}
 .sheet.illum .kind{margin-bottom:-6px}
 .ihead{padding:7px;width:min(100%,400px);box-sizing:border-box;justify-self:center}.ihead>svg{display:block;width:100%;height:auto;border-radius:2px}
@@ -6699,6 +6710,22 @@ function foodNeed(){
   if(G.built.bakery)need*=.85-up('bakery',.05,0);
   return need}
 const woodBurn=()=>seasonIdx()===3?G.settlers.length*winterWood()*(lv('hut')>=2?.8:1):0;
+// projected daily rates for the top bar when jobs, workplaces or laws change while paused (mirrors work() + eat() + lawDay())
+function syncRates(){
+  if(!G||G.over)return;
+  const si=seasonIdx(),tl=workTl(),pa=(G.built.pasture||0)*1.5**lv('pasture');
+  const ff=(G.built.fishery||0)*(si===3?.5:1)*1.5**lv('fishery')*(G.nobite>G.day?.5:1)+(G.built.harbour?(si===3?1:2):0);
+  const fo=(.5+up('orchard',.25,0))*(G.built.orchard||0)+(si===2&&G.built.orchard?(20+up('orchard',10,10))*G.built.orchard*(G.frost?.5:1)/DPS:0);
+  const br=G.built.brewery&&G.food>=12,sp=si===1&&G.food>30?(G.food-30)*.012*(G.built.granary?.4:1)*(lv('granary')>=2?.5:1):0;
+  const food=foodWork(si,tl).tot+.4*pa+ff+fo-(br?1:0)-sp-foodNeed();
+  const wood=jobYield('wood')-woodBurn(),stone=jobYield('stone');
+  const iron=G.built.mine?G.settlers.filter(s=>active(s,'stone')).reduce((a,s)=>a+.7*(1+up('mine',.3,.25))*sf(s,'mine')*wm(s),0):0;
+  const wool=pa-(si===3&&G.wool>=G.settlers.length*.15?G.settlers.length*.15:0);
+  const w=wages(),ac=armsCost();
+  const gold=taxHead()+taxMul()*((.5+.5*lv('tavern'))*G.built.tavern+G.built.hall+(1.5+up('market',1,1.5))*(G.built.market||0)+(G.built.keep||0)+(2+up('guildhall',1,0))*(G.built.guildhall||0)+2*(G.built.bridge||0)+2*(G.built.palace||0)+2*(G.built.harbour||0)+.5*relicN())+(br?1.5+up('brewery',.75,.75):0)-(w&&G.gold>=w?w:0)-(ac>0&&G.gold>=ac+w+ARMSKEEP?ac:0);
+  const renown=.05+(.3+up('chapel',.2,.3))*G.built.chapel+.6*G.built.hall+(.2+up('library',.1,.1))*(G.built.library||0)+.6*(G.built.keep||0)+(G.built.cathedral||0)+.3*(G.built.guildhall||0)+.4*(G.built.bridge||0)+.5*(G.built.lists||0)+(G.built.palace||0)+.4*(G.built.gwall||0)+.3*(G.built.statue||0)+.2*(G.built.harbour||0);
+  G.dl={food,wood,stone,iron,wool,gold,renown};
+}
 function eat(si){
   const need=foodNeed();
   G.food-=need;
@@ -11706,7 +11733,7 @@ function setLaw(k,v,ev){// ev: from an event choice (the card is still open)
     else log('The new ruler is changing things already. The hold watches closely.')}
   // forced labour: the one who likes it least will remember (one waiting at a time, at most every two years)
   if(k==='work'&&v===2&&r&&G.day-(G.drD==null?-1e9:G.drD)>=2*DPY&&!mems().some(m=>m.k==='drudged'&&!m.used)){G.drD=G.day;const w=homeAd().filter(s=>!s.ruler&&['farm','wood','stone','build'].includes(s.job)).sort((a,b)=>getOp(a,r)-getOp(b,r))[0];if(w)remember('drudged',w)}
-  refresh();
+  syncRates();refresh();
 }
 function lawsHTML(){
   let h='<h2 class="hh">Laws of the hold</h2><div class="parch card laws">';
@@ -13202,6 +13229,7 @@ const resVis=k=>k==='iron'?(G.built.mine>0||G.iron>0):k==='wool'?(G.built.pastur
 let PREVRES={},PREVRANK=null,CHTOP=null;
 function resFx(k){const v=Math.round(G[k]),p=PREVRES[k];PREVRES[k]=v;if(p===undefined)return '';const d=v-p;return d>=5?'gain':d<=-5?'loss':''}
 // top-bar numbers: 10,000 and over in whole thousands so 5 digits fit a 400px phone (12450 -> 12k); the sheet shows the exact number
+// renown is shown rounded down here, on the Hold's Next goal and the House page, so all agree and "25 of 25" means it is reached
 const fmtTop=n=>{n=Math.round(n);return n<1e4?String(n):Math.floor(n/1e3)+'k'};
 // a choice's or act's gains and losses drift up from their number in the top bar (a fixed layer, so the bar's redraw does not cut them short)
 function floatRes(dl){let n=0;for(const k in dl||{}){const sl=document.querySelector('#res .slot[data-k="'+k+'"]');if(!sl||!sl.getBoundingClientRect)continue;const r=sl.getBoundingClientRect();if(!(r.width>0))continue;
@@ -13227,7 +13255,7 @@ function renderTop(){
     if(h.scrollWidth>h.clientWidth+1){h.classList.add('two');h.style.fontSize='14.5px'}}}
   $('#date').textContent=dateStr();
   const RV=RESI.filter(r=>resVis(r[1]));$('#res').className='res-row'+(RV.length>5?' dense':'');$('#res').style.gridTemplateColumns=`repeat(${RV.length},1fr)`;
-  setH($('#res'),RV.map(([l,k,icn,col])=>{const d=G.dl[k]||0;const ds=k==='food'&&G.food>=foodCap()?'full':Math.abs(d)<.05?'·':(d>0?'+':'')+d.toFixed(1);return `<div class="slot" title="${l}" data-act="res" data-k="${k}"><span class="top"><span style="color:${col}">${ic(icn,RV.length>5?14:17)}</span><b class="${resFx(k)}">${fmtTop(G[k])}</b></span><i class="${d>.05?'up':d<-.05?'dn':''}">${ds}</i></div>`}).join(''));
+  setH($('#res'),RV.map(([l,k,icn,col])=>{const d=G.dl[k]||0;const ds=k==='food'&&G.food>=foodCap()?'full':Math.abs(d)<.05?'·':(d>0?'+':'')+d.toFixed(1);return `<div class="slot" title="${l}" data-act="res" data-k="${k}"><span class="top"><span style="color:${col}">${ic(icn,RV.length>5?14:17)}</span><b class="${resFx(k)}">${fmtTop(k==='renown'?Math.floor(G[k]):G[k])}</b></span><i class="${d>.05?'up':d<-.05?'dn':''}">${ds}</i></div>`}).join(''));
   document.querySelectorAll('#speed button').forEach(b=>b.classList.toggle('on',+b.dataset.v===speed));
 }
 // iron and wool beyond what the hold needs (wool keeps a winter of cloaks back); the hint only shows when Sell goods could be used now
@@ -13251,6 +13279,8 @@ function alerts(){
   {const rl=ruler();if(rl&&G.day>=DPY&&!bloodHeir(rl))a.push(['bad',`${rl.name} has no heir of the blood. If ${rl.sex==='m'?'he':'she'} dies, the house ends.`,!rl.spouse&&matchable().includes(rl)?'match':'heir'])}
   if(!md&&!G.settlers.some(s=>active(s,'farm')))a.push(['warn','No one is farming.','j:farm']);
   if(G.day<DPY&&!(G.tut>=0)&&!G.built.hut&&!(G.proj&&G.proj.type==='hut')&&!nq().some(q=>(q.type||q)==='hut'))a.push(['info','Newcomers need beds: build a cottage.','b:hut',1]);// the first thing to do, for a player who skipped the guide (first spring, 2026-11-21)
+  // someone left on Rest in year 1 (every hold starts with an idler; after a skipped guide one rested 39 days in a playtest, 2026-11-30); not an elder let rest by a card
+  if(G.day<DPY&&!(G.tut>=0)&&!md){const r=adults().find(s=>s.job==='rest'&&!sick(s)&&!away(s)&&!s.buffs.some(b=>b.l==='Rested at last'));if(r)a.push(['info',gx(`${r.name} is resting with nothing to do. Tap to give them a job.`,r),'sj:'+r.id,1])}
   {const n=rpNrOpen(),r=ruler();if(n&&r)a.push(['info',`${r.name} may choose how to carry the house's name. Maud has it on the Repute card.`,'rp',1])}// a new reign (09-repute.js)
   if(!md&&G.proj&&!G.settlers.some(s=>active(s,'build')))a.push(['warn','A project is waiting, but no one is set to Build.','j:build']);
   if(!G.proj){const bn=G.settlers.filter(s=>active(s,'build')).length,sh=nextShort();
@@ -13665,6 +13695,11 @@ function bReady(t){return canBuild(t).ok||(G.built[t]>0&&UPG[t]&&!upWhy(t))}
 const bKey=t=>canBuild(t).ok?t:'u'+t+lv(t);
 function bSeen(look){const nw=!G.bsn;if(nw){G.bsn=[];look=1}const s=new Set(G.bsn),n=[];for(const t of Object.keys(BUILD))if(bReady(t)&&(nw||!bFolded(t))){const k=bKey(t);if(!s.has(k))n.push(k)}
   if(look){G.bsn.push(...n);return []}return n}
+// a red dot on the tab where a Hold warning is fixed (bad, warn, or a flagged info), in years 1-2 while no guide runs: on a phone browser the
+// warnings sit below the map, off screen, and a playtest that skipped the guide never saw them or built a cottage (2026-11-30). From year 3 the Hold row shows needs.
+const FIXTAB=k=>/^(j|f|s|sj|plot)(:|$)/.test(k)?'folk':/^(b|u|build)(:|$)/.test(k)?'build':k?'house':'';
+function tabWarn(){if(!G)return;const t=new Set();if(!G.over&&G.day<2*DPY&&!(G.tut>=0))for(const a of alerts())if(a[2]&&(a[0]!=='info'||a[3]))t.add(FIXTAB(a[2]));
+  document.querySelectorAll('#tabs button').forEach(b=>{const w=t.has(b.dataset.tab)&&view!==b.dataset.tab;let e=b.querySelector('.twarn');if(!w){if(e&&e.remove)e.remove();return}if(!e){e=document.createElement('i');e.className='twarn';b.appendChild(e)}})}
 function buildBadge(){const b=document.querySelector('#tabs [data-tab="build"]');if(!b||!G)return;const n=G.over?0:bSeen(0).length;let e=b.querySelector('.tbadge');
   if(!n){if(e&&e.remove)e.remove();return}if(!e){e=document.createElement('b');e.className='tbadge';b.appendChild(e)}e.textContent=n}
 // an upgrade worth listing: built, a level left, and its rank or smithy is there (short goods still list it)
@@ -13705,7 +13740,7 @@ const qShow=(t,u)=>inQ(t,u)>=0||queueOk(t,u);
 const qBtn=(t,u)=>{const i=inQ(t,u),on=i>=0;return `<button class="btn sm${on?' wax':''}" data-act="nextb" data-b="${t}"${u?' data-u="1"':''}>${on?(i===0?'Next up':`${i+1}${['st','nd','rd'][i]||'th'} in line`):nq().length?'Add to list':'Do next'}</button>`},cap1=x=>x[0].toUpperCase()+x.slice(1);
 const chipsOf=co=>Object.entries(co).map(([k,v])=>`<span class="cchip${(G[k]||0)<v?' no':''}">${ic(k,15)}${v}</span>`).join('');
 // a red wax seal pressed onto the tile that was just started
-function sealFx(btn){const card=btn&&btn.closest&&btn.closest('.card,.folk');SND.seal();if(!card)return;const r=card.getBoundingClientRect(),e=document.createElement('div');e.className='sealfx';e.innerHTML=shield(G.sig,26);
+function sealFx(btn){const card=btn&&(btn.classList&&btn.classList.contains('pjpic')?btn:btn.closest&&btn.closest('.card,.folk'));SND.seal();if(!card)return;const r=card.getBoundingClientRect(),e=document.createElement('div');e.className='sealfx';e.innerHTML=shield(G.sig,26);
   e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height/2)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}
 function cartCap(){return G.built.market?10+5*lv('market'):5}
 // Sell goods: what the hold can spare (two seasons of food, a winter of firewood plus 20, 20 stone, a winter of cloaks kept back); half of it goes,
@@ -13898,7 +13933,7 @@ function hpTile(p){const [w,st,c]=p.st(),nk=hpNoteK()===p.k;
   return `<button class="ht${st?' '+st:''}" data-act="hpo" data-k="${p.k}"><span class="hp">${p.pic()}</span><b>${p.n}</b><small>${w}</small>${c?`<span class="hpn">${c}</span>`:nk?'<i class="ndot"></i>':''}</button>`}
 function rulerCard(){const r=ruler(),nx=RANKS[G.rank+1];
   let h=`<div class="parch card bcard"><div class="rtop">${portrait(r,84)}<div><div class="kind">${titleOf(r)} of</div><div class="ruler-name">House ${G.house}</div><div class="meta">${r.name}, ${ageW(age(r))}</div><div class="tags">${r.traits.map(tagHTML).join('')}</div></div>${shield(G.house,44)}</div>`;
-  if(nx){const f=clamp(G.renown/nx.r,0,1);h+=`<div class="sub">Next rank: ${nx.n}. Needs ${nx.r} renown and ${nx.pop} people${G.rank===3?", and a Royal Palace":""}.</div><div class="bar"><i style="width:${f*100}%;background:linear-gradient(180deg,#9a6aa8,#6b3f78)"></i></div><div class="sub">${G.renown>=nx.r?nx.r+" renown ✓":fmt(G.renown)+" of "+nx.r+" renown"}, ${G.settlers.length>=nx.pop?nx.pop+" people ✓":G.settlers.length+" of "+nx.pop+" people"}</div>`}
+  if(nx){const f=clamp(G.renown/nx.r,0,1);h+=`<div class="sub">Next rank: ${nx.n}. Needs ${nx.r} renown and ${nx.pop} people${G.rank===3?", and a Royal Palace":""}.</div><div class="bar"><i style="width:${f*100}%;background:linear-gradient(180deg,#9a6aa8,#6b3f78)"></i></div><div class="sub">${G.renown>=nx.r?nx.r+" renown ✓":fmt(Math.floor(G.renown))+" of "+nx.r+" renown"}, ${G.settlers.length>=nx.pop?nx.pop+" people ✓":G.settlers.length+" of "+nx.pop+" people"}</div>`}
   else h+='<div class="sub">The highest rank. Now keep it.</div>';
   if(G.known&&KNOWN[G.known])h+=`<div class="sub">The valley knows House ${G.house} for ${KNOWN[G.known].w}.</div>`;
   // only acts that could be done now (or are cooling down after use); none, no heading
@@ -14275,7 +14310,7 @@ function refresh(){
   if(!G)return;
   renderTop();
   ({hold:renderHold,folk:renderFolk,build:renderBuild,house:renderHouse})[view]();
-  renderTip();jumpFx();buildBadge();
+  renderTip();jumpFx();buildBadge();tabWarn();
 }
 let menuSpeed=0;// speed to go back to when returning to the map from a menu tab (0 = nothing to restore)
 function setView(v){
@@ -14452,7 +14487,7 @@ function showStart(){
 
 /* ---------- input ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-act]');if(!t)return;
+  const t=e.target.closest('[data-act]');if(!t){if(BI&&e.target.closest&&e.target.closest('#binfo')&&!e.target.closest('#binfo .sheet'))closeBinfo();return}// a tap beside a building box closes it (never an event card: those wait for a choice)
   const a=t.dataset.act;psn('taps');if(speed===0)psn('ptaps');if(a==='tab')psn('tabs');else if(a==='speed')psn('speeds');if(t.dataset.row)tally1('row-'+t.dataset.row);// the Hold row tiles: one anonymous count per tile and game (itch.io only), to see which are used
   if(['tab','jpick','ffo','fview','open','speed','reroll','jobgo','bedgo','hpgo','medal','alfold','chold','fname','fsex','fage','flk','fbd','ftr','fdice','fmore','fback','sback'].includes(a))auPlay('tap');
   if(a==='tab')setView(t.dataset.tab);
@@ -14462,25 +14497,25 @@ document.addEventListener('click',e=>{
   else if(a==='medal'){const r=ruler();closeBinfo();if(r)goFix(crownLevel(crownThreats()).i>=2?'card':'s:'+r.id)}
   else if(a==='alfold'){ALO=!ALO;renderHold()}
   else if(a==='chold'){CHO=!CHO;renderHold()}
-  else if(a==='speed'){menuSpeed=0;setSpeed(+t.dataset.v)}
-  else if(a==='job'){const s=byId(+t.dataset.id);if(s){const o=s.job;s.job=t.dataset.job;JP=null;if(o!==s.job){sealFx(t);maudPin(s);psn('jobs');if(PS.fj==null)PS.fj=G.day}jobReact(s,o);retarget();refresh()}}
-  else if(a==='maudtog'){auPlay('tap');maudOn(!G.maud);refresh()}
+  else if(a==='speed'){menuSpeed=0;const v=+t.dataset.v;if(v>=2){PS.fast=1;if(!(UI.ls||{}).speed)uiSet('ls',Object.assign({},UI.ls,{speed:1}))}setSpeed(v);if(v>=2)renderTip()}
+  else if(a==='job'){const s=byId(+t.dataset.id);if(s){const o=s.job;s.job=t.dataset.job;JP=null;if(o!==s.job){sealFx(t);maudPin(s);psn('jobs');if(PS.fj==null)PS.fj=G.day}jobReact(s,o);if(FIXJOB&&FIXJOB.j==='wood'&&s.job==='wood'&&jobN('wood')>FIXJOB.n0&&jobYield('wood')>woodBurn()){FIXJOB=null;toast(seasonIdx()===3?'Enough firewood for the fires now.':'Woodcutter set.')}syncRates();retarget();refresh()}}
+  else if(a==='maudtog'){auPlay('tap');maudOn(!G.maud);syncRates();refresh()}
   else if(a==='unpin'){const s=byId(+t.dataset.id);if(s){delete s.pin;auPlay('tap');refresh()}}
   else if(a==='jpick'){const id=+t.dataset.id;JP=JP===id?null:id;if(JP)expanded=null;renderFolk();renderTip()}
   else if(a==='fview'){FV=t.dataset.k;JP=null;FIXJOB=null;if(UI.f!=='all')uiSet('f','all');renderFolk();$('#main').scrollTop=0;renderTip()}
-  else if(a==='wpd'){const y0=t.getBoundingClientRect().top,k=`[data-act="wpd"][data-t="${t.dataset.t}"][data-d="${t.dataset.d}"]`;wpSet(t.dataset.t,+t.dataset.d);renderFolk();const n=document.querySelector(k);if(n)$('#main').scrollTop+=n.getBoundingClientRect().top-y0}// the Farm card above grows chips on the first tap: keep the button under the finger
-  else if(a==='wpa'){wpAuto(!(G.wpAuto!==false));renderFolk()}
+  else if(a==='wpd'){const y0=t.getBoundingClientRect().top,k=`[data-act="wpd"][data-t="${t.dataset.t}"][data-d="${t.dataset.d}"]`;wpSet(t.dataset.t,+t.dataset.d);syncRates();renderTop();renderFolk();const n=document.querySelector(k);if(n)$('#main').scrollTop+=n.getBoundingClientRect().top-y0}// the Farm card above grows chips on the first tap: keep the button under the finger
+  else if(a==='wpa'){wpAuto(!(G.wpAuto!==false));syncRates();renderTop();renderFolk()}
   else if(a==='ffo'){const k=t.dataset.k,o=t.getAttribute('aria-expanded')==='true';FO[k]=!o;
     // one job group open at a time: opening one folds the others and closes any open card
     if(!o&&k.startsWith('g:')){for(const [j] of JOBS.concat([['kids']]))if('g:'+j!==k)FO['g:'+j]=false;expanded=selected=JP=null}if(o&&k.startsWith('g:')){const g=t.closest('.fgrp'),ids=g?[...g.querySelectorAll('[data-act="open"]')].map(e=>+e.dataset.id):[];if(ids.includes(expanded))expanded=null;if(ids.includes(selected))selected=null;if(ids.includes(JP))JP=null}renderFolk()}
   else if(a==='open'){const id=+t.dataset.id;expanded=expanded===id?null:id;selected=id;JP=null;refresh()}
-  else if(a==='build'){const ok=canBuild(t.dataset.b).ok;if(ok)sealFx(t);startBuild(t.dataset.b);refresh();if(ok&&$('#main'))$('#main').scrollTop=0}
+  else if(a==='build'){const ok=canBuild(t.dataset.b).ok;startBuild(t.dataset.b);refresh();if(ok&&$('#main'))$('#main').scrollTop=0;if(ok)sealFx($('#v-build .pjpic')||t)}
   else if(a==='bfold'){uiSet('bl',!UI.bl);renderBuild()}
   else if(a==='bmore'){BMORE=!BMORE;renderBuild()}
   else if(a==='bshow'){const k=t.dataset.k,b=G.bld.find(b=>b.type===k);openBinfo({t:k,x:b?b.x:HX,y:b?b.y:HY})}
   else if(a==='hpo'){UI.hp=t.dataset.k||null;LANDO=null;confirmRestart=false;confirmGold=false;auPlay(UI.hp?'scroll':'tap');renderHouse();$('#main').scrollTop=0}
   else if(a==='ffil'){uiSet('f',t.dataset.k);renderFolk();$('#main').scrollTop=0}
-  else if(a==='upg'){if(!upWhy(t.dataset.b)&&!BI)sealFx(t);startUpgrade(t.dataset.b);refresh();if(BI)$('#binfo').innerHTML=binfoHTML()}
+  else if(a==='upg'){const ok=!upWhy(t.dataset.b)&&!BI;startUpgrade(t.dataset.b);refresh();if(ok&&$('#main'))$('#main').scrollTop=0;if(ok)sealFx($('#v-build .pjpic')||t);if(BI)$('#binfo').innerHTML=binfoHTML()}
   else if(a==='nextb'){const u=!!t.dataset.u,was=inQ(t.dataset.b,u)>=0;setNext(t.dataset.b,u);const i=inQ(t.dataset.b,u),n=nq()[i];if(!was&&n)toast(i===0?`Next up: ${qName(n)}. It starts when this work is done.`:`${qName(n)} is ${i+1}${['st','nd','rd'][i]||'th'} in line.`);refresh();if(BI)$('#binfo').innerHTML=binfoHTML()}
   else if(a==='lando'){const id=+t.dataset.id;LANDO=LANDO===id?null:id;refresh()}
   else if(a==='crewpg'){auPlay('tap');CRW=null;openBinfo({crew:+t.dataset.id})}
@@ -14685,7 +14720,8 @@ const illumHs=x=>x.replace(/<h3 class="sh">/g,'<h2 class="hh">').replace(/<h3>/g
 // a building's picture for its page: the building as on the Build tab, big, on a strip of sky and grass in the season
 const bldScene=(t,L)=>{const bt=t==='chapel'&&G.built.cathedral?'cathedral':t,dy=bt==='palace'?.52:bt==='cathedral'?.46:bt==='keep'?.42:bt==='hall'?.36:0,u=bPic(bt,L,340,130,dy,1);return u?`<span class="bscn s${seasonIdx()}"><img src="${u}" alt=""></span>`:''};
 const illumH=t=>`<h2 class="hh">${t}</h2>`;
-function illumPage(o){return `<div class="scroll illumf"><div class="sheet parch illum${o.cls?' '+o.cls:''}">${o.kind?`<div class="kind">${o.kind}</div>`:''}<div class="bhead"><h3>${o.title}</h3>${o.seal?`<span class="iseal">${o.seal}</span>`:''}</div>`
+// a corner close too (playtest 2026-11-30: on a short phone the Close button sat below the fold and a tap beside the box did nothing; now both close it)
+function illumPage(o){return `<div class="scroll illumf"><div class="sheet parch illum${o.cls?' '+o.cls:''}">${o.noClose?'':'<button class="ix" data-act="biclose" aria-label="Close">&times;</button>'}${o.kind?`<div class="kind">${o.kind}</div>`:''}<div class="bhead"><h3>${o.title}</h3>${o.seal?`<span class="iseal">${o.seal}</span>`:''}</div>`
   +(o.pic?`<div class="bookb ihead">${o.pic}${VNS}</div>`:'')+(o.body||'')+(o.maud?`<div class="vend">${maudPic(32,o.maud[0])}<i>${o.maud[1]}</i></div>`:'')
   +(o.noClose?'':'<button class="btn wax" data-act="biclose">Close</button>')+'</div></div>'}
 /* ---------- Families of the Hold (Notable families part B, his picks A plus B, 2026-11-22) ----------
@@ -15213,18 +15249,18 @@ const TUT=[
     done:()=>G.settlers.some(x=>!isChild(x)&&x.job==='build')||(!G.proj&&G.bld.length>2)},
   {id:'event',t:()=>'Now and then the game stops to ask what you will do. Someone is coming now'+(mapOn()?'.':': open the <b>Hold</b> tab to meet them.')+' Read it, pick a choice, and time goes on.',tab:'hold',done:()=>TUTF.ev&&!G.modal},
   {id:'map',t:'Tap any building or person on the map to see what they do and who lives there. I peek too.',tab:'hold',got:1,done:()=>TUTF.map},
-  {id:'bye',t:()=>'That is the basics. Farmers grow <b>food</b> and everyone eats; woodcutters keep the fires lit in winter. '+(wide()?'Time moves on while you look at the other tabs.':'Time moves on the map and stops on the other tabs.')+' Tap any number at the top to see what it means. More opens up as the hold grows, and a note like this one will tell you when.',got:1}
+  {id:'bye',t:()=>'That is the basics. Use the <b>Folk</b> tab to set jobs (farmers for food, woodcutters for winter fires), and the <b>speed buttons</b> above to pause or move time faster. '+(wide()?'Time moves on while you look at the other tabs.':'Time stops on the other tabs.')+' Tap any number at the top to see what it means. More opens up as the hold grows.',got:1}
 ];
 const TUTB=TUT.findIndex(x=>x.id==='builder');
 let TUTF={};// what the player has done this session that a step waits for (never saved: a loaded hold has no guide)
 function tutStep(){G.tut++;if(G.tut>=TUT.length){G.tut=-1;G.lastEvDay=G.day;Y1Q=Y1GAP;tally('guide-done')}else tally('guide-'+TUT[G.tut].id)}
 // the builder step's own button: the idler (or whoever tutAdult picks) goes to Build
-function tutBuilder(){const p=tutAdult();if(!p||!G.proj)return;const o=p.job;p.job='build';jobReact(p,o);retarget();refresh();renderTip()}
+function tutBuilder(){const p=tutAdult();if(!p||!G.proj)return;const o=p.job;p.job='build';jobReact(p,o);syncRates();retarget();refresh();renderTip()}
 // one-tap job moves on the idle-builder and low-food tips and the rescue card: who could go to the farms without leaving a job empty
 // (resting first, then a builder with nothing to build, then anyone whose job has others in it; never the only woodcutter, builder or guard)
 function farmHand(){const ad=adults().filter(s=>!sick(s)&&!away(s)&&s.job!=='farm'),n=j=>G.settlers.filter(x=>active(x,j)).length;
   return ad.find(s=>s.job==='rest')||ad.find(s=>s.job==='build'&&!G.proj&&!nq().length)||ad.find(s=>s.job!=='build'&&n(s.job)>1)||null}
-function moveTo(p,j){if(!p||!G.settlers.includes(p)||p.job===j)return;const o=p.job;p.job=j;jobReact(p,o);retarget();refresh()}
+function moveTo(p,j){if(!p||!G.settlers.includes(p)||p.job===j)return;const o=p.job;p.job=j;jobReact(p,o);syncRates();retarget();refresh()}
 const mvLabel=m=>m[1]==='farm'?(m[0].job==='build'?`Send ${m[0].name} to the fields`:`Put ${m[0].name} on the farms`):`Send ${m[0].name} to the woods`;
 function tutNext(){if(!G||!(G.tut>=0))return;tutStep();renderTip()}
 function tutEnd(skip){if(!G||!(G.tut>=0))return;if(skip){tally('guide-skipped');if(TUT[G.tut])tally('guide-skipped-'+TUT[G.tut].id)}G.tut=-1;if(skip)G.gd=0;G.lastEvDay=G.day;if(skip)toast('Guide skipped. You can replay it from the House tab, in its settings.');renderTip()}
@@ -15242,7 +15278,8 @@ const LSGAP=90000;let LSMS=45000;// ms of running time until the next pop-up may
 const LESSONS=[
   {id:"idle",urg:1,mv:()=>{if(maudCan())return null;const b=G.settlers.find(s=>active(s,"build"));return b?[b,G.settlers.some(s=>active(s,"wood"))&&G.food<foodCap()?"farm":"wood"]:null},ok:()=>{if(maudCan()||G.day>=DPY||!(G.built.hut&&!G.proj&&!nq().length&&G.settlers.some(s=>active(s,"build")))){IDLE0=0;return false}if(!IDLE0){IDLE0=Date.now();setTimeout(()=>{try{renderTip()}catch(e){}},2100)}return Date.now()-IDLE0>=2000},k:()=>G.settlers.some(s=>active(s,"wood"))&&G.food<foodCap()?"j:farm":"j:wood",t:()=>{const b=G.settlers.find(s=>active(s,"build")),w=!G.settlers.some(s=>active(s,"wood"))||G.food>=foodCap();return gx(`The cottage is up, and ${b?b.name:"your builder"} has nothing to build. Put them to work in ${w?"the woods":"the fields"}, or pick a new building.`,b)}},
   {id:"food",urg:1,mv:()=>{if(maudCan())return null;const p=farmHand();return p?[p,"farm"]:null},ok:()=>{const d=G.dl.food||0;return G.starve>0||(d<-.05&&G.food/-d<15)},k:"j:farm",t:()=>maudCan()?"<b>Food is running low.</b> "+(G.settlers.filter(s=>s.job==="farm"&&!isChild(s)).length>=wpTotal()?"Maud has every field full of hands. Another field plot would help.":"Maud is putting more hands on the farms. Everyone eats every day: if it runs out, people starve."):"<b>Food is running low.</b> "+((G.built.fishery||G.built.orchard||G.built.pasture)?"Farm hands bring it in from the fields, the fish, the apples and the sheep":"Farmers grow it")+", and everyone eats every day: if it runs out, people starve. About half your grown-ups should farm."},
-  {id:"winter",urg:1,now:1,ok:()=>G.day>=2*DPS&&G.day<3*DPS,k:"j:wood",t:"<b>Winter comes after this season.</b> Fields barely grow in the cold and fires burn wood, so stock up on <b>food</b> and <b>wood</b> now."},
+  {id:"winter",urg:1,now:1,nohold:1,ok:()=>G.day>=2*DPS&&G.day<3*DPS,k:"j:wood",t:"<b>Winter comes after this season.</b> Fields barely grow in the cold and fires burn wood, so stock up on <b>food</b> and <b>wood</b> now."},
+  {id:"speed",urg:1,nohold:1,ptr:'#speed [data-v="2"], #speed [data-v="3"]',ok:()=>G.day<DPY&&speed===1&&!PS.fast&&G.day-(G.lastEvDay||0)>=10,t:"Quiet days in the hold. Tap <b>&gt;&gt;</b> or <b>&gt;&gt;&gt;</b> above to move time along faster."},
   {id:"row",ok:()=>G.day>=2*DPY,t:"<b>The tiles under the map</b> are shortcuts now. The top three never move: <b>Work</b>, <b>Build</b> and <b>Folk</b>. The bottom three change with the news, a hostile neighbour, a quarrel, a full house. Tap one to go straight there."},
   {id:"bubble",ok:()=>G.day>=DPS,t:"Now and then someone has <b>a thought bubble</b> over their head. Tap them on the map to hear what is on their mind."},
   {id:"laws",at:"rule",ok:()=>G.day>=DPS,t:"<b>The laws of the hold</b>: five standing laws set the taxes, rations, work, justice and arms. Each can change once a season. Most holds leave them be for years."},
@@ -15254,7 +15291,8 @@ const LESSONS=[
   {id:"hall",at:"court",ok:()=>!!G.built.hall,t:"The Great Hall opens <b>the Lord&#39;s Hall</b>: banners, peacocks and fountains to spend spare gold on. Each adds to your Legacy."}];
 const lsGate=()=>G&&G.diff!==2&&!(G.tut>=0)&&!G.over;// G.gd (the guide ran, not skipped) gates the gentle tips and the House notes only: the urgent ones still come after a skip (first spring, 2026-11-21)
 let LSHOLD=null;// an urgent pop-up stays up at least 25 s even when its cause eases (the low-food tip was gone in about 7 s)
-const lessonOn=()=>{if(!lsGate())return null;const h=LSHOLD&&Date.now()<LSHOLD.u&&!(UI.ls||{})[LSHOLD.id]?LESSONS.find(l=>l.id===LSHOLD.id):null;return h||lessonOn0()};
+// nohold: a tip tied to a time (winter: only in the first autumn) is not held past it; at fast speed 25 s outlasted the winter, and players read "Winter comes after this season" in spring (playtest 2026-11-30)
+const lessonOn=()=>{if(!lsGate())return null;const l=LSHOLD&&Date.now()<LSHOLD.u&&!(UI.ls||{})[LSHOLD.id]?LESSONS.find(l=>l.id===LSHOLD.id):null,h=l&&(!l.nohold||l.ok())?l:null;return h||lessonOn0()};
 const lessonOn0=()=>LESSONS.find(l=>!l.at&&(G.gd||l.urg)&&(l.now||G.lsD==null||G.day-G.lsD>=12)&&!(UI.ls||{})[l.id]&&(l.urg||LSMS<=0&&!(G.day<DPY&&Y1Q>0))&&l.ok());
 function lessonGot(go,id,mv){const l=lessonOn();if(!l||id&&l.id!==id)return;const m=mv&&l.mv&&l.mv();uiSet("ls",Object.assign({},UI.ls,{[l.id]:1}));G.lsD=G.day;LSMS=LSGAP;Y1Q=Y1GAP;if(m){moveTo(m[0],m[1]);maudPin(m[0]);go=0}if(go&&l.k){const k=typeof l.k==="function"?l.k():l.k;if(k==="tree")openTree();else goFix(k);if(view!=='hold'&&!wide())toast('Time waits while you look.')}renderTip()}
 // the House note waiting now (the first ready one in LESSONS order), and its card, drawn above what it explains
@@ -15274,20 +15312,25 @@ function renderTip(){
     on=G.tut>=0&&!G.modal;
   }
   const ls=G&&!on&&!G.modal&&!BI&&mapOn()&&$('#start').hidden?lessonOn():null;
-  const s=on?TUT[G.tut]:ls?{tab:null,t:ls.t,ls:1,k:ls.k,id:ls.id,mv:ls.mv&&ls.mv()}:null,nt=!on&&noteOn();
+  const s=on?TUT[G.tut]:ls?{tab:null,t:ls.t,ls:1,k:ls.k,id:ls.id,ptr:ls.ptr,mv:ls.mv&&ls.mv()}:null,nt=!on&&noteOn();
   document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('nudge',!!s&&s.tab===b.dataset.tab&&view!==b.dataset.tab&&!(s.tab==='hold'&&wide()));b.classList.toggle('dot',!!nt&&b.dataset.tab==='house'&&view!=='house')});
   if(document.body)document.body.classList.toggle('tipon',!!s);
   if(!s){el.hidden=true;return}
   setTimeout(()=>{if(!el.hidden&&document.body)document.body.style.setProperty('--tiph',el.offsetHeight+'px')},0);
   const last=G.tut===TUT.length-1,tx=typeof s.t==='function'?s.t():s.t,bt=s.btn&&G.proj?s.btn():'';
   if(s.ls&&ls&&ls.urg&&(!LSHOLD||LSHOLD.id!==ls.id||Date.now()>LSHOLD.u))LSHOLD={id:ls.id,u:Date.now()+25000};
-  if(s.ls){el.hidden=false;el.innerHTML=`<div class="tiptx"><small>Something new</small>${tx}</div><div class="tipbtn${s.k||s.mv?'':' one'}">${s.mv?'<button class="btn wax" data-act="lesmv" data-id="'+s.id+'">'+mvLabel(s.mv)+'</button><button class="btn" data-act="lesok" data-id="'+s.id+'">Got it</button>':s.k?'<button class="btn wax" data-act="lesgo" data-id="'+s.id+'">Show me</button><button class="btn" data-act="lesok" data-id="'+s.id+'">Got it</button>':'<button class="btn wax" data-act="lesok" data-id="'+s.id+'">Got it</button>'}</div>`;tutSeen='';return}
+  if(s.ls){el.hidden=false;el.innerHTML=`<div class="tiptx"><small>Something new</small>${tx}</div><div class="tipbtn${s.k||s.mv?'':' one'}">${s.mv?'<button class="btn wax" data-act="lesmv" data-id="'+s.id+'">'+mvLabel(s.mv)+'</button><button class="btn" data-act="lesok" data-id="'+s.id+'">Got it</button>':s.k?'<button class="btn wax" data-act="lesgo" data-id="'+s.id+'">Show me</button><button class="btn" data-act="lesok" data-id="'+s.id+'">Got it</button>':'<button class="btn wax" data-act="lesok" data-id="'+s.id+'">Got it</button>'}</div>`;if(s.ptr)document.querySelectorAll(s.ptr).forEach(x=>x.classList.add('tutp'));tutSeen='';return}
   // the big button does the step (Got it, the builder, or Show me on the step's tab); Skip is a small link under it (first spring, 2026-11-21: Skip was the only big button on step 1, and 30 of 31 skips came there)
   const sm=!s.got&&!bt&&s.tab&&view!==s.tab&&!(s.tab==='hold'&&wide()),bs=[s.got?`<button class="btn wax" data-act="tipnext">${last?'Done':'Got it'}</button>`:'',bt?`<button class="btn wax" data-act="tutbld">${bt}</button>`:'',sm?`<button class="btn wax" data-act="tutshow">Show me</button>`:''].filter(Boolean);
   el.hidden=false;el.innerHTML=`<span class="maudmed">${maudPic(46,last?'smile':'sigh')}</span><div class="tiptx"><small>Step ${G.tut+1} of ${TUT.length} · ${MAUD}</small>${tx}</div>${bs.length?`<div class="tipbtn${bs.length>1?'':' one'}">${bs.join('')}</div>`:''}${last?'':'<button class="tskip" data-act="tipskip">Skip the guide</button>'}`;
-  // point at the exact button once the player is on the right tab; scroll it into view when the step first shows there
+  // point at the exact button once the player is on the right tab; when the step first shows there, scroll #main so the button sits clear
+  // above this box (2026-11-30: scrollIntoView 'nearest' counted the strip under the box as in view, so on phones under ~750px tall the
+  // ringed Cottage button stayed hidden under step 1 and only Skip the guide was left to tap; 6 of 7 skips came at step 1)
   const sel=s.ptr&&(!s.tab||view===s.tab)?s.ptr():null,tg=sel&&document.querySelector(sel),key=G.tut+view;
-  if(tg&&tg.classList){tg.classList.add('tutp');if(tutSeen!==key&&$('#main').contains(tg)&&tg.scrollIntoView){const m=$('#main'),mr=m.getBoundingClientRect&&m.getBoundingClientRect(),tr=tg.getBoundingClientRect&&tg.getBoundingClientRect(),tb=el.getBoundingClientRect&&el.getBoundingClientRect();const bot=mr&&tb&&tb.top>mr.top&&tb.left<mr.right&&tb.right>mr.left?Math.min(mr.bottom,tb.top-8):mr?mr.bottom:0;if(!mr||!tr||tr.top<mr.top||tr.bottom>bot)tg.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+  if(tg&&tg.classList){tg.classList.add('tutp');if(tutSeen!==key&&$('#main').contains(tg)&&tg.scrollIntoView){const m=$('#main'),mr=m.getBoundingClientRect&&m.getBoundingClientRect(),tr=tg.getBoundingClientRect&&tg.getBoundingClientRect(),tb=el.getBoundingClientRect&&el.getBoundingClientRect();const bot=mr&&tb&&tb.top>mr.top&&tb.left<mr.right&&tb.right>mr.left?Math.min(mr.bottom,tb.top-8):mr?mr.bottom:0;
+    if(!mr||!tr||!m.scrollBy)tg.scrollIntoView({block:'nearest',behavior:'smooth'});
+    else if(tr.top<mr.top+8)m.scrollBy({top:tr.top-mr.top-12,behavior:'smooth'});
+    else if(tr.bottom>bot)m.scrollBy({top:Math.min(tr.bottom-bot+12,tr.top-mr.top-12),behavior:'smooth'})}}
   if(MAUDSTEP!==G.seed+':'+G.tut){MAUDSTEP=G.seed+':'+G.tut;maudLean(last?'smile':'sigh')}
   tutSeen=key;
 }
