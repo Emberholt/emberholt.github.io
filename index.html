@@ -1038,6 +1038,61 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
 .fmchip.fav{color:#f4ecd0;background:linear-gradient(180deg,#4f8a3a,#2f5a22);border-color:#1e3a14}
 .fmchip.grudge{color:#f8e8bc;background:linear-gradient(180deg,#c24a34,#7d2418);border-color:#4a120b}
 .fmchip.gather{color:#f8e8bc;background:linear-gradient(180deg,#7d2418,#3e0e08);border-color:#2a0804}
+/* a neighbour's great families and its lord's titles (valley scheming part 1, nbFamsHTML and nbTitles in 10-screen.js); chips and power words are the families' own (.fmchip, .fmpw) */
+.vtitle{display:flex;align-items:center;gap:4px;margin:2px 0 6px;font-family:var(--f-display);font-size:15px;color:#8a6a2f}.vtitle span{margin-left:4px;min-width:0}
+.vfcard{padding:8px 10px;margin:8px 0}
+.vfh{display:flex;align-items:center;gap:8px}.vfh b{flex:1;min-width:0;font-family:var(--f-display);font-size:18px;font-weight:400}
+.vpen{flex:none;width:10px;height:26px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.vfhd{display:flex;gap:10px;align-items:center;margin:6px 0 4px}.vfhd .pt{flex:none;border-radius:50%}.vfhd>div{min-width:0}
+.vfhd small{display:block;font-style:italic;font-size:14px;line-height:1.25;color:var(--ink2,#4a3520)}
+.vfkin{display:flex;gap:10px;flex-wrap:wrap;margin-left:2px}.vfkin span{display:flex;flex-direction:column;align-items:center;font-size:12.5px;line-height:1.1;color:var(--ink2,#4a3520)}.vfkin .pt{border-radius:50%}
+.vfag{font-size:14px;font-style:italic;color:#5a2a6a;margin-top:5px}
+/* the web of the valley (valWebHTML, valley scheming part 4, his pick B1): the Neighbours page's picture. Sizes follow the frame's width (container units),
+   so the same picture reads on a 400px phone and in the itch.io box's 240px frame */
+.vweb{position:relative;width:100%;aspect-ratio:300/222;overflow:hidden;border-radius:2px;container-type:inline-size}
+.vweb svg.vwbg,.vweb svg.vwln{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vwn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;margin:0;box-shadow:none;cursor:pointer;font:inherit;color:inherit;z-index:3}
+span.vwn{cursor:default}
+.vwn .nm{font-family:var(--f-display);font-size:clamp(9.5px,3.7cqw,13px);line-height:1.05;color:#3a2614;background:rgba(247,238,214,.95);border:1px solid rgba(90,60,30,.55);border-radius:3px;padding:clamp(1px,.45cqw,2px) clamp(3px,1.5cqw,6px);margin-top:clamp(1px,.5cqw,2px);white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.28)}
+.vwn.me .nm{background:#6b1f16;color:#f7e8bd;border-color:#3e0e08}
+.vwn.ash .nm{color:#6a5e52;background:rgba(226,220,206,.92)}
+.vwn .sub{font-size:clamp(8px,2.8cqw,10px);font-style:italic;color:#4a331c;margin-top:1px;white-space:nowrap;background:rgba(247,238,214,.92);border:1px solid rgba(90,60,30,.3);padding:0 clamp(2px,1cqw,4px);border-radius:2px;line-height:1.2}
+.vwn .ringw{position:relative;display:inline-flex}
+.vwn .crop{width:clamp(32px,13.5cqw,48px);height:clamp(32px,13.5cqw,48px);border-radius:50%;overflow:hidden;border:2px solid #e8cf86;box-shadow:0 2px 5px rgba(0,0,0,.5),0 0 0 1px rgba(42,26,12,.5);position:relative;background:#7a8a6a}
+.vwn.me .crop{width:clamp(36px,15cqw,54px);height:clamp(36px,15cqw,54px);border-color:#c6432e;box-shadow:0 2px 6px rgba(0,0,0,.55),0 0 0 1.5px #f4e3a0}
+.vwn.ash .crop{filter:saturate(.35);border-color:#a8a094}
+.vwn .crop svg{width:100%;height:100%;display:block}
+.vwn .pin{position:absolute;right:-5px;bottom:-3px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
+.vwn .pin svg{width:clamp(13px,5cqw,18px);height:auto;display:block}
+.vwn.lp .pin{right:auto;left:-5px}
+.vwb{position:absolute;transform:translate(-50%,-50%);width:clamp(16px,6.4cqw,23px);height:clamp(16px,6.4cqw,23px);padding:0;margin:0;border-radius:50%;background:#f7eed6;border:1.5px solid #5a4128;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.4);z-index:4;cursor:pointer}
+.vwb::after{content:"";position:absolute;inset:-9px}
+.vwb svg{width:70%;height:70%}
+.vwb.hood{background:#dfd3ec;border-color:#2a2234}
+.vwleg{display:flex;flex-wrap:wrap;gap:3px 12px;justify-content:center;font-size:13px;font-style:italic;color:var(--ink2,#4a3520);margin:-4px 0 0}
+.vwleg span{display:inline-flex;align-items:center;gap:4px}
+.vwleg svg{width:24px;height:10px}
+.lhood{flex:none;width:16px;height:16px;border-radius:50%;background:#dfd3ec;border:1px solid #2a2234;display:inline-grid;place-items:center;font-style:normal}
+.lhood svg{width:12px;height:12px}
+.vfag{display:flex;gap:6px;align-items:flex-start}.vfag .lhood{margin-top:1px}
+.vwtip{text-align:center;font-size:14.5px;line-height:1.3;color:var(--ink);background:rgba(224,185,84,.18);border-radius:6px;padding:4px 8px}
+.vwtip[hidden]{display:none}
+.vwcap{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.3;margin:0 2px}
+.vwcap .pt{flex:none;border-radius:50%}
+.vwcap i{color:#5a2a6a}
+.vwcap.no{font-style:italic;color:var(--ink2,#4a3520);justify-content:center;text-align:center}
+@keyframes vwdrift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+@keyframes vwshim{0%,100%{opacity:.32}50%{opacity:.78}}
+@keyframes vwmarch{from{stroke-dashoffset:15.2}to{stroke-dashoffset:0}}
+@keyframes vwturn{to{transform:rotate(360deg)}}
+@keyframes vwrise{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:.8;transform:translateY(-1px)}}
+.vweb .vwcl{animation:vwdrift 18s ease-in-out infinite alternate}
+.vweb .vwcl.c2{animation-duration:24s;animation-direction:alternate-reverse}
+.vweb .vwsh{animation:vwshim 4.5s ease-in-out infinite}
+.vweb .vwplot{animation:vwmarch 1.4s linear infinite}
+.vweb .vwwh{transform-box:fill-box;transform-origin:center;animation:vwturn 9s linear infinite}
+.vweb .vwsm{animation:vwrise 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.vweb .vwcl,.vweb .vwsh,.vweb .vwplot,.vweb .vwwh,.vweb .vwsm{animation:none}}
 .fmmarks{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 6px}
 .fmtree{padding:8px 4px}
 .fmrw{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
@@ -1770,6 +1825,7 @@ function succeed(old){
   else if(line==='kin'){log(`${old.name} leaves no child. ${h.name}, of the blood of House ${G.house}, takes the high seat${age(h)<14?', though still a child':''}.`,'story',true);annal(`${h.name}, of the blood of House ${G.house}, takes the high seat.`)}
   else{if(age(h)<14)gainAch('child');log(`${h.name} takes the high seat of House ${G.house}${age(h)<14?', though still a child. The elders will guide the hold.':'.'}`,'story',true);annal(`${h.name} takes the high seat of House ${G.house}${age(h)<14?(age(h)<1?', still in the cradle':' at the age of '+age(h)):''}.`)}
   rpInheritQ(old,h);// a new reign's choices wait on the Repute card (09-repute.js)
+  if(age(h)<16)try{nbClaimSeat(h)}catch(e){PWERR=PWERR||e}// a neighbour wed into the line may claim to rule for a child (valley scheming part 3, Normal and Hard)
 }
 // a coup or revolt drives the ruler out: the seat passes down the bloodline and the house falls a rank. With no blood heir, the house ends.
 function usurp(p){
@@ -6970,8 +7026,8 @@ function goldEnd(){
 function queueEvent(ev){if(!ev)return;tally1('ev-'+String(ev.kind||'other').toLowerCase());if(G.modal)G.queue.push(ev);else{G.modal=ev;cardShown();renderModal()}}
 // cards on one day: past two, a gentle one (no threat, nothing that can go out of date unchecked) waits two or three days in LATER (memory only, like G.queue)
 let LATER=[],CDN=[0,-1];
-const cardShown=()=>{if(CDN[1]!==G.day)CDN=[0,G.day];CDN[0]++},cardsToday=()=>CDN[1]===G.day?CDN[0]:0;
-const softCard=ev=>!ev.res&&(['Neighbour','Visitor','Festival','Trade','Scandal','Your lands','Letters','Scheme','Secret'].includes(ev.kind)||(!!ev.stale&&['Kin','Courtship'].includes(ev.kind)));
+const cardShown=()=>{if(CDN[1]!==G.day)CDN=[0,G.day];CDN[0]++;if(G.modal&&G.modal.kind==='Valley')valShown(G.modal)},cardsToday=()=>CDN[1]===G.day?CDN[0]:0;
+const softCard=ev=>!ev.res&&(['Neighbour','Visitor','Festival','Trade','Scandal','Your lands','Letters','Scheme','Secret','Valley'].includes(ev.kind)||(!!ev.stale&&['Kin','Courtship'].includes(ev.kind)));
 function nextCard(){let n=G.queue.shift()||null;while(n&&cardsToday()>=2&&softCard(n)){LATER.push([G.day+2+R(2),n,G]);n=G.queue.shift()||null}return n}
 function laterCard(){LATER=LATER.filter(x=>x[2]===G);if(G.modal||G.over||G.queue.length)return;const i=LATER.findIndex(x=>x[0]<=G.day);if(i<0)return;G.modal=LATER.splice(i,1)[0][1];freshModal();if(G.modal)cardShown()}
 // difficulty (G.diff 0 easy, 1 normal, 2 hard; old saves have none and count as normal).
@@ -7496,6 +7552,13 @@ EVENTS.push(
      nbHeldSeason, nbExBack; the fallen's letters NBLET, nbLetter), Lord of the Valley (lovNow, lovT, lovSeason, evLov, lovEnd), the valley's book (cqlAdd, cqlLines)
    - the valley: neighbours that grow (rv.vh: vInit, vYear, vNudge, vBuild, vGwNews), their chroniclers (CHRS, vChr; their faces chrPic in 02; latest letter rv.vl), the Valley Roll
      every fifth year (VLISTS, vRows, vBond, evValley with VLET, VMAR, VTIE, VSTK, VEND; valleyDay); their side of shared events for the Chronicle (VSIDE, VSIDEIN, vSide); lord or lady in their words (vLW, vSexAt)
+   - valley scheming part 1 (at the end): the neighbours' families (rv.fm: vFams, vFamNew, vFamYear, vFamLv), the valley store (val: alliances by wedding, feuds, its own dice vd),
+     valYear, weddings (valSeason, VWED), allies' spears (valAlSt, valAlRide), how a pact ends (valEnd, valQuarrel, valDeath, valWar, valGone), the year-1 taste (valTaste, VTASTE);
+     vRename and vFreshHouse (a row becomes another house) sit just above vNew; vHeadGo (a family head gone)
+   - valley scheming part 2 (at the end): plots (val().pl: valPlNew, valPlLive, valPlotSeason, valLand), murders (rivalDies cause 'plot', VPLHOW), risings and break-aways (valCoup, valRise, VTR),
+     the Spymaster's card (evValSpy) and a fond house asking help (evValAsk), the cap (valCardOk, valWait, valShown, valStale), feuds to war (valFeudPick), the agent's line (valAgLine), the rumour hint (valRum)
+   - valley scheming part 3 (at the end): child heirs (vHeir, VGROWN, rvKid), a neighbour's claim (valClaimAt from rivalDies, valClaimer, valBackP, valTitle, valClaimWar, valClaimEnd,
+     valClaimSeason), your claim (myMatch, myClaimKid, myClaimAt, valYcLive, evValClaim, myTitle), a claim on your seat (nbClaimSeat; the card evNbClaim in 08), valGuardSeason
    - More: docs/events.md, docs/rule.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
 /* ---------- more events ---------- */
@@ -8207,8 +8270,11 @@ const freshName=pool=>{const u=lordsUsed(),p=pool.filter(n=>!u.has(n));return p.
 function vHeir(rv){
   let h=rv.hr;if(h&&h.wb!=null){const k=h.wk||'c';return {nm:h.nm,sex:h.sex,lk:h.lk,kin:k,age:Math.max(0,Math.floor((G.day-h.wb)/DPY)),rel:REL[k][h.sex==='m'?0:1]}}// their heir sent as a ward (wardTake)
   if(!h){const M=Math.random,sex=M()<.5?'m':'f',pool=freshName(sex==='m'?MALE:FEMALE);let nm=pool[Math.floor(M()*pool.length)];if(nm===rv.lord.replace(/ II$/,''))nm+=' II';h=rv.hr={nm,sex,lk:Math.floor(M()*60),u:[M(),M(),M()]}}
-  const a=rage(rv),u=h.u,kin=a>=33&&u[0]<.75?'c':u[1]<.5?'s':'n',age=kin==='c'?clamp(a-20-Math.floor(u[2]*12),15,40):kin==='s'?clamp(a-1-Math.floor(u[2]*8),18,60):clamp(a-18-Math.floor(u[2]*12),16,40);
-  return {nm:h.nm,sex:h.sex,lk:h.lk,kin,age,rel:{c:['son','daughter'],s:['brother','sister'],n:['nephew','niece']}[kin][h.sex==='m'?0:1]}}
+  // valley scheming part 3: a young lord (22 to about 37) may leave a child, so a death can leave no grown heir (a claim); a seat you or a neighbour hold
+  // never gets a child heir (cqinv I9); a lord who is a child has an uncle or aunt as heir
+  const a=rage(rv),u=h.u,sh=!!(rv.held||rv.nhb),kin=a<16?'u':a>=33&&u[0]<.75||a>=22&&u[0]<.45?'c':u[1]<.5?'s':'n';
+  const age=kin==='u'?clamp(a+18+Math.floor(u[2]*14),18,60):kin==='c'?clamp(a-21-Math.floor(u[2]*14),sh?16:0,40):kin==='s'?clamp(a-1-Math.floor(u[2]*8),18,60):clamp(a-18-Math.floor(u[2]*12),16,40);
+  return {nm:h.nm,sex:h.sex,lk:h.lk,kin,age,rel:{c:['son','daughter'],s:['brother','sister'],n:['nephew','niece'],u:['uncle','aunt']}[kin][h.sex==='m'?0:1]}}
 // a rival's face: house colours, a crown, and a smile or scowl for how they feel about you
 const rportrait=(rv,sz)=>portrait({id:0,lk:rv.lk,sex:rv.sex,born:rv.born,mood:rv.att>=20?70:rv.att<=-20?20:45,ruler:true,col:houseCol(rv.house),sick:0},sz);
 // per season: small when young, climbing past 40 and steeply past 58
@@ -8246,27 +8312,29 @@ function rivalDies(i,cause){
   const rv=rivals()[i];if(!rv||!G||G.over)return '';
   const a=rage(rv),yrs=(G.day-rv.from)/DPY,ep=rivalEp(rv,cause,a,yrs),nm=`${lordOf(rv)} ${ep}`,ps=rv.sex==='m'?'His':'Her',was=rv.att;
   rpLgGone(rv);// a new lord keeps no league (09-repute.js)
+  try{valDeath(rv,lordOf(rv))}catch(e){PWERR=PWERR||e}// and no wedding pact (valley scheming)
   rv.rdn=(rv.rdn||0)+1;(rv.past||(rv.past=[])).push({lord:rv.lord,sex:rv.sex,ep,rf:rv.from,rt:G.day});if(rv.past.length>4)rv.past.shift();
-  const how=cause==='scheme'?pick(['dies in the night, after a dish of mushrooms','goes to bed after a fine supper and does not get up','dies very peacefully, and rather suddenly, after the fish course']):cause==='battle'?'falls in battle':cause==='gates'?'falls at your gates':a>=58?'dies of old age':`dies ${pick(['of a fever','after a fall from a horse','choking on a fish bone','of a surfeit of eels','of a chill caught at a wedding'])}`;
+  const sly=cause==='scheme'||cause==='plot',how=cause==='plot'?pick(VPLHOW):cause==='scheme'?pick(['dies in the night, after a dish of mushrooms','goes to bed after a fine supper and does not get up','dies very peacefully, and rather suddenly, after the fish course']):cause==='battle'?'falls in battle':cause==='gates'?'falls at your gates':a>=58?'dies of old age':`dies ${pick(['of a fever','after a fall from a horse','choking on a fish bone','of a surfeit of eels','of a chill caught at a wedding'])}`;
   const wd=rv.ov==='p'?wardOf(rv):null;// their heir is your ward: they ride home as lord
   const H=vHeir(rv),sex=wd?wd.sex:H.sex,ha=wd?age(wd):H.age,rel=H.rel;// the heir a spy may have named
   let ln=wd?wd.name:H.nm;if(ln===rv.lord)ln=ln.replace(/ II$/,'')+(ln.endsWith(' II')?' III':' II');
-  rv.lord=ln;rv.sex=sex;rlord(rv,ha);rv.lk=wd&&wd.lk!=null?wd.lk:H.lk;if(wd)rv.born=wd.born;if(rv.held)rv.held.g=(rv.held.g||0)+1;if(rv.nhb)rv.nhb.g=(rv.nhb.g||0)+1;if(rv.nov!=null)rv.nloy=clamp((rv.nloy||40)-10,0,100);vNudge(rv,(rnd()-.5)*.1,(rnd()-.5)*.2,(rnd()-.5)*.4);// a new lord shakes things up a little
+  rv.lord=ln;rv.sex=sex;rlord(rv,ha);rv.lk=wd&&wd.lk!=null?wd.lk:H.lk;if(wd)rv.born=wd.born;if(rv.held)rv.held.g=(rv.held.g||0)+1;if(rv.nhb)rv.nhb.g=(rv.nhb.g||0)+1;if(rv.nov!=null&&cause!=='plot')rv.nloy=clamp((rv.nloy||40)-10,0,100);vNudge(rv,(rnd()-.5)*.1,(rnd()-.5)*.2,(rnd()-.5)*.4);// a new lord shakes things up a little
   // the heir keeps part of the old grudge or fondness
-  rv.att=cause==='scheme'?was:clamp(Math.round(was*(.45+rnd()*.3))+R(11)-5,-100,100);// removed by a scheme: the heir keeps the house's feeling (intrigue part 4)
-  if(cause!=='scheme')rv.att=clamp(rv.att+rpStart(rv),-100,100);// a new lord starts from your name (house repute)
+  rv.att=sly?was:clamp(Math.round(was*(.45+rnd()*.3))+R(11)-5,-100,100);// removed by a scheme: the heir keeps the house's feeling (intrigue part 4)
+  if(!sly)rv.att=clamp(rv.att+rpStart(rv),-100,100);// a valley murder (cause 'plot') keeps it too, and costs your vassal no loyalty (valley scheming D10)// a new lord starts from your name (house repute)
   const feel=was<=-20?(rv.att>was+5?'hates you less':'hates you just as much'):was>=20?(rv.att<was-5?'likes you, if a little less':'likes you just as well'):'has no strong feelings about you yet';
   // memories of the old lord: some pass to the heir (their clock restarts), the rest are forgotten
   for(const m of mems().filter(m=>m.ri===i&&!m.used)){m.lw=m.lw||nm;if(chance(.6/Math.pow(2,m.rg||0))){m.rg=(m.rg||0)+1;m.t=G.day}else G.mem.splice(G.mem.indexOf(m),1)}
-  if(rv.ov==='p')rv.loy=wd?Math.max(rv.loy||0,58):clamp((rv.loy||40)-12,0,100);// a new lord owes you nothing yet, unless you raised them
+  if(rv.ov==='p'&&cause!=='plot')rv.loy=wd?Math.max(rv.loy||0,58):clamp((rv.loy||40)-12,0,100);// a new lord owes you nothing yet, unless you raised them
   if(wd){rv.att=Math.max(rv.att,40);wardHome(rv,wd,'lord');const t=`${nm} of House ${rv.house} ${how}, at ${a}. ${ps} ${rel} ${lordOf(rv)}, your ward, rides home from your hall to take the seat, and remembers who raised ${rv.sex==='m'?'him':'her'}.`;
     log(t,'story',true);annal(`${nm} of House ${rv.house} dies, ${REPWHY[ep]||'and the valley shrugs'}. ${rv.lord}, ward of House ${G.house}, goes home to rule.`,'story');if(!(G.tut>=0))queueEvent(evRivalMourn(rv,nm,ep,was));return t}
   if(rv.held){rv.att=Math.max(was,60);const kr=rv.held.kin&&(G.kin||{})[rv.held.kin.id];if(kr&&kr.died==null&&rv.held.kin.lord){kr.died=G.day;kr.cause='age';rv.held.kin.lord=0}
-    const t=`${nm}, your kin who held House ${rv.house}'s seat for House ${G.house}, ${how}, at ${a}. ${ps} ${rel} ${lordOf(rv)} takes the seat, and keeps it for you.`;
-    log(t,'story',true);annal(`${nm}, who held the seat of House ${rv.house} for House ${G.house}, dies.`,'story');allBuff('Kin far away',-2,6);return t}
-  const t=`${nm} of House ${rv.house} ${how}, at ${a}. ${ps} ${rel} ${lordOf(rv)} takes the seat, and ${feel}.`;
+    const t=`${nm}, your ${rv.held.b===false?'steward':'kin'} who held House ${rv.house}'s seat for House ${G.house}, ${how}, at ${a}. ${ps} ${rel} ${lordOf(rv)} takes the seat, and keeps it for you.`;
+    log(t,'story',true);annal(`${nm}, who held the seat of House ${rv.house} for House ${G.house}, dies.`,'story');if(!rv.held.st)allBuff('Kin far away',-2,6);return t}
+  const t=`${nm} of House ${rv.house} ${how}, at ${a}. ${ps} ${rel} ${lordOf(rv)}${ha<1?', still in the cradle,':ha<VGROWN?`, aged ${ha},`:''} takes the seat, and ${feel}.`;
   const rk=!!G.rk||G.day>=3*DPY;// the neighbours are known once the House tab's Neighbours page was opened (G.rk); before that, their news is only a Chronicle line
   log(t,'story',rk);annal(`${nm} of House ${rv.house} dies, ${REPWHY[ep]||'and the valley shrugs'}.`,'story');
+  if(ha<VGROWN){try{valN('child');valClaimAt(i,cause)}catch(e){PWERR=PWERR||e}}// a child in the high seat: a claim may come (valley scheming part 3)
   if(!(G.tut>=0)&&rk)queueEvent(evRivalMourn(rv,nm,ep,was));// no card while the first-game guide runs
   return t;
 }
@@ -8288,9 +8356,9 @@ const attWord=a=>a>=50?'Sworn Ally':a>=20?'Friendly':a>-20?'Wary':a>-50?'Unfrien
 const attCls=a=>a>=20?'up':a<=-20?'dn':'';
 function moveAtt(rv,v){rv.att=clamp(rv.att+v,-100,100)}
 function rivalsSeason(){rivals().forEach((rv,i)=>{if(rv.burnt){if(G.day>=(rv.nwd||0))try{vNew(i)}catch(e){PWERR=PWERR||e}return}// ashes: nobody to age or sulk until newcomers come
-  if(G.day>=DPY/2&&chance(rivalDeathP(rv)))rivalDies(i,'age');moveAtt(rv,RTRAIT[rv.trait].dr+(rv.trait==='proud'&&G.rank>=2?-1.5:0)-G.rank*.5+R(5)-2+(rv.att>40?-1:rv.att<-30?1.5:0)+rpPull(rv));if(rv.held)rv.att=Math.max(rv.att,50);if(rv.trc)rv.att=Math.min(rv.att,trcCap(rv));rv.mult=rv.mult>1?Math.max(1,rv.mult-.05):Math.min(1,rv.mult+(atWar(i)?0:.05))});rivalWarSeason();try{pwSeason()}catch(e){PWERR=PWERR||e}try{igSeason()}catch(e){PWERR=PWERR||e}try{cqSeason()}catch(e){PWERR=PWERR||e}try{peaceSeason()}catch(e){PWERR=PWERR||e}rpSeason();try{rpLgCheck()}catch(e){PWERR=PWERR||e}}
+  if(G.day>=DPY/2&&chance(rivalDeathP(rv)))rivalDies(i,'age');moveAtt(rv,RTRAIT[rv.trait].dr+(rv.trait==='proud'&&G.rank>=2?-1.5:0)-G.rank*.5+R(5)-2+(rv.att>40?-1:rv.att<-30?1.5:0)+rpPull(rv));if(rv.held)rv.att=Math.max(rv.att,50);if(rv.trc)rv.att=Math.min(rv.att,trcCap(rv));rv.mult=rv.mult>1?Math.max(1,rv.mult-.05):Math.min(1,rv.mult+(atWar(i)?0:.05))});rivalWarSeason();try{valSeason()}catch(e){PWERR=PWERR||e}try{valPlotSeason()}catch(e){PWERR=PWERR||e}try{pwSeason()}catch(e){PWERR=PWERR||e}try{igSeason()}catch(e){PWERR=PWERR||e}try{cqSeason()}catch(e){PWERR=PWERR||e}try{peaceSeason()}catch(e){PWERR=PWERR||e}rpSeason();try{rpLgCheck()}catch(e){PWERR=PWERR||e}}
 function demandOdds(rv){const r=ruler();return clamp(.45+(fightPower()-rivalStr(rv))*.04+(r?r.skills.charm*.03:0)+(atWar(rivals().indexOf(rv))?.12:0),.1,.9)}
-function hostileRival(t){const c=rivals().filter((r,i)=>rvFree(i)&&r.att<=t&&!atWar(i)&&!pwPeace(r)&&!hushed(r));return c.length?c.sort((a,b)=>a.att-b.att)[0]:null}
+function hostileRival(t){const c=rivals().filter((r,i)=>rvFree(i)&&!rvKid(r)&&r.att<=t&&!atWar(i)&&!pwPeace(r)&&!hushed(r));return c.length?c.sort((a,b)=>a.att-b.att)[0]:null}
 function rivalAct(i,m,v){
   if(!G||G.over||G.modal||!ruler())return;
   const rv=rivals()[i];if(!rv||rv.burnt||rv.held&&m!=='gift'&&m!=='call')return;// ashes take nothing; your kin's seat only gifts and calls to arms
@@ -8335,7 +8403,7 @@ function evRivalRaid(){
     ]};
 }
 function evRivalDemand(){
-  const c=rivals().filter((r,i)=>rvFree(i)&&r.att<=-15&&rivalStr(r)>fightPower()*.9&&!pwOn(i)&&!pwPeace(r)&&!hushed(r));if(!c.length)return null;
+  const c=rivals().filter((r,i)=>rvFree(i)&&!rvKid(r)&&r.att<=-15&&rivalStr(r)>fightPower()*.9&&!pwOn(i)&&!pwPeace(r)&&!hushed(r));if(!c.length)return null;
   const rv=pick(c);rvc(rv,'dm');rv.ldm=G.day;const amt=12+Math.round(rivalStr(rv)),r=ruler(),p=clamp(.3+(r?r.skills.charm:0)*.05,.2,.75);
   return {kind:'Neighbour',title:`${lordOf(rv)} demands tribute`,text:`A herald in House ${rv.house}'s colours reads a demand in the yard, loudly: ${amt} gold, "as befits a lesser house." The hold has gone quiet to hear your answer.`,
     choices:[
@@ -8354,7 +8422,7 @@ function evRivalPact(){
   const gift=10+R(8);
   return {who:sp?[mine,sp]:[],kind:'Court',title:`An offer from House ${rv.house}`,text:`${lordOf(rv)} sends warm words and a heavier purse than usual. ${sp?`They propose a match: their ${sp.sex==='m'?'nephew':'niece'} ${sp.name} to wed ${mine.name}, binding the two houses.`:'They propose a pact of friendship between the two houses.'}`,
     choices:[
-      {t:'Seal it with a wedding',d:sp?`${sp.name} joins the hold and weds ${mine.name}. +3 renown.`:'No one unwed to offer.',dis:!sp,why:'No one unwed of age',fn(){sp.job=jobFor(bestSkill(sp));addSettler(sp,true,`Arrives from House ${rv.house} to seal a pact by marriage.`);marry(mine,sp);rc('gn',2);rc('mw');rpDeed('wed',{rv});moveAtt(rv,30);if(rv.ov==='p')rv.loy=clamp((rv.loy||0)+12,0,100);rvc(rv,'pw');gainAch('pact');G.renown+=3;annal(`House ${G.house} and House ${rv.house} are bound by marriage.`,'good');return `${mine.name} and ${sp.name} are wed under two banners. The feast runs three days.`}},
+      {t:'Seal it with a wedding',d:sp?`${sp.name} joins the hold and weds ${mine.name}. +3 renown.`:'No one unwed to offer.',dis:!sp,why:'No one unwed of age',fn(){sp.job=jobFor(bestSkill(sp));addSettler(sp,true,`Arrives from House ${rv.house} to seal a pact by marriage.`);marry(mine,sp);myMatch(rv,sp,mine);rc('gn',2);rc('mw');rpDeed('wed',{rv});moveAtt(rv,30);if(rv.ov==='p')rv.loy=clamp((rv.loy||0)+12,0,100);rvc(rv,'pw');gainAch('pact');G.renown+=3;annal(`House ${G.house} and House ${rv.house} are bound by marriage.`,'good');return `${mine.name} and ${sp.name} are wed under two banners. The feast runs three days.`}},
       {t:'Sign a pact of friendship',d:`+${gift} gold now. Warmer relations.`,fn(){G.gold+=gift;moveAtt(rv,15);rvc(rv,'pc');rpDeed('pact',{rv});rc('gn',2);return `Seals are pressed, cups are raised and ${gift} gold changes hands.`}},
       {t:'Decline politely',d:'They will be a little cooler.',fn(){moveAtt(rv,-8);return 'You send thanks and regrets. The reply is brief.'}}
     ]};
@@ -8384,6 +8452,7 @@ const warTitle=(a,b,n)=>{const k=[a,b].sort().join('|'),f=G?(G.warf||(G.warf={})
 function warName(){const w=G.rwar,rs=rivals();return capF(warTitle(rs[w.a].house,rs[w.b].house,w.wn||1))}
 // rise: a neighbour's vassal rising against its neighbour overlord (part 5, nbRise); w.rise marks the war
 function startWar(a,b,rise){
+  try{valWar(a,b)}catch(e){PWERR=PWERR||e}// allies never fight: the pact ends first (valley scheming)
   const rs=rivals(),key=[rs[a].house,rs[b].house].sort().join('|'),wc=G.warc||(G.warc={}),wn=wc[key]=(wc[key]||0)+1;G.rwar={a,b,d:G.day,sc:0,n:0,help:null,ask:false,wn};if(rise)G.rwar.rise=1;
   const again=wn>1?` again: ${warTitle(rs[a].house,rs[b].house,wn)}`:'';
   if(rise){log(`War in the valley: House ${rs[a].house} rises against House ${rs[b].house}, its overlord, and burns the tribute ledger on the bridge${again}. While they fight, neither will raid you.`,'story',true);auPlay('horn');annal(`House ${rs[a].house} rises against House ${rs[b].house}${again}.`,'bad');return}
@@ -8395,14 +8464,16 @@ const NBWEND=[[()=>1,(w,l)=>`House ${l} sues for peace. House ${w} wins the war 
 function endWar(win,why){
   const w=G.rwar,rs=rivals();G.rwar=null;G.rwarCd=G.day+DPY;
   {const l=G.wlog||(G.wlog=[]);l.push({a:rs[w.a].house,b:rs[w.b].house,wn:w.wn||1,d:w.d,e:G.day,win:win<0?null:rs[win].house,bt:(w.bt||[]).slice(),help:w.help!=null?rs[w.help].house:null,why:why||''});if(l.length>24)l.shift()}
-  if(win<0){log(`The war of ${rs[w.a].house} and ${rs[w.b].house} ends in a weary truce${why||''}.`,'story',true);annal(`House ${rs[w.a].house} and House ${rs[w.b].house} make peace${why||''}.`);if(w.rise)nbFree(w.a,'truce');return}
+  if(win<0){log(`The war of ${rs[w.a].house} and ${rs[w.b].house} ends in a weary truce${why||''}.`,'story',true);annal(`House ${rs[w.a].house} and House ${rs[w.b].house} make peace${why||''}.`);if(w.rise)nbFree(w.a,'truce');if(w.cl)valClaimEnd(w,-1);return}
   const lo=win===w.a?w.b:w.a,W=rs[win],L=rs[lo];
-  rvc(W,'ww');rvc(L,'wl');vNudge(W,.08,.12,.15);vNudge(L,-.1,-.15,-.15);W.base+=1.5;W.mult=Math.max(W.mult,Math.min(1,W.mult+.1));L.mult=Math.max(.45,L.mult-.15);
+  rvc(W,'ww');rvc(L,'wl');vFamLv(W,10);vFamLv(L,-15);vNudge(W,.08,.12,.15);vNudge(L,-.1,-.15,-.15);W.base+=1.5;W.mult=Math.max(W.mult,Math.min(1,W.mult+.1));L.mult=Math.max(.45,L.mult-.15);
   log(pickLine(NBWEND,'nbwe',W.house,L.house),'story',true);
   annal(`House ${W.house} defeats House ${L.house} in war.`,w.help===win?'good':'story');
   if(w.help===win){moveAtt(W,15);G.renown+=3;log(`${lordOf(W)} remembers who stood with them (+3 renown).`,'good');postAdd({t:'cart',h:W.house,fd:8+R(8),wd:6+R(6),g:4+R(5)})}
   // part 5: a rising won goes free, a rising lost stays put; any other war won from year 6 may end in a vassal, a seat or ashes (nbWin)
-  let out='gold';if(w.rise){if(win===w.a)nbFree(w.a,'won');else{L.nloy=45;annal(`House ${W.house} puts down the rising of House ${L.house}.`,'story')}}else out=nbWin(win,lo,w);
+  let out='gold';if(w.rise){if(win===w.a)nbFree(w.a,'won');else{L.nloy=45;annal(`House ${W.house} puts down the rising of House ${L.house}.`,'story')}}
+  else if(w.cl)valClaimEnd(w,win);// a war over a claim: won by the claimant, the title joins instead (valley scheming part 3)
+  else out=nbWin(win,lo,w);
   const b=(w.bt||[]).slice(-1)[0]||pick(BATN);postAdd(warLetter(W,1,L,b));postAdd(out==='gold'?warLetter(L,0,W,b):nbLetter(L,out,W,b));
   if(chance(out==='burn'?.8:.4))queueEvent(evRefugees(L));
 }
@@ -8418,12 +8489,12 @@ function rivalWarSeason(){
   const rs=rivals();if(G.day<DPY)return;
   if(!G.rwar){
     if((G.rwarCd||0)>G.day)return;
-    const a=R(3),b=(a+1+R(2))%3;if(pwOn(a)||pwOn(b)||!rvWild(a)||!rvWild(b))return;// never a house fighting you, nor your vassals, your kin's seats or ashes
-    if(chance(WARLY[rs[a].trait]*.4))startWar(a,b);
+    const fp=valFeudPick(),fd=!!fp&&vCh(.35),a=fd?fp[0]:R(3),b=fd?fp[1]:(a+1+R(2))%3;if(pwOn(a)||pwOn(b)||!rvWild(a)||!rvWild(b)||valAllied(a,b)||rvKid(rs[a]))return;// a child lord starts no war (part 3); never a house fighting you, nor your vassals, your kin's seats or ashes, nor allies by wedding
+    if(chance(WARLY[rs[a].trait]*(fd?.8:.4)))startWar(a,b);// a feud (a quarrel, a murder traced) makes war likelier (valley scheming)
     return;
   }
   const w=G.rwar,A=rs[w.a],B=rs[w.b];
-  const hp=4+(w.hb?4:0),sa=rivalStr(A)*(.7+rnd()*.6)+(w.help===w.a?hp:0),sb=rivalStr(B)*(.7+rnd()*.6)+(w.help===w.b?hp:0);
+  const hp=4+(w.hb?4:0),sa=rivalStr(A)*(.7+rnd()*.6)+(w.help===w.a?hp:0)+valAlSt(w.a,w.b),sb=rivalStr(B)*(.7+rnd()*.6)+(w.help===w.b?hp:0)+valAlSt(w.b,w.a);// in-laws' spears (valley scheming)
   const win=sa>=sb?w.a:w.b,lo=win===w.a?w.b:w.a;w.n++;w.sc+=win===w.a?1:-1;
   rs[lo].mult=Math.max(.45,rs[lo].mult-.1);rs[win].mult=Math.max(.45,rs[win].mult-.03);
   log(warNews(rs[win],rs[lo],w),'info',true);
@@ -8543,7 +8614,7 @@ const pwTalk=(my,th)=>{const q=my/Math.max(1,th);return q<.75?'By the talk at ma
 const pwHost=()=>G.pw?G.pw.host.map(byId).filter(s=>s&&G.settlers.includes(s)&&!s.ruler):[];
 const pwLead=()=>{const w=G.pw,r=ruler();return !!(w&&w.lead&&r&&r.id===w.lid)};
 const pwNow=()=>pwMine(pwHost(),pwLead(),!G.pw.half,G.pw.ind);
-const pwFoe0=rv=>pwThem(rv,G.pw&&G.pw.ind==='them')+rpLgSt(rv);// their host in your war: lighter when they march on you; plus a league's ally (09-repute.js)
+const pwFoe0=rv=>pwThem(rv,G.pw&&G.pw.ind==='them')+rpLgSt(rv)+valAlSt(rivals().indexOf(rv),-1,1);// their host in your war: lighter when they march on you; plus a league's ally (09-repute.js) and their in-laws (valley scheming)
 // the odds in words (no numbers on war cards): the raid cards' own words, so a player and a bot read them alike
 function pwOdds(my,th,hold){const q=my/Math.max(1,th);
   if(hold)return q>=1.3?'You should hold, and may win.':q>=.85?'Most likely a draw.':'Even dug in, you look outmatched.';
@@ -8554,6 +8625,7 @@ function pwGriev(rv){const g=2*DPY;
   if(rv.lsp&&G.day-rv.lsp<g)return 'Their spy was caught in your hold';
   if(rv.cause&&G.day-rv.cause<g)return 'You hold their secret, and made it your cause';
   if(rv.lass&&G.day-rv.lass<g)return 'They sent a knife after you';
+  if(rv.lcl&&G.day-rv.lcl<g)return 'They barred the gates on your claim';// valley scheming part 3
   if(rv.att<=-50)return 'They are openly hostile';
   return null}
 const pwPeace=rv=>rv.peace>G.day;
@@ -8570,7 +8642,7 @@ function evPwDeclare(i,ind){
     :pc?`You swore peace with House ${rv.house} after your last war, and it holds until ${yearOf(rv.peace)}. Breaking it early is oathbreaking: every house in the valley will hear of it, and Sister Maud will write it down in the red ink she keeps for this.`
     :gr?`${gr}. Nobody could call this war unjust, though somebody will try.`:`They have done you no wrong lately. The pious will call it an unjust war, and say so at every meal.`;
   const m=pwMarch(i,ind),fsn=ind?'':pc?rpFsNote('oath')||rpFsNote('war'):rpFsNote('war');for(const c of m)if(!c.dis)c.d+=cost+fsn;
-  const bo=nbOv(rv)||nbHd(rv),bw=bo&&!ind?` They answer to House ${bo.house}, which will take it badly. Win, and they answer to you instead.`:'';
+  const bo=nbOv(rv)||nbHd(rv),bw=(bo&&!ind?` They answer to House ${bo.house}, which will take it badly. Win, and they answer to you instead.`:'')+valAlRide(i,-1,1).map(x=>G.diff===0?` House ${x.house} is wed into their line, but would only send regrets.`:` House ${x.house} is wed into their line, and would send spears.`).join('');
   return {kind:'War',war:1,seal:shield(rv.house,34),title:ind?`Rise against House ${rv.house}?`:`War on House ${rv.house}?`,
     text:`${lordOf(rv)} holds House ${rv.house}.${bw} ${why} ${kn?`Your spy's report says what they keep under arms.`:'Without a spy among them, you have only the talk at market to go on.'} One battle each season: two wins ahead ends it, and four battles make a truce${ind?', which sets you free':''}. How many guards march?`,
     choices:m.concat([{t:'Think better of it',d:'Nothing lost but a little face.',fn(){if(!ind)rc('av');return ind?`The banners go back in the chest. ${lordOf(rv)} never learns how close it came, and the tribute goes on.`:`The war banners go back in the chest. ${lordOf(rv)} never learns how close it came.`}}])};
@@ -8588,7 +8660,9 @@ function pwStart(i,m,ind){
   const key=[G.house,rv.house].sort().join('|'),wc=G.warc||(G.warc={}),wn=wc[key]=(wc[key]||0)+1;if(!ind){rc('dw');rpDeed('war',{rv});G.lwar=G.day}// a war you started: no Peaceful, and the quiet years count again from here
   G.pw={t:i,d:G.day,sc:0,n:0,rs:[],bt:[],st:'p',lead:m==='l'?1:0,lid:r.id,half:m==='h'?1:0,host:host.map(s=>s.id),pend:null,wn,un:!ind&&!gr&&!pc?1:0};if(ind)G.pw.ind=ind;
   if(rv.lure){if(ind==='them')G.pw.lure=1;delete rv.lure;delete ig().lies[rv.id]}// a war you lured with lies (intrigue part 3)
+  if(rv.ncl){if(ind==='them')G.pw.ncl=1;delete rv.ncl}// a war to press a claim on your seat (valley scheming part 3)
   if(rv.lg)rpLgStart(rv);// a league: a second house rides with them (09-repute.js)
+  {const al=valAlRide(i,-1,1);if(al.length)c+=' '+al.map(x=>G.diff===0?`House ${x.house}, wed into their line, sends its regrets and a smoked ham, but no spears.`:`House ${x.house}, wed into their line, sends spears to stand with its in-laws.`).join(' ')}// allies by wedding (valley scheming)
   delete rv.peace;delete rv.pk;moveAtt(rv,ind==='them'?-10:-30);pwMood();
   for(const s of host){s.away=G.day+DPS*2;life(s,`Marches against House ${rv.house} with the host.`)}
   if(m==='l')life(r,`Rides at the head of the host against House ${rv.house}.`);
@@ -8730,6 +8804,8 @@ const CRUSHW='They end it two wins ahead and are clearly stronger';
 function evPwLose(w,rv){const cr=pwCrush(w,rv),g0=Math.round(15+rivalStr(rv)),g=cr?Math.round(g0*1.5):g0,pay=Math.min(Math.floor(G.gold),g),fd=g*2,rn=cr?10:6,He=rv.sex==='m'?'He':'She';
   if(w.ind==='me'&&cr&&G.diff===2&&(G.ovn||0)>=1)return {kind:'War',title:`House ${rv.house} takes your seat`,text:`${pwHead(w)} Your rising is crushed, and ${lordOf(rv)} has had quite enough of a vassal who keeps getting up again. ${He} takes the hall, the high seat and, worst of all, the cushions your grandmother embroidered.`,post:pwSoFar()+`<p class="fs">${CRUSHW}, and you were already their vassal. On Hard that ends your house.</p>`,
     choices:[{t:`So ends House ${G.house}`,d:'This ends your house.',fn(){return pwEnd('lose',{out:'end',rn:0})}}]};
+  if(w.ncl&&w.ind==='them'&&G.ov==null)return {kind:'War',title:`House ${rv.house} has its way`,text:`${pwHead(w)} The war is lost, and with it the argument. ${ruler()?ruler().name:'Your ruler'} keeps the high seat, but ${lordOf(rv)} will rule for House ${G.house} from ${rv.sex==='m'?'his':'her'} own hall, as the claim said.`,post:pwSoFar()+`<p class="fs">A war over their claim to rule for your child: lost, you kneel to them. Your house goes on.</p>`,
+    choices:[{t:'Bend the knee',d:`You pay House ${rv.house} about ${ovTrb()} gold a year and may not make war on them. -6 renown. You may rise later${G.diff<2?", and the oath lasts only while you both live":""}.`,fn(){valN('nbknee');return pwEnd('lose',{out:'knee',rn:6})}}]};// valley scheming part 3: never the end of the house
   if((!w.ind||w.ind==='them')&&cr&&G.ov==null&&pwKnee(w,rv))return {kind:'War',title:'A crushing defeat',text:`${pwHead(w)} Two battles lost, and the host comes home in pieces. ${lordOf(rv)} rides up to your gate, looks at it, and is not impressed. ${He} wants your knee.`,post:pwSoFar()+`<p class="fs">${CRUSHW}, so House ${rv.house} makes you its vassal.</p>`,
     choices:[{t:'Bend the knee',d:`You pay House ${rv.house} about ${ovTrb()} gold every year and may not make war on them. -8 renown. You may rise later${G.diff<2?", and the oath lasts only while you both live":""}.${G.diff===2?' On Hard, a second crushing defeat by them ends your house.':''}`,fn(){return pwEnd('lose',{out:'knee',rn:8})}}]};
   const title=w.ind==='v'?`House ${rv.house} goes free`:w.ind==='me'?'Your rising fails':cr?'A crushing defeat':`House ${rv.house} wins the war`;
@@ -8760,7 +8836,8 @@ function pwEnd(how,o){const w=G.pw,i=w.t,rv=rivals()[i];o=o||{};
   // in your own rising, suing when level keeps you a vassal; in theirs, any peace short of beating them sets them free
   const won=how==='win'||how==='sue'&&o.g>0,lost=how==='lose'||how==='ransom'||how==='sue'&&(o.g<0||w.ind==='me'&&o.g===0);
   for(const id of w.host){const s=byId(id);if(s&&G.settlers.includes(s)){if(s.away>G.day)s.away=G.day;life(s,won?`Comes home from the war with House ${rv.house} a winner, and twice as loud.`:lost?`Comes home from the lost war with House ${rv.house}, a good deal quieter.`:`Comes home from the war with House ${rv.house}, which nobody won.`)}}
-  G.pw=null;rv.peace=G.day+2*DPY;rv.pk=1;rpLgEnd(w);G.dwCd=Math.max(G.dwCd||0,G.day+2*DPY);
+  G.pw=null;rv.peace=G.day+2*DPY;rv.pk=1;rpLgEnd(w);if(won)vFamLv(rv,-15);else if(lost)vFamLv(rv,10);// their families' feeling for their lord (valley scheming)
+  G.dwCd=Math.max(G.dwCd||0,G.day+2*DPY);
   {const l=G.wlog||(G.wlog=[]);l.push({a:G.house,b:rv.house,wn:w.wn||1,d:w.d,e:G.day,win:won?G.house:lost?rv.house:null,bt:w.bt.slice(),help:null,why:how==='sue'?', made at the table':how==='ransom'?', for a ruler in a cell':'',me:1});if(l.length>24)l.shift()}
   let t;
   if(won){if(!w.ind)rc('ww');const g=Math.max(0,o.g||0),rn=how==='sue'?3:o.rn!=null?o.rn:6;G.gold+=g;G.renown+=rn;rvc(rv,'wl');vNudge(rv,-.1,-.15,-.15);rv.mult=Math.max(.45,rv.mult-.1);moveAtt(rv,o.a!=null?o.a:-10);
@@ -8812,8 +8889,8 @@ function cqSeat(i,rv,s,rn){const fam=seatFam(s),ch=vChr(rv),old=lordOf(rv),h=rv.
 // burn it: one great load of spoils, the row is ashes until newcomers come (rv.nwd, about two years); the old lord flees, and the claim with them
 function cqBurn(i,rv,k,rn){for(const s of G.settlers){if(s.traits.includes('cruel'))addBuff(s,'A fine blaze',4,DPY/4);else if(s.traits.includes('kind'))addBuff(s,'The burning',-6,DPY/4)}const sp=burnSp(rv),a=sp[k]||0,old=lordOf(rv),h=rv.house;
   let note='';if(k==='food')note=gainFood(a)||'';else G[k]=(G[k]||0)+a;const got=a+' '+k;
-  rv.burnt=G.day;rv.bbh=G.house;rv.nwd=G.day+2*DPY+R(DPS*2);(rv.past||(rv.past=[])).push({lord:rv.lord,sex:rv.sex,ep:'the Burned Out',rf:rv.from,rt:G.day});if(rv.past.length>4)rv.past.shift();
-  for(const x of ['ov','loy','trb','held','ex','pend','dfs','wn','trbc','rdd','exb','bkn','kin','nov','nloy','novd','nhb'])delete rv[x];rv.att=0;rv.intel=0;const nl=nbLoose(i,'free');cqlAdd('burn',h,G.house);
+  rv.burnt=G.day;valGone(rv);rv.bbh=G.house;rv.nwd=G.day+2*DPY+R(DPS*2);(rv.past||(rv.past=[])).push({lord:rv.lord,sex:rv.sex,ep:'the Burned Out',rf:rv.from,rt:G.day});if(rv.past.length>4)rv.past.shift();
+  for(const x of ['ov','loy','trb','held','ex','pend','dfs','wn','trbc','rdd','exb','bkn','kin','nov','nloy','novd','nhb','lcl','ncl'])delete rv[x];rv.att=0;rv.intel=0;const nl=nbLoose(i,'free');cqlAdd('burn',h,G.house);
   rivals().forEach((x,j)=>{if(j!==i&&!x.burnt)moveAtt(x,-8)});// the valley takes fright
   G.settlers.forEach(s=>{if(s.traits.includes('pious')||s.traits.includes('kind'))addBuff(s,'A hall put to the torch',-4,DPY/2)});
   annal(`House ${G.house} burns the seat of House ${h} to the ground.`,'story');G.ashN=(G.ashN||0)+1;
@@ -8846,7 +8923,7 @@ function loyDrift(rv){const q=fightPower()/Math.max(1,rivalStr(rv));
 // the line under the loyalty bar, said plainly
 function loyWhy(rv){const d=loyDrift(rv),w=loyWord(rv.loy||0);
   return `${TRBN[rv.trb||'f']} tribute, and ${d.q>=1.5?'you are much stronger':d.q>=1.15?'you are stronger':d.q>=.9?'you are about as strong as they are':'they are stronger than you, which they have noticed'}. ${rv.att<=-60&&(w==='Loyal'||w==='Content')?'They bow, but they have not forgiven you, and it eats at them.':{Loyal:'They mean every bow.',Content:'They grumble, but quietly.',Restless:'They grumble, and not quietly.',Defiant:'They are counting spears.'}[w]+(rv.att<=-60?' They have not forgiven you, and it eats at them.':'')}${(w==='Restless'||w==='Defiant')&&rpBand('w')===2?'':rpLoyWhy()}${wardOf(rv)?' Their heir is in your hall, so they will not rise.':''}`}
-function cqSeason(){if(!G||G.over)return;const rs=rivals();
+function cqSeason(){if(!G||G.over)return;const rs=rivals();try{valGuardSeason()}catch(e){PWERR=PWERR||e}
   if(G.ov!=null&&!pwOn(G.ov)){const ov=rs[G.ov];if(ov&&(ov.nov!=null||ov.nhb)){log(`House ${ov.house} has a master of its own now, and forgets to send for your tribute. House ${G.house} is its own again.`,"good",true);ovFree()}}// your overlord knelt to a neighbour or lost its seat: you go free
   if(doy()===0&&G.day>0)cqYear();
   rs.forEach((rv,i)=>{if(rv.ov==='p')vasSeason(rv,i);else if(rv.held)heldSeason(rv,i);else if(rv.nov!=null)nbVasSeason(rv,i);else if(rv.nhb)nbHeldSeason(rv,i);if(rv.ex){if(!rv.ex.dd)exSeason(rv,i);rvExSeason(rv,i)}});
@@ -8860,7 +8937,7 @@ function vasSeason(rv,i){const r=ruler(),d=loyDrift(rv);let v=d.t+d.s+d.n+d.a+d.
   // a rising: Defiant a season already, never while your own war runs or another card of these waits, nor the season a new lord took their seat
   if(rv.dfs>=2&&!G.pw&&!rs1()&&G.day-rv.from>=DPS&&rv.wn&&G.day-rv.wn>=DPS-2&&!(G.day-(rv.rdd==null?-DPY:rv.rdd)<DPS)&&(rivalStr(rv)>=.8*fightPower()||chance(.3))&&chance(.6)){rv.pend='rise';rv.dfs=0;queueEvent(cqCard(i))}}
 const rs1=()=>(G.rivals||[]).some(x=>x.pend)||G.lpend!=null||!!G.lovp;
-function cqYear(){const rs=rivals();nbYear();
+function cqYear(){const rs=rivals();nbYear();try{valYear()}catch(e){PWERR=PWERR||e}
   rs.forEach((rv,i)=>{if(rv.ov==='p'&&!pwOn(i)){const a=trbLv(rv);G.gold+=a;rvc(rv,'tp');log(`House ${rv.house} pays its yearly tribute: ${a} gold, counted twice and handed over with a face like a wet week.`,'good',true);if(!rv.tpn)annal(`House ${rv.house} pays tribute to House ${G.house}.`,'good');rv.tpn=(rv.tpn||0)+1}
     else if(rv.held){const a=Math.round(trbAmt(rv)*.5);G.gold+=a;log(`${lordOf(rv)} sends ${a} gold from the seat of House ${rv.house}, with love and a list of complaints about the roof.`,'good',true)}});
   if(G.ov!=null&&!pwOn(G.ov)){const ov=rs[G.ov];if(!ov||ov.burnt){ovFree();return}const a=ovTrb(),p=Math.min(Math.floor(G.gold),a);G.gold-=p;rvc(ov,'yt');
@@ -8875,7 +8952,7 @@ function vasFree(rv,why){const was=rv.ov==='p';for(const x of ['ov','loy','trb',
 function ovTake(i,rn){const rv=rivals()[i];G.ov=i;G.ovd=G.day;G.ovn=(G.ovn||0)+1;delete G.ovtp;G.ovk=ovKey();moveAtt(rv,10);cqlAdd('knee',G.house,rv.house);
   allBuff('Bent the knee',-6,DPY/2);annal(`House ${G.house} bends the knee to House ${rv.house}.`,'bad');
   return `${ruler()?ruler().name:'The ruler'} kneels in your own yard while ${lordOf(rv)} watches from a horse (-${rn} renown). From now on House ${G.house} pays House ${rv.house} about ${ovTrb()} gold every year, and answers to them. The hold is very quiet at supper.`}
-function ovFree(){const rv=rivals()[G.ov];if(G.ov==null)return;delete G.ov;delete G.ovd;delete G.ovtp;delete G.ovk;delete G.ovw;delete G.ovms;if(rv&&rv.pend==='oath')delete rv.pend;G.ovn=0;if(rv)annal(`House ${G.house} is free of House ${rv.house}.`,'good');allBuff('Free again',5,DPY/4)}
+function ovFree(){const rv=rivals()[G.ov];if(G.ov==null)return;delete G.ovg;delete G.ov;delete G.ovd;delete G.ovtp;delete G.ovk;delete G.ovw;delete G.ovms;if(rv&&rv.pend==='oath')delete rv.pend;G.ovn=0;if(rv)annal(`House ${G.house} is free of House ${rv.house}.`,'good');allBuff('Free again',5,DPY/4)}
 // the oath dies with a ruler (Easy and Normal): yours or your overlord's. G.ovk {r: your ruler's id, n: their lord's deaths (rv.rdn)} when sworn
 const ovKey=()=>{const ov=rivals()[G.ov],r=ruler();return {r:r?r.id:null,n:ov?ov.rdn||0:0}};
 function oathSeason(rs){if(G.ov==null||G.diff===2||pwOn(G.ov)||rs1()||G.tut>=0)return;const ov=rs[G.ov],k=ovKey();if(!ov||k.r==null)return;
@@ -8888,7 +8965,7 @@ function evOathEnd(i){const rv=rivals()[i];if(G.ov!==i)return null;const r=ruler
     {t:'Swear again',d:`The tribute goes on, about ${a} gold a year. +2 renown for keeping faith. They will think well of you.`,fn(){cl();G.ovk=ovKey();G.renown+=2;moveAtt(rv,12);annal(`${r?r.name:'The ruler'} swears House ${G.house} to House ${rv.house} again.`,'story');return `${r?r.name:'The ruler'} swears the old oath over again, word for word, and only slightly through gritted teeth (+2 renown).`}},
     {t:'Go your own way',d:`Free. No more tribute. House ${rv.house} will be cold for a long while, but will not march for two years at least.`,fn(){cl();moveAtt(rv,-20);rv.peace=G.day+2*DPY;ovFree();annal(`House ${G.house} goes its own way, the oath to House ${rv.house} buried with the dead.`,'good');return `The rider goes home with a cup of ale and a no. House ${G.house} kneels to nobody, and the whole hold stands up a little straighter.`}}]}}
 // the war marches shared by every card that sends a host (half, the whole guard, the ruler leads); ind: the kind of war (pwStart)
-function pwMarch(i,ind){const rv=rivals()[i],gs=guardsFree(),n=gs.length,h=Math.ceil(n/2),r=ruler(),kn=knows(rv),th=pwThem(rv,ind==='them')+(ind==='them'?rpLgSt(rv,1):0);
+function pwMarch(i,ind){const rv=rivals()[i],gs=guardsFree(),n=gs.length,h=Math.ceil(n/2),r=ruler(),kn=knows(rv),th=pwThem(rv,ind==='them')+(ind==='them'?rpLgSt(rv,1):0)+valAlSt(i,-1,1);
   const srt=gs.slice().sort((a,b)=>pwMan(b)-pwMan(a)),oh=pwMine(srt.slice(0,h),0,0,ind),ow=pwMine(gs,0,1,ind),ol=pwMine(gs,1,1,ind);
   const od=p=>kn?pwOdds(p,th):pwTalk(p,th),young=!r||age(r)<16,cl=()=>{delete rv.pend};
   return [
@@ -8899,14 +8976,14 @@ function pwMarch(i,ind){const rv=rivals()[i],gs=guardsFree(),n=gs.length,h=Math.
 // part 4 adds 'warn' (evVasWarn), 'call' (evOvCall), 'exr'/'exb' (the exiles' return), 'brk' (your kin's seat breaks away); a card whose cause is gone is dropped
 function cqCard(i){const rv=rivals()[i];if(!rv||!rv.pend)return null;const P=rv.pend;
   const ev=P==='rise'?evVasRise(i):P==='war'?evDwDeclare(i):P==='warn'?evVasWarn(i):P==='call'?evOvCall(i):P==='exr'?evRvExBack(i):P==='exb'?evRvExFight(i):P==='brk'?evHeldBreak(i):P==='oath'?evOathEnd(i):null;
-  if(!ev){delete rv.pend;return null}ev.war=1;ev.cq=1;ev.seal=shield(rv.house,34);return ev}
+  if(!ev){delete rv.pend;delete rv.ncl;return null}ev.war=1;ev.cq=1;ev.seal=shield(rv.house,34);return ev}
 function evVasRise(i){const rv=rivals()[i],kn=knows(rv);
   return {kind:'War',title:`House ${rv.house} rises`,text:`${lordOf(rv)} has torn up the oath, burned the tribute ledger and sent your herald home with a rude word painted on his shield. House ${rv.house}'s banners are out: a war for their freedom. ${kn?"Your spy's report says what they keep under arms.":'Without a spy among them, you have only the talk at market to go on.'} One battle each season: two wins ahead ends it, and four battles make a truce, which sets them free.`,
     choices:pwMarch(i,'v').concat([{t:'Let them go',d:`House ${rv.house} goes free, and will think better of you for it. -3 renown. No more tribute.`,fn(){delete rv.pend;rc('av');rpDeed('turn',{rv});G.renown=Math.max(0,G.renown-3);vasFree(rv,'let');return `You send back the torn oath with a short note wishing them well. ${lordOf(rv)} is so surprised that ${rv.sex==='m'?'he':'she'} writes back, twice.`}}])}}
 function evDwDeclare(i){const rv=rivals()[i],n=guardsFree().length,pay=Math.round(20+rivalStr(rv)*2),m=pwMarch(i,'them'),kn=knows(rv);
   const ch=(n?m.slice(0,2):[{t:'Bar the gates',d:`No guards to send: nobody marches, and House ${rv.house} will most likely win. You look outmatched.`,fn(){delete rv.pend;return pwStart(i,'n','them')}}]).concat(m.slice(2));
-  ch.push({t:'Pay them to go home',d:`${pay} gold. -4 renown. They will be back, but not for a year at least.${rv.lg?` House ${rv.lg.h} goes home too.`:''}`,dis:G.gold<pay,why:'Not enough gold',fn(){delete rv.pend;delete rv.lg;rc('av');rpDeed('turn',{rv});G.gold=Math.max(0,G.gold-pay);G.renown=Math.max(0,G.renown-4);moveAtt(rv,15);rv.peace=G.day+DPY;annal(`House ${G.house} pays House ${rv.house} to call off a war.`,'bad');return `A chest goes down the valley road with ${pay} gold in it and a very polite letter on top. The banners turn round, and somebody over there cheers.`}});
-  return {kind:'War',title:`House ${rv.house} declares war`,text:`A herald of House ${rv.house} rides into the yard, throws a glove at your feet, misses, and has to get down and throw it again. ${lordOf(rv)} has declared war on House ${G.house}.${rv.lg?` House ${rv.lg.h} rides with them, sworn to share the spoils, and counts in their strength.`:''} ${kn?"Your spy's report says what they keep under arms.":'Without a spy among them, you have only the talk at market to go on.'} ${pwWalls()?' This time you fight at your own walls, and your palisade, towers and keep fight with you.':' You fight at home, which helps a little, though a palisade would help more.'} One battle each season: two wins ahead ends it, and four battles make a truce.${G.diff!==0?' Lose badly, and they may want your knee.':''}`,choices:ch}}
+  ch.push({t:'Pay them to go home',d:`${pay} gold. -4 renown. They will be back, but not for a year at least.${rv.lg?` House ${rv.lg.h} goes home too.`:''}`,dis:G.gold<pay,why:'Not enough gold',fn(){delete rv.pend;delete rv.lg;delete rv.ncl;rc('av');rpDeed('turn',{rv});G.gold=Math.max(0,G.gold-pay);G.renown=Math.max(0,G.renown-4);moveAtt(rv,15);rv.peace=G.day+DPY;annal(`House ${G.house} pays House ${rv.house} to call off a war.`,'bad');return `A chest goes down the valley road with ${pay} gold in it and a very polite letter on top. The banners turn round, and somebody over there cheers.`}});
+  return {kind:'War',title:`House ${rv.house} declares war`,text:`A herald of House ${rv.house} rides into the yard, throws a glove at your feet, misses, and has to get down and throw it again. ${lordOf(rv)} has declared war on House ${G.house}${rv.ncl?', to press the claim to rule for your child':''}.${rv.lg?` House ${rv.lg.h} rides with them, sworn to share the spoils, and counts in their strength.`:''} ${kn?"Your spy's report says what they keep under arms.":'Without a spy among them, you have only the talk at market to go on.'} ${pwWalls()?' This time you fight at your own walls, and your palisade, towers and keep fight with you.':' You fight at home, which helps a little, though a palisade would help more.'} One battle each season: two wins ahead ends it, and four battles make a truce.${G.diff!==0?' Lose badly, and they may want your knee.':''}`,choices:ch}}
 // from year 5: a hostile neighbour clearly stronger than you (1.3 times) may declare war on you, by its nature (times dif().foe), at most once in three years
 // fp: your whole hold, walls and towers too; in the war that follows they fight too (pwMine)
 const PEACEW=["counts five years without a war of House {h}'s making, and writes it in her best hand. She says it makes a nice change from the red ink.",'notes five quiet years. The guards have taken up whittling. The valley speaks well of House {h}{new}.','writes that House {h} has started no war in five years, and underlines it twice. Then a third time, for luck.'];
@@ -8916,11 +8993,11 @@ function peaceSeason(){const b=G.lwar||0;if(G.pqb!==b){G.pqb=b;G.pqn=0}if(G.pw||
 // told once in the news and shown on its row and page; it may declare from the next season. Warmed past Unfriendly (-30), the warning is spent.
 const DWWARN=['House {h} is spoiling for war: their smiths work late, and their herald has been seen practising throwing a glove.','Word from the valley road: House {h} is counting spears, and looking your way while it counts.','House {h} has taken to polishing its banners in full view of your walls. Nobody polishes banners for fun.'];
 function dwSeason(){rivals().forEach(rv=>{if(rv.dww&&rv.att>(lieOf(rv)==='w'?-20:-30))delete rv.dww});if(rivals().some(x=>x.lgw))rpLeague();if(G.pw||G.day<4*DPY||(G.dwCd||0)>G.day||G.tut>=0||rs1())return;const fp=fightPower();
-  const c=rivals().map((rv,i)=>[rv,i]).filter(([rv,i])=>rvFree(i)&&(lieOf(rv)==='w'?rv.att<=-20:rv.att<=-50&&rivalStr(rv)>=(G.diff===0?1.6:1.3)*fp)&&!pwPeace(rv)&&!hushed(rv)&&!atWar(i));if(!c.length)return;
+  const c=rivals().map((rv,i)=>[rv,i]).filter(([rv,i])=>rvFree(i)&&!rvKid(rv)&&(lieOf(rv)==='w'?rv.att<=-20:rv.att<=-50&&rivalStr(rv)>=(G.diff===0?1.6:1.3)*fp)&&!pwPeace(rv)&&!hushed(rv)&&!atWar(i));if(!c.length)return;
   for(const [x] of c)if(!x.dww){x.dww=G.day;log(pick(DWWARN).replace('{h}',x.house)+' A gift might cool them; more guards or higher walls might make them think again.','bad',true)}
   rpLeague();// a second cold house may be seen dining with them (09-repute.js)
   const rd=c.filter(([x])=>G.day-x.dww>=DPS);if(!rd.length)return;
-  const [rv,i]=pick(rd),lw=lieOf(rv)==='w';if(!chance(WARLY[rv.trait]*.25*dif().foe*(lw?2.5:1)))return;if(lw)rv.lure=1;G.dwCd=G.day+(G.diff===0?5:3)*DPY;rpLgJoin(rv);delete rv.dww;rv.pend='war';queueEvent(cqCard(i))}
+  const [rv,i]=pick(rd),lw=lieOf(rv)==='w';if(!chance(WARLY[rv.trait]*.25*dif().foe*(lw?2.5:1)))return;if(lw)rv.lure=1;G.dwCd=G.day+(G.diff===0?5:3)*DPY;rpLgJoin(rv);delete rv.dww;delete rv.ncl;rv.pend='war';queueEvent(cqCard(i))}
 function cqResume(){if(G.modal||G.over)return false;if(G.pw&&G.pw.pend)return pwResume();if(G.lovp){queueEvent(evLov());return !!G.modal}const i=rivals().findIndex(x=>x.pend);
   if(i<0){if(G.lpend!=null){const ev=landCard();if(ev)queueEvent(ev);return !!G.modal}return false}const ev=cqCard(i);if(ev)queueEvent(ev);return !!G.modal}
 // the exiles: their chronicler writes bitter letters home, about one a year or two; the old lord dies in exile in time (the claim waits for a later part)
@@ -8962,16 +9039,24 @@ const NEWLET={ag:[['New folk have come to the old ashes: House {h}, under {lord}
 const LANDNEW={ag:[['The ashes have new owners: the folk of {land}, who call themselves House {h} now, under {lord}. Farmers. They asked if I could also mind the hens. I said I am a chronicler. Then I minded the hens.','Agatha, minding hens. I have read this four times.']],
   os:[['{lord} and the folk of {land} have come to the old ashes, and I keep their book now. They are farmers and plain-spoken, and they say grace before every meal. I like them very much.','He likes them. Then so shall I.']],
   wa:[['The {land} peeple have moved in to the ashes. They are House {h} now. {lord} gave me a turnip as a welcome. It was a very big turnip.','The turnip again. I know that turnip.']]};
-function vNew(i){const rs=rivals(),rv=rs[i],old=rv.house,used=[G.house].concat(rs.map(x=>x.house),rv.oh||[]),fl=lands().find(l=>l.free&&l.nb==null&&l.hh&&!used.includes(l.hh));
-  const fr=HOUSES.filter(h=>!used.includes(h)),house=fl?fl.hh:fr.length?pick(fr):pick(HOUSES.filter(h=>h!==G.house&&!rs.some(x=>x.house===h)));(rv.oh||(rv.oh=[])).push(old);
+// a fresh name and banner for row i; a farmstead of yours waiting to move in (fl) brings its own name
+function vFreshHouse(i){const rs=rivals(),rv=rs[i],used=[G.house].concat(rs.map(x=>x.house),rv.oh||[]),fl=lands().find(l=>l.free&&l.nb==null&&l.hh&&!used.includes(l.hh));
+  const fr=HOUSES.filter(h=>!used.includes(h)),house=fl?fl.hh:fr.length?pick(fr):pick(HOUSES.filter(h=>h!==G.house&&!rs.some(x=>x.house===h)));
   const tk=[sigOf()].concat(rs.filter(x=>x!==rv).map(x=>x.sig));let sig,g=0;do sig={c:R(SIGC.length),e:R(SIGE.length),p:R(SIGP.length)};while(g++<60&&(tk.some(o=>o.c===sig.c||o.e===sig.e)||sig.c===rv.sig.c));
+  return {house,sig,fl}}
+// the row becomes another house (ashes settled; a coup or a break-away from valley scheming part 2): new name and banner, gen up (agents and valley ties end),
+// its deeds and old lords forgotten, fresh numbers (vInit), its families gone; keep: the keys a coup or break-away carries over (ov loy trb ovd ovr nov nloy novd ex peace fm)
+const VREN=['burnt','nwd','ov','loy','trb','held','ex','peace','lr','ldm','lsp','vl','pend','dfs','ovd','ovr','tpn','wn','trbc','rdd','exb','bkn','kin','wid','nov','nloy','novd','nhb','bbh','cause','hush','trc','trh','lass','fm','lcl','ncl'];
+function vRename(i,house,sig,keep){const rv=rivals()[i];(rv.oh||(rv.oh=[])).push(rv.house);rv.house=house;rv.sig=sig;rv.gen=(rv.gen||0)+1;rv.hx={};rv.past=[];rv.intel=0;rv.gift=0;rv.dem=0;
+  for(const k of VREN)if(!(keep||[]).includes(k))delete rv[k];
+  rv.vh=null;vInit(rv,i);G.mem=mems().filter(m=>m.ri!==i);if(G.vr&&G.vr.p)for(const k in G.vr.p)if(G.vr.p[k])delete G.vr.p[k]['r'+rv.id];valGone(rv)}
+function vNew(i){const rs=rivals(),rv=rs[i],old=rv.house,{house,sig,fl}=vFreshHouse(i);
   const tr=Object.keys(RTRAIT).filter(t=>!rs.some(x=>x!==rv&&x.trait===t));
-  rv.house=house;rv.sig=sig;rv.trait=pick(tr.length?tr:Object.keys(RTRAIT));rv.sex=chance(.5)?'m':'f';rv.lord=pick(freshName(rv.sex==='m'?MALE:FEMALE));rlord(rv,26+R(14));
-  rv.base=2+rnd()*2;rv.mult=.85;rv.att=R(21)-5;rv.gen=(rv.gen||0)+1;rv.hx={};rv.past=[];rv.intel=0;rv.gift=0;rv.dem=0;
+  rv.trait=pick(tr.length?tr:Object.keys(RTRAIT));rv.sex=chance(.5)?'m':'f';rv.lord=pick(freshName(rv.sex==='m'?MALE:FEMALE));rlord(rv,26+R(14));
+  rv.base=2+rnd()*2;rv.mult=.85;rv.att=R(21)-5;
   if(fl){const fa=landFace(fl);rv.sex=fa.sex;rv.lord=fl.hn;rlord(rv,clamp(age(fa),20,69));rv.born=fa.born;if(fa.lk!=null)rv.lk=fa.lk;rv.att=fl.att==null?30:fl.att;fl.nb=rv.id;fl.nbd=G.day}
   rv.att=clamp(rv.att+rpStart(rv),-100,100);// newcomers start from your name
-  for(const k of ['burnt','nwd','ov','loy','trb','held','ex','peace','lr','ldm','lsp','vl','pend','dfs','ovd','ovr','tpn','wn','trbc','rdd','exb','bkn','kin','wid','nov','nloy','novd','nhb','bbh','cause','hush','trc','trh','lass'])delete rv[k];
-  rv.vh=null;vInit(rv,i);G.mem=mems().filter(m=>m.ri!==i);if(G.vr&&G.vr.p)for(const k in G.vr.p)if(G.vr.p[k])delete G.vr.p[k]['r'+rv.id];
+  vRename(i,house,sig);
   if(fl){annal(`The folk of ${fl.nm} settle the ashes of House ${old}, and become House ${house}, under ${lordOf(rv)}.`,'story');log(`The folk of ${fl.nm}, once a farmstead of yours, have moved into the old ashes of House ${old}: House ${house} now, under ${lordOf(rv)}, ${fl.att>0?'who remembers you kindly':'who has not forgiven you'}.`,'story',true)}
   else{annal(`Newcomers settle the ashes of House ${old}: House ${house}, under ${lordOf(rv)}.`,'story');
   log(`Smoke over the old ashes of House ${old}, the good kind this time: newcomers have built there. House ${house}, under ${lordOf(rv)}, ${RTRAIT[rv.trait].d}.`,'story',true)}
@@ -9128,7 +9213,7 @@ function heldSeason(rv,i){const l=heldLoy(rv);rv.loy=clamp(l+(heldAim(rv)-l)*.12
 const KINHN=['Westerly','Underhill','Marchmont','Fairholm','Netherby','Ashcombe','Greystoke','Hawkridge','Coldwater','Brightwell'];
 function kinHouse(){const used=[G.house].concat((G.rivals||[]).map(x=>x.house),(G.rivals||[]).flatMap(x=>x.oh||[]));const f=KINHN.filter(h=>!used.includes(h));return f.length?pick(f):pick(KINHN.filter(h=>!(G.rivals||[]).some(x=>x.house===h)))}
 function evHeldBreak(i){const rv=rivals()[i];if(!rv.held)return null;const nn=rv.bkn||(rv.bkn=kinHouse()),ex=rv.ex;
-  return {kind:'Vassal',title:`${lordOf(rv)} breaks away`,text:`A letter comes from the seat of House ${rv.house} under a new seal. ${lordOf(rv)} thanks House ${G.house} for everything, especially the loan of the tapestries, and will rule from now on as House ${nn}: kin to you, and nobody's vassal.${ex?` Over the hills, the exiles of House ${ex.house} hear of it and give up their claim.`:''}`,
+  return {kind:'Vassal',title:`${lordOf(rv)} breaks away`,text:`A letter comes from the seat of House ${rv.house} under a new seal. ${lordOf(rv)} thanks House ${G.house} for everything, especially the loan of the tapestries, and will rule from now on as House ${nn}: ${rv.held.st?'in its own name':'kin to you'}, and nobody's vassal.${ex?` Over the hills, the exiles of House ${ex.house} hear of it and give up their claim.`:''}`,
     choices:[
       {t:'Wish them well',d:'Free. Kin is kin. They will think well of you.',fn(){return heldBreak(i,1)}},
       {t:'Send a stiff letter',d:'Free. The hold grumbles about ingratitude. They will be cooler.',fn(){return heldBreak(i,0)}}
@@ -9139,7 +9224,7 @@ const BRKLET={ag:['I have accepted the post of chronicler to House {h}, under {l
 function heldBreak(i,warm){const rv=rivals()[i];delete rv.pend;if(!rv.held)return 'Nothing comes of it.';const old=rv.house,nn=rv.bkn||kinHouse(),my=sigOf(),ex=rv.ex;
   const tk=(G.rivals||[]).filter(x=>x!==rv).map(x=>x.sig);let c,g=0;do c=R(SIGC.length);while(g++<40&&(c===my.c||tk.some(o=>o.c===c)));
   rv.sig={c,e:my.e,p:(my.p+1+R(SIGP.length-1))%SIGP.length};// your own charge, on a field and partition of their own: a banner that twists yours
-  (rv.oh||(rv.oh=[])).push(old);rv.house=nn;rv.gen=(rv.gen||0)+1;rv.kin=1;rv.hx={};rv.intel=0;rv.att=warm?60:15;
+  (rv.oh||(rv.oh=[])).push(old);rv.house=nn;rv.gen=(rv.gen||0)+1;rv.kin=rv.held.st?0:1;rv.hx={};rv.intel=0;rv.att=warm?60:15;
   for(const k of ['held','ex','pend','dfs','loy','bkn','ov','trb'])delete rv[k];if(G.vr&&G.vr.p)for(const k in G.vr.p)if(G.vr.p[k])delete G.vr.p[k]['r'+rv.id];
   if(!warm)allBuff('Kin turned proud',-2,8);
   annal(`${lordOf(rv)} breaks away from House ${G.house}: the seat of House ${old} is now House ${nn}, kin to House ${G.house}.`,'story');
@@ -9179,7 +9264,7 @@ function nbWin(win,lo,w){const rs=rivals(),W=rs[win],L=rs[lo];
   if(w.help===win&&out!=='burn'){const a=trbAmt(L);G.gold+=a;log(`${lordOf(W)} sends you a year of House ${L.house}'s tribute, ${a} gold, for standing with them. It comes in House ${L.house}'s own cart, which seems a bit much.`,'good',true)}
   return out}
 // a neighbour's kin takes the loser's seat; the old lord flees into exile with their chronicler (ex.nb: exiled by a neighbour)
-function nbSeat(win,lo){const rs=rivals(),W=rs[win],L=rs[lo],old=lordOf(L),H=vHeir(L);
+function nbSeat(win,lo){const rs=rivals(),W=rs[win],L=rs[lo],old=lordOf(L),H=vHeir(L);vFamLv(L,-15);
   L.ex={lord:L.lord,sex:L.sex,lk:L.lk,born:L.born,house:L.house,sig:Object.assign({},L.sig),d:G.day,lt:G.day,tried:0,heir:H.nm,nb:1};
   (L.past||(L.past=[])).push({lord:L.lord,sex:L.sex,ep:'the Exiled',rf:L.from,rt:G.day});if(L.past.length>4)L.past.shift();
   const sex=chance(.5)?'m':'f',pool=freshName(sex==='m'?MALE:FEMALE).filter(n=>n!==L.lord&&n!==W.lord);
@@ -9188,8 +9273,8 @@ function nbSeat(win,lo){const rs=rivals(),W=rs[win],L=rs[lo],old=lordOf(L),H=vHe
   annal(`House ${W.house} takes the seat of House ${L.house}. ${old} flees into exile.`,'story');cqlAdd('nseat',L.house,W.house);
   log(`${old} goes out by the back gate of House ${L.house} into exile, with ${vChr(L).n} and the chapel candlesticks. ${lordOf(L)}, kin of ${lordOf(W)}, sits in the high seat now, and holds it for House ${W.house}.`,'story',true)}
 function nbBurn(win,lo){const rs=rivals(),W=rs[win],L=rs[lo],old=lordOf(L),h=L.house;
-  L.burnt=G.day;L.bbh=W.house;L.nwd=G.day+2*DPY+R(DPS*2);(L.past||(L.past=[])).push({lord:L.lord,sex:L.sex,ep:'the Burned Out',rf:L.from,rt:G.day});if(L.past.length>4)L.past.shift();
-  for(const x of ['ov','loy','trb','held','ex','pend','dfs','wn','trbc','rdd','exb','bkn','kin','nov','nloy','novd','nhb'])delete L[x];L.att=0;L.intel=0;
+  L.burnt=G.day;valGone(L);L.bbh=W.house;L.nwd=G.day+2*DPY+R(DPS*2);(L.past||(L.past=[])).push({lord:L.lord,sex:L.sex,ep:'the Burned Out',rf:L.from,rt:G.day});if(L.past.length>4)L.past.shift();
+  for(const x of ['ov','loy','trb','held','ex','pend','dfs','wn','trbc','rdd','exb','bkn','kin','nov','nloy','novd','nhb','lcl','ncl'])delete L[x];L.att=0;L.intel=0;
   annal(`House ${W.house} burns the seat of House ${h} to the ground.`,'story');cqlAdd('nburn',h,W.house);
   log(`House ${W.house} burns the hall of House ${h}. The smoke can be seen from your walls for three days, and smelled for a week. ${old} and the household flee over the hills.`,'story',true);
   if(G.ov===lo){ovFree();log(`House ${G.house} owes nothing to a heap of ashes. The tribute stops.`,'good',true)}}
@@ -9215,7 +9300,7 @@ function nbVasSeason(rv,i){const o=nbOv(rv);if(!o||o.burnt||o.nov!=null||o.nhb||
 function nbHeldSeason(rv,i){const o=nbHd(rv);if(!o||o.burnt||o.nov!=null||o.nhb||o.ov==='p'||o.held){nbFree(i,'fall');return}
   const ex=rv.ex,y=(G.day-rv.nhb.d)/DPY;
   if(ex&&ex.nb&&!ex.tried&&G.day-ex.d>=3*DPY&&!(ex.dd&&(G.day-ex.dd<DPS||G.day-ex.dd>8*DPY))&&!atWar(i)&&chance(.03)){nbExBack(i);return}
-  if(y>=6&&!atWar(i)&&chance(.006+(y-6)*.003+(rv.nhb.g||0)*.02))nbFree(i,'drift')}
+  if(y>=6&&!atWar(i)&&chance(.006+(y-6)*.003+(rv.nhb.g||0)*.02))valRise(i)}// its strongest family takes the seat under its own name (valley scheming D6)
 // the exiles of a seat a neighbour took come back once: their hired swords against the seat and a little help from its holder
 function nbExBack(i){const rs=rivals(),rv=rs[i],ex=rv.ex,o=nbHd(rv);ex.tried=1;ex.ht=ex.dd?1:0;const w=rvExWho(ex),bx=batTake(pick(BATN)),bt=batTitle(bx),oh=o?o.house:'its holder';
   const th=rivalStr(rv)*.6*(.7+rnd()*.6),my=(rivalStr(rv)*.45+(o?rivalStr(o)*.2:0))*(.7+rnd()*.6);
@@ -9264,13 +9349,13 @@ function evLov(){const rl=ruler(),rs=rivals();if(!rl||!G.lovp){delete G.lovp;ret
 function lovEnd(){const rl=ruler();delete G.lovp;G.endWhy='valley';G.lovs=rl&&rl.sex==='f'?'Lady':'Lord';G.lastOf=rl?rl.name:'';gameOver()}
 // the valley's book of seats won and lost, for the Chronicle's last page: what you did, then what the neighbours did to each other (the latest few)
 function cqlLines(pk){const l=G&&G.cql||[],out=[],hs=k=>[...new Set(l.filter(x=>x.k===k).map(x=>'House '+x.h))],me=[];
-  const v=hs('vas'),s=hs('seat'),b=hs('burn'),kn=[...new Set(l.filter(x=>x.k==='knee').map(x=>'House '+x.by))];
-  if(v.length)me.push(`made ${v.length===1?'a vassal':'vassals'} of ${andW(v)}`);if(s.length)me.push(`put its own kin in the high seat of ${andW(s)}`);if(b.length)me.push(`burned ${andW(b)} to the ground`);
+  const v=hs('vas'),s=hs('seat'),b=hs('burn'),c=hs('claim'),kn=[...new Set(l.filter(x=>x.k==='knee').map(x=>'House '+x.by))];
+  if(v.length)me.push(`made ${v.length===1?'a vassal':'vassals'} of ${andW(v)}`);if(s.length)me.push(`put its own kin in the high seat of ${andW(s)}`);if(b.length)me.push(`burned ${andW(b)} to the ground`);if(c.length)me.push(`put a steward in the seat of ${andW(c)} by a claim through the blood`);
   // a summing-up only when there is more than one deed or house to sum (hunt 13: "In all" over a single burning, already told in the reign)
-  const many=v.length+s.length+b.length>1;
+  const many=v.length+s.length+b.length+c.length>1;
   if(me.length)out.push((many?pk(['In all, House {h} ','Over the years House {h} ','Counting it all up, House {h} ']):'Over the years House {h} ').replace('{h}',G.house)+andW(me)+'.'+(kn.length?` It knelt, too, to ${andW(kn)}, which I note in small writing.`:''));
   else if(kn.length)out.push(`House ${G.house} knelt to ${andW(kn)}, and I would rather not say more.`);
-  const nb=l.filter(x=>/^n(vas|seat|burn|back)$/.test(x.k)).slice(-3).map(x=>x.k==='nvas'?`House ${x.by} made a vassal of House ${x.h}`:x.k==='nseat'?`House ${x.by} took the seat of House ${x.h}`:x.k==='nburn'?`House ${x.by} burned House ${x.h}`:`House ${x.h} took its seat back from House ${x.by}`);
+  const nb=l.filter(x=>/^(n(vas|seat|burn|back|claim)|wed|alb|coup)$/.test(x.k)).slice(-3).map(x=>x.k==='nvas'?`House ${x.by} made a vassal of House ${x.h}`:x.k==='nseat'?`House ${x.by} took the seat of House ${x.h}`:x.k==='nburn'?`House ${x.by} burned House ${x.h}`:x.k==='nclaim'?`House ${x.by} took the seat of House ${x.h} by a claim through the blood`:x.k==='wed'?`House ${x.h} and House ${x.by} married into each other`:x.k==='alb'?`House ${x.h} and House ${x.by} fell out`:x.k==='coup'?`House ${x.h} threw out House ${x.by} from within`:`House ${x.h} took its seat back from House ${x.by}`);
   if(nb.length)out.push(pk(['The neighbours were at it too: ','Across the valley, meanwhile, ','Nor were the neighbours idle: '])+andW(nb)+'.');
   return out}
 /* ---------- the valley: neighbours that grow, their chroniclers, the Valley Roll ----------
@@ -9535,12 +9620,424 @@ function valleyDay(){
   try{
     if(!G||G.over)return;const y=Math.floor(G.day/DPY),d=doy();
     if(d===0&&y>0)vYear();
+    if(y<1)valTaste();// the year-1 taste of valley scheming
     if(y<5||y%5)return;const n=y/5,vr=G.vr||(G.vr={n:0,p:{},os:0});if(vr.n>=n)return;
     const at=DPS+Math.floor(rng(((G.seed||1)*211+n*17)>>>0)()*DPS*2);
     if(d<at||G.tut>=0||!(G.rk||G.day>=3*DPY))return;
     queueEvent(evValley(n));
   }catch(e){VERR=e}
 }
+/* ---------- valley scheming part 1: the neighbours' own families, their weddings and alliances ----------
+   Families (vFams, rv.fm): two or three a house {id, nm surname, col, pw 0 / 1 Rising / 2 Strong, lv 0-100 how they feel about their lord,
+     hd the head {nm, sex, lk, born, t trait (VFT), q its line in VFTL}, kin up to five {nm, sex, lk, born, r: c child, s spouse, b sibling, g grandchild, w wed in, wd wed}}.
+     Light people: never settlers, never in your hold. Yearly (valYear, from cqYear): kin wed (a new kin), children come, the old die (a head gives way
+     to the eldest of the blood), a line that dies out gives way to a new family. lv drifts by a fifth of the gap, plus or minus 5, toward 60 under a pious
+     or kind lord, 35 under a warlike, greedy or cruel one, else 50 (a loyal head pulls up, an ambitious or sly one down); vFamLv: +10 when their lord
+     wins a war, -15 when he loses one or his seat is taken.
+   The valley (val(), G.val, healed like ig()): al alliances by wedding [{a, ga, b, gb, d, m the two names, kd the match's children [{nm,sex,born}], x the day it
+     ended, xw why}] (a/b are rv.id, ga/gb its gen: valGone drops every entry of a house that burns or changes, D9); fe feuds [{a,ga,b,gb,u until}];
+     tried (part 2's murder limit), vc (part 2's card cap), y1 the year-1 taste (its day, or -1 missed), y1p the pair it named, s the valley's own dice
+     (vd: never the main stream, so bot runs against master stay fair), n counters for the bots (VAL=1 in tests/balance.js).
+   Weddings (valSeason, each season from year 2, after rivalWarSeason): two houses at peace, not feuding, neither with an ally, at war, seated, held,
+     burned or anyone's vassal; about one season in eight. Allies never war each other (rivalWarSeason skips them; startWar ends an alliance first);
+     each sends about a fifth of its strength to its in-law's wars (valAlSt): next door and in yours (pwFoe0, and before you declare, pwMarch), none on
+     Easy, where the ally sends regrets. An alliance ends when either lord dies (valDeath), on a quarrel (one in ten a year after two, a feud of two years),
+     or when a house burns or changes; an ended one keeps its children (part 3's blood rule reads kd).
+   The year-1 taste (valTaste, daily in year 1 once the guide is done, from a day set by the seed): one news line, a rumoured betrothal (the first wedding
+     then prefers that pair) or a family head's fall from a hayloft (the head really dies); nothing in your hold changes. */
+const val=()=>{const g=G.val||(G.val={});for(const k of ['al','fe','pl','cl'])if(!Array.isArray(g[k]))g[k]=[];for(const k of ['tried','n'])if(!g[k]||typeof g[k]!=='object')g[k]={};
+  if(typeof g.s!=='number'||!isFinite(g.s))g.s=(((G.seed||1)*7919)+104729)>>>0;return g};
+// the valley's dice: their own seeded stream (D13)
+function vd(){const g=val();const a=(g.s+0x6D2B79F5)>>>0;g.s=a;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}
+const vR=n=>Math.floor(vd()*n),vPick=a=>a[vR(a.length)],vCh=p=>vd()<p;
+const valN=k=>{const n=val().n;n[k]=(n[k]||0)+1};
+const vAge=b=>Math.floor((G.day-b)/DPY);
+const VFSN=['Fenwick','Ashby','Thorne','Pellow','Crane','Hobday','Marlow','Nettleford','Orme','Quarrie','Rooke','Sallow','Tull','Wyvill','Yarrow','Bracegirdle','Cobbold','Dunning','Garlick','Kettlewell','Lambkin','Mortlake','Pinchbeck','Ravelstone','Underhill','Woolmer','Haddow','Swale'];
+const VFCOL=['#7d2418','#2b4a8a','#4f6f2c','#6a3a7a','#9c7020','#2f6a6a','#8a4a20','#4a4a5a'];
+const VFT={amb:'Ambitious',pio:'Pious',grd:'Greedy',loy:'Loyal',prd:'Proud',kin:'Kindly',sly:'Sly'};
+// one line on each family's head, by trait ({lord}: lord or lady)
+const VFTL={
+  amb:['Sat on the last council for thirty years, and has not forgiven being left off this one.','Knows how many steps it is from the hall door to the high seat, and walks them slowly.','Has married every child into a better family than the last, and has one left.'],
+  pio:['Gave the chapel its new bell, and reminds the {lord} of it at every service.','Fasts on Fridays, and on Wednesdays for the {lord}\'s soul, unasked.','Keeps a list of the {lord}\'s sins for the priest, to save him the trouble.'],
+  grd:['Holds the mill and the ford toll, and weighs the flour on two scales.','Lends the {lord} money at Michaelmas and collects it, with interest, at Lady Day.','Owns half the sheep in the valley and is quietly pricing the other half.'],
+  loy:['Carried the old {lord} home from a battle across one shoulder, and would do it again.','Stands at the {lord}\'s left hand at every feast, and tastes the wine first.','Has paid the rent on the nail for forty years, and keeps the receipts in a chest.'],
+  prd:['Can name every ancestor back to the Flood, and does, at supper.','Will not sit below the salt, and has measured the table to be sure.','Wears the family colours even to muck out the byre.'],
+  kin:['Takes in every orphan on the estate, and is running out of beds.','Feeds the {lord}\'s hounds on the quiet, and the hounds have noticed.','Nursed half the village through the last fever, and the other half owes them a pie.'],
+  sly:['Smiles at the {lord} every morning, and writes letters every night.','Has a cousin in every household in the valley, and hears what they hear.','Lost a lawsuit to the {lord} once, and paid up with a smile that worried the whole bench.']};
+const vFamPl=F=>'the '+F.nm+(/(s|x|ch|sh)$/.test(F.nm)?'es':'s');
+const vHdNm=F=>{const h=F.hd;return vAge(h.born)>=62?'Old '+h.nm:h.nm+' '+F.nm};
+const vPer=(sex,a,taken)=>{const p=(sex==='m'?MALE:FEMALE).filter(n=>!(taken||[]).includes(n));return {nm:vPick(p.length?p:sex==='m'?MALE:FEMALE),sex,lk:vR(60),born:G.day-a*DPY-vR(DPY)}};
+// a new family for a house: a head, maybe a spouse, children, a sibling; pw as given
+function vFamNew(rv,pw,used){const sn=VFSN.filter(n=>!(used||[]).includes(n)),nm=vPick(sn.length?sn:VFSN),cu=(rv.fm||[]).map(f=>f.col),cs=VFCOL.filter(c=>!cu.includes(c));
+  const sex=vCh(.7)?'m':'f',ha=34+vR(30),hd=Object.assign(vPer(sex,ha),{t:vPick(Object.keys(VFT)),q:vR(3)}),F={id:(val().fid=(val().fid||0)+1),nm,col:vPick(cs.length?cs:VFCOL),pw,lv:40+vR(31),hd,kin:[]},tk=[hd.nm];
+  const add=(s,a,r)=>{const p=vPer(s,a,tk);p.r=r;tk.push(p.nm);F.kin.push(p);return p};
+  if(vCh(.7))add(sex==='m'?'f':'m',clamp(ha-4+vR(8),20,90),'s').wd=1;
+  const nc=vR(4);for(let k=0;k<nc&&ha-20-k*3>0;k++)add(vCh(.5)?'m':'f',Math.max(0,ha-22-k*3-vR(4)),'c');
+  if(F.kin.length<3&&vCh(.4))add(vCh(.5)?'m':'f',clamp(ha-6+vR(12),16,90),'b');
+  return F}
+// the families of a house, made the first time anyone asks (healed like ig(): a broken list is made again)
+function vFams(rv){if(!rv||rv.burnt)return [];const ok=Array.isArray(rv.fm)&&rv.fm.length>=2&&rv.fm.length<=3&&rv.fm.every(f=>f&&f.hd&&isFinite(f.hd.born)&&Array.isArray(f.kin)&&isFinite(f.lv));
+  if(!ok){rv.fm=[];const n=vCh(.6)?3:2,pw=[2,1,0].sort(()=>vd()-.5).slice(0,n);for(const p of pw)rv.fm.push(vFamNew(rv,p,(G.rivals||[]).flatMap(x=>(x.fm||[]).map(f=>f.nm))))}
+  return rv.fm}
+const vFamLv=(rv,v)=>{if(rv&&Array.isArray(rv.fm))for(const F of rv.fm)F.lv=clamp(F.lv+v,0,100)};
+// the feeling the lord pulls toward: kind or pious lords are liked, warlike, greedy or cruel ones less
+const vLvAim=(rv,F)=>(rv.trait==='pious'||rv.pt==='kind'||rv.pt==='pious'?60:rv.trait==='warlike'||rv.trait==='greedy'||rv.pt==='cruel'?35:50)+(F.hd.t==='loy'?8:F.hd.t==='amb'?-8:F.hd.t==='sly'?-4:0);
+const vDieP=a=>a<5?.02:a<50?.01:.01+(a-50)*.006+Math.max(0,a-70)*.03;
+// a family's year: deaths (a head gives way to the eldest of the blood), weddings, births, the feeling. Returns false when the line has died out.
+function vFamYear(rv,F){const g=val();
+  F.kin=F.kin.filter(k=>!vCh(vDieP(vAge(k.born))));
+  if(vCh(vDieP(vAge(F.hd.born)))){const bl=F.kin.filter(k=>k.r!=='w'&&k.r!=='s'&&vAge(k.born)>=16).sort((a,b)=>a.born-b.born),any=F.kin.filter(k=>vAge(k.born)>=16).sort((a,b)=>a.born-b.born),nx=bl[0]||any[0];
+    if(!nx)return false;F.kin.splice(F.kin.indexOf(nx),1);F.hd={nm:nx.nm,sex:nx.sex,lk:nx.lk,born:nx.born,t:vPick(Object.keys(VFT)),q:vR(3)};for(const k of F.kin)if(k.r==='s')k.r='w';valN('fhead')}
+  const tk=[F.hd.nm].concat(F.kin.map(k=>k.nm)),grown=F.kin.filter(k=>!k.wd&&k.r!=='w'&&k.r!=='s'&&vAge(k.born)>=18&&vAge(k.born)<=34);
+  if(grown.length&&F.kin.length<5&&vCh(.18)){const k=vPick(grown);k.wd=1;const p=vPer(k.sex==='m'?'f':'m',clamp(vAge(k.born)-2+vR(5),17,40),tk);p.r='w';p.wd=1;F.kin.push(p);tk.push(p.nm);valN('fwed')}
+  const par=[F.hd].concat(F.kin).filter(k=>(k.wd||k===F.hd&&F.kin.some(x=>x.r==='s'))&&vAge(k.born)<44);
+  if(par.length&&F.kin.length<5&&vCh(.25)){const p=vPer(vCh(.5)?'m':'f',0,tk);p.r=par.includes(F.hd)?'c':'g';F.kin.push(p);valN('fbirth')}
+  F.lv=clamp(F.lv+(vLvAim(rv,F)-F.lv)/5+vd()*10-5,0,100);return true}
+// the valley's year (cqYear): every house's families, then the matches' children, and a quarrel now and then
+function valYear(){if(!G||G.over)return;const g=val(),rs=rivals();
+  rs.forEach(rv=>{if(rv.burnt)return;const fs=vFams(rv);for(let k=fs.length-1;k>=0;k--)if(!vFamYear(rv,fs[k])){fs.splice(k,1);valN('fout')}
+    while(fs.length<2||fs.length<3&&vCh(.04))fs.push(vFamNew(rv,0,rs.flatMap(x=>(x.fm||[]).map(f=>f.nm))))});
+  for(const e of g.al){if(!valCur(e))continue;const y=(G.day-e.d)/DPY;
+    if(e.kd.length<3&&y>=.75&&y<15&&vCh(e.kd.length?.3:.6)){const s=vCh(.5)?'m':'f';e.kd.push({nm:vPick(s==='m'?MALE:FEMALE),sex:s,born:G.day-vR(DPS*2)});valN('kd')}
+    if(e.x==null&&y>=2&&vCh(.1))valQuarrel(e)}}
+const valRow=id=>(G.rivals||[]).findIndex(x=>x.id===id);
+// an entry still names the houses as they are now (same gen, not ashes)
+const valCur=e=>[[e.a,e.ga],[e.b,e.gb]].every(([id,gn])=>{const rv=(G.rivals||[])[valRow(id)];return !!rv&&!rv.burnt&&(rv.gen||0)===gn});
+// row i's allies by a wedding still in force (indices)
+function valAl(i){const rv=(G.rivals||[])[i];if(!rv||!G.val)return [];return val().al.filter(e=>e.x==null&&(e.a===rv.id||e.b===rv.id)&&valCur(e)).map(e=>valRow(e.a===rv.id?e.b:e.a)).filter(j=>j>=0)}
+const valAllied=(i,j)=>valAl(i).includes(j);
+const valFeud=(i,j)=>{const rs=G.rivals||[],a=rs[i],b=rs[j];return !!a&&!!b&&!!G.val&&val().fe.some(f=>f.u>G.day&&(f.a===a.id&&f.b===b.id||f.a===b.id&&f.b===a.id))};
+// an in-law's spears in row i's war: about a fifth of each ally's strength, while it is free and has no war of its own; none on Easy (P1).
+// not: the house on the other side; mine: your war (your overlord never rides against you as an ally)
+function valAlSt(i,not,mine){if(!G||G.diff===0)return 0;return valAl(i).filter(j=>j!==not&&rvWild(j)&&foeOf(j)<0&&!pwOn(j)&&!(mine&&G.ov===j)).reduce((a,j)=>a+.2*rivalStr(rivals()[j]),0)}
+// the allies who would ride (for the news lines), Easy included (where they send regrets)
+const valAlRide=(i,not,mine)=>valAl(i).filter(j=>j!==not&&rvWild(j)&&foeOf(j)<0&&!pwOn(j)&&!(mine&&G.ov===j)).map(j=>rivals()[j]);
+const valKnown=()=>!!G.rk||G.day>=3*DPY;
+// an alliance ends (death, quarrel, war); its children stay on record
+function valEnd(e,why,t){e.x=G.day;e.xw=why;valN('alb');const rs=rivals(),A=rs[valRow(e.a)],B=rs[valRow(e.b)];if(!A||!B)return;cqlAdd('alb',A.house,B.house);
+  if(t){log(t,'story',valKnown());annal(`The alliance of House ${A.house} and House ${B.house} ends.`,'story')}}
+const VQRL=['House {a} and House {b} have fallen out over the dowry, which was promised in silver and arrived in sheep. The wedding pact between them is over, and they are not speaking.',
+  'A seating quarrel at a christening: House {a} put House {b} below the salt. The alliance is off, and both houses are telling the story their own way.',
+  'House {a} and House {b} have quarrelled over a boundary stone that one of them moved in the night. They are in-laws still, but no longer allies.'];
+function valQuarrel(e){const rs=rivals(),A=rs[valRow(e.a)],B=rs[valRow(e.b)];if(!A||!B)return;valN('qr');
+  val().fe.push({a:e.a,ga:e.ga,b:e.b,gb:e.gb,u:G.day+2*DPY});valEnd(e,'quarrel',VQRL[vR(VQRL.length)].replace('{a}',A.house).replace('{b}',B.house))}
+// a lord dies (rivalDies, before the heir takes over): every alliance of the house ends; old: the dead lord's name
+function valDeath(rv,old){if(!G||!G.val)return;for(const e of val().al)if(e.x==null&&(e.a===rv.id||e.b===rv.id)&&valCur(e)){const o=rivals()[valRow(e.a===rv.id?e.b:e.a)];
+  valEnd(e,'death',`With ${old} of House ${rv.house} dead, the wedding pact with House ${o?o.house:'next door'} lapses. The in-laws still swap gifts at Midwinter, but the promise of spears was buried with ${rv.sex==='m'?'him':'her'}.`)}}
+// two houses go to war (startWar): an alliance between them ends first
+function valWar(a,b){if(!G||!G.val)return;const rs=rivals();for(const e of val().al)if(e.x==null&&valCur(e)&&(e.a===rs[a].id&&e.b===rs[b].id||e.a===rs[b].id&&e.b===rs[a].id))
+  valEnd(e,'war',`House ${rs[a].house} tears up its wedding pact with House ${rs[b].house}. The bride's family is asking for the linen back.`);valN('war')}
+// a house burns or becomes another (vRename): every tie that names it goes (D9)
+function valGone(rv){if(!G||!G.val||!rv)return;const g=val();g.al=g.al.filter(e=>e.a!==rv.id&&e.b!==rv.id);g.fe=g.fe.filter(f=>f.a!==rv.id&&f.b!==rv.id);g.cl=g.cl.filter(x=>x.on!==rv.id&&x.by!==rv.id);if(g.yc&&g.yc.on===rv.id)g.yc=null}
+// tidy: feuds run out, stale entries go, ended alliances with no children are forgotten, at most 12 kept
+function valTidy(){const g=val();g.fe=g.fe.filter(f=>f.u>G.day&&valCur(f));g.al=g.al.filter(e=>valCur(e)&&(e.x==null||e.kd.length));while(g.al.length>12){const k=g.al.findIndex(e=>e.x!=null);if(k<0)break;g.al.splice(k,1)}}
+const VWED=['Wedding bells across the valley: {wa}. {nb}',
+  'The valley is invited to a wedding, and so, by a slip of the herald, are you: {wa}. {nb}',
+  'Two houses are now one family, on paper at least: {wa}. {nb}'];
+// who weds for a house: the lord's child, or a sibling when the lord is young
+function vWedder(rv,sex){const a=rage(rv),ch=a>=38,p=vPer(sex,ch?clamp(a-22-vR(6),16,30):clamp(a-3+vR(6),16,40));p.rel=ch?(sex==='m'?'son':'daughter'):(sex==='m'?'brother':'sister');return p}
+// each season from year 2: perhaps a wedding between two houses (after rivalWarSeason, in rivalsSeason)
+function valSeason(){if(!G||G.over)return;const g=val();valTidy();if(G.day<DPY)return;try{valClaimSeason()}catch(e){PWERR=PWERR||e}// waiting claims (part 3)
+  const rs=rivals(),ok=i=>rvWild(i)&&!atWar(i)&&!valAl(i).length,ps=[[0,1],[0,2],[1,2]].filter(([a,b])=>ok(a)&&ok(b)&&!valFeud(a,b));
+  if(!ps.length||!vCh(.125))return;
+  const y1=g.y1p&&ps.find(([a,b])=>[rs[a].id,rs[b].id].sort().join()===g.y1p.slice().sort().join()),[ia,ib]=y1||vPick(ps),A=rs[ia],B=rs[ib];delete g.y1p;
+  const sa=vCh(.5)?'m':'f',pa=vWedder(A,sa),pb=vWedder(B,sa==='m'?'f':'m');
+  g.al.push({a:A.id,ga:A.gen||0,b:B.id,gb:B.gen||0,d:G.day,m:[pa.nm,pb.nm],kd:[]});valN('wed');cqlAdd('wed',A.house,B.house);
+  const wa=`${pa.nm}, ${pa.rel} of ${lordOf(A)} of House ${A.house}, weds ${pb.nm}, ${pb.rel} of ${lordOf(B)} of House ${B.house}`;
+  const nb=`The two houses are allies now: they will not fight each other, and each may send spears to the other's wars${G.diff===0?'':', yours included'}.`;
+  log(VWED[vR(VWED.length)].replace('{wa}',wa).replace('{nb}',nb),'story',valKnown());annal(`House ${A.house} and House ${B.house} are joined by a wedding.`,'story')}
+// a family's head is gone (a fall, a knife, a failed rising): the eldest of the blood, else any grown kin, else a cousin from elsewhere takes over
+function vHeadGo(F){const bl=F.kin.filter(k=>k.r!=='w'&&k.r!=='s'&&vAge(k.born)>=16).sort((a,b)=>a.born-b.born)[0]||F.kin.filter(k=>vAge(k.born)>=16).sort((a,b)=>a.born-b.born)[0];
+  if(bl){F.kin.splice(F.kin.indexOf(bl),1);F.hd={nm:bl.nm,sex:bl.sex,lk:bl.lk,born:bl.born,t:vPick(Object.keys(VFT)),q:vR(3)};for(const k of F.kin)if(k.r==='s')k.r='w'}else F.hd=Object.assign(vPer(vCh(.6)?'m':'f',30+vR(20)),{t:vPick(Object.keys(VFT)),q:vR(3)})}
+// the year-1 taste: one line of valley news, on a day set by the seed, once the guide is done (valleyDay)
+const VTASTE={bet:['Word at the market: {pa} of House {a} has been seen walking out with {pb} of House {b}. Nobody has rung a bell yet, but the bell-ringer at House {a} has been told to stay sober.',
+    'A pedlar from House {a} swears a betrothal is in the making with House {b}. He has sold four wedding ribbons on the strength of it, and has more in the cart.'],
+  fall:['{h}, head of {f} at House {a}, who had words with {lord} over the mill tolls, has fallen from a hayloft. Everyone at House {a} agrees it was an accident, and agreed before anyone asked.',
+    '{h}, head of {f} at House {a}, has slipped on the cellar stair, the week after a quarrel with {lord} about the hunting rights. {F} are in black, and saying very little.']};
+function valTaste(){const g=val();if(g.y1!=null||!G||G.over)return;if(G.day>=DPY){g.y1=-1;return}
+  const at=DPS+Math.floor(rng(((G.seed||1)*389+7)>>>0)()*DPS*2);if(G.day<at||G.tut>=0)return;
+  const rs=rivals(),ok=rs.map((x,i)=>i).filter(i=>rvWild(i));if(ok.length<2){g.y1=-1;return}
+  const ia=vPick(ok),ib=vPick(ok.filter(i=>i!==ia)),A=rs[ia],B=rs[ib];let t;
+  if(vCh(.5)){const sa=vCh(.5)?'m':'f',pa=vWedder(A,sa),pb=vWedder(B,sa==='m'?'f':'m');g.y1p=[A.id,B.id];
+    t=vPick(VTASTE.bet).replace(/{pa}/g,`${lordOf(A)}'s ${pa.rel} ${pa.nm}`).replace(/{pb}/g,`${lordOf(B)}'s ${pb.rel} ${pb.nm}`).replace(/{a}/g,A.house).replace(/{b}/g,B.house);g.y1k='bet'}
+  else{const fs=vFams(A),F=vPick(fs),fp=vFamPl(F);
+    t=vPick(VTASTE.fall).replace(/{h}/g,F.hd.nm+' '+F.nm).replace(/{f}/g,fp).replace(/{F}/g,vCap(fp)).replace(/{a}/g,A.house).replace(/{lord}/g,lordOf(A));
+    vHeadGo(F);
+    F.lv=clamp(F.lv-10,0,100);g.y1k='fall'}
+  g.y1=G.day;log(t,'story',true);annal(t.split('. ')[0]+'.','story')}
+/* ---------- valley scheming part 2: plots between houses (murders and risings), your Spymaster's card, help asked, one valley card a season ----------
+   Plots (val().pl; each house kept as rv.id plus gen, D9): {id, k 'kill'|'coup', by/gb the plotting house, on/go the target house (a rising: the same house), tg 'lord'|'heir'|'fam',
+     fm the family (the victim's for a kill on a family head, the rising one for a coup), tl the lord then, tn the victim's (or the rising head's) name then, d, due,
+     seen the day your agent heard, ask/ag a fond house asking your help, hp what you did (help, back, no, keep, quiet), bk you backed a rising, rw your reward, cq a card was queued}.
+   valPlotSeason (each season, after valSeason): drops plots whose houses changed or whose victim is gone (valPlLive); lands the due ones (valLand); from year 2, at most one
+     new plot a season valley-wide (valPlNew): a murder (.10 a season) or a rising (.06; needs a Rising or Strong family feeling under 35, vRiser); Easy x0.8, Hard x1.3 (D7).
+     Never your house, your kin's seats, ashes or your ward (D4, D5); a murder plot against a house once in five years (val().tried, RMTRY); no rising in a house at war,
+     with a card waiting, held by a neighbour (that is the break-away) or whose heir is your ward.
+   Outcomes (valLand): a murder works about half the time (more with your help): a lord through rivalDies 'plot' (the house keeps its feeling for you, your vassal its
+     loyalty, D10), an heir (rv.hr goes and the next is rolled, D11), or a family head (vHeadGo). About one in four is traced: the two houses feud (rivalWarSeason picks a
+     feuding pair more often). A rising wins by the family's strength and grudge (valCoup): the family takes the seat under its own name (vRename with the keep-list,
+     families kept but its own; an oath to you or a neighbour stands, Restless, or Content if you backed it; feeling for you from whether you backed it; the old lord
+     flees or dies, told as news; rv.hr cleared, D11). Lost, its head is gone and the family cowed. Break-away (nbHeldSeason, D6): the strongest family of a held seat
+     rises the same way (valRise).
+   Your part, valley cards (kind 'Valley', soft, ev.val): with an agent in either house the plot is seen and the Spymaster's card comes (evValSpy: warn the target,
+     sell the warning, keep it as a secret against the plotter (ig().sec kind 'plot'), or say nothing; a rising: warn, sell, back it, or nothing). A fond house (feeling VFOND, 35+)
+     may ask your help instead (evValAsk: agree, refuse, betray). A murder you helped goes into ig().rm, like your own; traced, the valley blames you too (rmTraced).
+     Without an agent: now and then a hint in the Spymaster's rumour (valRum); an agent's letter names plots in its house (valAgLine).
+   The cap (D2): one valley card shown a season: queued only when valCardOk (none shown this season, none waiting); val().vc set when one is shown (valShown, from
+     cardShown in 06); every card has stale and redo. */
+const VPLHOW=['falls down the hall stairs, which everyone agrees were very steep','is thrown by a horse that had never thrown anyone before, or since',
+  'takes a chill after a swim in the millpond that nobody remembers suggesting','eats a pie that was meant for the dogs, by mistake, everyone says'];
+const VTR={amb:'proud',pio:'pious',grd:'greedy',loy:'proud',prd:'proud',kin:'pious',sly:'sly'};
+// a family that may rise against its lord: Rising or Strong, and cold to the lord (the bar tuned by the bots: 25 never fired in 2,000 bot-years)
+const vRiser=F=>F.pw>=1&&F.lv<35;
+// a house fond enough of you to ask your help in its schemes (tuned by the bots: the plan's 50, Sworn Ally, was almost never reached)
+const VFOND=35;
+const valDm=()=>[.8,1,1.3][G.diff>=0&&G.diff<=2?G.diff:1];
+const valSea=()=>Math.floor(G.day/DPS);
+// a row may be in a plot, at either end: alive, not ashes, not your kin's seat
+const valPlOk=i=>{const rv=(G.rivals||[])[i];return !!rv&&!rv.burnt&&!rv.held};
+const valPlH=p=>[rivals()[valRow(p.by)],rivals()[valRow(p.on)]];
+const valPlFam=p=>{const B=valPlH(p)[1];return B&&(B.fm||[]).find(f=>f.id===p.fm)||null};
+const valWard=rv=>rv.wid!=null||!!rv.hr&&rv.hr.wb!=null;
+// the plot's houses are as they were (id and gen, D9), neither is ashes or your kin's, and its victim still stands
+function valPlLive(p){const [A,B]=valPlH(p);if(!A||!B||!valPlOk(valRow(p.by))||!valPlOk(valRow(p.on))||(A.gen||0)!==p.gb||(B.gen||0)!==p.go||B.lord!==p.tl)return false;
+  if(p.tg==='heir')return !!B.hr&&!valWard(B)&&B.hr.nm===p.tn;
+  if(p.tg==='fam'||p.k==='coup'){const F=valPlFam(p);return !!F&&F.hd.nm===p.tn}return true}
+// the victim in words
+function valVic(p){const B=valPlH(p)[1];if(!B)return 'somebody';if(p.tg==='heir'){const H=vHeir(B);return `${lordOf(B)}'s ${H.rel} ${H.nm}`}
+  if(p.tg==='fam'){const F=valPlFam(p);return F?`${F.hd.nm} ${F.nm}, head of ${vFamPl(F)}`:'a family head'}return lordOf(B)}
+// a new plot, or null: a murder between two houses (a feud or a war between them makes that pair likelier), else a rising inside one
+function valPlNew(){const g=val(),rs=rivals(),dm=valDm(),ok=rs.map((x,i)=>i).filter(valPlOk);
+  if(vCh(.1*dm)){const ps=[];for(const a of ok)for(const b of ok){if(a===b||valAllied(a,b)||rvKid(rs[a]))continue;const t=g.tried[rs[b].id];if(t!=null&&G.day-t<RMTRY)continue;
+      ps.push([a,b,valFeud(a,b)||foeOf(a)===b?3:rs[a].trait==='sly'||rs[a].trait==='warlike'?1.5:1])}
+    if(ps.length){let u=vd()*ps.reduce((x,q)=>x+q[2],0),pk=ps[0];for(const q of ps){u-=q[2];if(u<0){pk=q;break}}
+      const [a,b]=pk,A=rs[a],B=rs[b],fs=vFams(B),r=vd();if(!B.hr)vHeir(B);
+      const tg=r<.45||!fs.length&&valWard(B)?'lord':r<.7&&!valWard(B)?'heir':fs.length?'fam':'lord',F=tg==='fam'?fs.slice().sort((x,y)=>y.pw-x.pw)[0]:null;
+      g.tried[B.id]=G.day;valN('plot');
+      return {id:(g.pid=(g.pid||0)+1),k:'kill',by:A.id,gb:A.gen||0,on:B.id,go:B.gen||0,tg,fm:F?F.id:null,tl:B.lord,tn:tg==='heir'?B.hr.nm:F?F.hd.nm:B.lord,d:G.day,due:G.day+DPS+vR(DPS)}}}
+  if(vCh(.06*dm)){const c=[];for(const i of ok){const rv=rs[i];if(atWar(i)||rv.pend||rv.nhb||valWard(rv))continue;for(const F of vFams(rv))if(vRiser(F))c.push([i,F])}
+    if(c.length){const [i,F]=vPick(c),B=rs[i];valN('plot');
+      return {id:(g.pid=(g.pid||0)+1),k:'coup',by:B.id,gb:B.gen||0,on:B.id,go:B.gen||0,tg:'lord',fm:F.id,tl:B.lord,tn:F.hd.nm,d:G.day,due:G.day+DPS+vR(DPS)}}}
+  return null}
+// a valley card is waiting (any, or this plot's)
+const valWait=()=>[G.modal].concat(G.queue||[],(typeof LATER!=='undefined'?LATER:[]).filter(x=>x[2]===G).map(x=>x[1])).filter(e=>e&&e.kind==='Valley');
+const valOpen=p=>valWait().some(e=>e.vp===p.id);
+// one valley card a season (D2): none shown this season and none waiting
+const valCardOk=()=>!!G&&!G.over&&!(G.tut>=0)&&val().vc!==valSea()&&!valWait().length;
+// a valley card is on screen (cardShown, 06): the season's one is spent
+function valShown(ev){if(!ev||ev.vsh||!G)return;ev.vsh=1;val().vc=valSea();valN('vshow')}
+// the house asking your help, while it is as it was and still fond
+const valAsker=p=>{if(p.ask==null)return null;const j=valRow(p.ask),C=rivals()[j];return C&&valPlOk(j)&&(C.gen||0)===p.ag&&C.att>=VFOND-10?C:null};
+// the card for a plot now (a help asked first, else your agent's word), or null
+function valCard(p){if(!val().pl.includes(p)||!valPlLive(p)||p.hp)return null;return valAsker(p)?evValAsk(p):p.seen?evValSpy(p):null}
+// each season (rivalsSeason, after valSeason)
+function valPlotSeason(){if(!G||G.over)return;const g=val();
+  for(const p of g.pl.slice())if(!valPlLive(p)){g.pl.splice(g.pl.indexOf(p),1);valN('pgone')}
+  if(G.day<DPY||G.tut>=0)return;
+  for(const p of g.pl.slice())if(G.day>=p.due){if(valOpen(p))p.due=G.day+1;else valLand(p)}
+  if((g.pls==null||g.pls<valSea())&&g.pl.length<3){g.pls=valSea();const p=valPlNew();
+    if(p){g.pl.push(p);const rs=rivals(),A=rs[valRow(p.by)],B=rs[valRow(p.on)];
+      if(agOf(valRow(p.by))||agOf(valRow(p.on))){p.seen=G.day;valN('seen')}
+      if(p.k==='kill'&&A.att>=VFOND&&vCh(.5)){p.ask=A.id;p.ag=A.gen||0}
+      else if(p.k==='coup'){const C=rs.map((x,j)=>j).filter(j=>valPlOk(j)&&rs[j]!==B&&rs[j].att>=VFOND);if(C.length&&vCh(.35)){const c=rs[vPick(C)];p.ask=c.id;p.ag=c.gen||0}}}}
+  if(g.yc&&!valYcLive())g.yc=null;// your claim (part 3) comes before any plot card, and again after a reload
+  if(valCardOk()&&g.yc){const ev=evValClaim();if(ev){valN('vcard');queueEvent(ev);return}}
+  if(valCardOk()){const p=g.pl.find(x=>!x.cq&&!x.hp&&(x.ask!=null||x.seen));if(p){const ev=valCard(p);if(ev){p.cq=1;valN('vcard');if(valAsker(p))valN('asked');queueEvent(ev)}}}}
+// a card's guard: out of date (the plot ended, a death, a new house) or, not yet shown, the season's card spent elsewhere (then it may come again later)
+const valStale=(p,ev)=>{if(!val().pl.includes(p)||!valPlLive(p)||p.hp)return true;if(!ev.vsh&&val().vc===valSea()){p.cq=0;return true}return false};
+// the plot ends before it lands (a warning): a rising's head is gone and the family cowed
+function valFoil(p){const g=val(),k=g.pl.indexOf(p);if(k>=0)g.pl.splice(k,1);valN('foil');if(p.k==='coup'){const F=valPlFam(p);if(F){vHeadGo(F);F.pw=Math.max(0,F.pw-1);F.lv=clamp(F.lv+20,0,100)}}}
+const valFee=()=>10+2*(G.rank||0);
+// your Spymaster's card: your agent heard of a plot
+function evValSpy(p){const [A,B]=valPlH(p),i=valRow(p.on),ai=agOf(i)?i:valRow(p.by),a=agOf(ai),sm=smOf(),nm=a?agName(a):'Your agent',at=rivals()[ai].house,vic=valVic(p),kill=p.k==='kill',F=valPlFam(p),gold=8+3*(G.rank||0),fee=valFee();
+  const live=()=>val().pl.includes(p)&&valPlLive(p)&&!p.hp,go=fn=>()=>live()?fn():'Too late: whatever was afoot there is over now.';
+  const head=`${nm} writes from House ${at}, in a very small hand: `+(kill?`${lordOf(A)} of House ${A.house} means to be rid of ${vic}${A===B?'':` of House ${B.house}`}, and has been asking the cook about mushrooms.`
+    :`${vCap(vFamPl(F))} of House ${B.house} mean to throw out ${lordOf(B)} and take the seat for themselves. ${F.hd.nm} has been counting the guards, and the guards have been counting their wages.`);
+  const tail=sm?` ${sm.name}, your spymaster, has the letter open on the table, and is waiting to hear what you want done.`:' What should be done with it?';
+  const C=kill?[{t:`Warn House ${B.house}`,d:`${lordOf(B)} grows fond of you. The plot comes to nothing, and House ${A.house} may guess who told.`,fn:go(()=>{p.hp='warn';valFoil(p);moveAtt(B,15);const sus=vCh(.3);if(sus)moveAtt(A,-15);
+        return `A plain letter goes to House ${B.house}, unsigned but not unread. The cook is sent away, and ${vic} eats only boiled eggs for a month.${sus?` House ${A.house} works out who told, and is not pleased.`:''}`})},
+      {t:'Sell the warning',d:`+${gold} gold from House ${B.house}. The plot comes to nothing.`,fn:go(()=>{p.hp='sell';valFoil(p);G.gold+=gold;moveAtt(B,3);return `House ${B.house} pays ${gold} gold for a name and a recipe (+${gold} gold). Grateful, in a tight-lipped way.`})},
+      {t:'Keep it as a secret',d:`Something to hold over ${lordOf(A)}, once. The plot goes on.`,fn:go(()=>{p.hp='keep';const S=ig().sec;S.push({h:A.id,lord:A.lord,gen:A.gen||0,k:'plot',t:secFill(`{L} paid good silver to be rid of ${vic}${A===B?'':` of House ${B.house}`}.`,A),d:G.day});if(S.length>6)S.shift();
+        return `${nm}'s letter goes in the locked box. Whatever happens to ${vic}, you will know whose silver did it, and so, one day, may ${lordOf(A)}.`})},
+      {t:'Say nothing',d:'Not your quarrel. Nothing changes.',fn:go(()=>{p.hp='quiet';return `The letter goes in the fire. ${vic} will have to look after ${A===B?'themselves':'their own soup'}.`})}]
+    :[{t:`Warn ${lordOf(B)}`,d:`${lordOf(B)} grows fond of you. The rising comes to nothing.`,fn:go(()=>{p.hp='warn';const fp=vCap(vFamPl(F)),hn=F.hd.nm;valFoil(p);moveAtt(B,15);return `${lordOf(B)} doubles the guard and invites ${hn} to supper, alone. ${fp} are very loyal from then on, and say so often.`})},
+      {t:'Sell the warning',d:`+${gold} gold from House ${B.house}. The rising comes to nothing.`,fn:go(()=>{p.hp='sell';valFoil(p);G.gold+=gold;moveAtt(B,3);return `House ${B.house} pays ${gold} gold for a list of names (+${gold} gold), and spends a good deal more on new locks.`})},
+      {t:`Back ${vFamPl(F)}`,d:`${fee} gold of quiet silver. Likelier to work; if it does, the new house starts fond of you${B.ov==='p'?', and Content to stay your vassal':''}.`,dis:G.gold<fee,why:'Not enough gold',fn:go(()=>{if(G.gold<fee)return 'The strongbox says no.';G.gold-=fee;p.hp='back';p.bk=1;return `${fee} gold goes to ${F.hd.nm} in a sack of seed corn. ${vCap(vFamPl(F))} will remember who believed in them, if it works.`})},
+      {t:'Say nothing',d:'Not your quarrel. Nothing changes.',fn:go(()=>{p.hp='quiet';return `The letter goes in the fire. ${lordOf(B)} will have to count ${B.sex==='m'?'his':'her'} own guards.`})}];
+  const ev={kind:'Valley',val:1,vp:p.id,seal:shield(B.house,34),who:sm?[sm]:[],title:kill?`A plot against ${p.tg==='lord'?lordOf(B):p.tg==='heir'?vHeir(B).nm:F.hd.nm}`:`A rising at House ${B.house}`,text:head+tail,choices:C};
+  ev.stale=()=>valStale(p,ev);ev.redo=()=>valCard(p)||ev;return ev}
+// a fond house asks your help: with its murder, or to back a rising in another house
+function evValAsk(p){const [A,B]=valPlH(p),C=valAsker(p),vic=valVic(p),kill=p.k==='kill',F=valPlFam(p),fee=valFee(),rw=fee+10+vR(6);
+  const live=()=>val().pl.includes(p)&&valPlLive(p)&&!p.hp&&!!valAsker(p),go=fn=>()=>live()?fn():'Too late: whatever was afoot there is over now.';
+  const text=kill?`A rider in House ${C.house}'s colours asks to see you alone. ${lordOf(C)} means to be rid of ${vic}${C===B?'':` of House ${B.house}`}, and would take it kindly if House ${G.house} helped: a little silver for the right cook, and a blind eye on the road. "Friends do these things for each other," says the rider, not quite meeting your eye.`
+    :`A rider in House ${C.house}'s colours asks to see you alone. ${vCap(vFamPl(F))} of House ${B.house} mean to throw out ${lordOf(B)}, and ${lordOf(C)} is backing them. Would House ${G.house} put in some silver too? "A new lord next door who owes you a favour," says the rider. "Think of it."`;
+  const C2=kill?[{t:'Help them',d:`${fee} gold for the right cook. House ${C.house} grows fond of you, and pays you back if it works. If it ever comes out, the valley blames you too.`,dis:G.gold<fee,why:'Not enough gold',fn:go(()=>{if(G.gold<fee)return 'The strongbox says no.';G.gold-=fee;p.hp='help';p.rw=rw;moveAtt(C,10);valN('help');return `${fee} gold goes off in a basket of eggs. ${lordOf(C)} sends thanks, very warmly, and never in writing.`})},
+      {t:'Refuse',d:`House ${C.house} cools a little.`,fn:go(()=>{p.hp='no';moveAtt(C,-5);return `You send the rider home with a cake and no answer, which is an answer. ${lordOf(C)} is a little cooler for a while.`})},
+      {t:`Warn House ${B.house}`,d:`${lordOf(B)} grows fond of you. House ${C.house} will not forgive it.`,fn:go(()=>{p.hp='bt';valFoil(p);moveAtt(B,15);moveAtt(C,-30);valN('betray');return `You write to House ${B.house} that very night. The plot comes to nothing, and House ${C.house} learns exactly how good a friend you are.`})}]
+    :[{t:`Back ${vFamPl(F)}`,d:`${fee} gold of quiet silver. House ${C.house} grows fond of you; if the rising works, the new house starts fond of you too.`,dis:G.gold<fee,why:'Not enough gold',fn:go(()=>{if(G.gold<fee)return 'The strongbox says no.';G.gold-=fee;p.hp='back';p.bk=1;moveAtt(C,8);valN('help');return `${fee} gold goes to ${F.hd.nm} in a sack of seed corn, with House ${C.house}'s. Now everyone waits.`})},
+      {t:'Refuse',d:`House ${C.house} cools a little.`,fn:go(()=>{p.hp='no';moveAtt(C,-5);return `"Not our quarrel," says your letter. ${lordOf(C)} reads it, and sniffs.`})},
+      {t:`Warn ${lordOf(B)}`,d:`${lordOf(B)} grows fond of you. House ${C.house} will not forgive it.`,fn:go(()=>{p.hp='bt';valFoil(p);moveAtt(B,15);moveAtt(C,-30);valN('betray');return `You write to ${lordOf(B)} that very night. The rising is over before it begins, and House ${C.house} learns exactly how good a friend you are.`})}];
+  const ev={kind:'Valley',val:1,vp:p.id,seal:shield(C.house,34),title:kill?`House ${C.house} asks a quiet favour`:`House ${C.house} asks you to back a rising`,text,choices:C2};
+  ev.stale=()=>valStale(p,ev)||!valAsker(p);ev.redo=()=>valCard(p)||ev;return ev}
+// a plot lands
+function valLand(p){const g=val(),[A,B]=valPlH(p),j=valRow(p.on),kn=valKnown();g.pl.splice(g.pl.indexOf(p),1);if(!valPlLive(p))return;// overtaken by another plot this season
+  if(p.k==='coup'){const F=valPlFam(p);if(!F)return;const o=clamp(.3+.12*F.pw+(30-F.lv)/100+(p.bk?.15:0)-(B.trait==='sly'?.05:0),.15,.75);
+    if(vd()<o){valCoup(j,F,p.bk?1:0,'coup');return}
+    valN('cfail');const hn=`${F.hd.nm} ${F.nm}`,fp=vCap(vFamPl(F));vHeadGo(F);F.pw=Math.max(0,F.pw-1);F.lv=clamp(F.lv+20,0,100);
+    log(`${fp} of House ${B.house} rose against ${lordOf(B)}, and fell flat: ${hn} ${vPick(['has fled over the hills in a borrowed cart','has been packed off to a monastery with very high walls','was found hiding in the dovecote, and is not coming out'])}. ${fp} are very loyal now, loudly.`,'story',kn);
+    annal(`A rising of ${vFamPl(F)} at House ${B.house} fails.`,'story');
+    if(p.bk&&vCh(.5)){moveAtt(B,-25);valN('blame');log(`${lordOf(B)} has found your silver among the rebels' things, and knows whose it is. House ${B.house} will not forget it.`,'bad',true)}
+    return}
+  const hit=vd()<(p.hp==='help'?.65:.5),tr=vCh(.25),vic=valVic(p),wd=valWard(B);
+  if(hit){valN('murder');
+    if(p.tg==='lord')rivalDies(j,'plot');// its own news line, and the mourning card
+    else if(p.tg==='heir'){delete B.hr;const H=vHeir(B);log(`${vic} of House ${B.house} ${vPick(VPLHOW)}. House ${B.house} is in black, and ${lordOf(B)} has a new heir to worry about: ${H.nm}.`,'story',kn);annal(`${vic} of House ${B.house} dies.`,'story')}
+    else{const F=valPlFam(p);if(F){vHeadGo(F);log(`${vic}, at House ${B.house}, ${vPick(VPLHOW)}. ${F.hd.nm} is head of the family now, and is checking the stairs.`,'story',kn);annal(`${vic} at House ${B.house} dies.`,'story')}}}
+  else{valN('pfail');if(p.seen||p.hp)log(`The plot against ${vic} at House ${B.house} comes to nothing: ${vPick(['the cook lost his nerve','the wrong dish went to the wrong end of the table','the dog ate it, and is fine, which has raised questions'])}.`,'story',kn)}
+  if(tr&&A!==B){valN('traced');const e=val().al.find(x=>x.x==null&&valCur(x)&&(x.a===A.id&&x.b===B.id||x.a===B.id&&x.b===A.id));
+    if(e)valQuarrel(e);else if(!valFeud(valRow(A.id),j))g.fe.push({a:A.id,ga:A.gen||0,b:B.id,gb:B.gen||0,u:G.day+2*DPY});
+    log(`It comes out at last: the hand behind ${hit?'it':'the plot against '+vic} was House ${A.house}'s. House ${B.house} and House ${A.house} are not speaking, and both are counting spears.`,'story',kn)}
+  if(p.hp==='help'){const m={h:B.id,lord:vic,by:G.rulerId,d:G.day,f:hit?0:1,wd};
+    if(hit){(ig().rm||(ig().rm=[])).push(m);if(ig().rm.length>6)ig().rm.shift();G.gold+=p.rw||0;moveAtt(A,10);log(`${lordOf(A)} sends you ${p.rw||0} gold in a cake tin, with no note. None was needed.`,'good',true)}
+    if(tr&&vCh(.6)){valN('blame');rmTraced(m)}}}
+// a family takes the seat (a rising, or a held seat breaking away): row i becomes its house, under its own name when free (D6, Q6, Q16)
+function valCoup(i,F,bk,how,o){const rs=rivals(),rv=rs[i],old=lordOf(rv),h0=rv.house,hd=F.hd,was=rv.att,fp=vCap(vFamPl(F)),used=[G.house].concat(rs.map(x=>x.house),rv.oh||[]),fh=vFreshHouse(i),house=used.includes(F.nm)?fh.house:F.nm;
+  rpLgGone(rv);
+  rv.lord=hd.nm;rv.sex=hd.sex;rlord(rv,clamp(vAge(hd.born),18,80));rv.born=hd.born;rv.lk=hd.lk;rv.trait=VTR[hd.t]||rv.trait;
+  rv.att=clamp(bk?Math.max(was,45):Math.round(was*.3)+vR(21)-10+rpStart(rv),-100,100);
+  vRename(i,house,fh.sig,['ov','loy','trb','ovd','ovr','nov','nloy','novd','ex','peace','fm']);
+  rv.fm=(rv.fm||[]).filter(f=>f!==F);for(const f of rv.fm)f.lv=clamp(45+vR(21),0,100);
+  while(rv.fm.length<2)rv.fm.push(vFamNew(rv,vCh(.5)?1:0,rs.flatMap(x=>(x.fm||[]).map(f=>f.nm)).concat(F.nm)));
+  if(rv.ov==='p')rv.loy=bk?55:35;if(rv.nov!=null)rv.nloy=40;
+  for(const x of rs)if(x.nhb&&x.nhb.by===i)x.nhb.h=house;
+  valN(how==='rise'?'rise':'coup');cqlAdd('coup',house,h0);
+  const fate=vCh(.4)?vPick(['has met with an accident in the cellar','has gone to the chapel crypt, feet first']):vPick(['has fled over the hills with the household silver','has gone into exile with one cart and a great sulk']);
+  let t=how==='rise'?`${fp} rise at House ${h0}: they show ${old}, kin of House ${o?o.house:'its holder'}, the door, and take the seat under their own name. House ${house} answers to nobody now, under ${lordOf(rv)}.`
+    :`${fp} rise at House ${h0} in the night. By morning ${old} ${fate}, and ${lordOf(rv)} sits in the high seat: House ${house} now, under a new banner.`;
+  if(bk)t+=` Your silver helped, and they know it.`;
+  if(rv.ov==='p')t+=` House ${house} is still your vassal, and ${loyWord(rv.loy).toLowerCase()} about it.`;
+  if(G.ov===i)t+=` Your overlord's seat has changed hands. The oath stands, and so does the tribute.`;
+  log(t,'story',true);annal(how==='rise'?`${fp} break away from House ${o?o.house:'its holder'} and found House ${house}.`:`${fp} overthrow ${old} of House ${h0}, and found House ${house}.`,'story')}
+// a held seat's drift (nbHeldSeason): its strongest family takes it, under its own name (D6)
+function valRise(i){const rv=rivals()[i],fs=vFams(rv);if(!fs.length||valWard(rv)||rv.pend){nbFree(i,'drift');return}
+  const F=fs.slice().sort((a,b)=>b.pw-a.pw||a.lv-b.lv)[0],o=nbHd(rv);nbFree(i,'fall',o);valCoup(i,F,0,'rise',o)}
+// a feuding pair free to fight (rivalWarSeason), or null
+function valFeudPick(){if(!G||!G.val)return null;const rs=rivals();for(const f of val().fe){if(!(f.u>G.day)||!valCur(f))continue;const a=valRow(f.a),b=valRow(f.b);if(rvWild(a)&&rvWild(b)&&!pwOn(a)&&!pwOn(b)&&!valAllied(a,b))return [a,b]}return null}
+// what your agent at row i writes of a plot it heard of (agLetter, 09-scheme)
+function valAgLine(i){const rv=rivals()[i];if(!rv||!G.val)return '';const p=val().pl.find(x=>x.seen&&(x.by===rv.id||x.on===rv.id)&&valPlLive(x));if(!p)return '';const [A,B]=valPlH(p);
+  return p.k==='kill'?` Between ourselves: ${lordOf(A)} means harm to ${valVic(p)}${A===B?'':` of House ${B.house}`}. I am keeping my head down and eating only bread.`
+    :` Between ourselves: ${vFamPl(valPlFam(p))} are plotting against ${lordOf(B)}. Nobody has invited me, and I am glad of it.`}
+// a hint in the Spymaster's rumour of a plot no agent of yours has heard of (igSeason), or ''
+function valRum(){if(!G||!G.val)return '';const p=val().pl.find(x=>!x.seen&&valPlLive(x));if(!p)return '';const [A,B]=valPlH(p),F=valPlFam(p);
+  return p.k==='kill'?`Somebody at House ${A.house} has been asking the apothecary a great many questions about mushrooms. Probably for a soup.`
+    :`${vCap(vFamPl(F))} of House ${B.house} have stopped coming to ${lordOf(B)}'s suppers, and started holding their own.`}
+/* ---------- valley scheming part 3: titles and claims ----------
+   Child heirs (vHeir, above): a lord of 22 to about 37 may leave a child, so a death can leave no grown heir (under VGROWN, 16).
+   A neighbour's claim (valClaimAt, from rivalDies once the new lord is crowned): the lord of a free row (rvWild, not your overlord, its heir not your ward,
+     not at war with you) dies and a child takes the seat; a free house wed into it (an alliance on record, in force or ended, with the houses as they are)
+     with a living child of the match (al.kd) may claim it (.6 x valDm, valley dice). If you have a claim of your own on that seat, the neighbours stand back.
+     The seat's families decide (valBackP: their feeling for their lord, the claimant's lord, the alliance, a feud): backed, the title joins (valTitle:
+     rv.nhb {by, d, h, g, t:1}, the row keeps its families and its place; the child of the match takes the seat if grown, else a grown kin of the claimant);
+     not backed, a war over the seat (valClaimWar: startWar with G.rwar.cl; won by the claimant, the title joins instead of nbWin; lost or a truce, the claim
+     is over). With a neighbour war already running (D12) the claim waits in val().cl (at most three) and goes to war once the valley is quiet, or lapses after
+     two years (valClaimSeason, from valSeason).
+   Your claim (myClaimAt, evValClaim, a valley card): the in-law of a wedding pact is marked (s.rvw) and the match kept in G.rvm {h, g, p in-law, q your kin,
+     d}. At that house's lord's death with a child crowned, a living child or grandchild of the match in your hold (myClaimKid) gives val().yc, the card when
+     the season's valley card is free: press it (the families back you about valBackP: the seat is your title, held by a steward, rv.held.st, myTitle; else
+     they shut the gates, rv.lcl, and a war on them is just for two years, pwGriev), sell it, or let it lie. Lost after a reload, the card comes back.
+   A neighbour's claim on your seat (nbClaimSeat, from succeed in 02; evSuccession k 'nb' in 08): Normal and Hard only, a child ruler crowned, a free house
+     of one of your matches (G.rvm) with a living child or grandchild of it in your hold, once per its lord (G.nbcl). Turned down they may press it as a war
+     at your walls from year 5 (rv.ncl, then G.pw.ncl): lost, you kneel (evPwLose), never the end of the house. */
+const VGROWN=16;
+// a child lord (under 16): the regents keep the house quiet: no wars started, no raids, demands or plots (devil's advocate F3)
+const rvKid=rv=>!!rv&&rage(rv)<VGROWN;
+// a lord's nature as the families see it: +1 a kind or pious one, -1 a warlike, greedy or cruel one
+const vLordW=rv=>rv.trait==='pious'||rv.pt==='kind'||rv.pt==='pious'?1:rv.trait==='warlike'||rv.trait==='greedy'||rv.pt==='cruel'?-1:0;
+const myLordW=()=>{const r=ruler();if(!r)return 0;const t=r.traits;return t.includes('kind')||t.includes('pious')?1:t.includes('cruel')||t.includes('greedy')?-1:0};
+// how likely the families of row i back a claimant: their feeling for the seat's lord, the claimant's nature (w), an alliance in force, a feud
+function valBackP(i,w,on,fd){const fs=vFams(rivals()[i]),m=(fs.length?fs.reduce((a,F)=>a+F.lv,0)/fs.length:50)+8*w+(on?10:0)-(fd?20:0);return clamp((m-30)/40,.1,.8)}
+// a new lord for row i from the valley's own dice (rlord rolls the main stream): age a, born, looks, nature, deeds cleared, the heir to be rolled
+function vLord(rv,nm,sex,a,born){rv.lord=nm;rv.sex=sex;rv.born=born!=null?born:G.day-a*DPY-vR(DPY);rv.lk=vR(60);rv.pt=vPick(RPT);rv.from=G.day;rv.n={};delete rv.hr}
+const vFresh=(sex,no)=>{const p=freshName(sex==='m'?MALE:FEMALE).filter(n=>!(no||[]).includes(n));return vPick(p.length?p:sex==='m'?MALE:FEMALE)};
+// the neighbour who may claim row i: wed into it (any alliance on record, the houses as they are), free, not at war with you, a living child of the match; the eldest child wins
+function valClaimer(i){const rs=rivals(),T=rs[i];let best=null;
+  for(const e of val().al){if(!valCur(e)||e.a!==T.id&&e.b!==T.id)continue;const j=valRow(e.a===T.id?e.b:e.a);if(j<0||j===i||!rvWild(j)||pwOn(j)||rs[j].pend||rvKid(rs[j]))continue;
+    const k=e.kd.filter(x=>vAge(x.born)<70).sort((x,y)=>x.born-y.born)[0];if(k&&(!best||k.born<best.k.born))best={j,e,k}}
+  return best}
+// a seat that may be claimed: free, not your overlord, its heir not your ward, no war with you, no card of its own waiting, a child on it
+const valClaimOk=i=>{const T=(G.rivals||[])[i];return !!T&&rvWild(i)&&G.ov!==i&&!valWard(T)&&!pwOn(i)&&!T.pend&&rage(T)<VGROWN};
+// a lord has died and a child sits in the high seat (rivalDies): your claim first, else perhaps a neighbour's
+function valClaimAt(i,cause){if(!G||G.over||G.tut>=0||G.day<DPY||!valClaimOk(i))return;if(cause!=='scheme'&&myClaimAt(i))return;if(G.day<NBYR)return;// your claim never on a lord you had murdered (F1); neighbours take seats from year 6 (I6)
+  const c=valClaimer(i);if(!c||!vCh(.6*valDm()))return;const rs=rivals(),T=rs[i],C=rs[c.j],p=valBackP(i,vLordW(C),c.e.x==null||c.e.x===G.day&&c.e.xw==='death',valFeud(i,c.j)),kn=valKnown();valN('claim');
+  const why=`${lordOf(C)} of House ${C.house} claims the seat of House ${T.house} for ${c.k.nm}, child of the wedding between the two houses, and so of House ${T.house}'s blood.`;
+  if(vd()<p){valTitle(c.j,i,c.k,'peace',why);return}
+  log(`${why} The families of House ${T.house} bar the gates and stand by ${lordOf(T)}, who is ${rage(T)<2?'still in the cradle':rage(T)}.${G.rwar?` With a war already loose in the valley, House ${C.house} bides its time.`:''}`,'story',kn);
+  if(!G.rwar){valClaimWar(c.j,i,c.k);return}
+  const g=val();g.cl=g.cl.filter(x=>x.on!==T.id);g.cl.push({by:C.id,gb:C.gen||0,on:T.id,go:T.gen||0,kn:c.k.nm,kb:c.k.born,ks:c.k.sex,d:G.day,u:G.day+2*DPY});if(g.cl.length>3)g.cl.shift();valN('clwait')}
+// a war over the seat (startWar between the claimant j and the seat i); k the child of the match
+function valClaimWar(j,i,k){startWar(j,i);if(G.rwar)G.rwar.cl={nm:k.nm,born:k.born,sex:k.sex};valN('clwar')}
+// the title joins: row i becomes a seat held by row j (nhb with t:1), its families stay; what i held goes free first. how: 'peace' or 'war'
+function valTitle(j,i,k,how,why){const rs=rivals(),C=rs[j],T=rs[i],child=lordOf(T),lw=nbLoose(i,'free');if(atWar(i))rwarStop(i);
+  (T.past||(T.past=[])).push({lord:T.lord,sex:T.sex,ep:'the Passed Over',rf:T.from,rt:G.day});if(T.past.length>4)T.past.shift();
+  const gk=!!k&&vAge(k.born)>=VGROWN,sex=gk?k.sex:vCh(.5)?'m':'f';
+  vLord(T,gk?k.nm:vFresh(sex,[C.lord,T.lord]),sex,gk?vAge(k.born):24+vR(16),gk?k.born:null);
+  T.att=clamp(Math.round((T.att+C.att)/2),-100,100);T.nhb={by:j,d:G.day,h:C.house,g:0,t:1};T.intel=0;delete T.dww;
+  vNudge(T,-.03,-.05,-.05);vNudge(C,.03,.05,.08);valN(how==='war'?'clwon':'clpeace');cqlAdd('nclaim',T.house,C.house);
+  annal(`House ${C.house} takes the seat of House ${T.house} by claim, through ${k?k.nm:'a child of the blood'}.`,'story');
+  log(`${how==='war'?`House ${C.house} wins its war for the seat of House ${T.house}.`:`${why} The families of House ${T.house} talk it over and say yes.`} ${child} is sent to be raised by cousins over the hills, with a pony and a tutor. ${lordOf(T)}${gk?', child of the match,':`, kin of ${lordOf(C)},`} sits in the high seat and holds it for House ${C.house}, whose lord is ${C.sex==='m'?'Lord':'Lady'} of ${andW(nbTitleList(j))} now.${lw}`,'story',valKnown())}
+// the seats a neighbour's lord holds (own seat first): titles are labels over nhb (D6)
+const nbTitleList=j=>{const rs=rivals();return [rs[j].house].concat(rs.filter((x,q)=>q!==j&&!x.burnt&&x.nhb&&x.nhb.by===j).map(x=>x.house))};
+// a claim war ends (endWar): returns 'claim' when the title joined, else '' (and says the claim is over)
+function valClaimEnd(w,win){const rs=rivals(),C=rs[w.a],T=rs[w.b];if(!C||!T)return '';
+  if(win===w.a&&rvWild(w.a)&&rvWild(w.b)&&!pwOn(w.a)&&!pwOn(w.b)&&G.ov!==w.b){valTitle(w.a,w.b,w.cl,'war');return 'claim'}
+  valN('clover');log(`The claim of House ${C.house} to the seat of House ${T.house} is over. ${lordOf(T)} keeps the high seat, and the cousins over the hills unpack.`,'story',valKnown());return ''}
+// each season (valSeason): a waiting claim goes to war once the valley is quiet, or lapses after two years; one whose houses changed is dropped
+function valClaimSeason(){const g=val(),rs=rivals();
+  g.cl=g.cl.filter(x=>{const i=valRow(x.on),j=valRow(x.by),T=rs[i],C=rs[j];if(!T||!C||(T.gen||0)!==x.go||(C.gen||0)!==x.gb||T.burnt||C.burnt)return false;
+    if(G.day>=x.u){valN('cllapse');log(`House ${C.house} lets its claim to the seat of House ${T.house} drop. The lawyers on both sides send in their bills.`,'story',valKnown());return false}return true});
+  if(G.rwar||G.tut>=0)return;const x=g.cl.find(c=>{const i=valRow(c.on),j=valRow(c.by);return rvWild(i)&&rvWild(j)&&!pwOn(i)&&!pwOn(j)&&G.ov!==i});if(!x)return;
+  g.cl.splice(g.cl.indexOf(x),1);const i=valRow(x.on),j=valRow(x.by);log(`The valley is quiet at last, and House ${rs[j].house} remembers its claim to the seat of House ${rs[i].house}.`,'story',valKnown());valClaimWar(j,i,{nm:x.kn,born:x.kb,sex:x.ks})}
+/* your claims */
+// your kin's matches with a neighbour house (evRivalPact): kept so the claim outlives the in-law
+function myMatch(rv,sp,mine){sp.rvw={h:rv.id,g:rv.gen||0};const l=G.rvm||(G.rvm=[]);l.push({h:rv.id,g:rv.gen||0,p:sp.id,q:mine.id,pn:sp.name,d:G.day});if(l.length>8)l.shift()}
+// the eldest living child or grandchild of a match in your hold (never a ward), or null
+function myClaimKid(m){const K=kinBook(),par=x=>{const o=byId(x)||K[x];return o&&o.parents||[]};
+  return G.settlers.filter(s=>s.ward==null&&(s.parents.includes(m.p)||s.parents.some(x=>par(x).includes(m.p)))).sort((a,b)=>a.born-b.born)[0]||null}
+// a child sits in row i's seat: a match of yours with that house as it is, with a living child or grandchild, gives you a claim (all difficulties)
+function myClaimAt(i){const T=rivals()[i],g=val();if(g.yc&&valYcLive())return false;
+  for(const m of (G.rvm||[]).slice().reverse()){if(m.h!==T.id||m.g!==(T.gen||0)||!G.rvm)continue;const s=myClaimKid(m);if(!s)continue;
+    g.yc={on:T.id,go:T.gen||0,tl:T.lord,cid:s.id,pn:m.pn,md:m.d,d:G.day,u:G.day+DPY};valN('yclaim');return true}
+  return false}
+// your claim still stands: the house as it was, its child lord still seated and free, your claimant at home, within a year
+function valYcLive(){const y=G.val&&G.val.yc;if(!y)return false;const i=valRow(y.on),T=(G.rivals||[])[i],s=byId(y.cid);
+  return !!T&&(T.gen||0)===y.go&&T.lord===y.tl&&rvWild(i)&&G.ov!==i&&!pwOn(i)&&!T.pend&&!!s&&G.settlers.includes(s)&&G.day<y.u}
+function evValClaim(){if(!valYcLive())return null;const y=val().yc,i=valRow(y.on),T=rivals()[i],s=byId(y.cid),p=valBackP(i,myLordW(),0,0),pc=Math.round(p*100),sell=Math.round(15+rivalStr(T)),r=ruler();
+  const done=()=>{val().yc=null},live=()=>valYcLive(),go=fn=>()=>live()?fn():'Too late: the seat of House '+T.house+' has other troubles now.';
+  const text=`The old lord of House ${T.house} is buried, and the high seat has gone to ${lordOf(T)}, ${rage(T)<2?'still in the cradle':'aged '+rage(T)}. But ${s.name} has House ${T.house}'s blood too, through ${y.pn}, who came to you in the wedding pact of ${yearOf(y.md)}. The families of House ${T.house} are talking in their halls, and some of them are talking about you.`;
+  const ev={kind:'Valley',val:1,yc:1,seal:shield(T.house,34),who:[s],title:`A claim on House ${T.house}`,text,choices:[
+    {t:'Press the claim',d:`About ${pc}% the families of House ${T.house} back it: your steward rules the seat in ${s.name}'s name, and it counts as yours. If not, they bar the gates, and a war on them is a just one for two years.`,fn:go(()=>{done();
+      if(vd()<p)return myTitle(i,s);T.lcl=G.day;moveAtt(T,-15);valN('yrefused');annal(`The families of House ${T.house} turn down the claim of House ${G.house}.`,'story');
+      return `Your herald reads the claim in the yard of House ${T.house}. The families hear it out, then shut the gate in his face and post a boy on the wall to make faces. Nobody would call a war on them unjust now.`})},
+    {t:'Sell the claim',d:`+${sell} gold from House ${T.house}. They warm to you, and the claim is dropped for good.`,fn:go(()=>{done();G.gold+=sell;moveAtt(T,10);valN('ysold');return `House ${T.house} pays ${sell} gold for a letter giving up ${s.name}'s claim, sealed in green wax, and sends a ham to show there are no hard feelings.`})},
+    {t:'Let it lie',d:`Free. House ${T.house} is a little warmer, and ${s.name} keeps the story for winter nights.`,fn:go(()=>{done();moveAtt(T,5);return `${r?r.name:'The ruler'} lets the claim lie. ${s.name} is told about it anyway, and tells everyone else.`})}]};
+  ev.stale=()=>!valYcLive()||!ev.vsh&&val().vc===valSea();ev.redo=()=>evValClaim()||ev;return ev}
+// backed: row i is your title, held by a steward in your claimant's name (D8: rv.held.st, no settler named; drift and loyalty as a seat your kin hold)
+function myTitle(i,s){const T=rivals()[i],old=lordOf(T),h=T.house;if(atWar(i))rwarStop(i);const nl=nbLoose(i,'free');
+  (T.past||(T.past=[])).push({lord:T.lord,sex:T.sex,ep:'the Passed Over',rf:T.from,rt:G.day});if(T.past.length>4)T.past.shift();
+  const sex=vCh(.6)?'m':'f';vLord(T,vFresh(sex,[T.lord]),sex,35+vR(20));
+  T.held={by:'p',d:G.day,kin:null,n:0,b:false,st:1,cn:s.name};T.loy=70;T.att=Math.max(T.att,60);for(const x of ['ov','trb','dww','lg','dfs'])delete T[x];T.intel=G.day+99*DPY;
+  cqlAdd('claim',h,G.house);valN('ytitle');annal(`House ${G.house} takes the seat of House ${h} by claim, in the name of ${s.name}.`,'good');life(s,`Has a claim to the seat of House ${h} pressed in ${s.sex==='m'?'his':'her'} name, and won.`);
+  return `The families of House ${h} meet in the chapel and come out for ${s.name}. ${old} goes to be raised by cousins over the hills, with a pony and a tutor. ${lordOf(T)}, your steward, rules the seat in ${s.name}'s name for House ${G.house}, and sends the keys in a velvet bag.${nl}`}
+/* a neighbour's claim on your seat (Normal and Hard; the card is evSuccession's branch k 'nb' in 08) */
+// a child is crowned (succeed in 02): a house of one of your matches may claim the right to rule for the child, from its own hall
+function nbClaimSeat(h){if(!G||G.over||G.diff<1||G.pw||G.tut>=0||!G.rvm)return;const rs=rivals();if([G.modal].concat(G.queue||[]).some(e=>e&&e.kind==='Succession'))return;// one succession card at a crowning (F6)
+  for(const m of G.rvm.slice().reverse()){const j=valRow(m.h),T=rs[j];if(j<0||(T.gen||0)!==m.g||!rvFree(j)||T.pend||pwOn(j))continue;
+    const key=(T.gen||0)+':'+(T.rdn||0),nb=G.nbcl||(G.nbcl={});if(nb[T.id]===key)continue;const s=myClaimKid(m);if(!s)continue;
+    nb[T.id]=key;if(!vCh(G.diff===2?.65:.5))continue;valN('nbclaim');queueEvent(evSuccession(h,s,'nb',j,m.pn));return}}
+// a guardianship you accepted (evNbClaim) ends when your child ruler comes of age, or with them (devil's advocate F4)
+function valGuardSeason(){if(G.ovg==null)return;if(G.ov==null){delete G.ovg;return}const r=ruler(),ov=rivals()[G.ov];if(r&&r.id===G.ovg&&age(r)<VGROWN)return;
+  const t=r&&r.id===G.ovg?`${r.name} comes of age, and House ${ov?ov.house:'next door'} hands back the keys of the guardianship with a speech that runs past supper. House ${G.house} answers to nobody again.`:`The guardianship of House ${ov?ov.house:'next door'} was for a child who no longer rules. House ${G.house} answers to nobody again.`;
+  ovFree();log(t,'good',true);valN('nbfree')}
 /* Contents of 08-story.js: The hold's long memory: echoes, life stories, crusades, the family tree, achievements, naming.
    - choices that come back: REM, remember, memPass, evEcho, ECHO; life stories: life, lifeHints; the House tab's folded rows (HO) and neighbours card (rivalsHTML: one line per house, a tap opens its page, nbPageHTML in 10; your own war on top, pwCardHTML; one badge per row, rvBadge: at war, your vassal, held by you, your overlord, ashes); Your lands (the House tab's lands page: landsHTML, crewCard, landTile, landStat, LANDO; farmsteads from G.lands in 09); ECHO.warfoe, the grudge from joining a war next door; ECHO.rp, a big deed of the house repute come back (rpEcho in 09-repute.js; long memories, m.long, kept 16 years)
    - crusades: evCrusade, crusSeason, crusEnd, crusAct
@@ -10021,7 +10518,7 @@ function rivalsHTML(){
 // the one badge on a neighbour's House tab row (bdg in style.css), or '' for the plain feeling word
 function rvBadge(i){const rv=rivals()[i],B=(c,t,s)=>`<span class="bdg ${c}">${t}${s?`<small>${s}</small>`:''}</span>`,LW=l=>{const w=loyWord(l);return `<span class="lw-${w.toLowerCase()}">${w}</span>`},LC=l=>loyWord(l)==='Defiant'?' dfy':'';// the loyalty word in its colour (mock-up V1)
   if(rv.burnt)return B('ash','Ashes','Nobody home');if(pwOn(i))return B('war','At war',G.pw.ind==='v'?'Rising':G.pw.ind==='me'?'Your rising':'');
-  if(rv.held)return B('own'+LC(rv.loy==null?85:rv.loy),'Held by you',LW(rv.loy==null?85:rv.loy));if(rv.ov==='p')return B('vas'+LC(rv.loy||0),'Your vassal',LW(rv.loy||0));if(G.ov===i)return B('ovl','Your overlord','You pay '+ovTrb());return ''}
+  if(rv.held)return B('own'+LC(rv.loy==null?85:rv.loy),rv.held.st?'Your title':'Held by you',LW(rv.loy==null?85:rv.loy));if(rv.ov==='p')return B('vas'+LC(rv.loy||0),'Your vassal',LW(rv.loy||0));if(G.ov===i)return B('ovl','Your overlord','You pay '+ovTrb());return ''}
 // Your lands, the House tab's lands page (his pick B, 2026-11-25): the crew out on top, Found a farmstead (also on the ruler card), then each place
 // as a picture tile two across, newest first (eight at most), with what it is, souls, tithe and one coloured word: a crew at work, a town's
 // title, a daughter hold's loyalty, when a farmstead may grow; a tap opens what you can do for it (landPanel in 09) under its row. Your kin's
@@ -10230,7 +10727,22 @@ function takeSeat(c,why){
 // a claim to the seat: a grown sibling or an ambitious adult at a succession, or a regent who will not let go (k 'regent').
 // A fight inside the hold: backers' guards change sides and walls count for little (fightPower civil). A claimant who goes free (flees, gets lands, leaves the cellar) may come back as the pretender.
 function claimExile(c,n,why){if(G.exile)return false;G.exile=exileRec(c,n);G.exile.cl=1;life(c,why);return true}
-function evSuccession(h,c,k){
+// a neighbour house claims the right to rule for your child ruler (valley scheming part 3, nbClaimSeat in 07): c the child of the match it claims through,
+// j its row, pn its kin who wed into your line. Turned down it may march at your walls (from year 5); lost, you kneel; never the end of the house.
+function evNbClaim(h,c,j,pn){const T=rivals()[j];if(!T)return null;const gen=T.gen||0,rd=T.rdn||0,y5=G.day>=4*DPY,pay=20+10*(G.rank||0)+Math.round(rivalStr(T)),can=G.ov==null,a=age(h);
+  const live=()=>ruler()===h&&(T.gen||0)===gen&&(T.rdn||0)===rd&&rvFree(j)&&!T.pend&&!G.pw,go=fn=>()=>live()?fn():`The herald of House ${T.house} has already ridden home.`;
+  const blood=c===h?`${h.name} is House ${T.house}'s blood as much as yours, through ${pn}`:`${c.name} is House ${T.house}'s blood, through ${pn}, and so is half the nursery`;
+  return {who:c===h?[h]:[h,c],kind:'Succession',title:`House ${T.house} claims the regency`,stale:()=>!live(),redo:()=>evNbClaim(h,c,j,pn),
+    text:`${h.name} is ${a<1?'still in the cradle':a<2?'not yet walking':'only '+a}, and the ink on the funeral roll is barely dry when a herald of House ${T.house} rides in. ${blood}, he says, and a child needs a guardian. ${lordOf(T)} offers to rule House ${G.house} for ${h.name} from ${T.sex==='m'?'his':'her'} own hall, which is a long way of asking for your knee.`,
+    choices:[
+      {t:'Turn them down',d:y5?`About 60% they march on you; lose that war and ${h.name} keeps the seat, but House ${G.house} kneels to House ${T.house}. They will be colder either way.`:`They have no host to spare yet, and will only sulk. They will be colder for it.`,fn:go(()=>{moveAtt(T,-20);
+        if(y5&&vCh(.6)){T.ncl=1;T.pend='war';queueEvent(cqCard(j));valN('nbwar');return `You send the herald home with a cup of ale and a no. ${lordOf(T)} takes the no very badly, and sends for ${T.sex==='m'?'his':'her'} armour.`}
+        return `You send the herald home with a cup of ale and a no. House ${T.house} sulks behind its walls, and its chronicler writes something sharp about ingratitude.`})},
+      {t:`Kneel to House ${T.house}`,d:can?`They rule for ${h.name} from their own hall: you pay them about ${ovTrb()} gold a year and answer to them, until ${h.name} comes of age at sixteen. -4 renown. No war.`:'You already kneel to another house.',dis:!can,why:'You already kneel to another house',fn:go(()=>{if(G.ov!=null)return 'You already kneel to another house.';G.renown=Math.max(0,G.renown-4);valN('nbknee');const r=ovTake(j,4);if(G.ov===j)G.ovg=h.id;return r})},
+      {t:'Buy them off',d:`${pay} gold. -2 renown. They drop the claim, and say so in writing.`,dis:G.gold<pay,why:'Not enough gold',fn:go(()=>{const p=Math.min(Math.floor(G.gold),pay);G.gold-=p;G.renown=Math.max(0,G.renown-2);moveAtt(T,10);return `${p} gold goes to House ${T.house} in a chest with a stiff lock. ${lordOf(T)} sends back a letter giving up the claim, and a christening cup for ${h.name}.`})}
+    ]}}
+function evSuccession(h,c,k,j,pn){
+  if(k==='nb')return evNbClaim(h,c,j,pn);// a neighbour's claim on your seat (valley scheming part 3)
   const rg=k==='regent',he=c.sex==='m'?'He':'She';
   const fb=rg?null:famClaim(h,c),sup=adults().filter(x=>x!==h&&x!==c&&!x.ruler&&!away(x)&&(getOp(x,c)>getOp(x,h)+5||x.spouse===c.id||c.children.includes(x.id)||!!fb&&x.fm===fb.id));// a strong, grudging family wed to the claimant backs them (09-family.js)
   const sg=sup.filter(x=>active(x,'guard')),fol=sup.slice(0,2);
@@ -12536,7 +13048,7 @@ function makeHold(house,diff,f,sig){
    - intrigue state: ig (G.ig, made whole when missing), smOf (the Spymaster's seat, COUNCIL.spymaster in 09-rule.js), smBonus
    - the spy trip (moved here from 07-threats.js): bestSpy (the Spymaster's pick), spyOdds, evSpyBack, evSpyCaught, resolveSpy
    - agents (part 1): AGCOV covers, agOf, agName, agFace, stPay, agCov (a cover nobody else uses), agFit (lord or lady, the season), agCands, plantWhy, evPlant, plantOwn, plantSt, agEnd, callHome, agCatchP, AGOPEN, AGMISC, agLetter, agNews, agWarn,
-     igDay (the daily cleanup), RUMS (the Spymaster's rumours), igSeason (pay, experience, discovery, letters, the early war warning, the rumour)
+     igDay (the daily cleanup), RUMS (the Spymaster's rumours), igSeason (pay, experience, discovery, letters, the early war warning, the rumour; a valley plot's hint, valRum in 07)
    - schemes (part 2): SCG goals, scCost, seasonW, rvIx, scOf, scVas, scFoes, scGoals, scWhy, scGoalWhy, scOdds, oddsW, oddsH, scPips, evScheme (the goal list), SCGO, scStart, SCWAY, scOpen, evScWay (the card on the way), SCOK, scLand
    - secrets (part 2): SECK kinds and lines, SECN, secFill, secName, secLeft, secAdd, secLive, hushed, evSecret (using one)
    - the Spymaster at council (part 2): SMASK, smAskPick, evSmAsk (EVENTS smask); scDay (the schemes and secrets daily work, from igDay)
@@ -12646,7 +13158,7 @@ function agLetter(i,a){const rv=rivals()[i],str=Math.round(rivalStr(rv)*(a.bot?.
     :rv.att<=-20?`${L} keeps about ${str} under arms. They grumble about you over supper, but nobody has sharpened anything.`:rv.att>=20?`${L} keeps about ${str} under arms, and speaks well of you, which makes me feel almost guilty.`:`${L} keeps about ${str} under arms. No talk of war.`;
   let x='';const H=vHeir(rv);if(a.lord!==rv.lord){a.nwx=1;x=` The old ${((rv.past||[]).slice(-1)[0]||{}).sex==='f'?'lady':'lord'} is buried, and ${L} has the seat. Nobody asked me. I still have my place.`;a.lord=rv.lord;a.hr=H.nm}
   else if(a.hr!==H.nm){a.nwx=1;x=` The heir is ${H.nm}, ${H.age}${H.age<6?', and mostly sticky':H.age<14?', and already bossy':''}.`;a.hr=H.nm}
-  return `${op} ${cw} ${war}${x}`}
+  return `${op} ${cw} ${war}${x}${valAgLine(i)}`}// a plot heard of there (valley scheming)
 // the news line only when something changed since the last one (strength by a tenth, their mood, a new lord or heir); the full letter is always on the card
 const agNews=(i,a)=>{const rv=rivals()[i],st=Math.round(rivalStr(rv)*(a.bot?.6:1)),b=pwOn(i)?4:rv.att<=-50?3:rv.att<=-20?2:rv.att>=20?0:1,o=a.nw,nx=a.nwx;a.nwx=0;
   if(o&&o.b===b&&Math.abs(st-o.s)<Math.max(2,o.s*.1)&&!nx)return '';a.nw={s:st,b};
@@ -12694,7 +13206,8 @@ function igSeason(){if(!G||G.over)return;igDay();const A=ig().ag,rs=rivals();
       if(s){delete s.agt;queueEvent(evSpyCaught(rv,s))}else{rvc(rv,'sp');moveAtt(rv,-10);log(`${nm}, your hired ${a.cv.replace(/^an? /,'')} at House ${rv.house}, is found out and thrown in the moat. House ${rv.house} suspects you, quite rightly.`,'bad',true)}continue}
     a.lt={d:G.day,t:agLetter(i,a)};const nw=agNews(i,a);if(nw)log(nw,'info');agWarn(i,a)}
   const sm=smOf(),c=rs.filter(rv=>!rv.burnt&&!rv.held);
-  if(sm&&c.length){const rv=pick(c),o=RUMS.filter(x=>x[0](rv)),was=ig().rum&&ig().rum.t;let t=pick(o)[1](rv,lordOf(rv),sm);for(let n=0;n<4&&t===was;n++)t=pick(o)[1](rv,lordOf(rv),sm);ig().rum={d:G.day,t}}
+  if(sm&&c.length){const rv=pick(c),o=RUMS.filter(x=>x[0](rv)),was=ig().rum&&ig().rum.t;let t=pick(o)[1](rv,lordOf(rv),sm);for(let n=0;n<4&&t===was;n++)t=pick(o)[1](rv,lordOf(rv),sm);ig().rum={d:G.day,t};
+    const vr=valRum();if(vr&&vCh(.35))ig().rum={d:G.day,t:vr}}// now and then a hint of a plot in the valley (valley scheming)
   thSeason();plotSeason()}
 /* ---------- schemes (part 2): one per house, run by the agent there, over a season or two ----------
    G.ig.sc[house id] = {g goal, d start, u the day it lands, o the odds, c gold paid, gen, w the day of the card on the way (0 none), ow that card is open,
@@ -12787,9 +13300,9 @@ const SECK={lover:['{L} has a lover',["{L} rides out every Thursday \"to see abo
   debt:['{L} is in debt',["{L} owes the Abbey 200 gold, and has told nobody, least of all the Abbot.","{L} has pawned the family silver to a pedlar. The silver on the high table is painted tin."]],
   coward:["{L}'s cowardly past",["{L} was not wounded at the battle {he} talks about. {He} was hiding in a cart of cabbages, and the scar is from the cart.","{L} once paid a herald to say {he} had fought a bear. It was a large dog, and it won."]],
   crime:["{L}'s old crime",["{L} moved the boundary stones one moonless night, years ago, and the neighbours have been short a field ever since.","{L} once sold a blind horse to a bishop, and the bishop is still asking questions."]]};
-const SECN={knife:'A hired knife',lover:'A lover',child:'A hidden child',debt:'Debts',coward:"A coward's past",crime:'An old crime'};
+const SECN={knife:'A hired knife',plot:'A murder plotted',lover:'A lover',child:'A hidden child',debt:'Debts',coward:"A coward's past",crime:'An old crime'};
 const secFill=(t,rv)=>{const m=rv.sex==='m';return t.replace(/{L}/g,lordOf(rv)).replace(/{He}/g,m?'He':'She').replace(/{he}/g,m?'he':'she').replace(/{his}/g,m?'his':'her').replace(/{miller}/g,m?"the miller's widow":"the miller's handsome son")};
-const secName=x=>{const rv=rivals()[rvIx(x.h)];return rv?secFill((SECK[x.k]||['{L} sent a knife'])[0],rv):'An old secret'};
+const secName=x=>{const rv=rivals()[rvIx(x.h)];return rv?secFill((SECK[x.k]||[x.k==='plot'?'{L} plotted a murder':'{L} sent a knife'])[0],rv):'An old secret'};// plot: a valley plot your agent heard of (evValSpy)
 // the kinds of secret not yet held about this lord: never the same one twice
 const secLeft=rv=>{const has=ig().sec.filter(y=>y.h===rv.id&&y.lord===rv.lord).map(y=>y.k);return Object.keys(SECK).filter(k=>!has.includes(k))};
 function secAdd(rv){const ks=secLeft(rv);if(!ks.length)return null;const k=pick(ks),x={h:rv.id,lord:rv.lord,gen:rv.gen||0,k,t:secFill(pick(SECK[k][1]),rv),d:G.day};const S=ig().sec;S.push(x);if(S.length>6)S.shift();rvc(rv,'sx');return x}
@@ -13001,8 +13514,9 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
 /* Contents of 10-screen.js: What is on screen: icons, portraits, the tabs, cards, input and the guide.
    - icons & portraits: ICONS, ic, gBody, pNeck (necklaces), pScarf, pScar (scars and eyepatches), portrait
    - rendering: renderTop (with the ruler medallion, medal), alerts, the Hold tab (jobTiles, holdRow, alertsHTML, projCard, renderHold), the Folk tab (People: folkTile, wallSec, peopleHTML; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild, renderHouse, renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war; love cards: loveHearts), refresh, setView, begin, showStart
-   - the House tab (his pick B, 2026-11-25): a picture board, HPT (one entry per tile and its page), hpTile, hpPageHTML (the page in the tab, UI.hp; act hpo), rulerCard, cellarHTML, bloodHTML, legacyHTML, setHTML, hpArt, hpNoteK, lawsW, renderHouse
-   - the hold from the front: the neighbours' pictures (HPROW, hpCot in the house style, the land: hpCrag, hpWood, hpRiver; hpWorks; life: hpWar, hpSnow; nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap; a burned seat hpAsh), holdPic (dusk with p.dk, style p.st, land p.ld, life p.lf, war p.war), holdSnap; nbPageHTML with Declare war (pwPageHTML); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
+   - the web of the valley (valley scheming part 4, before HPT): the Neighbours page's picture, VWME, VWP, vwAt, VWIC, VWLS, VWHW, VWLEG, vwWed, valTies, vwPath, vwLine, vwBadge, vwNode, vwLand, valWebHTML, valWebFoot (act vwtip)
+   - the House tab (his pick B, 2026-11-25): a picture board, HPT (one entry per tile and its page), hpTile, hpPageHTML (the page in the tab, UI.hp; act hpo; an entry's foot goes under its picture), rulerCard, cellarHTML, bloodHTML, legacyHTML, setHTML, hpArt, hpNoteK, lawsW, renderHouse
+   - the hold from the front: the neighbours' pictures (HPROW, hpCot in the house style, the land: hpCrag, hpWood, hpRiver; hpWorks; life: hpWar, hpSnow; nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap; a burned seat hpAsh), holdPic (dusk with p.dk, style p.st, land p.ld, life p.lf, war p.war), holdSnap; nbPageHTML with Declare war (pwPageHTML) and, from valley scheming part 1, the titles line (nbTitles), allies by wedding (nbAllies) and one card per great family (nbFamsHTML, vFamCard, vFeel, VAGL); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
    - the share card (after legacy): shareSVG, shareBlob, openShare (the picture with the hold code, for itch.io comments)
    - the start screen, its three pages in the page template (frame in body.html; hpHall and the founder-look hpThrone give the sigil and founder headers): the title page (renderStartPic, stCardHTML, stIconsHTML, stWarnHTML: a browser that will not keep the hold, the houses that were: pastAdd, stPastHTML), the sigil maker, the founder page, startPage, renderDiffs, showStart
    - the House tab pages' header pictures (hpFolk, HPC, hpFlag, hpTorch, hpWin, hpFloor, HPREL, hpRelic, hpLook, hpCast, HPFOC, hpWinS, hpWinT, hpSet, hpChand, hpRug, hpCouncil, hpThrone, hpCourt, hpKnight, hpHost, hpRat, hpDungeon, HPDEF, hpTree, hpBarrel, hpTent, hpImg, HPBG, HPSC, hpScene), after landPic
@@ -13891,6 +14405,134 @@ const hpLandNow=()=>{const L=hpLands();return G.crew&&L.find(l=>l.id===G.crew.li
 const hpNb=()=>{const R=rivals();if(!R.length)return -1;const w=R.findIndex(r=>r.pend||r.war);if(w>=0)return w;const h=R.findIndex(r=>r.att<=-50);return h>=0?h:0};
 // the laws that are not the old way, in short words (all fair: one line saying so)
 const lawsW=()=>{const o=Object.keys(LAWS).filter(k=>law(k)!==1).map(k=>(LAWS[k].o[law(k)].l||LAWS[k].n+': '+LAWS[k].o[law(k)].n.toLowerCase()));const s=o.slice(0,2).join(', ').toLowerCase();return o.length?s[0].toUpperCase()+s.slice(1):'All fair, as of old'};
+/* ---------- the web of the valley (valley scheming part 4; his pick B1, "Storybook Valley", decisions.md M1-M1c): the Neighbours page's picture ----------
+   valWebHTML: every hold as a round crop on a painted valley in this season's colours (vwLand: sky, crags, hills, fields, the river, roads from each hold to
+   the bridge, woods; the page-header finish of hpScene: haze, a darker foreground, a vignette), its shield pinned and its name on a scroll, a word under a seat
+   that is not its own (your vassal, your title, held by, vassal of, your overlord, in ashes). One line a pair (valTies: war, then a held seat, then wed, then
+   feud) and a purple dagger for a plot your agent has seen, or your own scheme; a hooded badge where your agents are. A tap on a hold opens its page (rvo);
+   a tap on a badge says what it means in a line under the picture (vwtip). valWebFoot: the legend, that line, your agents' latest letter (or what the valley
+   knows). Clouds drift, the river shimmers, plot dots march, none under prefers-reduced-motion.
+   Rules: docs/screens.md The web of the valley. */
+const VWME=[50,83];
+// where each neighbour sits (in % of the picture): three in a diamond round you, fewer on the same spots, more on an arc
+const VWP=n=>n===1?[[50,16]]:n===2?[[18,45],[82,45]]:n===3?[[18,49],[82,49],[50,16]]:Array.from({length:n},(_,k)=>{const a=Math.PI*(1-k/(n-1));return [50+36*Math.cos(a),56-40*Math.sin(a)]});
+const vwAt=(k,n)=>k==='me'?VWME:VWP(n)[k];
+const VWIC={
+  ring:'<svg viewBox="0 0 20 20"><circle cx="10" cy="12" r="5.5" fill="none" stroke="#b8902a" stroke-width="2.4"/><path d="M7.5 5.5 L10 2.5 L12.5 5.5 L10 7.5Z" fill="#c23a5a" stroke="#6a1a2a" stroke-width=".7"/></svg>',
+  war:'<svg viewBox="0 0 20 20"><g stroke="#8c2316" stroke-width="2.1" stroke-linecap="round"><path d="M4 4 L16 16 M16 4 L4 16"/></g><g stroke="#3a2614" stroke-width="2.2" stroke-linecap="round"><path d="M12.5 15 L15 12.5 M7.5 15 L5 12.5"/></g></svg>',
+  feud:'<svg viewBox="0 0 20 20"><path d="M4 15 L10 4 L16 15Z" fill="none" stroke="#a82416" stroke-width="2" stroke-linejoin="round"/><path d="M10 8 V11.5" stroke="#a82416" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="13.4" r="1" fill="#a82416"/></svg>',
+  crown:'<svg viewBox="0 0 20 20"><path d="M3 15 L3 7 L7 11 L10 5 L13 11 L17 7 L17 15Z" fill="#e0b954" stroke="#6a4a10" stroke-width="1.1" stroke-linejoin="round"/></svg>',
+  plot:'<svg viewBox="0 0 20 20"><path d="M10 2 L12 11 L10 12.5 L8 11Z" fill="#cfd4da" stroke="#3a3a48" stroke-width=".8"/><rect x="6" y="11.5" width="8" height="2" rx="1" fill="#5a2a6a"/><rect x="9" y="13.5" width="2" height="4.5" fill="#3a2614"/></svg>',
+  hood:'<svg viewBox="0 0 20 20"><path d="M10 2 C4 2 3 9 3 18 L17 18 C17 9 16 2 10 2Z" fill="#2a2234" stroke="#120e18"/><ellipse cx="10" cy="10" rx="4" ry="4.6" fill="#0c0a10"/><circle cx="8.4" cy="9.6" r=".9" fill="#e8d080"/><circle cx="11.6" cy="9.6" r=".9" fill="#e8d080"/></svg>'};
+// the lines: the stroke, and a pale halo under it so it shows on grass, woods or snow (the crown line a shade darker in winter, M1c)
+const VWLS={ring:'stroke="#b8881e" stroke-width="4"',war:'stroke="#a82416" stroke-width="3.8"',feud:'stroke="#a82416" stroke-width="2.6" stroke-dasharray="7 5"',
+  crown:'stroke="#6e4a10" stroke-width="2.6" stroke-dasharray="1.2 5.2"',plot:'stroke="#6a288e" stroke-width="2.8" stroke-dasharray="2.4 5.2"'};
+const VWHW={ring:7.2,war:7,feud:5.6,crown:5.6,plot:6};
+const VWLEG=[['ring','Wed, allies'],['war','At war'],['feud','Feud'],['crown','Holds their seat'],['plot','A plot']];
+// a wedding of yours with that house as it is now
+const vwWed=rv=>(G.rvm||[]).some(m=>m.h===rv.id&&m.g===(rv.gen||0)&&byId(m.p));
+// every tie on the picture: {k ring|war|feud|crown|plot|rise, a, b ('me' or a row), t the line said on a tap}; one tie a pair, plots besides
+function valTies(){const rs=rivals(),T=[],put=(k,a,b,t)=>T.push({k,a,b,t}),H=rv=>`House ${rv.house}`;
+  rs.forEach((rv,i)=>{if(rv.burnt)return;
+    if(pwOn(i))put('war','me',i,`You are at war with ${H(rv)}.`);
+    else if(rv.held)put('crown','me',i,rv.held.st?`${H(rv)}'s seat is your title, kept by your steward.`:`${H(rv)}'s seat is held for you by your ${rv.held.b===false?'steward':'kin'}.`);
+    else if(rv.ov==='p')put('crown','me',i,`${H(rv)} is your vassal, and pays you tribute.`);
+    else if(G.ov===i)put('crown',i,'me',`${H(rv)} is your overlord. You pay the tribute, and smile.`);
+    else if(rv.att>=50||rv.att>=20&&vwWed(rv))put('ring','me',i,vwWed(rv)?`${H(rv)} is bound to you by a wedding.`:`${H(rv)} is your sworn ally.`);
+    else if(rv.att<=-50)put('feud','me',i,`${H(rv)} is hostile to you, and does not hide it.`);
+    if(scOf(i))put('plot','me',i,`Your agent is working a scheme at ${H(rv)}.`)});
+  for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){const a=rs[i],b=rs[j];if(a.burnt||b.burnt)continue;const w=G.rwar;
+    if(w&&(w.a===i&&w.b===j||w.a===j&&w.b===i))put('war',i,j,`${H(a)} and ${H(b)} are at war.`);
+    else if(a.nhb&&a.nhb.by===j)put('crown',j,i,`${H(b)} holds ${H(a)}'s seat.`);
+    else if(b.nhb&&b.nhb.by===i)put('crown',i,j,`${H(a)} holds ${H(b)}'s seat.`);
+    else if(a.nov===j)put('crown',j,i,`${H(a)} is ${H(b)}'s vassal.`);
+    else if(b.nov===i)put('crown',i,j,`${H(b)} is ${H(a)}'s vassal.`);
+    else if(valAllied(i,j))put('ring',i,j,`${H(a)} and ${H(b)} are bound by a wedding.`);
+    else if(valFeud(i,j))put('feud',i,j,`${H(a)} and ${H(b)} are feuding.`)}
+  // plots only where an agent of yours is, at either end (Q19)
+  if(G.val)for(const p of val().pl){const a=valRow(p.by),b=valRow(p.on);if(!p.seen||a<0||b<0||!valPlLive(p)||!agOf(a)&&!agOf(b))continue;
+    if(p.k==='kill'&&a!==b)put('plot',a,b,`${H(rs[a])} plots against ${valVic(p)} of ${H(rs[b])}.`);
+    else{const F=valPlFam(p);put('rise',b,b,`${F?vCap(vFamPl(F)):'A family'} of ${H(rs[b])} plot against ${lordOf(rs[b])}.`)}}
+  return T}
+// a line's path in the 0-100 box: straight, or bowed (a pair across the middle, so crossing badges never sit on each other, M1c), or a plot's curve
+// bowed outward (clear of the pair's own line) that stops short of its target with an arrow; m: where its badge sits
+function vwPath(t,n){const A=vwAt(t.a,n),B=vwAt(t.b,n),dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L,mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
+  const plot=t.k==='plot',cross=!plot&&Math.hypot(mx-50,my-49)<9,out=(mx+px-50)**2+(my+py-49)**2>=(mx-px-50)**2+(my-py-49)**2?1:-1,bow=plot?18*out:cross?7:0,C=[mx+px*bow,my+py*bow],E=plot?[A[0]+dx*.8,A[1]+dy*.8]:B,s=plot?.42:cross?.4:.5;
+  const q=(u,a,c,b)=>(1-u)*(1-u)*a+2*(1-u)*u*c+u*u*b,r=v=>+v.toFixed(1);
+  return {d:bow?`M${r(A[0])} ${r(A[1])} Q${r(C[0])} ${r(C[1])} ${r(E[0])} ${r(E[1])}`:`M${r(A[0])} ${r(A[1])} L${r(E[0])} ${r(E[1])}`,m:[r(q(s,A[0],C[0],E[0])),r(q(s,A[1],C[1],E[1]))]}}
+function vwLine(k,d){const cls=k==='plot'?' class="vwplot"':'',ve=' fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"',da=(VWLS[k].match(/dasharray="[^"]*"/)||[''])[0];
+  return `<path${cls} d="${d}"${ve} stroke="rgba(250,242,220,.84)" stroke-width="${VWHW[k]}" ${da?'stroke-'+da:''}${k==='plot'?' marker-end="url(#vwah)"':''}/><path${cls} d="${d}"${ve} ${k==='crown'&&seasonIdx()===3?VWLS.crown.replace('#6e4a10','#4a2e06'):VWLS[k]}${k==='plot'?' marker-end="url(#vwa)"':''}/>`
+    +(k==='ring'?`<path d="${d}"${ve} stroke="#fff0b3" stroke-width="1.4"/>`:'')}
+const vwBadge=(k,x,y,t)=>`<button class="vwb${k==='hood'?' hood':''}" style="left:${x}%;top:${y}%" data-act="vwtip" data-t="${t.replace(/"/g,'&quot;')}" aria-label="${t.replace(/"/g,'&quot;')}">${VWIC[k==='rise'?'plot':k]}</button>`;
+// a hold on the picture (in this season, whatever its own page shows): its round crop, shield pinned on the inner side, name on a scroll, a word under it when its seat is not its own
+function vwNode(k,n){const me=k==='me',rv=me?null:rivals()[k],[x,y]=vwAt(k,n),snap=Object.assign({},me?holdSnap():nbSnap(k),{lf:0},me?{}:{d:seasonIdx()*DPS+5}),ash=!me&&rv.burnt,ov=!me&&nbOv(rv),hd=!me&&nbHd(rv);
+  const sub=me?'':ash?'in ashes':rv.held?(rv.held.st?'your title':'your kin\'s seat'):rv.ov==='p'?'your vassal':G.ov===k?'your overlord':hd?`held by ${hd.house}`:ov?`vassal of ${ov.house}`:'';
+  const inner=`<span class="ringw"><span class="crop">${holdPic(snap).replace('viewBox="0 0 300 120"','viewBox="98 22 104 104" preserveAspectRatio="xMidYMid slice"')}</span>${ash?'':`<span class="pin">${shield(me?G.house:rv.house,18)}</span>`}</span><span class="nm">${me?'You, '+G.house:rv.house}</span>${sub?`<span class="sub">${sub}</span>`:''}`;
+  const cls=`vwn${me?' me':''}${ash?' ash':''}${x>55?' lp':''}`;
+  return me?`<span class="${cls}" style="left:${x}%;top:${y}%">${inner}</span>`:`<button class="${cls}" style="left:${x}%;top:${y}%" data-act="rvo" data-i="${k}" aria-label="House ${rv.house}: open its page">${inner}</button>`}
+// the land behind it all, in this season's colours (300 x 222; the holds' spots are x*3, y*2.22). The valley lived in
+// (his pick of two drafts, 2026-12-02): farmsteads with smoke, hedged fields, a pond, sheep or haystacks, a mill on the river, birds
+function vwLand(n){const si=seasonIdx(),wi=si===3,snow='#f2f6f8',sky=[['#92c7e6','#e3f0f4'],['#7abae4','#daf0fe'],['#b4cadb','#f0dfc0'],['#b2c1ce','#eef2f4']][si],
+  grass=PAL.base[si],dark=PAL.dark[si],mid=mixHex(grass,dark,.45),far=mixHex(dark,sky[1],.5),mtn=mixHex(wi?'#8fa0ae':'#6a8494',sky[1],.35),path=PAL.path[si],
+  water=wi?'#b7ceda':'#7db4d2',bank=wi?'#8ea6b4':'#5b8498',ink='rgba(40,56,28,.16)',r=v=>+v.toFixed(1);
+  const pine=(x,y,k)=>{const c=PAL.pine[si];let t=`<rect x="${r(x-.9*k)}" y="${r(y-3.5*k)}" width="${r(1.8*k)}" height="${r(3.5*k)}" fill="#5a3a20"/>`;
+    for(const [o,f,w] of [[0,c[0],5.8],[3.8,c[1],4.8],[7.2,c[2],3.5]]){t+=`<path d="M${r(x-w*k)} ${r(y-3.5*k-o*k)} L${x} ${r(y-10.5*k-o*k)} L${r(x+w*k)} ${r(y-3.5*k-o*k)}Z" fill="${f}"/>`;
+      if(wi)t+=`<path d="M${r(x-2*k)} ${r(y-8.2*k-o*k)} L${x} ${r(y-10.5*k-o*k)} L${r(x+2*k)} ${r(y-8.2*k-o*k)}Z" fill="${snow}"/>`}return t};
+  const leafy=(x,y,k)=>{const c=PAL.leaf[si];const t=`<rect x="${r(x-.9*k)}" y="${r(y-5*k)}" width="${r(1.8*k)}" height="${r(5*k)}" fill="#6a4a2a"/>`;
+    if(wi)return t+`<path d="M${x} ${r(y-4.5*k)}l${r(-3.5*k)} ${r(-4*k)}M${x} ${r(y-5.5*k)}l${r(3.5*k)} ${r(-4*k)}M${x} ${r(y-5*k)}v${r(-5.5*k)}" stroke="#6a4a2a" stroke-width="${r(.9*k)}"/>`;
+    return t+`<circle cx="${r(x-2.4*k)}" cy="${r(y-7*k)}" r="${r(3.8*k)}" fill="${c[1]}"/><circle cx="${r(x+2.4*k)}" cy="${r(y-7.4*k)}" r="${r(3.8*k)}" fill="${c[0]}"/><circle cx="${x}" cy="${r(y-10*k)}" r="${r(3.4*k)}" fill="${c[2]}"/>`};
+  const clouds=[[54,20,1.05,''],[238,24,.9,' c2'],[166,14,.7,'']].map(([x,y,k,c])=>`<g class="vwcl${c}" fill="#fff" opacity=".82"><g transform="translate(${x} ${y}) scale(${k})"><ellipse rx="16" ry="4.5"/><ellipse cx="-6" cy="-3" rx="7" ry="4.5"/><ellipse cx="6" cy="-3.5" rx="8" ry="5"/></g></g>`).join('');
+  const crags=`<path d="M0 52 L24 34 L48 44 L78 26 L108 42 L138 30 L170 43 L204 28 L236 42 L268 32 L300 46 V74 H0Z" fill="${mtn}" opacity=".85"/>`
+    +(wi?`<path d="M24 34 L31 39 L18 39Z M78 26 L88 34 L69 34Z M138 30 L146 36 L130 36Z M204 28 L213 35 L195 35Z M268 32 L276 38 L260 38Z" fill="${snow}" opacity=".75"/>`:`<path d="M78 26 L88 33 L73 32Z M204 28 L213 34 L199 33Z" fill="#eef4f8" opacity=".45"/>`);
+  const hills=`<path d="M0 64 Q42 46 88 58 Q144 42 198 56 Q252 44 300 58 V120 H0Z" fill="${far}" stroke="${ink}" stroke-width=".4"/><rect y="40" width="300" height="70" fill="url(#hphz)"/>`
+    +`<path d="M0 98 Q56 76 116 92 Q178 76 238 92 Q274 84 300 90 V165 H0Z" fill="${mid}" stroke="${ink}" stroke-width=".4"/><path d="M0 144 Q64 126 134 140 Q206 124 300 138 V222 H0Z" fill="${grass}" stroke="${ink}" stroke-width=".4"/>`
+    +`<path d="M0 186 Q82 172 162 184 Q236 174 300 184 V222 H0Z" fill="${mixHex(grass,dark,.28)}"/>`;
+  const f1=wi?'#e6edf0':si===2?'#cfa74e':si===0?'#99b856':'#8eb04a',f2=wi?'#dde6ea':si===2?'#ba8d3c':si===0?'#87a84b':'#7a9e3e',fr='stroke="rgba(80,60,20,.25)" stroke-width=".7"';
+  const fld=(x,y,c)=>`<path d="M${x} ${y} L${x+28} ${y-4} L${x+34} ${y+8} L${x+4} ${y+12}Z" fill="${c}"/><path d="M${x+4} ${y+4} L${x+30} ${y} M${x+6} ${y+8} L${x+32} ${y+4}" ${fr}/>`;
+  let fields=`<g opacity=".72">${fld(16,124,f1)}${fld(248,122,f2)}${fld(214,166,f1)}${fld(46,174,f2)}`;
+  fields+=`${fld(232,140,f1)}${fld(186,190,f2)}${fld(78,192,f1)}<path d="M14 137 L48 132 M228 136 L266 131 M44 188 L84 182 M212 180 L252 175" stroke="${mixHex(dark,'#2a3a1a',.3)}" stroke-width="1.3" stroke-dasharray="1.6 1.2" opacity=".8"/>`;
+  fields+='</g>';
+  const river=`<path d="M158 50 C172 72 134 94 142 122 C150 152 108 178 118 222 L134 222 C125 182 164 154 154 122 C145 94 180 72 163 50Z" fill="${bank}" opacity=".55"/>`
+    +`<path d="M159 50 C172 72 136 94 144 122 C152 152 111 178 121 222 L131 222 C122 182 161 154 152 122 C144 94 178 72 162 50Z" fill="${water}"/>`
+    +`<path class="vwsh" d="M157 62 Q154 70 151 78 M147 104 Q146 112 148 120 M142 148 Q136 160 130 172 M124 196 Q123 206 125 216" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2" stroke-linecap="round"/>`;
+  // a road from every hold to the bridge, gently bent
+  const hub=[147,134],ks=['me'].concat([...Array(n).keys()]);
+  const roads=`<g fill="none" stroke="${path}" stroke-linecap="round" opacity=".62">${ks.map(k=>{const [x,y]=vwAt(k,n),X=x*3,Y=y*2.22+8;return `<path d="M${r(X)} ${r(Y)} Q${r((X+hub[0])/2+(Y<hub[1]?8:-8))} ${r((Y+hub[1])/2+6)} ${hub[0]} ${hub[1]}" stroke-width="${k==='me'?3.2:2.6}"/>`}).join('')}</g>`
+    +`<g transform="translate(147 134) rotate(8)"><rect x="-8" y="-3.5" width="16" height="7" rx="1.5" fill="#b4aa96" stroke="#6c6252" stroke-width=".8"/><path d="M-6 -3.5 H6 M-6 3.5 H6" stroke="#857b6a" stroke-width="1.2"/></g>`;
+  const trees=[pine(14,74,.75),pine(24,78,.85),leafy(36,80,.72),pine(272,72,.78),pine(284,77,.9),leafy(262,79,.7),pine(100,66,.65),leafy(110,69,.62),pine(198,64,.66),pine(208,68,.72),
+    leafy(16,154,.92),pine(28,162,1),pine(12,172,1.05),pine(284,152,.95),leafy(272,160,.88),pine(290,172,1.05),leafy(94,196,.85),pine(84,204,.92),pine(202,200,.9),leafy(214,196,.82),
+    pine(178,108,.68),leafy(188,112,.64),pine(114,156,.72),leafy(104,160,.68)].concat([pine(6,190,1.1),leafy(20,204,1),pine(294,196,1.1),leafy(280,208,1),pine(60,72,.6),pine(240,70,.6)]).join('');
+  // the valley lived in
+  let life='';
+  {const cot=(x,y,k,c,sm)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-4" y="-4" width="8" height="5" fill="${wi?'#d8d0c0':'#e8d6b0'}" stroke="#5a4028" stroke-width=".5"/><path d="M-5 -4 L0 -8.5 L5 -4Z" fill="${wi?snow:c}" stroke="#5a4028" stroke-width=".5"/><rect x="-1" y="-2" width="2" height="3" fill="#5a3a20"/>`
+      +(sm?`<path class="vwsm" d="M2.5 -7.5 q-1.5 -3 0 -5 q1.5 -2 0 -4.5" fill="none" stroke="rgba(240,240,240,.75)" stroke-width="1.1" stroke-linecap="round"/>`:'')+'</g>';
+    // a pond with reeds, a hamlet along each road, the mill on the river, sheep (haystacks in autumn), birds
+    life+=`<ellipse cx="40" cy="149" rx="13" ry="4.2" fill="${bank}" opacity=".5"/><ellipse cx="40" cy="148.4" rx="12" ry="3.6" fill="${water}"/><path d="M28 148 v-4 M30 148 v-5 M51 147 v-4 M53 148 v-3" stroke="${wi?'#8a8a7a':'#4a6a2a'}" stroke-width=".7"/>`;
+    life+=cot(100,120,1.5,'#a0522d',1)+cot(110,124,1.3,'#8a5a2a')+cot(196,121,1.5,'#9a6a3a',1)+cot(186,125,1.3,'#a0522d')+cot(104,180,1.5,'#8a5a2a',1)+cot(94,184,1.3,'#a0522d')+cot(200,180,1.5,'#a0522d',1)+cot(210,176,1.3,'#9a6a3a');
+    life+=si===2?[[34,130],[262,128],[230,170],[62,178]].map(([x,y])=>`<path d="M${x-3.5} ${y+2} Q${x} ${y-5} ${x+3.5} ${y+2}Z" fill="#d8b04a" stroke="#8a6a20" stroke-width=".5"/>`).join('')
+      :wi?'':[[226,148],[232,151],[229,145],[238,149],[68,186],[74,189]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.4" fill="#f4f1e8" stroke="#6a6258" stroke-width=".35"/><circle cx="${x+1.9}" cy="${y-.4}" r=".7" fill="#3a3430"/>`).join('');
+    life+=`<g transform="translate(172 100) scale(1.5)"><rect x="-5" y="-9" width="10" height="9" fill="#c8b38a" stroke="#5a4028" stroke-width=".6"/><path d="M-6.5 -9 L0 -14 L6.5 -9Z" fill="${wi?snow:'#7a3a22'}" stroke="#5a4028" stroke-width=".6"/><rect x="-1.2" y="-5" width="2.4" height="5" fill="#5a3a20"/>`
+      +`<g class="vwwh"><circle cx="-7" cy="-3" r="4.2" fill="none" stroke="#5a3a20" stroke-width="1.1"/><path d="M-7 -7.2 V1.2 M-11.2 -3 H-2.8" stroke="#5a3a20" stroke-width=".8"/></g></g>`;
+    life+=`<g fill="none" stroke="#3a3a3a" stroke-width=".8" stroke-linecap="round" opacity=".7"><path d="M112 34 q2 -2 4 0 q2 -2 4 0"/><path d="M124 28 q1.5 -1.5 3 0 q1.5 -1.5 3 0"/><path d="M196 40 q1.5 -1.5 3 0 q1.5 -1.5 3 0"/></g>`}
+  const drift=wi?`<path d="M0 198 Q75 190 150 196 T300 194 V222 H0Z" fill="${snow}" opacity=".45"/>`:'';
+  return `<svg class="vwbg" viewBox="0 0 300 222" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="vwsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>${HPDEF}</defs>`
+    +`<rect width="300" height="222" fill="url(#vwsky)"/><circle cx="42" cy="24" r="34" fill="url(#hpsg)"/><circle cx="42" cy="24" r="9.5" fill="#fff5cc" opacity="${wi?.6:.92}"/>${clouds}${crags}${hills}${fields}${river}${roads}${trees}${life}${drift}`
+    +`<rect y="150" width="300" height="72" fill="url(#hpfg)"/><rect width="300" height="222" fill="url(#hpvo)"/></svg>`}
+// the Neighbours page's header picture
+function valWebHTML(){const rs=rivals(),n=rs.length;if(!n)return '';const T=valTies();let ln='',bd='',nd='';
+  for(const t of T){if(t.k==='rise'){const [x,y]=vwAt(t.b,n);bd+=vwBadge('rise',x+(x<45?9:-9),y-8,t.t);continue}const p=vwPath(t,n);ln+=vwLine(t.k,p.d);bd+=vwBadge(t.k,p.m[0],p.m[1],t.t)}
+  rs.forEach((rv,i)=>{nd+=vwNode(i,n);const a=agOf(i);if(a&&!rv.burnt){const [x,y]=vwAt(i,n);bd+=vwBadge('hood',x+(x<45?-9.5:9.5),y-7,`${agName(a)} is your agent at House ${rv.house}.`)}});
+  return `<div class="vweb">${vwLand(n)}<svg class="vwln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="vwah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#faf2dc"/></marker>`
+    +`<marker id="vwa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#6a288e"/></marker></defs>${ln}</svg>${nd}${vwNode('me',n)}${bd}</div>`}
+// under the picture: the legend, the line a tapped badge says, and your agents' latest letter (or what the valley knows without one)
+function valWebFoot(){const rs=rivals();if(!rs.length)return '';const ags=rs.map((rv,i)=>[agOf(i),rv]).filter(([a,rv])=>a&&!rv.burnt);
+  const sw=k=>`<svg viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5 H23" fill="none" stroke-linecap="round" ${VWLS[k].replace('stroke-width="4"','stroke-width="3.2"')}/>${k==='ring'?'<path d="M1 5 H23" stroke="#fff0b3" stroke-width="1"/>':''}</svg>`;
+  const leg=VWLEG.filter(([k])=>k!=='plot'||ags.length).map(([k,w])=>`<span>${sw(k)}${w}</span>`).join('')+(ags.length?`<span><i class="lhood">${VWIC.hood}</i>Your agent</span>`:'');
+  const lt=ags.filter(([a])=>a.lt).sort((x,y)=>y[0].lt.d-x[0].lt.d)[0];
+  const cap=lt?`<div class="vwcap">${portrait(agFace(lt[0],lt[1]),34)}<span><b>${agName(lt[0])}</b>, ${lt[0].cv} at House ${lt[1].house}: <i>"${lt[0].lt.t}"</i></span></div>`
+    :ags.length?`<div class="vwcap no">${agName(ags[0][0])} is settling in at House ${ags[0][1].house}, and has not written yet.</div>`
+    :`<div class="vwcap no">What the valley knows. What they plot stays behind closed doors until you have someone inside.</div>`;
+  return `<div class="vwleg">${leg}</div><div class="vwtip" hidden></div>${cap}`}
 // k, sec, n (tile), on (shown now), later (the Later line while it is not), pic, st ([word, '', 'bad' or 'good', count]), note (lesson id), page {title, kind, pic, maud, body}
 const HPT=[
   {k:'crown',sec:'Rule',n:'Crown & repute',on:()=>1,pic:()=>hpWinT('crown'),
@@ -13912,7 +14554,7 @@ const HPT=[
     title:'The Cellar',pic2:()=>hpScene('cellar'),maud:['sigh','They eat half rations and complain at full volume.'],body:()=>cellarHTML()},
   {k:'nb',sec:'Court',n:'Neighbours',on:()=>rivals().length>0,note:'rivals',pic:()=>{const i=hpNb();return i>=0?hpWinS(holdPic(Object.assign(nbSnap(i),{lf:0}))):hpArt('palisade')},
     st:()=>{const R=rivals(),w=R.filter(r=>r.war||r.pend).length,h=R.filter(r=>r.att<=-50).length;return w?['At war','bad']:h?[`${h} hostile`,'warn']:[R.some(r=>r.att>=50)?'Friends nearby':'At peace','']},
-    title:'Neighbours',pic2:()=>{const i=hpNb();return i>=0?holdPic(Object.assign(nbSnap(i),{lf:0})):''},maud:['smile','Three houses, three opinions of us, and all of them wrong in different ways.'],
+    title:'Neighbours',pic2:valWebHTML,foot:valWebFoot,maud:['smile','Three houses, three opinions of us, and all of them wrong in different ways.'],
     body:()=>{G.rk=1;return houseNote('rivals')+rivalsHTML()}},
   {k:'hall',sec:'Court',n:'Lord’s Hall',on:()=>!!G.built.hall,later:'the Lord’s Hall, once you build a great hall',note:'hall',pic:()=>hpWinT('hall'),
     st:()=>{const K=Object.keys(SPL),d=K.filter(k=>splWhy(k)==='Done').length;return [d<K.length?`${d} of ${K.length} done`:'All splendid',d<K.length?'':'good']},
@@ -13967,7 +14609,7 @@ function setHTML(){let h=`<h2 class="hh">Difficulty</h2><div class="diffs dk">${
 // one page of the House tab: the page template in the tab, a Back bar on top (no Close: it is not a pop-up)
 function hpPageHTML(p){const pic=p.pic2?p.pic2():'';
   return `<button class="hpback" data-act="hpo" data-k="">‹ House ${G.house}</button><div class="illumf hpwrap"><div class="sheet parch illum hpage"><div class="kind">House ${G.house}</div><div class="bhead"><h3>${p.title}</h3><span class="iseal">${shield(G.house,40)}</span></div>`
-    +(pic?`<div class="bookb ihead">${pic}${VNS}</div>`:'')+illumHs(p.body()).replace(new RegExp('^((?:<div class="parch card hnote">[\\s\\S]*?</button></div>)?)<h2 class="hh">'+p.title.replace(/[’']/g,".")+'</h2>','i'),'$1')+(p.maud?`<div class="vend">${maudPic(32,p.maud[0])}<i>${p.maud[1]}</i></div>`:'')+'</div></div>'}
+    +(pic?`<div class="bookb ihead">${pic}${VNS}</div>`:'')+(p.foot?p.foot():'')+illumHs(p.body()).replace(new RegExp('^((?:<div class="parch card hnote">[\\s\\S]*?</button></div>)?)<h2 class="hh">'+p.title.replace(/[’']/g,".")+'</h2>','i'),'$1')+(p.maud?`<div class="vend">${maudPic(32,p.maud[0])}<i>${p.maud[1]}</i></div>`:'')+'</div></div>'}
 function renderHouse(){
   const r=ruler();if(!r){$('#v-house').innerHTML='';return}
   const p=UI.hp&&hpOf(UI.hp);
@@ -14235,6 +14877,26 @@ const NBHX=[['rd','Raids on you'],['gf','Gifts you sent'],['tp','Tribute they pa
 const NBCI={ag:'Sister Agatha keeps their chronicle. Maud would rather not talk about it.',os:'Brother Oswin keeps their chronicle. Maud mentions this rather often, for someone who does not care.',wa:'Brother Wat keeps their chronicle. His letters have not come yet, or came stuck to something and were thrown out.'};
 function openNb(i){if(!G||!rivals()[i])return;const m=TUTF.map;openBinfo({nb:i});TUTF.map=m}
 // their side: the line of theirs Maud last quoted in her Chronicle (CHSIDE, from chronicle()), with her reply; nothing until one exists
+// valley scheming part 1 on a house's page: the lord's titles (own seat plus the seats its kin hold, nhb), its allies by wedding, and its great families
+// (rv.fm, one card each: colour, name, Strong/Rising, feeling chip; the head with age, trait and a line; the kin) on the page template's own chips (.fmchip, .fmpw)
+function nbTitles(i){const rs=rivals(),rv=rs[i],t=[rv.house].concat(rs.filter(x=>x!==rv&&!x.burnt&&x.nhb&&x.nhb.by===i).map(x=>x.house));
+  return `<div class="vtitle">${t.map(h=>shield(h,18)).join('')}<span>${rv.sex==='m'?'Lord':'Lady'} of ${andW(t)}</span></div>`}
+function nbAllies(i){const rs=rivals(),rv=rs[i],l=val().al.filter(e=>e.x==null&&(e.a===rv.id||e.b===rv.id)&&valCur(e));if(!l.length)return '';
+  return l.map(e=>{const o=rs[valRow(e.a===rv.id?e.b:e.a)],kd=e.kd.length;return `<div class="sub">Wed to House ${o.house} since ${yearOf(e.d)} (${e.m[0]} and ${e.m[1]}${kd?`, ${kd===1?'one child':numW(kd)+' children'}`:''}): allies, who will not fight each other.</div>`}).join('')}
+// how a family feels about its lord, as the market hears it, or truly with your agent there (Plotting only then)
+const vFeel=(F,ag)=>ag&&vRiser(F)?['gather','Plotting']:F.lv<40?['grudge','Grumbling']:F.lv>=60?['fav','Loyal']:['','Quiet'];
+const VAGL={gather:["{a} says {h} counts the {lord}'s guards at supper, and gets a different number each night.","{a} has seen {h}'s steward buying more rope than any barn could want."],
+  grudge:['{a} hears {h} grumble about the tolls at every meal, louder after the second cup.','{a} says {h} calls the {lord} "that one" when the doors are shut.'],
+  '':['{a} says {f} keep to their fields and their own counsel.','{a} finds {f} polite, dull and hard to read, which may be the point.'],
+  fav:['{a} says {h} would walk through fire for the {lord}, and has offered to more than once.',"{a} reports that {h} drinks the {lord}'s health at every meal, even breakfast."]};
+const vKinPt=(k,col,sz)=>portrait({id:hhash(k.nm)%9973,lk:k.lk,sex:k.sex,born:k.born,mood:55,col,sick:0},sz);
+function vFamCard(rv,F,ag){const h=F.hd,fl=vFeel(F,ag),lw=rv.sex==='m'?'lord':'lady',kin=F.kin.slice().sort((a,b)=>a.born-b.born),ln=(VFTL[h.t]||VFTL.loy)[(h.q||0)%(VFTL[h.t]||VFTL.loy).length].replace(/{lord}/g,lw);
+  const al=ag?VAGL[fl[0]][(F.id||0)%2].replace('{a}',ag.nm).replace(/{h}/g,h.nm).replace('{f}',vFamPl(F)).replace(/{lord}/g,lw):'';
+  return `<div class="parch card vfcard"><div class="vfh"><span class="vpen" style="background:${F.col}"></span><b>${vCap(vFamPl(F))}</b>${F.pw?`<i class="fmpw p${F.pw}">${FAMPW[F.pw]}</i>`:''}<span class="fmchip${fl[0]?' '+fl[0]:''}">${fl[1]}</span></div>`
+   +`<div class="vfhd">${vKinPt(h,F.col,46)}<div><b>${vHdNm(F)}</b>, ${vAge(h.born)}, the head<small>${VFT[h.t]||'Loyal'}. ${ln}</small></div></div>`
+   +(kin.length?`<div class="vfkin">${kin.map(k=>`<span>${vKinPt(k,F.col,30)}${k.nm}, ${vAge(k.born)}</span>`).join('')}</div>`:'')+(al?`<div class="vfag"><i class="lhood">${VWIC.hood}</i><span>${al}</span></div>`:'')+'</div>'}
+function nbFamsHTML(i){const rv=rivals()[i],fs=vFams(rv);if(!fs.length)return '';const ag=agOf(i),n=fs.length;
+  return `<h3>The great families</h3><div class="sub">${capW(n)} families hold the land under ${lordOf(rv)}. How they feel about their ${rv.sex==='m'?'lord':'lady'}, ${ag?'as your agent hears it':'as far as the market knows'}.</div>`+fs.map(F=>vFamCard(rv,F,ag)).join('')}
 function nbSide(rv){chronicle();const q=CHSIDE[vrK(rv)];if(!q)return '';return `<h3>Their side of it</h3><span class="vlet"><span class="vfrom">${chrPic(q.k,40,CHMOOD[q.k][q.k==='os'?0:1])}<span><b>${q.n}</b>, in their book, of ${q.y}:</span></span>"${q.t}"<span class="vmar">${maudPic(26,q.k==='ag'?'brow':q.k==='wa'?'wince':'sigh')}<i>${q.r}</i></span></span>`}
 // the bond on a house's page (mock-up 5): your vassal or kin's seat, its loyalty bar and word and the tribute; your overlord, what you pay; the exiles
 const loyBar=l=>{const w=Math.max(4,Math.round(clamp(l,0,100)));return `<div class="loy"><div class="ltrack"><span style="width:${w}%;background-size:${Math.round(1e4/w)}% 100%"></span></div><b>${loyWord(l)}</b></div>`};// the fill shows its own slice of the red-to-green scale, a sliver even near 0
@@ -14244,13 +14906,13 @@ function nbBondHTML(i){const rv=rivals()[i];let h='';
     +`<h3>Tribute each year</h3><div class="tdial">${['l','f','h'].map(x=>`<button class="${x===k?'on':''}" data-act="rival" data-i="${i}" data-m="trb" data-v="${x}" ${x===k||wait||shut?'disabled':''}>${TRBN[x]}<small>${trbLv(rv,x)} gold</small></button>`).join('')}</div>`
     +`<p class="fs">Heavy pays more, but loyalty falls faster.${wait?' You may change it again next season.':''} Bent the knee in ${yearOf(rv.ovd||G.day)}.</p>`
     +(wd?`<div class="prow">${portrait(wd,38)}<div>Their heir <b>${wd.name}</b>, ${age(wd)}, lives in your hall as your ward.<small>They will not rise while ${wd.sex==='m'?'he':'she'} stays. Home at sixteen, in ${yearOf(wd.born+16*DPY)}.</small></div></div>`:'')}
-  else if(rv.held){const l=heldLoy(rv),g=rv.held.g||0;h+=`<h3>Loyalty</h3>${loyBar(l)}<p class="fs">${g?`${g===1?'The new lord':'This lord'} never sat at your table, and it shows.`:rv.held.b===false?'A steward, not of the blood, but fond of you.':'Your own blood in their hall.'} ${l>=75?'They write home about the roof.':l>=50?'They write home, now and then.':l>=25?'Their letters have got shorter. A gift would help.':'Their letters have stopped. They may break away.'}</p>`
+  else if(rv.held){const l=heldLoy(rv),g=rv.held.g||0;h+=`<h3>Loyalty</h3>${loyBar(l)}<p class="fs">${g?`${g===1?'The new lord':'This lord'} never sat at your table, and it shows.`:rv.held.st?`A steward, ruling in ${rv.held.cn||'your claimant'}'s name by right of blood.`:rv.held.b===false?'A steward, not of the blood, but fond of you.':'Your own blood in their hall.'} ${l>=75?'They write home about the roof.':l>=50?'They write home, now and then.':l>=25?'Their letters have got shorter. A gift would help.':'Their letters have stopped. They may break away.'}</p>`
     +`<div class="kv"><div><span>Sends home</span><span>About ${Math.round(trbAmt(rv)*.5)} gold, each New Year</span></div></div>`}
   else if(G.ov===i)h+=`<h3>Your overlord</h3><p>House ${G.house} bent the knee to them in ${yearOf(G.ovd||G.day)}. You pay about ${ovTrb()} gold each New Year${(G.ovh||0)>G.day?`, heavier until ${yearOf(G.ovh)} for refusing their call`:''}, answer their calls to arms, and may not make war on them, only rise.</p>`;
   // part 5: bound to another neighbour, or holding others
   {const o=nbOv(rv),hd=nbHd(rv);if(o)h+=`<h3>Vassal of House ${o.house}</h3><p>House ${rv.house} bent the knee to House ${o.house} in ${yearOf(rv.novd||G.day)}, and pays it every New Year. ${loyWord(rv.nloy==null?45:rv.nloy)==='Defiant'?'It is counting spears, and not quietly.':loyWord(rv.nloy==null?45:rv.nloy)==='Loyal'?'It seems to mean every bow.':'It grumbles, the way vassals do.'}</p>`;
-    else if(hd)h+=`<h3>Held by House ${hd.house}</h3><p>Since ${yearOf(rv.nhb.d)} ${lordOf(rv)}, kin of House ${hd.house}, sits in this hall and holds it for them.</p>`;
-    const mine=rivals().filter(x=>x!==rv&&(x.nov===i||x.nhb&&x.nhb.by===i));if(mine.length)h+=`<h3>What they hold</h3><p>${mine.map(x=>x.nov===i?`House ${x.house} is their vassal.`:`Their kin hold the seat of House ${x.house}.`).join(' ')} Beat House ${rv.house}, and that may change hands too.</p>`}
+    else if(hd)h+=`<h3>Held by House ${hd.house}</h3><p>Since ${yearOf(rv.nhb.d)} ${lordOf(rv)}${rv.nhb.t?', set there by a claim through the blood,':`, kin of House ${hd.house},`} sits in this hall and holds it for them.</p>`;
+    const mine=rivals().filter(x=>x!==rv&&(x.nov===i||x.nhb&&x.nhb.by===i));if(mine.length)h+=`<h3>What they hold</h3><p>${mine.map(x=>x.nov===i?`House ${x.house} is their vassal.`:x.nhb.t?`They hold the seat of House ${x.house} by claim.`:`Their kin hold the seat of House ${x.house}.`).join(' ')} Beat House ${rv.house}, and that may change hands too.</p>`}
   const ex=rv.ex;if(ex){const L=`${ex.sex==='m'?'Lord':'Lady'} ${ex.lord}`,ch=vChr(rv),by=ex.nb&&nbHd(rv)?`House ${nbHd(rv).house} took it`:'you took it';
     h+=`<h3>In exile</h3><p>${ex.dd?`${L}, who held this seat before ${by}, died in exile in ${yearOf(ex.dd)}.`:`${L}, who held this seat before ${by}, lives in a damp cottage over the hills with ${ch.n}, and writes${ex.nb?' home':''}.`}</p>`}
   return h}
@@ -14264,16 +14926,16 @@ function ashPageHTML(i){const rv=rivals()[i],p=nbSnap(i),ch=vChr(rv),left=Math.m
 function nbPageHTML(i){if(rivals()[i].burnt)return ashPageHTML(i);const rv=rivals()[i],p=nbSnap(i),L=nbLook(i),S=HSTY[p.st],w=p.gw.map(t=>BUILD[t].n),kn=knows(rv),end=G.over,ch=vChr(rv);
   const what=`${RANKS[p.r].n==='Earldom'?'An':'A'} ${RANKS[p.r].n.toLowerCase()} ${NBLD[L.ld]}, about ${vFolk(rv)} souls, ${L.dk?'at dusk and ':''}${NBSEA[L.si]}, as ever. They build in ${S.n.toLowerCase()}, with ${S.tn}.`;
   const H=vHeir(rv),hp=portrait({id:0,lk:H.lk,sex:H.sex,born:G.day-H.age*DPY,mood:50,col:houseCol(rv.house),sick:0},38);
-  const wdh=wardOf(rv),heir=end||wdh?'':kn||rv.held?`<div class="prow nbheir">${hp}<div>Heir: ${rv.sex==='m'?'his':'her'} ${H.rel} <b>${H.nm}</b>, ${H.age}<small>${wdh?'In your hall, as your ward.':rv.held?'Your kin, so no spy is needed.':"On your spy's word."}</small></div></div>`:'<div class="sub">Heir: a spy would know.</div>';
+  const wdh=wardOf(rv),heir=end||wdh?'':kn||rv.held?`<div class="prow nbheir">${hp}<div>Heir: ${rv.sex==='m'?'his':'her'} ${H.rel} <b>${H.nm}</b>, ${H.age}<small>${wdh?'In your hall, as your ward.':rv.held?(rv.held.b===false?"Your steward's, so no spy is needed.":'Your kin, so no spy is needed.'):"On your spy's word."}</small></div></div>`:'<div class="sub">Heir: a spy would know.</div>';
   const hx=rv.hx||{},rows=NBHX.filter(([k])=>hx[k]).map(([k,n])=>`<div><span>${n}</span><span>${hx[k]}${k==='rd'&&hx.rl?`, ${hx.rl} broken at your gates`:''}</span></div>`).join('');
   const pl=(rv.past||[]).slice(-2).reverse().map(q=>`${q.sex==='m'?'Lord':'Lady'} ${q.lord} ${q.ep} (${yearOf(q.rf)}–${yearOf(q.rt)})`);
   const vr=G.vr||{},pp=vr.k&&vr.p&&vr.p[vr.k],L0=VLISTS.find(x=>x.k===vr.k);
   const K=vrK(rv),roll=pp&&L0&&pp[K]!=null?`${L0.n}, ${Y0+vr.n*5}: <b>${VPL[pp[K]]}</b>.${pp.me!=null?` You were ${VPL[pp.me]}.`:''}`:'No roll yet. The first comes in year 5, with a great deal of ink.';
   const v=rv.vl,let1=v?`<span class="vlet"><span class="vfrom">${chrPic(ch.k,40,v.mood)}<span>${v.mar?`<b>${ch.n}</b>, their chronicler, wrote in ${yearOf(v.d)}:`:`Their chronicler's latest news, ${yearOf(v.d)}:`}</span></span>${v.mar?`"${v.t}"<span class="vmar">${maudPic(26,v.mm||'sigh')}<i>${v.mar}</i></span>`:v.t}</span>`:`<span class="vlet"><span class="vfrom">${chrPic(ch.k,40)}<span>${NBCI[ch.k]}</span></span></span>`;
-  const nbk=rv.held?'Held by you':rv.ov==='p'?'Your vassal':G.ov===i?'Your overlord':nbOv(rv)?'Vassal of House '+nbOv(rv).house:nbHd(rv)?'Held by House '+nbHd(rv).house:'Neighbour';
+  const nbk=rv.held?(rv.held.st?'Your title':'Held by you'):rv.ov==='p'?'Your vassal':G.ov===i?'Your overlord':nbOv(rv)?'Vassal of House '+nbOv(rv).house:nbHd(rv)?'Held by House '+nbHd(rv).house:'Neighbour';
   let h=`<div class="sub">${what}${w.length?` Great Works: ${w.join(', ')}.`:''}${atWar(i)?' Smoke on the skyline: they are at war.':''}</div>`
-   +`<div class="prow">${rportrait(rv,54)}<div><b>${lordOf(rv)}</b>, ${rage(rv)}<small>${rv.held?(RPTD[rv.pt]?RPTD[rv.pt]+'.':''):`${RTRAIT[rv.trait].n}, ${RTRAIT[rv.trait].d}.${RPTD[rv.pt]?` ${RPTD[rv.pt]}.`:''}`}${rv.held?` Your ${rv.held.b===false?'steward':rv.sex==='m'?'kinsman':'kinswoman'}, ruling it for House ${G.house} since ${yearOf(rv.held.d)}.`:''}</small></div></div>${heir}`+nbBondHTML(i)
-   +(rv.held||rv.ov==='p'?'':`<h3>How they feel</h3><p><b class="${attCls(rv.att)}">${attWord(rv.att)}</b>. ${ATTL[attWord(rv.att)]}${pwOn(i)?' They are at war with you.':rv.dww?' They are spoiling for war with you: a gift might cool them, and more guards or higher walls might make them think again.':''}${foeOf(i)>=0?` They are at war with House ${rivals()[foeOf(i)].house}.`:''}</p><p class="fs">${rpMind(rv)}</p>`)
+   +`<div class="prow">${rportrait(rv,54)}<div><b>${lordOf(rv)}</b>, ${rage(rv)}<small>${rv.held?(RPTD[rv.pt]?RPTD[rv.pt]+'.':''):`${RTRAIT[rv.trait].n}, ${RTRAIT[rv.trait].d}.${RPTD[rv.pt]?` ${RPTD[rv.pt]}.`:''}`}${rv.held?` Your ${rv.held.b===false?'steward':rv.sex==='m'?'kinsman':'kinswoman'}, ruling it for House ${G.house}${rv.held.st&&rv.held.cn?` in ${rv.held.cn}'s name`:''} since ${yearOf(rv.held.d)}.`:''}</small></div></div>${nbTitles(i)}${heir}${nbAllies(i)}`+nbBondHTML(i)
+   +(rv.held||rv.ov==='p'?'':`<h3>How they feel</h3><p><b class="${attCls(rv.att)}">${attWord(rv.att)}</b>. ${ATTL[attWord(rv.att)]}${pwOn(i)?' They are at war with you.':rv.dww?' They are spoiling for war with you: a gift might cool them, and more guards or higher walls might make them think again.':''}${foeOf(i)>=0?` They are at war with House ${rivals()[foeOf(i)].house}.`:''}</p><p class="fs">${rpMind(rv)}</p>`)+nbFamsHTML(i)
    +`<h3>Between your houses</h3>${rows?`<div class="kv">${rows}</div>`:'<p>Nothing yet. Early days.</p>'}${pl.length?`<div class="sub">Before: ${pl.join(', ')}.</div>`:''}`
    +`<h3>On the Valley Roll</h3><p>${roll}</p><h3>Their chronicler</h3>${let1}${nbSide(rv)}`;
   if(!end){const s=bestSpy(),gl=Math.max(0,rv.gift-G.day),dl=Math.max(0,rv.dem-G.day),md=!!G.modal||pwOn(i);
@@ -14542,6 +15204,7 @@ document.addEventListener('click',e=>{
   else if(a==='lawo'){auPlay('tap');HO.law=HO.law===t.dataset.k?null:t.dataset.k;renderHouse()}
   else if(a==='secret'){if(G&&!G.modal&&!G.over){auPlay('tap');const ev=evSecret(+t.dataset.j);if(ev)queueEvent(ev)}}
   else if(a==='nbpic'||a==='rvo'){auPlay('tap');openNb(+t.dataset.i)}
+  else if(a==='vwtip'){auPlay('tap');const e=$('#v-house .vwtip');if(e){e.textContent=t.dataset.t;e.hidden=false}}
   else if(a==='leso'){auPlay('tap');HO.les=1;renderHouse()}
   else if(a==='rpo'){auPlay('tap');HO.rp=!rpOpenNow();renderHouse()}
   else if(a==='rpnr'){auPlay('tap');const r=rpTake(+t.dataset.i);if(r)log(r,'story',true);renderHouse();renderHold()}// a new reign's choice on the Repute card (09-repute.js)
