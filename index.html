@@ -261,7 +261,8 @@ canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100
 .sheet{min-height:0;padding:24px 18px 24px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:13px;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow-y:auto;border-radius:0;color:var(--ink)}
 .shead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .sheet h2{font-family:var(--f-display);font-weight:400;font-size:27px;line-height:1.1;color:var(--ink);text-wrap:balance;margin-top:2px}
-.waxseal{flex:none;width:46px;height:44px;display:grid;place-items:center;color:#f6e6b8;border-radius:50% 46% 52% 48%/48% 52% 46% 50%;background:radial-gradient(circle at 35% 28%,#dc5a42,#9b2e1e 55%,#5e1710);box-shadow:0 2px 5px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,200,170,.4),inset 0 0 0 3px rgba(94,23,16,.35)}
+.waxseal{flex:none;width:54px;height:54px;display:grid;place-items:center;filter:drop-shadow(0 3px 4px rgba(28,16,8,.45));transform:rotate(-6deg);user-select:none}
+.waxseal .wax-svg{width:100%;height:100%;overflow:visible;display:block}
 .sheet p{font-size:18px;line-height:1.38}
 .sheet p.out{border-left:3px solid var(--rubric);padding-left:12px;font-style:italic}
 .sheet p.out .rl{display:block;font-style:normal;margin-top:5px}
@@ -481,7 +482,7 @@ canvas#map{touch-action:pan-x pan-y}canvas#map.zoomed{touch-action:none}
 #over h1+.lead{text-align:left}
 .ev-text::first-letter,#namer .nmtx::first-letter,#over h1+.lead::first-letter{float:left;font-family:var(--f-title);font-weight:700;font-size:50px;line-height:.82;color:var(--rubric);padding:5px 7px 0 0;text-shadow:1px 1px 0 rgba(185,138,44,.55)}
 .unroll.fresh .waxseal{animation:sealIn .55s .3s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes sealIn{0%{transform:scale(2.2) rotate(-25deg);opacity:0}60%{transform:scale(.9) rotate(4deg);opacity:1}100%{transform:none}}
+@keyframes sealIn{0%{transform:scale(2.2) rotate(-25deg);opacity:0}60%{transform:scale(.9) rotate(4deg);opacity:1}100%{transform:rotate(-6deg)}}
 .unroll.fresh .choice{animation:choiceIn .4s cubic-bezier(.2,.8,.2,1) both}
 .unroll.fresh .choice:nth-of-type(1){animation-delay:.35s}.unroll.fresh .choice:nth-of-type(2){animation-delay:.45s}.unroll.fresh .choice:nth-of-type(3){animation-delay:.55s}.unroll.fresh .choice:nth-of-type(n+4){animation-delay:.65s}
 @keyframes choiceIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -673,6 +674,10 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 .rrow .rn{flex:1;display:flex;flex-direction:column;min-width:0}.rrow .rn small{font-size:13.5px;color:var(--ink2);font-style:italic}
 .rrin>span.up,.rrin>span.dn,.rrin>span:not([class]){font-size:15px}.rrow .shield,.rrow svg{flex:none}
 .rrow.warn{box-shadow:inset 4px 0 0 #a8322a}
+/* narrow: a neighbour's mood pill goes under the name, so the name keeps the width (hunt 19: names broke over 3-4 lines) */
+@media (max-width:520px){.rrow:not(.land) .rrin{display:grid;grid-template-columns:auto 1fr auto;column-gap:8px;row-gap:3px;align-items:center}
+  .rrow:not(.land) .rrin>:first-child:not(.rn){grid-row:1/3}.rrow:not(.land) .rrin>.rn{grid-column:2}
+  .rrow:not(.land) .rrin>.rn~span:not(.chev){grid-column:2;justify-self:start}.rrow:not(.land) .rrin>.chev{grid-column:3;grid-row:1/3}}
 /* the one badge on a neighbour row (mock-up 4A), in place of the feeling word; the loyalty bar on a vassal's page */
 .bdg{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:13.5px;font-weight:600;padding:2px 7px;border-radius:6px;line-height:1.15;text-align:right}
 .bdg small{font-weight:400;font-style:italic;font-size:12.5px}
@@ -748,13 +753,13 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 /* Hold tab job row: little pictures from the map in each job's colour (jobTiles); gold glow = keeping up, red = falling behind, faded = nobody */
 .jgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 [data-j=beds]{--jc:#7a4f24}
-.jt{position:relative;display:grid;justify-items:center;padding:3px 2px 4px;min-width:0;border-radius:5px;color:var(--ink);background-image:var(--paper),radial-gradient(ellipse at 30% 20%,#f3e6c2,#e2cd9c 60%,#d4bb84);border:1px solid var(--edge);border-bottom:3px solid var(--jc);box-shadow:inset 0 0 12px rgba(120,80,30,.4),0 2px 3px rgba(0,0,0,.4)}
+.jt{position:relative;display:grid;justify-items:center;gap:2px;padding:4px 4px 4px;min-width:0;border-radius:5px;color:var(--ink);background-image:var(--paper),linear-gradient(180deg,#f6ebcb,#e2cd96);border:1px solid #b58d42;border-bottom:3px solid var(--jc);box-shadow:inset 0 0 0 2px #f2e4bd,inset 0 0 0 3px rgba(185,138,44,.48),0 2px 3px rgba(0,0,0,.4)}
 .jt:active{transform:translateY(1px)}
 .jp{display:block;width:100%;max-width:56px;aspect-ratio:64/52;background:center/contain no-repeat;border-radius:3px}
 .jn{font-family:var(--f-display);font-size:13px;line-height:1.15;color:var(--jc);white-space:nowrap}.jn b{font-weight:400;font-size:15px;color:var(--ink);margin-left:2px}
-.jt.good{box-shadow:inset 0 0 12px rgba(120,80,30,.4),0 0 7px 1px rgba(240,200,90,.75)}
-.jt.bad{border-color:var(--rubric2);box-shadow:inset 0 0 12px rgba(180,58,39,.45),0 0 0 1.5px var(--rubric2),0 2px 3px rgba(0,0,0,.4)}
-.jt.none{opacity:.62}.jt.none .jp{filter:saturate(.35)}
+.jt.good{box-shadow:inset 0 0 0 2px #f2e4bd,inset 0 0 0 3px rgba(185,138,44,.65),0 0 7px 1px rgba(240,200,90,.75)}
+.jt.bad{border-color:var(--rubric2);box-shadow:inset 0 0 10px rgba(180,58,39,.4),0 0 0 1.5px var(--rubric2),0 2px 3px rgba(0,0,0,.4)}
+.jt.none{opacity:.78}.jt.none .jp{filter:saturate(.58)}
 .bedb{position:absolute;right:5px;top:3px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#f6e7c4;background:var(--jc);box-shadow:0 1px 2px rgba(0,0,0,.4)}
 /* warnings: an icon in a seal by how bad it is, a coloured edge; extras fold behind one line (alertsHTML) */
 .alert{border-left:5px solid var(--lapis)}.alert.warn{border-left-color:#c9a23a}.alert.bad{border-left-color:var(--rubric2)}
@@ -821,6 +826,13 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 .dfold,.pfold{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;background:rgba(255,250,232,.55);border:1.5px solid #b08a4a;border-radius:6px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .dfold .k{display:block;font-family:var(--f-display);font-size:13px;letter-spacing:.08em;color:var(--ink2)}.dfold b{font-family:var(--f-display);font-weight:400;font-size:19px;letter-spacing:.04em;color:var(--rubric)}.dfold small{color:var(--ink2);font-size:14px}
 .dfold .ar,.pfold .ar{font-size:22px;color:var(--rubric);transition:transform .2s}.dfold[aria-expanded=true] .ar,.pfold[aria-expanded=true] .ar{transform:rotate(90deg)}
+/* the Build tab's More buildings and Not yet bars: parchment like the cards beside them, not grey on the wood (hunt 19) */
+.dcat.dfold{box-sizing:border-box;margin:12px 0 0;background:var(--paper),radial-gradient(ellipse at 28% 18%,#f3e6c2 0%,#e8d6a8 52%,#d4bb84 100%);border:1px solid var(--edge);border-radius:5px;box-shadow:inset 0 0 22px rgba(120,80,30,.45),inset 0 0 2px rgba(60,35,10,.7),0 3px 8px rgba(0,0,0,.55);color:var(--rubric)}
+.dcat.dfold .chev{color:var(--rubric)}
+/* Legacy page: the Great Works, a row each (greatState, hunt 19) */
+.gwl{margin-top:10px}.gwl .k{font-family:var(--f-display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--rubric);margin-bottom:2px}
+.gwr{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px dashed rgba(138,106,54,.45)}.gwr img,.gwr svg{flex:none;border-radius:4px}
+.gwr b{display:block;font-weight:600;line-height:1.2}.gwr small{display:block;color:var(--ink2);font-size:14px;font-style:italic;line-height:1.25}.gwr.no img{opacity:.5;filter:grayscale(.6)}
 .dpick{display:grid;gap:10px;width:100%;justify-items:center}.dpick[hidden]{display:none}
 /* the hold code on the title page: a quiet link that opens one field */
 .hcfold{background:none;border:0;padding:6px 2px;min-height:36px;color:var(--ink2);font:italic 15px var(--f-body);text-decoration:underline;text-underline-offset:3px;align-self:flex-start;cursor:pointer}
@@ -971,8 +983,8 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
 .pwall.mini .pjob{min-height:36px;font-size:13px;gap:3px}.pwall.mini .pbad{transform:scale(.85);transform-origin:top right}.pwall.mini .pbadge{font-size:9px}
 .pwall.mini .pring{width:40px;height:40px}
 /* the food sheet's larder list (foodSrcHTML) */
-.larder{display:grid;gap:2px}.lrow{display:grid;grid-template-columns:24px 1fr auto 86px;align-items:center;gap:8px;min-height:32px;border-bottom:1px dashed var(--edge)}
-.lrow .lc{font-family:var(--f-display);font-size:17px;text-align:right}.lrow .ld{color:var(--ink2);font-style:italic;text-align:right}.lrow .li{display:flex;color:var(--rubric)}
+.larder{display:grid;gap:2px}.larder .lrow{display:grid;grid-template-columns:24px 1fr auto 86px;align-items:center;gap:8px;min-height:32px;border-bottom:1px dashed var(--edge)}
+.larder .lrow .lc{font-family:var(--f-display);font-size:17px;text-align:right}.larder .lrow .ld{color:var(--ink2);font-style:italic;text-align:right}.larder .lrow .li{display:flex;color:var(--rubric)}
 /* the quiet Crusades card opens the Crusade Roll (crusRollHTML) */
 .crow{display:grid;gap:6px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer}.crow .cgo{justify-self:end}
 .croll{padding:8px 10px;display:grid;gap:3px}.croll .bhead b{font-family:var(--f-display);font-weight:400;font-size:17px}.croll .sub.dn{color:#8a2a22}
@@ -1016,6 +1028,22 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
 #achv .start-in{max-width:min(680px,100%)}
 .xfsheet{gap:10px}
 #modal .evpic{margin:-4px 0 0}#modal .evpic .hpic{margin:0;border:0;box-shadow:none;border-radius:2px}
+/* the opening card, "Your inheritance" (inhCard, 08): the lost glories as gold-ringed medallions (lit when won back); a smaller picture on a phone so the first choice shows (AC12) */
+.lgh{font-family:var(--f-display);color:var(--rubric);text-align:center;font-size:15px;margin:2px 0 -2px;display:flex;align-items:center;justify-content:center;gap:8px}
+.lgh::before,.lgh::after{content:"";width:11px;height:11px;background:var(--gemR) center/100% no-repeat}
+.lgb{display:flex;justify-content:center;gap:8px}
+.lgb>div{flex:1 1 0;max-width:120px;text-align:center;line-height:1.15}
+.lgb i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 3px;border-radius:50%;background:radial-gradient(#f3e2b4,#d9bd7c);color:#6b3f1a;box-shadow:0 0 0 2px #e0b954,0 0 0 4px #7a1e14,inset 0 0 6px rgba(90,50,10,.4);filter:grayscale(.85) brightness(.95)}
+.lgb .won i{filter:none;background:radial-gradient(#fff3c4,#e8c35a);box-shadow:0 0 0 2px #e0b954,0 0 0 4px #7a1e14,0 0 12px 3px rgba(255,210,100,.8)}
+.lgb b{display:block;font-family:var(--f-display);font-weight:400;font-size:14px;color:#3a1a0e}
+/* the Next card's lost-glories line (his pick C) and the won-back card's mended nickname */
+.goal .glC{display:block;font-size:14px;line-height:1.3;color:#4a3418;text-align:left}.goal .glC .ok{text-decoration:line-through;color:#6b5a3a}.goal .glC .ok::after{content:" \2713";color:#3d6b2e;font-weight:700;display:inline-block}
+.goal .gsub{font-size:13.5px;font-style:italic;color:var(--rubric)}
+.restor{text-align:center;font-family:var(--f-display);font-size:16px;color:#3a1a0e;margin-top:10px}
+.strk{position:relative;display:inline-block}.strk s{text-decoration-color:#8e2b1d;text-decoration-thickness:2px}
+.strk ins{position:absolute;left:0;right:0;top:-.95em;text-align:center;text-decoration:none;color:#8e2b1d;font-family:var(--f-title);font-size:.95em;transform:rotate(-4deg)}
+@media (max-width:600px){#modal .sheet.inhc .evpic{width:min(100%,190px)}#modal .sheet.inhc .chq{display:none}}
+@media (max-width:600px) and (max-height:700px){#modal .sheet.inhc .evpic{display:none}#modal .sheet.inhc .lgh{font-size:14px;margin:0 0 -4px}#modal .sheet.inhc .lgb i{width:30px;height:30px}#modal .sheet.inhc .lgb i svg{width:18px;height:18px}#modal .sheet.inhc .lgb b{font-size:13px}}
 /* over the end screen the achievement banner comes up from the foot, so it never covers the house's name */
 .achpop.low{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.achpop.low:not(.show){transform:translate(-50%,30%)}
 
@@ -1109,7 +1137,7 @@ span.vwn{cursor:default}
 .fmst{margin:4px 0}
 .meta .fmof{margin:0 0 0 6px;min-height:28px;text-transform:none}
 /* the council card's Replace (notable families part C) */
-.council .cnrow>div{flex:1;min-width:0}.council .crepb{max-width:none;padding:6px 11px;font-size:14.5px;min-height:36px}
+.council .cnrow>div{flex:1;min-width:0}.cnrow .cnnm{display:block;line-height:1.15}.cnrow .cnjob{display:block;font-size:14px;color:var(--ink2);letter-spacing:.02em}.council .crepb{max-width:none;padding:6px 11px;font-size:14.5px;min-height:36px}
 .crep{margin:-2px 0 10px;padding:8px 8px 2px;border-radius:6px;background:rgba(224,185,84,.13);border:1px dashed rgba(120,80,30,.4)}
 .crep>.sub{margin-bottom:6px}.crep .cfit{display:flex;gap:8px;align-items:center;margin-bottom:6px}.crep .cfit>div{flex:1;min-width:0;line-height:1.2}.crep .cfit b{font-size:16.5px}
 .crep .cfit small{display:block;font-size:13.5px;color:var(--ink2)}.crep .cfit small.dn{color:#9a2a1a}.crep .cfit .btn.sm{max-width:none;padding:6px 12px;font-size:14.5px;min-height:36px}
@@ -1169,7 +1197,7 @@ span.vwn{cursor:default}
 #modal .sheet h2,#namer .sheet h2{color:#3a1a0e}#over .title{position:relative;padding-bottom:20px}
 #modal .kind,#namer .kind{display:flex;align-items:center;gap:6px}#modal .kind::before,#namer .kind::before{content:"";width:9px;height:9px;background:var(--gemR) center/100% no-repeat}
 #modal .whorow figure:not(.mr) .pt,#namer .whorow .pt{box-shadow:0 0 0 2px #e0b954,0 0 0 3.5px #7a1e14,0 2px 4px rgba(0,0,0,.45)}
-#modal .waxseal,#namer .waxseal{box-shadow:0 0 0 2px #e0b954,0 0 0 3.5px #7a1e14,0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,200,170,.4)}
+#modal .waxseal,#namer .waxseal{width:56px;height:56px}
 #modal .chq{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-display);font-size:17px;letter-spacing:.08em;color:var(--rubric);margin:2px 0 -4px}
 #modal .chq::before,#modal .chq::after{content:"";width:12px;height:12px;background:var(--gemR) center/100% no-repeat}
 #modal .choice:not(.go){padding-left:42px}
@@ -1626,6 +1654,7 @@ function noteHTML(h){const el=$('#toast');el.innerHTML=h;el.className='toast sho
    - people: mkSettler, looks (lkOf, skinOf, longBeard), addSettler/removeSettler, opinions (getOp, bump), buffs, injure and scars (SCARW, scarCard), moodMods, kill, bloodHeir, succeed, usurp; the marriage bond (BONDEND, wedLink, endBond) sits just above marry in the Chronicle section
    - why folk dislike the ruler: opWhy, opFade, opReason
    - reigns: reign, rc, epithet, GOODEP (who gets a plaque on the Founder's Statue), endReign, rulersHTML
+   - the rolled inheritance's page (08): chInh (the ancestor first, out of the reigns and the tree), CHSTART.home (the first reign's homecoming)
    - the Chronicle (endings CHOVER, conquered on Hard by your overlord: G.endBy; the valley ending with LOVLET and the book of seats, cqlLines in 07): Sister Maud (MAUD, MAUDT), struck-out words (strk, CHSTRK), folds for rank-ups and kept faith (chRanks, chFaith), two sides to a story (a neighbour chronicler quoted, VSIDE and vSide in 07, the latest by house in CHSIDE), chronicle, chronText, chronHTML; her news-log notes (MDCOT, MDSS, MDANY, MDOLD, MDPAST, MDSCH her old school, maudNote, maudDay); her face (maudHead, maudPic, maudBust; maudMood reads a note's mood from its words; maudLean, the bust on computer screens); the rival chroniclers' faces (chrHead, chrPic, CHMOOD, chrMood)
    - map: genMap, bridgeSpot, harbourSpot, takeSlot, takeOuter
    - More: docs/basics.md, docs/rule.md, docs/events.md
@@ -1926,6 +1955,7 @@ function epithet(g,how,ag,yrs,tr,bas){
     ['the Steadfast',q('rv')/3],
     ['the Poisoner',q('po')*1.6],// a lord removed (or tried), and traced to you (intrigue part 4)
     ['the Wandering',q('af')/(.5+.05*y)],// affairs that came out (afOut): one in a reign up to ten years, two in a long one
+    ['the Restorer',q('rs')?6:0],// the last of the ancestor's lost glories won back in this reign (the rolled inheritance, inhReward in 08): nearly always wins
     ['the Town-Maker',q('tm')>=2?3+.5*(q('tm')-2):0],// two or more places finished in one reign (colonies part 3, clFinish): a rare feat, so it nearly always wins
     ['the Founder of Farmsteads',q('st')/(2+.3*y)],// families sent to settle new land (about 2 in a short reign, 5 in ten years)
     ['the Young',ag<20?2:0],
@@ -1937,11 +1967,12 @@ function epithet(g,how,ag,yrs,tr,bas){
   tr=tr||[];let b=[tr.includes('lazy')?'the Lazy':tr.includes('drunkard')?'the Thirsty':tr.includes('gloomy')?'the Dreary':EPDULL[g.id%EPDULL.length],1];for(const e of c)if(e[1]>=b[1]&&e[1]>=1)b=e;return b[0];
 }
 const REIGNDIE={war:'fell in battle at the head of the host',age:'died of old age',fever:'died of fever',starvation:'starved',raid:'fell defending the hold',beast:'was killed by a beast',strife:'was killed in the strife within the hold',chill:'was taken by a wraith',hunt:'was killed on a hunt',murder:'was murdered',spy:'was hanged',crusade:'fell on crusade',childbirth:'died in childbirth'};
-const EPWHY={'the Builder':'Remembered for the works raised.','the Bold':'Remembered for battles won.','the Conqueror':'Remembered for houses brought to heel.','the Victorious':'Remembered for battle after battle won.','the Peaceful':'Remembered for wars not fought.','the Peacemaker':'Remembered for a war between neighbours brought to an end.','the Hammer':'Remembered for wars started and won.','the Penniless':'Remembered for an empty strongbox.','the Bastard':'Remembered as the child nobody planned, who ruled anyway.','the Ancient':'Remembered for outliving almost everyone.','the Diplomat':'Remembered for wars turned away at the gate.','the Good Neighbour':'Remembered for gifts and pacts up and down the valley.','the Matchmaker':'Remembered for pacts sealed at the altar.','the Bane of the Valley':'Remembered for a hall burned to the ground.','the Scourge of the Valley':'Remembered, warily, for halls burned to the ground.','the Kind':'Remembered for mercy and open doors.','the Stern':'Remembered for a hard hand.','the Cruel':'Remembered with fear.','the Pious':'Remembered for prayer and the chapel.','the Rich':'Remembered for a full treasury.','the Fruitful':'Remembered for a house full of children.','the Great':'Remembered for raising the house high.','the Beloved':'Remembered fondly by the hold.','the Grim':'Remembered for hard, joyless years.','the Unlucky':'Remembered for ill fortune.','the Steadfast':'Remembered for holding the seat against all comers.','the Wandering':'Remembered for a wandering eye.','the Poisoner':'Remembered for a lord next door who did not wake up, and the questions after.','the Founder of Farmsteads':'Remembered for the farmsteads past the far woods.','the Town-Maker':'Remembered for farmsteads raised into towns.','the Young':'Gone too young.','the Old':'Remembered for a long life.','the Brief':'The reign was over almost before it began.','the Deposed':'Remembered for the seat that was lost.','the Usurped':'Remembered for the seat that was taken.','the Grasping':'Remembered for heavy taxes.','the Openhanded':'Remembered for light taxes and full purses.','the Bountiful':'Remembered for big ladles.','the Lean':'Remembered for small ladles.','the Taskmaster':'Remembered for long, hard days.','the Easygoing':'Remembered for days of rest.','the Lazy':'Remembered mostly for naps.','the Thirsty':'Remembered fondly by the tavern.','the Dreary':'Remembered for a long face.','the Boring':'Nothing much happened, and the hold was grateful.','the Droll':'Remembered for a dry wit, and little else.','the Middling':'Neither good nor bad, at anything.','the Forgettable':'Sister Maud struggled to fill a page.','the Unremarkable':'Ruled, ate, slept. Much like everyone.'};
-const GOODEP=['the Builder','the Bold','the Conqueror','the Victorious','the Hammer','the Ancient','the Peaceful','the Peacemaker','the Diplomat','the Good Neighbour','the Matchmaker','the Kind','the Pious','the Rich','the Fruitful','the Great','the Beloved','the Steadfast','the Openhanded','the Bountiful','the Old','the Founder of Farmsteads','the Town-Maker'];
+const EPWHY={'the Restorer':'Remembered for winning back all that the old house had lost.','the Builder':'Remembered for the works raised.','the Bold':'Remembered for battles won.','the Conqueror':'Remembered for houses brought to heel.','the Victorious':'Remembered for battle after battle won.','the Peaceful':'Remembered for wars not fought.','the Peacemaker':'Remembered for a war between neighbours brought to an end.','the Hammer':'Remembered for wars started and won.','the Penniless':'Remembered for an empty strongbox.','the Bastard':'Remembered as the child nobody planned, who ruled anyway.','the Ancient':'Remembered for outliving almost everyone.','the Diplomat':'Remembered for wars turned away at the gate.','the Good Neighbour':'Remembered for gifts and pacts up and down the valley.','the Matchmaker':'Remembered for pacts sealed at the altar.','the Bane of the Valley':'Remembered for a hall burned to the ground.','the Scourge of the Valley':'Remembered, warily, for halls burned to the ground.','the Kind':'Remembered for mercy and open doors.','the Stern':'Remembered for a hard hand.','the Cruel':'Remembered with fear.','the Pious':'Remembered for prayer and the chapel.','the Rich':'Remembered for a full treasury.','the Fruitful':'Remembered for a house full of children.','the Great':'Remembered for raising the house high.','the Beloved':'Remembered fondly by the hold.','the Grim':'Remembered for hard, joyless years.','the Unlucky':'Remembered for ill fortune.','the Steadfast':'Remembered for holding the seat against all comers.','the Wandering':'Remembered for a wandering eye.','the Poisoner':'Remembered for a lord next door who did not wake up, and the questions after.','the Founder of Farmsteads':'Remembered for the farmsteads past the far woods.','the Town-Maker':'Remembered for farmsteads raised into towns.','the Young':'Gone too young.','the Old':'Remembered for a long life.','the Brief':'The reign was over almost before it began.','the Deposed':'Remembered for the seat that was lost.','the Usurped':'Remembered for the seat that was taken.','the Grasping':'Remembered for heavy taxes.','the Openhanded':'Remembered for light taxes and full purses.','the Bountiful':'Remembered for big ladles.','the Lean':'Remembered for small ladles.','the Taskmaster':'Remembered for long, hard days.','the Easygoing':'Remembered for days of rest.','the Lazy':'Remembered mostly for naps.','the Thirsty':'Remembered fondly by the tavern.','the Dreary':'Remembered for a long face.','the Boring':'Nothing much happened, and the hold was grateful.','the Droll':'Remembered for a dry wit, and little else.','the Middling':'Neither good nor bad, at anything.','the Forgettable':'Sister Maud struggled to fill a page.','the Unremarkable':'Ruled, ate, slept. Much like everyone.'};
+const GOODEP=['the Restorer','the Builder','the Bold','the Conqueror','the Victorious','the Hammer','the Ancient','the Peaceful','the Peacemaker','the Diplomat','the Good Neighbour','the Matchmaker','the Kind','the Pious','the Rich','the Fruitful','the Great','the Beloved','the Steadfast','the Openhanded','the Bountiful','the Old','the Founder of Farmsteads','the Town-Maker'];
 function reignLines(g){
   const q=k=>g.n[k]||0,pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`,L=[],w=q('w'),l=q('l'),gd=G.gold-g.gold,ru=G.rank-g.rank,md=g.md?g.mood/g.md:50;
   if(q('b'))L.push(`Raised ${pl(q('b'),'building')}${q('gw')?', a Great Work among them':''}.`);
+  if(q('rs'))L.push('Won back the last of the glory the old house had lost.');
   if(q('tm'))L.push(`Finished ${q('tm')===1?'a town':q('tm')+' towns'} at the end of the drove roads.`);
   if(w||l)L.push(`${w?'Won '+pl(w,'battle'):'Won no battles'}, lost ${l||'none'}.`);
   if(q('ch'))L.push(`Had ${q('ch')} ${q('ch')===1?'child':'children'}.`);
@@ -1999,6 +2030,7 @@ const CHEP={'the Poisoner':['{n} was never asked to supper again, by anyone, in 
   'the Unlucky':['If a thing could go wrong under {n}, it did, and then did it again.','{n} meant well, but fortune had other plans, mostly bad ones.'],
   'the Wandering':['{n} had a wandering eye, and the hold had a long memory.','{n} was often missing from the hall of an evening, and everyone knew where.'],
   'the Steadfast':['Many tried to pull {n} from the high seat. {n} simply sat harder.','{n} held the seat the way a limpet holds a rock.'],
+  'the Restorer':['{n} won back every last thing the old house had lost, and had it all written down twice, in case anyone forgot again.','{n} spent a reign mending what an ancestor broke, and the valley stopped telling the old story at last.'],
   'the Town-Maker':['{n} sent crew after crew up the drove roads, and the farmsteads came back towns, each with a banner and a market that sold mostly string.','{n} could not leave a farmstead alone until it had a mill, a chapel and a muster yard, and the folk there were very grateful, and a little tired.'],
   'the Founder of Farmsteads':['{n} sent so many carts past the far woods that the valley beyond filled with farmsteads, each with a goat that had opinions.','Half the farms over the hills were started by {n}, who handed out seed and spades the way others hand out sweets.','{n} could not see a full cottage without pointing at the horizon and saying there was good land out there.'],
   'the Young':['{n} left the high seat before {he} had quite grown into it.','{n} never quite grew into the high seat, though not for want of trying.'],
@@ -2017,7 +2049,9 @@ const CHEP={'the Poisoner':['{n} was never asked to supper again, by anyone, in 
   'the Boring':['Little happened under {n}, and the hold was quietly glad of it.'],'the Droll':['{n} had a dry wit, though I never caught a single joke.'],
   'the Middling':['{n} was neither good nor bad, at anything, and seemed content.'],'the Forgettable':['I have looked hard, and found little to say of {n}. I did try.'],
   'the Unremarkable':['{n} ruled, ate and slept, much like everyone else.']};
-const CHSTART={first:['In the year {y}, {n} led a handful of hopeful folk to the edge of the old forest and founded House {h}.','House {h} began in {y} with a cart, an axe and {n}, who had a plan and would tell you about it.','In {y}, {n} drove a stake into the ground by the river and named it the hold of House {h}. The ground did not object.'],
+const CHSTART={// home: the first reign of a rolled inheritance (G.inh, 08), after the ancestor's page (chInh)
+  home:['In the year {y}, {n} came home to what was left of House {h}: a leaky roof, a long memory and a short list of things to win back.','House {h} began again in {y}, when {n} swept out the hall, counted the spoons and found most of them missing.','In {y}, {n} took up the old seat of House {h}, which creaked, and the old name, which creaked louder.'],
+  first:['In the year {y}, {n} led a handful of hopeful folk to the edge of the old forest and founded House {h}.','House {h} began in {y} with a cart, an axe and {n}, who had a plan and would tell you about it.','In {y}, {n} drove a stake into the ground by the river and named it the hold of House {h}. The ground did not object.'],
   teen:['In {y} the high seat passed to {n}, aged {a}, who was still growing into it.','{n} was only {a} when the high seat came to {pr} in {y}, and the regent did most of the talking.','In {y} {n} took the high seat at {a}, with spots, and a great many opinions about everything.'],
   adult:['In {y} the high seat passed to {n}, aged {a}.','{n} took the high seat in {y}, at {a}, and sat down carefully.','The year {y} brought a new ruler: {n}, aged {a}, with opinions.','In {y} it was the turn of {n}, who was {a} and ready, or said so.'],
   child:['In {y} the high seat passed to {n}, aged just {a}, whose feet did not reach the floor.','{n} was only {a} when the high seat came to {pr} in {y}, and the crown kept slipping.'],
@@ -2149,7 +2183,7 @@ function chronicle(){
     if(/family leave to settle new land/.test(t))return [0,'settle'];// told as a count
     if(/ of the family to take up .* from now on.$/.test(t))return [6,'good'];
     if(/^A plaque for /.test(t))return [6,'good'];// it names the statue, so it is not a great work of its own (hunt 13: counts ran one high)
-    if(gw.some(w=>t.toLowerCase().includes(w)))return /^House /.test(t)&&!t.startsWith('House '+G.house+' ')?[2,'news']:[9,'good','gw'];// a neighbour's great work is their news, not your reign's
+    if(/is (raised|named )/.test(t)&&gw.some(w=>t.toLowerCase().includes(w)))return /^House /.test(t)&&!t.startsWith('House '+G.house+' ')?[2,'news']:[9,'good','gw'];// a neighbour's great work is their news, not your reign's
     if(/ is finished, every roof and stake of it: /.test(t))return [7,'good'];// a finished town (colonies part 3), told in its reign
     if(/is raised\.$/.test(t))return [0,'built'];
     if(/is born to/.test(t))return [t.includes(r.name)?4:0,'born'];
@@ -2181,7 +2215,7 @@ function chronicle(){
       sOn=lastStrk!==i-1&&SR()<.4,sAt=sOn?(endK&&CHSTRK[endK]?'end':r.ep&&CHSTRK[r.ep]?'ep':null):null,sPk=a=>a[Math.floor(SR()*a.length)];if(sAt)lastStrk=i;
     const k=r.k,o={n:r.name,h:G.house,y:yearOf(r.rf),a:Math.max(0,Math.floor((r.rf-k.born)/DPY)),pr:k.sex==='m'?'him':'her',he:k.sex==='m'?'he':'she',He:k.sex==='m'?'He':'She',his:k.sex==='m'?'his':'her'},p=[];
     let lead;
-    if(i===0&&r.rf<DPS){const sp=(k.sp||[]).map(id=>K[id]).filter(Boolean)[0];lead=fill(pk(CHSTART.first),Object.assign({},o,{y:Y0}))+(sp?' '+pk([`${sp.name} came too, and did most of the lifting.`,`${sp.name} came along, mainly to keep an eye on things.`]):'')}
+    if(i===0&&r.rf<DPS){const sp=(k.sp||[]).map(id=>K[id]).filter(Boolean)[0];lead=fill(pk(G.inh?CHSTART.home:CHSTART.first),Object.assign({},o,{y:Y0}))+(sp?' '+pk([`${sp.name} came too, and did most of the lifting.`,`${sp.name} came along, mainly to keep an eye on things.`]):'')}
     else lead=fill(pk(o.a<1?CHSTART.babe:o.a<11?CHSTART.child:o.a<16?CHSTART.teen:o.a>=55?CHSTART.old:CHSTART.adult),o);
     const gl=r.ep&&(sAt==='ep'?sPk(CHSTRK[r.ep]):CHEP[r.ep]?(()=>{const L=CHEP[r.ep],u=L.filter(x=>!epUsed.has(x)),g=pk(u.length?u:L);epUsed.add(g);return g})():EPWHY[r.ep]);p.push(lead+(gl?' '+fill(gl,o):''));
     // the big moments of this reign in order, then a count of the small ones
@@ -2195,8 +2229,8 @@ function chronicle(){
       t=y===py&&pd?pk(['That same year, {s}','{s}','Soon after, {s}'].filter(z=>z!==lt||z==='{s}')):pk((py===null?CHTIME.filter(z=>!/^(Then|The year)/.test(z)):CHTIME).filter(z=>y!==py||/\{y\}/.test(z)));
       pd=/\{y\}/.test(t)||y===py&&pd;py=y;lt=t;
       let s=fill(t,{y,ss,s:chPast(t.startsWith('{s}')?x.e.t:low(x.e.t))});const tl=CHTAIL[x.v[1]]&&CHTAIL[x.v[1]].filter(z=>!used.has(z));if(R()<.4&&tl&&tl.length)s+=' '+pk(tl);return s});
-    if(gwF){const nm=gwl.map(x=>(x.e.t.match(/named (.+?)[.]$/)||[])[1]).filter(Boolean),y1=yearOf(gwl[0].e.d),y2=yearOf(gwl[gwl.length-1].e.d);
-      ev.push(nm.length?pk([`${capW(gwl.length)} great works went up between ${y1} and ${y2}: ${andW(nm)}. The masons still talk of nothing else.`,`Between ${y1} and ${y2} the hold raised ${numW(gwl.length)} great works: ${andW(nm)}. I ran out of ways to say "magnificent".`]):`${capW(gwl.length)} great works went up between ${y1} and ${y2}.`)}
+    if(gwF){const nm=gwl.map(x=>(x.e.t.match(/named (.+?)[.]$/)||[])[1]||((x.e.t.match(/^(The .+?) is raised/)||[])[1]||'').replace(/^The /,'the ')).filter(Boolean),y1=yearOf(gwl[0].e.d),y2=yearOf(gwl[gwl.length-1].e.d),when=y1===y2?`in ${y1}`:`between ${y1} and ${y2}`,When=when[0].toUpperCase()+when.slice(1);
+      ev.push(nm.length?pk([`${capW(gwl.length)} great works went up ${when}: ${andW(nm)}. The masons still talk of nothing else.`,`${When} the hold raised ${numW(gwl.length)} great works: ${andW(nm)}. I ran out of ways to say "magnificent".`]):`${capW(gwl.length)} great works went up ${when}.`)}
     if(wF){const hs=a=>[...new Set(a.map(x=>(x.e.t.match(/House (\w+)/g)||[]).map(z=>z.slice(6)).find(h=>h!==G.house)).filter(Boolean))].map(h=>'House '+h),W=hs(wn),Kn=hs(kn);
       ev.push(`${o.He} won ${wn.length===1?'a war':numW(wn.length)+' wars'}${W.length?', against '+andW(W):''}${Kn.length?`, and ${Kn.length===1?Kn[0]:numW(Kn.length)+' houses'} bent the knee`:''}. `+pk(['The valley learned to knock first.','The banners in the hall multiplied.','The neighbours began writing very politely.']))}
     if(rk.length>1)ev.push(chRanks(rk,pk));
@@ -2205,8 +2239,8 @@ function chronicle(){
     if(fold){const n=Math.max(nc,ce.length),tm=n===2?'twice':numW(n)+' times',cw=k=>ce.filter(x=>x===k).length,one=k=>cw(k)===n&&(n===2?'both ':'all '+numW(n)+' '),res=[cw('w')&&(one('w')||numW(cw('w'))+' ')+'won',cw('l')&&(one('l')||numW(cw('l'))+' ')+'lost',cw('t')&&(one('t')||numW(cw('t'))+' ')+'ended in a shrug',n>ce.length&&numW(n-ce.length)+(r.live?' still under way':' still being fought when the reign ended')].filter(Boolean);
       ev.push(pk([`The house took the cross ${tm}`,`The house marched off on crusade ${tm}`])+(res.length?': '+res.join(', ')+'.':'.')+' '+pk(['The hold grew used to waving folk off.','The blacksmith was very busy.','Nobody at home could find any of the places on a map.']))}
     // families sent off to settle new land (Settle new land act)
-    {const ns=cnt('settle');if(ns===1)ev.push(pk(['One household loaded a cart and went off to settle new land, taking a goat with opinions.','One family left to clear land of their own, and sent back a turnip the next autumn to prove it.']));
-      else if(ns>1)ev.push(pk([`${capW(ns)} households went off to settle new land, and the roads filled with carts, hens and goats with opinions.`,`The hold sent ${numW(ns)} families off to clear land of their own. Most of them found it.`,`${capW(ns)} times a cart rolled out of the gate to settle new land, and ${numW(ns)} times the hold waved until it was out of sight.`]))}
+    {const ns=cnt('settle');if(ns===1)ev.push(pk(['One household loaded a cart and went off to settle new land, taking a copper kettle and two stubborn dogs.','One family left to clear land of their own, and sent back a jar of honey the next autumn to prove it.']));
+      else if(ns>1)ev.push(pk([`${capW(ns)} households went off to settle new land, and the roads filled with carts, hens and half the kitchen pots.`,`The hold sent ${numW(ns)} families off to clear land of their own. Most of them found it.`,`${ns===2?'Twice':capW(ns)+' times'} a cart rolled out of the gate to settle new land, and ${ns===2?'twice':numW(ns)+' times'} the hold waved until it was out of sight.`]))}
     // the laws that marked the reign (an epithet that already says it is not repeated)
     {const ln=(r.open?lawNotes(gr):k.lw)||[],said=EPLAW[r.ep];ln.filter(x=>x!==said).slice(0,2).forEach(x=>{const f=CHLAW[x]&&CHLAW[x].filter(z=>!used.has(z));if(f&&f.length)ev.push(fill(pk(f),o))})}// a law line told once per Chronicle
     const sm=[];if(nb)sm.push(nb===1?'one new building went up':`${numW(nb)} new buildings went up`);if(nk)sm.push(nk===1?'one child was born in the hold':`${numW(nk)} children were born in the hold`);if(nd)sm.push(nd===1?'one soul was buried':`${numW(nd)} souls were buried`);
@@ -2252,9 +2286,13 @@ function chronicle(){
   // Sister Maud signs the last page when the house ends
   if(G.over)end.push(pk(lov?['Written in my own hand, in my very best ink, and prouder than is good for me. Sister Maud.']:G.endWhy==='golden'?['Written in my own hand, smiling for once. Sister Maud.']:['Set down in my own hand, with a sigh. Sister Maud.','Sister Maud, chronicler, who will miss them. Mostly.','Written by Sister Maud, who sighs a lot, and today with reason.']));
   out.push({h:lov?'The valley at our feet':G.over&&G.endWhy==='golden'?'The golden years':G.over?'The end of the house':'How things stand',p:end});
+  {const ih=chInh();if(ih)out.unshift(ih)}// the rolled ancestor goes first, kept out of the reigns and the tree
   for(const x of out)x.p=x.p.map(chAn);
   return {head,parts:out};
 }
+// the rolled inheritance (08): the ancestor's page before the first reign: how the glory went, and what was lost (won-back ones as they came home)
+function chInh(){const I=G&&G.inh;if(!I||typeof INHHOWT==='undefined')return null;const F=t=>inhFill(t,I),gl=I.gl.map(g=>inhGlName(g)+(g.won?` (won back in ${yearOf(g.won)})`:''));
+  return {h:`Before the book: ${I.anc} ${I.nick}`,p:[`Once, ${F(INHHOWT[I.how])} So the house lost ${andW(gl)}, and the valley told the story for forty years.`+(I.rest?` Every last bit of it came home in ${yearOf(I.rest)}, and the story stopped being funny.`:'')]}}
 function chronText(){const c=chronicle();return c?c.head+'\nKept by '+MAUDT+'\n\n'+c.parts.map(x=>x.h+(x.sub?' ('+x.sub+')':'')+'\n'+x.p.map(t=>strk(t,'text')).join('\n')).join('\n\n')+(warLogLines().length?'\n\nThe wars of the valley\n'+warLogLines().join('\n'):''):''}
 function chronHTML(){const c=chronicle();return `<div class="start-in"><div class="roller"></div><div class="unroll fresh"><div class="sheet parch tree-sheet chron illum"><div class="hsig">${shield(G.house,52)}</div><div class="bhead"><h3>${c.head}</h3></div><div class="maudby">${maudPic(52,G.over?'wince':'sigh',1)}<p>Kept by ${MAUDT}</p></div>${c.parts.map(x=>`<h3>${x.h}${x.sub?` <small>${x.sub}</small>`:''}</h3>${x.p.map(t=>`<p>${strk(t,'html')}</p>`).join('')}`).join('')}${warLogLines().length?`<h3>The wars of the valley <small>Maud's war log</small></h3><ul class="wlog">${warLogLines().map(t=>`<li>${t}</li>`).join('')}</ul>`:''}<div class="btnrow"><button class="btn" data-act="chroncopy"><span class="t">Copy as text<small>To share or keep</small></span></button><button class="btn wax" data-act="chronclose">Close</button></div></div></div><div class="roller"></div></div>`}
 // Sister Maud writes in the news log (log kind 'scribe', italic with a quill): once when the first cottage is up, then at most once a year from year 2,
@@ -2894,7 +2932,7 @@ function drawNight(ctx,now,W,H){
 }
 
 /* Contents of 04-art.js: How the map looks: buildings, terrain, roads, people and monsters (drawing only).
-   - map art: th, house styles (HSTY, hstyPermFor, hstyPerm, hstyI, hutRoof, hutTouch), drawHut ... drawCathedral, drawKeep, drawPalace, drawStatue (STATX, STATY), drawHarbour, drawUpg, bldFn, buildTerrain, roads, homes that show who lives there (homeLooks, homeKey, homeTool, homeSign, homeTouch), building wear (wearSt, wearKey, hutWear, oldMoss), drawYard (yardFence and yardCrypt by rank; graves by kind: gStone, gCrown, graveYrs, flowerAge, yardKey), clothes (garb, jobHat, feasting, GHATS, JHAT, gDraw, gSvg), drawPerson, think, drawMonster
+   - map art: th, house styles (HSTY, hstyPermFor, hstyPerm, hstyI, hutRoof, hutTouch), drawHut ... drawCathedral, drawRailFence, drawKeep, drawPalace, drawStatue (STATX, STATY), drawHarbour, drawUpg, bldFn, buildTerrain, roads, homes that show who lives there (homeLooks, homeKey, homeTool, homeSign, homeTouch), building wear (wearSt, wearKey, hutWear, oldMoss), drawYard (yardFence and yardCrypt by rank; graves by kind: gStone, gCrown, graveYrs, flowerAge, yardKey), clothes (garb, jobHat, feasting, GHATS, JHAT, gDraw, gSvg), drawPerson, think, drawMonster
    - the wall: wallShape, wallR, inWallPx, byWall, wallTree, workTrees (trees on the wall line left as stumps), wallClash (an outer tile the drawn wall would touch), the Great Wall (curtSeg, curtTower, gatehouse), palisadeItems
    - More: docs/map.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
@@ -2923,12 +2961,12 @@ function drawBanner(c,x,top,bot,now){
   if(hm){c.fillStyle='#1a1418';c.fillRect(x+1,t+1,3,6);c.beginPath();c.moveTo(x+4,t+7);c.lineTo(x+7,t+11);c.lineTo(x+3,t+9);c.fill()}
 }
 const PAL={
-  base:['#6fa04f','#5f9140','#a2943f','#d5e0e2'],
-  dark:['#4f8039','#487a33','#807a30','#b3c4c9'],
-  light:['#93c562','#82b653','#c4b758','#f2f7f8'],
-  path:['#b99d66','#b49660','#9c8650','#d9d6ce'],
-  leaf:[['#86cc62','#62ab4c','#a7dc7a'],['#3f8a3a','#2f7030','#52a048'],['#e48a2c','#c4501f','#dcb63a'],['#8c8a84','#8c8a84','#8c8a84']],
-  pine:[['#2d6b3c','#37804a','#43925a'],['#276238','#2f7444','#3a8851'],['#2b5f38','#347043','#3e8450'],['#2a5a40','#30664a','#397557']]
+  base:['#74a651','#639642','#ab9842','#dde7ef'],
+  dark:['#52833a','#4a7d34','#877b30','#b8cad8'],
+  light:['#99cb66','#86ba56','#d1bc5a','#f5f9fc'],
+  path:['#c4a874','#be9f6c','#a68d54','#d4dde4'],
+  leaf:[['#79bf53','#589c40','#9fd86f'],['#46913d','#327431','#68b04d'],['#e48a2c','#c4501f','#ebb838'],['#8c8a84','#8c8a84','#8c8a84']],
+  pine:[['#2d683b','#397f48','#4e9959'],['#275f36','#327442','#468e52'],['#2b5d36','#367042','#4a8851'],['#27563d','#33694c','#488260']]
 };
 // index 4: winter before the snow settles (bare ground; the snowy winter map fades in over it as snow piles up)
 PAL.base[4]='#7f8a62';PAL.dark[4]='#68734e';PAL.light[4]='#98a27a';PAL.path[4]='#a28d68';PAL.leaf[4]=PAL.leaf[3];PAL.pine[4]=PAL.pine[3];
@@ -2981,32 +3019,70 @@ function shadow(c,x,y,rx,ry,a){if(NOSHAD)return;c.fillStyle=`rgba(18,28,10,${a||
 function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath()}
 
 function drawPine(c,cx,by,sz,si){
-  shadow(c,cx+sz*.08,by,sz*.5,sz*.15);
-  c.fillStyle='#4a3220';c.fillRect(cx-2.5,by-sz*.22,5,sz*.22);
-  const cols=PAL.pine[si];
-  for(let i=0;i<3;i++){
-    const bw=sz*(.52-i*.12),bh=sz*.42,baseY=by-sz*.14-i*sz*.27;
-    c.fillStyle=cols[i];c.beginPath();c.moveTo(cx,baseY-bh);c.lineTo(cx+bw,baseY);c.lineTo(cx-bw,baseY);c.closePath();c.fill();
-    c.fillStyle='rgba(255,255,255,.10)';c.beginPath();c.moveTo(cx,baseY-bh);c.lineTo(cx-bw,baseY);c.lineTo(cx-bw*.3,baseY);c.closePath();c.fill();
-    if(si===3){c.fillStyle='#f4f8fa';c.beginPath();c.moveTo(cx,baseY-bh);c.lineTo(cx+bw*.58,baseY-bh*.42);c.quadraticCurveTo(cx,baseY-bh*.28,cx-bw*.58,baseY-bh*.42);c.closePath();c.fill()}
+  const ink='#2d1c10',lw=Math.max(.75,sz*.018);
+  shadow(c,cx+sz*.07,by,sz*.44,sz*.14);
+  // Tapered bark trunk
+  c.fillStyle='#5d3c22';c.beginPath();c.moveTo(cx-sz*.065,by);c.lineTo(cx-sz*.04,by-sz*.22);c.lineTo(cx+sz*.04,by-sz*.22);c.lineTo(cx+sz*.065,by);c.closePath();c.fill();
+  c.strokeStyle=ink;c.lineWidth=lw*.9;c.stroke();
+  const cols=PAL.pine[si]||PAL.pine[1];
+  const tiers=[[.15,.44,.38],[.36,.36,.35],[.55,.27,.32],[.72,.18,.26]];
+  for(const [yo,w,h] of tiers){
+    const bw=sz*w,bh=sz*h,baseY=by-sz*yo;
+    c.beginPath();
+    c.moveTo(cx,baseY-bh);c.quadraticCurveTo(cx+bw*.55,baseY-bh*.4,cx+bw,baseY);
+    c.quadraticCurveTo(cx+bw*.55,baseY+sz*.065,cx+bw*.22,baseY+sz*.022);
+    c.quadraticCurveTo(cx,baseY+sz*.075,cx-bw*.22,baseY+sz*.022);
+    c.quadraticCurveTo(cx-bw*.55,baseY+sz*.065,cx-bw,baseY);
+    c.quadraticCurveTo(cx-bw*.55,baseY-bh*.4,cx,baseY-bh);c.closePath();
+    c.fillStyle=cols[1];c.fill();
+    c.save();c.clip();
+    // Sunlit left & shaded right slopes
+    c.fillStyle=cols[2];c.beginPath();c.moveTo(cx,baseY-bh);c.lineTo(cx-bw,baseY+sz*.08);c.lineTo(cx-bw*.1,baseY+sz*.08);c.closePath();c.fill();
+    c.fillStyle=cols[0];c.beginPath();c.moveTo(cx,baseY-bh);c.lineTo(cx+bw,baseY+sz*.08);c.lineTo(cx+bw*.16,baseY+sz*.08);c.closePath();c.fill();
+    if(si===3){
+      c.fillStyle='#eef4f8';c.beginPath();c.moveTo(cx,baseY-bh);
+      c.quadraticCurveTo(cx+bw*.45,baseY-bh*.48,cx+bw*.78,baseY-bh*.22);
+      c.quadraticCurveTo(cx,baseY-bh*.04,cx-bw*.78,baseY-bh*.22);
+      c.quadraticCurveTo(cx-bw*.45,baseY-bh*.48,cx,baseY-bh);c.closePath();c.fill();
+    }
+    c.restore();
+    c.strokeStyle=ink;c.lineWidth=lw;c.lineJoin='round';c.stroke();
   }
 }
 function drawOak(c,cx,by,sz,si,x,y){
-  shadow(c,cx+sz*.1,by,sz*.5,sz*.15);
-  c.fillStyle='#5a3a20';c.beginPath();c.moveTo(cx-3.5,by);c.lineTo(cx-2,by-sz*.46);c.lineTo(cx+2,by-sz*.46);c.lineTo(cx+3.5,by);c.closePath();c.fill();
+  const ink='#2d1c10',lw=Math.max(.75,sz*.018);
+  shadow(c,cx+sz*.08,by,sz*.44,sz*.14);
+  // Flared gnarled trunk
+  c.fillStyle='#6b4829';c.beginPath();
+  c.moveTo(cx-sz*.11,by+sz*.02);c.lineTo(cx-sz*.055,by-sz*.12);c.lineTo(cx-sz*.042,by-sz*.44);
+  c.lineTo(cx+sz*.042,by-sz*.44);c.lineTo(cx+sz*.055,by-sz*.12);c.lineTo(cx+sz*.11,by+sz*.02);
+  c.lineTo(cx+sz*.03,by);c.lineTo(cx-sz*.03,by);c.closePath();c.fill();
+  c.strokeStyle=ink;c.lineWidth=lw*.95;c.stroke();
   if(si>=3){
-    c.strokeStyle='#5a3a20';c.lineWidth=2.4;c.lineCap='round';
-    const br=[[-.3,-.8],[.32,-.76],[0,-.95],[-.15,-.7],[.18,-.68]];
-    for(const b of br){c.beginPath();c.moveTo(cx,by-sz*.44);c.lineTo(cx+b[0]*sz,by+b[1]*sz);c.stroke()}
-    if(si===3){c.fillStyle='rgba(244,248,250,.9)';for(const b of br){c.beginPath();c.arc(cx+b[0]*sz,by+b[1]*sz,2.2,0,7);c.fill()}}
+    const br=[[-.30,-.76,-.10,-.50],[-.18,-.88,-.04,-.56],[0,-.94,0,-.54],[.20,-.86,.05,-.56],[.31,-.72,.11,-.48]];
+    c.lineCap='round';
+    for(const [tx,ty,mx,my] of br){
+      c.strokeStyle=ink;c.lineWidth=Math.max(1.8,sz*.045);c.beginPath();c.moveTo(cx,by-sz*.42);c.quadraticCurveTo(cx+mx*sz,by+my*sz,cx+tx*sz,by+ty*sz);c.stroke();
+      c.strokeStyle='#7a5534';c.lineWidth=Math.max(1,sz*.022);c.stroke();
+      if(si===3){c.fillStyle='#f2f6fa';c.beginPath();c.ellipse(cx+tx*sz,by+ty*sz-1,sz*.068,sz*.034,0,0,7);c.fill();c.strokeStyle=ink;c.lineWidth=.55;c.stroke()}
+    }
     return;
   }
   const lc=PAL.leaf[si];
-  const bl=[[0,-.68,.34],[-.24,-.5,.27],[.24,-.52,.28],[0,-.48,.3]];
-  bl.forEach((b,i)=>{c.fillStyle=lc[1];c.beginPath();c.arc(cx+b[0]*sz,by+b[1]*sz,b[2]*sz,0,7);c.fill()});
-  bl.forEach((b,i)=>{c.fillStyle=si===2?lc[Math.floor(th(x,y,i+3)*3)%3]:lc[0];c.globalAlpha=.85;c.beginPath();c.arc(cx+b[0]*sz-sz*.06,by+b[1]*sz-sz*.07,b[2]*sz*.62,0,7);c.fill();c.globalAlpha=1});
-  c.fillStyle=lc[2];for(let i=0;i<4;i++){c.beginPath();c.arc(cx+(th(x,y,i+9)-.5)*sz*.6,by-sz*(.45+th(x,y,i+13)*.4),2.2,0,7);c.fill()}
-  if(si===0){c.fillStyle='#fbe0e8';for(let i=0;i<5;i++){c.beginPath();c.arc(cx+(th(x,y,i+20)-.5)*sz*.7,by-sz*(.4+th(x,y,i+25)*.45),2,0,7);c.fill()}}
+  // Clustered painted foliage lobes
+  const lobes=[[-.22,-.49,.21,lc[1]],[.21,-.47,.21,lc[1]],[0,-.43,.23,lc[0]],[-.25,-.64,.20,lc[0]],[.23,-.62,.20,lc[0]],[0,-.75,.24,lc[2]],[-.11,-.70,.19,lc[2]]];
+  for(const [dx,dy,r,col] of lobes){
+    c.fillStyle=si===2&&th(x,y,dx*17+dy*9)<.35?lc[2]:col;
+    c.beginPath();c.arc(cx+dx*sz,by+dy*sz,r*sz,0,7);c.fill();
+    c.strokeStyle=ink;c.lineWidth=lw;c.stroke();
+  }
+  // Inner sunlit clusters blending the interior smoothly
+  for(const [dx,dy,r,col] of [[-.14,-.72,.16,lc[2]],[.04,-.78,.17,lc[2]],[-.20,-.57,.14,lc[0]],[.11,-.59,.15,lc[0]],[0,-.53,.17,lc[0]]]){
+    c.fillStyle=col;c.beginPath();c.arc(cx+dx*sz,by+dy*sz,r*sz,0,7);c.fill();
+  }
+  // Crown highlights (Spring pink blossoms, Summer sunlit dabs, Autumn gold flecks)
+  c.fillStyle=si===0?'#f7d2dc':si===2?'#f4c956':'#b8cc66';
+  for(let i=0;i<5;i++){c.beginPath();c.arc(cx+(th(x,y,i+9)-.5)*sz*.54,by-sz*(.48+th(x,y,i+13)*.34),Math.max(1.6,sz*.045),0,7);c.fill()}
 }
 // trees on the map: where each of a tile's two trees stands, how big, pine or oak
 const treeSpec=(x,y,k)=>({cx:(x+(k?.72:.3)+th(x,y,k+1)*.14)*TS,by:(y+(k?.97:.66)+th(x,y,k+4)*.1)*TS,sz:TS*(k?1.12:.96)*(.9+th(x,y,k+7)*.3),pine:th(x,y,k+11)<.58});
@@ -3028,45 +3104,101 @@ function drawQuarry(c,x,y,si){
   if(si===3){c.fillStyle='#f4f8fa';c.fillRect(bx-6,bb-10,12,2)}
 }
 function drawRock(c,cx,by,sz,si,x,y,k){
-  shadow(c,cx+sz*.06,by,sz*.5,sz*.14);
-  const pts=[],n=8;
-  for(let i=0;i<n;i++){const a=i/n*6.283,rr=sz*(.36+th(x,y,i+k*7)*.12);pts.push([cx+Math.cos(a)*rr*1.2,by-sz*.3+Math.sin(a)*rr*.82])}
-  const g=c.createLinearGradient(cx-sz*.4,by-sz*.65,cx+sz*.4,by);g.addColorStop(0,'#b9c4c7');g.addColorStop(1,'#56646b');
-  c.fillStyle=g;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();
-  c.strokeStyle='#36434a';c.lineWidth=1.6;c.stroke();
-  c.fillStyle='rgba(255,255,255,.22)';c.beginPath();c.moveTo(pts[5][0],pts[5][1]);c.lineTo(pts[6][0],pts[6][1]);c.lineTo(pts[7][0],pts[7][1]);c.lineTo(cx-sz*.05,by-sz*.38);c.closePath();c.fill();
-  c.strokeStyle='rgba(30,40,46,.55)';c.lineWidth=1.2;c.beginPath();c.moveTo(cx-sz*.05,by-sz*.5);c.lineTo(cx+sz*.04,by-sz*.34);c.lineTo(cx-sz*.06,by-sz*.2);c.stroke();
-  if(si<=1){c.fillStyle='rgba(88,140,60,.7)';c.beginPath();c.ellipse(cx+sz*.18,by-sz*.14,sz*.14,sz*.05,0,0,7);c.fill()}
-  if(si===3){c.fillStyle='#f4f8fa';c.beginPath();c.moveTo(pts[5][0],pts[5][1]);c.quadraticCurveTo(cx,by-sz*.78,pts[7][0],pts[7][1]);c.quadraticCurveTo(cx,by-sz*.5,pts[5][0],pts[5][1]);c.fill()}
+  const ink='#2d1c10',j=th(x,y,k*11+3)*2-1;
+  shadow(c,cx+sz*.06,by,sz*.48,sz*.14);
+  // Faceted limestone/slate outcrop
+  const p0=[cx-sz*.42,by],p1=[cx-sz*(.28-j*.04),by-sz*.36],p2=[cx+sz*(.02+j*.05),by-sz*.54],p3=[cx+sz*(.34+j*.04),by-sz*.32],p4=[cx+sz*.44,by];
+  const ridge=[cx-sz*.04,by-sz*.02],topMid=[cx+sz*.16,by-sz*.20];
+  c.fillStyle='#9a9588';c.beginPath();c.moveTo(p0[0],p0[1]);c.lineTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1]);c.lineTo(p3[0],p3[1]);c.lineTo(p4[0],p4[1]);c.closePath();c.fill();
+  // Sunlit left facet, bright top ridge & shaded right facet
+  c.fillStyle='#b9b3a4';c.beginPath();c.moveTo(p0[0],p0[1]);c.lineTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1]);c.lineTo(ridge[0],ridge[1]);c.closePath();c.fill();
+  c.fillStyle='#cbc5b6';c.beginPath();c.moveTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1]);c.lineTo(topMid[0],topMid[1]);c.lineTo(cx-sz*.08,by-sz*.16);c.closePath();c.fill();
+  c.fillStyle='#767167';c.beginPath();c.moveTo(p2[0],p2[1]);c.lineTo(p3[0],p3[1]);c.lineTo(p4[0],p4[1]);c.lineTo(cx+sz*.08,by);c.closePath();c.fill();
+  // Crisp outer outline & stone cracks
+  c.strokeStyle=ink;c.lineWidth=Math.max(.9,sz*.024);c.lineJoin='round';
+  c.beginPath();c.moveTo(p0[0],p0[1]);c.lineTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1]);c.lineTo(p3[0],p3[1]);c.lineTo(p4[0],p4[1]);c.closePath();c.stroke();
+  c.strokeStyle='rgba(40,28,16,.5)';c.lineWidth=Math.max(.7,sz*.018);c.beginPath();
+  c.moveTo(p2[0],p2[1]);c.lineTo(ridge[0],ridge[1]);c.moveTo(cx+sz*.12,by-sz*.28);c.lineTo(cx+sz*.22,by-sz*.06);c.stroke();
+  // Moss (Spring/Summer), russet lichen (Autumn), or snow cap (Winter)
+  if(si<=1){c.fillStyle='rgba(92,130,58,.82)';c.beginPath();c.ellipse(cx-sz*.20,by-sz*.06,sz*.11,sz*.045,.15,0,7);c.fill();c.beginPath();c.ellipse(cx+sz*.15,by-sz*.10,sz*.09,sz*.038,-.2,0,7);c.fill()}
+  else if(si===2){c.fillStyle='rgba(179,126,50,.8)';c.beginPath();c.ellipse(cx-sz*.18,by-sz*.06,sz*.10,sz*.04,.15,0,7);c.fill()}
+  else if(si===3){c.fillStyle='#eef4f8';c.beginPath();c.moveTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1]);c.lineTo(p3[0],p3[1]);c.quadraticCurveTo(cx,by-sz*.22,p1[0],p1[1]);c.closePath();c.fill();c.strokeStyle=ink;c.lineWidth=.6;c.stroke()}
+}
+function drawRailFence(c,x,y,w,h,si,gate){
+  const wood=si===3?'#b5a894':'#966b3c',dark='#3a2414';
+  const posts=[[x,y],[x+w/2,y],[x+w,y],[x,y+h/2],[x+w,y+h/2],[x,y+h],[x+w,y+h]];
+  if(!gate)posts.push([x+w/2,y+h]);else posts.push([x+w*.34,y+h],[x+w*.66,y+h]);
+  const rail=(x1,y1,x2,y2)=>{
+    c.strokeStyle=dark;c.lineWidth=2.1;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+    c.strokeStyle=wood;c.lineWidth=1.1;c.stroke();
+  };
+  rail(x,y-4,x+w,y-4);rail(x,y-1.5,x+w,y-1.5);
+  rail(x,y-3,x,y+h-3);rail(x+w,y-3,x+w,y+h-3);
+  if(!gate){rail(x,y+h-4,x+w,y+h-4);rail(x,y+h-1.5,x+w,y+h-1.5)}
+  else{rail(x,y+h-4,x+w*.34,y+h-4);rail(x,y+h-1.5,x+w*.34,y+h-1.5);rail(x+w*.66,y+h-4,x+w,y+h-4);rail(x+w*.66,y+h-1.5,x+w,y+h-1.5)}
+  for(const [qx,qy] of posts){
+    c.fillStyle=wood;c.fillRect(qx-1.4,qy-6.5,2.8,7.5);
+    c.strokeStyle=dark;c.lineWidth=.75;c.strokeRect(qx-1.4,qy-6.5,2.8,7.5);
+    if(si===3){c.fillStyle='#eef4f8';c.fillRect(qx-1.6,qy-7.2,3.2,1.6)}
+  }
 }
 function drawField(c,x,y,si){
-  const px=x*TS,py=y*TS,crop=Math.floor(th(x,y,300)*3);
-  c.fillStyle='#4a3320';rrect(c,px+2,py+2,TS-4,TS-4,5);c.fill();
-  c.fillStyle='#6a4a2c';rrect(c,px+4,py+4,TS-8,TS-8,4);c.fill();
+  const px=x*TS,py=y*TS,crop=Math.floor(th(x,y,300)*3),ink='#2d1c10';
+  c.fillStyle=si===3?'rgba(180,196,210,.5)':'rgba(68,52,26,.35)';rrect(c,px+3,py+5,TS-6,TS-8,6);c.fill();
+  c.fillStyle=si===3?'#cfdce6':'#8a683e';rrect(c,px+5,py+7,TS-10,TS-12,4);c.fill();
+  c.strokeStyle=si===3?'rgba(120,142,162,.45)':'rgba(62,40,20,.45)';c.lineWidth=1;c.stroke();
   for(let i=0;i<5;i++){
-    const ry=py+9+i*9;
-    c.fillStyle='#573b22';c.fillRect(px+6,ry+3,TS-12,3);
-    c.fillStyle='#7b5a37';c.fillRect(px+6,ry,TS-12,2);
+    const ry=py+12+i*8.2;
+    if(si===3){c.fillStyle='rgba(155,176,196,.42)';c.fillRect(px+7,ry+2.5,TS-14,2.2);c.fillStyle='#eef4f8';c.fillRect(px+7,ry,TS-14,2.5);continue}
+    c.fillStyle='#6b4d2b';c.fillRect(px+7,ry+2.6,TS-14,2.4);
+    c.fillStyle='#9d7a4c';c.fillRect(px+7,ry+.4,TS-14,1.8);
+    if(si>=3)continue;
     for(let j=0;j<7;j++){
-      const cx=px+9+j*6.4,cy=ry+1;
-      if(si===0){c.strokeStyle='#7cc255';c.lineWidth=1.6;c.beginPath();c.moveTo(cx,cy+2);c.lineTo(cx-1.8,cy-3);c.moveTo(cx,cy+2);c.lineTo(cx+1.8,cy-3);c.stroke()}
-      else if(crop===1&&si<3){c.fillStyle=si===1?'#5f9b3a':(j%2?'#7a5a9a':'#6aa04a');c.beginPath();c.arc(cx,cy-1,si===1?2.6:3,0,7);c.fill();c.fillStyle='rgba(255,255,255,.25)';c.beginPath();c.arc(cx-.8,cy-1.8,1,0,7);c.fill()}
-      else if(crop===2&&si<3){c.strokeStyle=si===1?'#5a9a40':'#a8844a';c.lineWidth=1.4;c.beginPath();c.moveTo(cx,cy+3);c.lineTo(cx,cy-6);c.stroke();c.fillStyle=si===1?'#7aa8e8':'#c9a46a';c.beginPath();c.arc(cx,cy-6,1.7,0,7);c.fill()}
-      else if(si===1){c.strokeStyle='#4f9b36';c.lineWidth=2;c.beginPath();c.moveTo(cx,cy+3);c.lineTo(cx-1.5,cy-6);c.moveTo(cx+1,cy+3);c.lineTo(cx+2.5,cy-5);c.stroke()}
-      else if(si===2&&HARV&&i>0){c.strokeStyle='#b8943a';c.lineWidth=1.4;c.beginPath();c.moveTo(cx,cy+3);c.lineTo(cx,cy);c.stroke()}
-      else if(si===2){c.strokeStyle='#d6a82c';c.lineWidth=2;c.beginPath();c.moveTo(cx,cy+3);c.lineTo(cx,cy-7);c.stroke();c.fillStyle='#ecc24a';c.beginPath();c.ellipse(cx,cy-7,1.6,3.2,0,0,7);c.fill()}
+      const cx=px+10+j*5.9,cy=ry+1;
+      if(si===0){
+        c.strokeStyle='#5a9c3a';c.lineWidth=1.4;c.lineCap='round';
+        c.beginPath();c.moveTo(cx,cy+2);c.quadraticCurveTo(cx-1.2,cy-1,cx-2.4,cy-3);c.moveTo(cx,cy+2);c.quadraticCurveTo(cx+1.2,cy-1,cx+2.2,cy-3.2);c.stroke();
+        c.strokeStyle='#9be068';c.lineWidth=.8;c.beginPath();c.moveTo(cx,cy+1.5);c.lineTo(cx+.6,cy-2.8);c.stroke();
+      }else if(crop===1){
+        c.fillStyle=si===1?'#488432':'#568838';c.beginPath();c.arc(cx,cy-.6,3.2,0,7);c.fill();
+        c.strokeStyle='rgba(36,24,12,.45)';c.lineWidth=.55;c.stroke();
+        c.fillStyle=si===1?'#7ec252':(j%2?'#8c62a6':'#84be54');c.beginPath();c.arc(cx-.4,cy-1.2,1.9,0,7);c.fill();
+      }else if(crop===2){
+        c.strokeStyle=si===1?'#4e8c38':'#9c7d3c';c.lineWidth=1.2;c.beginPath();c.moveTo(cx,cy+2.5);c.quadraticCurveTo(cx-1,cy-2,cx+.5,cy-5.5);c.stroke();
+        c.fillStyle=si===1?'#78b2f0':'#d8b464';c.beginPath();c.arc(cx+.5,cy-5.8,1.8,0,7);c.fill();
+        c.fillStyle='#fff6d6';c.beginPath();c.arc(cx+.2,cy-6.1,.65,0,7);c.fill();
+      }else if(si===1){
+        c.strokeStyle='#448a2e';c.lineWidth=1.6;c.lineCap='round';
+        c.beginPath();c.moveTo(cx,cy+2.5);c.quadraticCurveTo(cx-1.2,cy-2,cx-2,cy-5.5);c.moveTo(cx+1.2,cy+2.5);c.quadraticCurveTo(cx+2,cy-1.5,cx+2.8,cy-5);c.stroke();
+        c.strokeStyle='#9fd154';c.lineWidth=1;c.beginPath();c.moveTo(cx+.4,cy+1.5);c.lineTo(cx+.8,cy-5.5);c.stroke();
+      }else if(si===2&&HARV&&i>0){
+        c.strokeStyle='#b8943a';c.lineWidth=1.2;c.beginPath();c.moveTo(cx,cy+2.5);c.lineTo(cx+.5,cy-.5);c.stroke();
+      }else if(si===2){
+        c.strokeStyle='#b88824';c.lineWidth=1.5;c.beginPath();c.moveTo(cx,cy+2.5);c.quadraticCurveTo(cx+.8,cy-2,cx+1.4,cy-6);c.stroke();
+        c.fillStyle='#f0c94a';c.beginPath();c.ellipse(cx+1.6,cy-6.2,1.6,3.1,.2,0,7);c.fill();
+        c.strokeStyle='rgba(70,44,12,.45)';c.lineWidth=.5;c.stroke();
+      }
     }
   }
   // late autumn: the crop is cut and stood up in stooks
-  if(si===2&&HARV)for(const [sx,sy] of [[16,28],[34,40],[42,24],[20,46]]){const x=px+sx,y=py+sy;
-    c.fillStyle='rgba(40,30,10,.25)';c.beginPath();c.ellipse(x+2,y+1,6,2,0,0,7);c.fill();
-    c.fillStyle='#d6a82c';c.beginPath();c.moveTo(x-6,y);c.lineTo(x,y-13);c.lineTo(x+6,y);c.closePath();c.fill();
-    c.strokeStyle='#a8822e';c.lineWidth=1;c.beginPath();c.moveTo(x-3,y);c.lineTo(x,y-12);c.moveTo(x+3,y);c.lineTo(x,y-12);c.moveTo(x-5,y-5);c.lineTo(x+5,y-5);c.stroke()}
-  if(si===3){c.fillStyle='rgba(244,248,250,.78)';for(let i=0;i<4;i++){c.beginPath();c.ellipse(px+10+th(x,y,i)*34,py+10+th(x,y,i+5)*34,8,4,0,0,7);c.fill()}}
-  c.strokeStyle='#3b2614';c.lineWidth=2;
-  for(const q of [[4,4],[TS-4,4],[4,TS-4],[TS-4,TS-4]]){c.beginPath();c.moveTo(px+q[0],py+q[1]);c.lineTo(px+q[0],py+q[1]-7);c.stroke()}
-  if(th(x,y,301)<.3){const sx=px+TS-14,sy=py+20;c.strokeStyle='#5a3a20';c.lineWidth=2;c.beginPath();c.moveTo(sx,sy+16);c.lineTo(sx,sy-6);c.moveTo(sx-7,sy-1);c.lineTo(sx+7,sy-1);c.stroke();
-    c.fillStyle=['#8e2b1d','#2e4d78','#5f7f3a'][Math.floor(th(x,y,302)*3)];c.fillRect(sx-4,sy-2,8,9);c.fillStyle='#e8d8a0';c.beginPath();c.arc(sx,sy-6,3,0,7);c.fill();c.fillStyle='#6a4a22';c.fillRect(sx-5,sy-9.5,10,2);c.fillRect(sx-2.5,sy-12,5,3)}
+  if(si===2&&HARV)for(const [sx,sy] of [[16,29],[35,41],[41,25],[20,46]]){const ox=px+sx,oy=py+sy;
+    c.fillStyle='rgba(40,26,10,.26)';c.beginPath();c.ellipse(ox+1.5,oy+1,6,2,0,0,7);c.fill();
+    c.fillStyle='#e5bc44';c.beginPath();c.moveTo(ox-5.5,oy);c.lineTo(ox-1.2,oy-12);c.lineTo(ox+1.2,oy-12);c.lineTo(ox+5.5,oy);c.closePath();c.fill();
+    c.strokeStyle=ink;c.lineWidth=.8;c.stroke();
+    c.strokeStyle='#9c6e1e';c.lineWidth=1;c.beginPath();c.moveTo(ox-4.2,oy-4.8);c.lineTo(ox+4.2,oy-4.8);c.stroke()}
+  if(si===3){
+    c.fillStyle='rgba(244,249,252,.78)';rrect(c,px+6,py+8,TS-12,TS-14,4);c.fill();
+    c.strokeStyle='rgba(165,188,208,.45)';c.lineWidth=1;
+    for(let i=0;i<4;i++){c.beginPath();c.moveTo(px+9,py+15+i*8.5);c.quadraticCurveTo(px+TS/2,py+13.5+i*8.5,px+TS-9,py+15+i*8.5);c.stroke()}
+  }
+  drawRailFence(c,px+4,py+7,TS-8,TS-12,si,true);
+  if(th(x,y,301)<.3){const sx=px+TS-14,sy=py+21;
+    c.strokeStyle='#4a2e18';c.lineWidth=1.8;c.beginPath();c.moveTo(sx,sy+14);c.lineTo(sx,sy-5);c.moveTo(sx-7,sy-1);c.lineTo(sx+7,sy-1);c.stroke();
+    c.fillStyle=['#963022','#2e4d78','#5f7f3a'][Math.floor(th(x,y,302)*3)];c.beginPath();c.moveTo(sx-4,sy-2);c.lineTo(sx+4,sy-2);c.lineTo(sx+5,sy+7);c.lineTo(sx-5,sy+7);c.closePath();c.fill();
+    c.strokeStyle=ink;c.lineWidth=.75;c.stroke();
+    c.fillStyle='#eed896';c.beginPath();c.arc(sx,sy-5.5,3,0,7);c.fill();c.stroke();
+    c.fillStyle='#785428';c.beginPath();c.ellipse(sx,sy-8,5.5,1.6,-.12,0,7);c.fill();c.stroke();
+    c.fillRect(sx-2.6,sy-11.2,5.2,3);c.strokeRect(sx-2.6,sy-11.2,5.2,3)}
 }
 function snowCap(c,pts){c.fillStyle='#f4f8fa';c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()}
 const DOORC=['#4a2f1a','#2e4d78','#7d2418','#4f6f2c'];
@@ -3264,42 +3396,58 @@ function drawChapel(c,px,py,si){
   if(si===3)snowCap(c,[[px+8,py+28],[cx,py+18],[px+48,py+28],[cx,py+26]]);
 }
 function drawTower(c,px,py,si){
-  const cx=px+TS/2;shadow(c,cx+3,py+TS-6,22,6);
-  c.fillStyle='#a8a496';c.fillRect(px+16,py+10,24,36);
-  c.strokeStyle='#7c7868';c.lineWidth=1;for(let r=0;r<6;r++){c.beginPath();c.moveTo(px+16,py+16+r*6);c.lineTo(px+40,py+16+r*6);c.stroke()}
-  c.fillStyle='rgba(255,255,255,.14)';c.fillRect(px+16,py+10,8,36);
-  c.fillStyle='#8f8b7c';for(let i=0;i<4;i++)c.fillRect(px+14+i*8.5,py+5,6,6);
-  c.fillStyle='#2a1b10';c.fillRect(cx-1.5,py+20,3,9);
-  c.strokeStyle='#4a3220';c.lineWidth=2;c.beginPath();c.moveTo(cx,py+5);c.lineTo(cx,py-9);c.stroke();
-  c.fillStyle=houseCol();c.beginPath();c.moveTo(cx,py-9);c.lineTo(cx+13,py-5);c.lineTo(cx,py-1);c.closePath();c.fill();
-  if(si===3){c.fillStyle='#f4f8fa';c.fillRect(px+14,py+3,28,3)}
+  const cx=px+TS/2,ink='#2d1c10';shadow(c,cx+3,py+TS-6,22,6);
+  c.fillStyle='#b2ad9e';c.fillRect(px+16,py+10,24,36);
+  c.fillStyle='rgba(255,255,255,.18)';c.fillRect(px+16,py+10,9,36);
+  c.fillStyle='rgba(40,30,20,.14)';c.fillRect(px+32,py+10,8,36);
+  c.strokeStyle='#7a7565';c.lineWidth=.9;for(let r=1;r<6;r++){c.beginPath();c.moveTo(px+16,py+10+r*6);c.lineTo(px+40,py+10+r*6);c.stroke()}
+  c.strokeStyle=ink;c.lineWidth=1.1;c.strokeRect(px+16,py+10,24,36);
+  c.fillStyle='#969182';for(let i=0;i<4;i++){c.fillRect(px+14+i*8.5,py+5,6,6);c.strokeRect(px+14+i*8.5,py+5,6,6)}
+  c.fillStyle='#2a1b10';c.fillRect(cx-1.6,py+20,3.2,9);
+  c.strokeStyle=ink;c.lineWidth=1.8;c.beginPath();c.moveTo(cx,py+5);c.lineTo(cx,py-9);c.stroke();
+  c.fillStyle=houseCol();c.beginPath();c.moveTo(cx,py-9);c.lineTo(cx+13,py-5);c.lineTo(cx,py-1);c.closePath();c.fill();c.strokeStyle=ink;c.lineWidth=.85;c.stroke();
+  if(si===3){c.fillStyle='#eef4f8';c.fillRect(px+14,py+3,28,3);c.strokeStyle=ink;c.lineWidth=.6;c.strokeRect(px+14,py+3,28,3)}
 }
 function drawSawmill(c,px,py,si){
-  const cx=px+TS/2;shadow(c,cx+3,py+TS-6,26,6);
-  c.fillStyle='#8a6a42';c.fillRect(px+8,py+26,40,20);
-  c.strokeStyle='#5a4128';c.lineWidth=1.2;for(let i=1;i<5;i++){c.beginPath();c.moveTo(px+8+i*8,py+26);c.lineTo(px+8+i*8,py+46);c.stroke()}
-  c.fillStyle='#2e1d10';c.fillRect(px+12,py+32,18,14);
-  c.fillStyle='#c9a06a';c.strokeStyle='#7a5530';c.lineWidth=1;for(let i=0;i<3;i++){c.beginPath();c.arc(px+37+(i%2)*6,py+43-Math.floor(i/2)*6,3.8,0,7);c.fill();c.stroke()}
-  c.fillStyle='#6a4a2a';c.beginPath();c.moveTo(px+4,py+28);c.lineTo(cx,py+12);c.lineTo(px+52,py+28);c.closePath();c.fill();
-  c.fillStyle='rgba(255,255,255,.1)';c.beginPath();c.moveTo(px+4,py+28);c.lineTo(cx,py+12);c.lineTo(cx,py+28);c.closePath();c.fill();
-  c.strokeStyle='#d6dadc';c.lineWidth=2;c.beginPath();c.arc(px+21,py+39,6,0,7);c.stroke();c.beginPath();c.moveTo(px+15,py+39);c.lineTo(px+27,py+39);c.moveTo(px+21,py+33);c.lineTo(px+21,py+45);c.stroke();
+  const cx=px+TS/2,ink='#2d1c10';shadow(c,cx+3,py+TS-6,26,6);
+  c.fillStyle='#967247';c.fillRect(px+8,py+26,40,20);
+  c.strokeStyle='#5a3e24';c.lineWidth=1.1;for(let i=1;i<5;i++){c.beginPath();c.moveTo(px+8+i*8,py+26);c.lineTo(px+8+i*8,py+46);c.stroke()}
+  c.strokeStyle=ink;c.lineWidth=1.1;c.strokeRect(px+8,py+26,40,20);
+  c.fillStyle='#2b1a0e';c.fillRect(px+12,py+32,18,14);
+  c.fillStyle='#d4ab72';c.strokeStyle=ink;c.lineWidth=.85;for(let i=0;i<3;i++){c.beginPath();c.arc(px+37+(i%2)*6,py+43-Math.floor(i/2)*6,3.8,0,7);c.fill();c.stroke()}
+  c.fillStyle='#724e2c';c.beginPath();c.moveTo(px+4,py+28);c.lineTo(cx,py+12);c.lineTo(px+52,py+28);c.closePath();c.fill();
+  c.fillStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(px+4,py+28);c.lineTo(cx,py+12);c.lineTo(cx,py+28);c.closePath();c.fill();
+  c.strokeStyle=ink;c.lineWidth=1.15;c.beginPath();c.moveTo(px+4,py+28);c.lineTo(cx,py+12);c.lineTo(px+52,py+28);c.closePath();c.stroke();
+  c.strokeStyle='#e2e6e8';c.lineWidth=2;c.beginPath();c.arc(px+21,py+39,6,0,7);c.stroke();c.beginPath();c.moveTo(px+15,py+39);c.lineTo(px+27,py+39);c.moveTo(px+21,py+33);c.lineTo(px+21,py+45);c.stroke();
   if(si===3)snowCap(c,[[px+6,py+29],[cx,py+14],[px+50,py+29],[cx,py+24]]);
 }
 function drawMine(c,px,py,si){
-  const cx=px+TS/2;shadow(c,cx+3,py+TS-6,27,6);
-  c.fillStyle='#8a8578';c.beginPath();c.moveTo(px+2,py+46);c.lineTo(px+10,py+22);c.lineTo(px+24,py+10);c.lineTo(px+40,py+14);c.lineTo(px+52,py+30);c.lineTo(px+55,py+46);c.closePath();c.fill();
-  c.fillStyle='rgba(255,255,255,.14)';c.beginPath();c.moveTo(px+10,py+22);c.lineTo(px+24,py+10);c.lineTo(px+32,py+12);c.lineTo(px+22,py+30);c.closePath();c.fill();
+  const cx=px+TS/2,ink='#2d1c10';shadow(c,cx+3,py+TS-6,27,6);
+  // Faceted limestone hillside matching drawRock
+  c.fillStyle='#9a9588';c.beginPath();c.moveTo(px+2,py+46);c.lineTo(px+10,py+22);c.lineTo(px+24,py+10);c.lineTo(px+40,py+14);c.lineTo(px+52,py+30);c.lineTo(px+55,py+46);c.closePath();c.fill();
+  c.fillStyle='#b9b3a4';c.beginPath();c.moveTo(px+2,py+46);c.lineTo(px+10,py+22);c.lineTo(px+24,py+10);c.lineTo(px+25,py+46);c.closePath();c.fill();
+  c.fillStyle='#767167';c.beginPath();c.moveTo(px+24,py+10);c.lineTo(px+40,py+14);c.lineTo(px+52,py+30);c.lineTo(px+55,py+46);c.lineTo(px+30,py+46);c.closePath();c.fill();
+  c.strokeStyle=ink;c.lineWidth=1.15;c.lineJoin='round';c.beginPath();c.moveTo(px+2,py+46);c.lineTo(px+10,py+22);c.lineTo(px+24,py+10);c.lineTo(px+40,py+14);c.lineTo(px+52,py+30);c.lineTo(px+55,py+46);c.closePath();c.stroke();
   c.fillStyle='#1b120a';c.beginPath();c.moveTo(cx-10,py+46);c.lineTo(cx-10,py+32);c.quadraticCurveTo(cx,py+22,cx+10,py+32);c.lineTo(cx+10,py+46);c.closePath();c.fill();
-  c.strokeStyle='#6a4a2a';c.lineWidth=3;c.beginPath();c.moveTo(cx-11,py+46);c.lineTo(cx-11,py+31);c.lineTo(cx+11,py+31);c.lineTo(cx+11,py+46);c.stroke();
-  c.fillStyle='#5a5f66';c.fillRect(px+40,py+38,11,7);c.fillStyle='#b8793a';c.fillRect(px+41,py+36,9,3);
+  c.strokeStyle='#6a4826';c.lineWidth=3.2;c.beginPath();c.moveTo(cx-11,py+46);c.lineTo(cx-11,py+31);c.lineTo(cx+11,py+31);c.lineTo(cx+11,py+46);c.stroke();
+  c.strokeStyle=ink;c.lineWidth=.9;c.stroke();
+  c.fillStyle='#626870';c.fillRect(px+40,py+38,11,7);c.strokeStyle=ink;c.lineWidth=.8;c.strokeRect(px+40,py+38,11,7);
+  c.fillStyle='#c9863c';c.fillRect(px+41,py+35.5,9,3);
   c.fillStyle='#222';c.beginPath();c.arc(px+42,py+46,2,0,7);c.arc(px+49,py+46,2,0,7);c.fill();
-  if(si===3)snowCap(c,[[px+8,py+24],[px+26,py+11],[px+50,py+30],[px+28,py+22]]);
+  if(si===3)snowCap(c,[[px+8,py+24],[px+24,py+10],[px+48,py+28],[px+28,py+21]]);
 }
 function drawPasture(c,px,py,si,x,y){
-  shadow(c,px+TS/2,py+TS-8,25,5);
-  c.fillStyle=si===3?'rgba(240,244,246,.55)':'rgba(120,160,70,.35)';c.fillRect(px+4,py+14,48,32);
-  c.strokeStyle='#8a6a42';c.lineWidth=2;c.strokeRect(px+4,py+14,48,32);
-  for(let i=1;i<5;i++){c.beginPath();c.moveTo(px+4+i*9.6,py+14);c.lineTo(px+4+i*9.6,py+19);c.moveTo(px+4+i*9.6,py+41);c.lineTo(px+4+i*9.6,py+46);c.stroke()}
+  const ink='#2d1c10';
+  shadow(c,px+TS/2,py+TS-7,25,5);
+  c.fillStyle=si===3?'rgba(238,245,250,.68)':si===2?'rgba(176,154,68,.38)':si===4?'rgba(130,140,100,.32)':'rgba(116,166,64,.42)';
+  rrect(c,px+4,py+12,48,36,5);c.fill();
+  if(si<3){c.fillStyle=si===2?'#d6b24c':'#eef6d4';for(const [dx,dy] of [[14,22],[28,19],[42,26],[18,40],[38,41]]){c.beginPath();c.arc(px+dx,py+dy,1.1,0,7);c.fill()}}
+  // Wooden water trough & hay bale
+  c.fillStyle='#7a522c';c.fillRect(px+9,py+16,13,5);c.strokeStyle=ink;c.lineWidth=.75;c.strokeRect(px+9,py+16,13,5);
+  c.fillStyle=si===3?'#c8dfee':'#4f8cb8';c.fillRect(px+10.2,py+17.2,10.6,2.6);
+  c.fillStyle='#dfb954';c.beginPath();c.ellipse(px+43,py+19,5.5,3.5,0,0,7);c.fill();c.strokeStyle=ink;c.lineWidth=.75;c.stroke();
+  c.strokeStyle='#a87e28';c.lineWidth=.7;c.beginPath();c.moveTo(px+40,py+16.5);c.lineTo(px+40,py+21.5);c.moveTo(px+46,py+16.5);c.lineTo(px+46,py+21.5);c.stroke();
+  drawRailFence(c,px+4,py+13,48,34,si,true);
 }
 function drawMill(c,px,py,si,x,y){
   const cx=px+TS/2;shadow(c,cx+3,py+TS-6,22,6);
@@ -3642,18 +3790,26 @@ function drawFishery(c,px,py,si,x,y){
   if(si===3)snowCap(c,[[cx-14-d*4,py+22],[cx-d*4,py+11],[cx+14-d*4,py+22],[cx-d*4,py+19]]);
 }
 function drawOrchard(c,px,py,si,x,y){
-  shadow(c,px+TS/2,py+TS-8,26,5);
-  c.fillStyle=si===3?'rgba(240,244,246,.4)':'rgba(120,160,70,.3)';c.fillRect(px+3,py+20,50,28);
-  const T=[[14,24],[40,22],[24,40],[48,42],[6,42]];
-  for(let i=0;i<T.length;i++){const [tx,ty]=T[i],bx=px+tx,by=py+ty+6;
-    c.strokeStyle='#5a3a20';c.lineWidth=2.4;c.beginPath();c.moveTo(bx,by);c.lineTo(bx,by-9);c.stroke();
-    if(si>=3){c.lineWidth=1.3;c.beginPath();c.moveTo(bx,by-8);c.lineTo(bx-6,by-15);c.moveTo(bx,by-8);c.lineTo(bx+6,by-16);c.moveTo(bx,by-9);c.lineTo(bx,by-17);c.stroke();continue}
-    c.fillStyle=si===2?'#6f8a3a':'#4f7f2c';c.beginPath();c.arc(bx,by-14,8,0,7);c.fill();
-    c.fillStyle='rgba(255,255,255,.12)';c.beginPath();c.arc(bx-2.5,by-16.5,4,0,7);c.fill();
-    c.fillStyle=si===0?'#f8d0dc':'#c8321e';const n=si===0?5:si===2?5:3;
-    for(let k=0;k<n;k++){c.beginPath();c.arc(bx-6+th(x,y,610+i*7+k)*12,by-20+th(x,y,620+i*7+k)*11,si===0?1.6:1.8,0,7);c.fill()}
+  const ink='#2d1c10';
+  shadow(c,px+TS/2,py+TS-7,26,5);
+  c.fillStyle=si===3?'rgba(236,244,250,.55)':si===2?'rgba(180,152,66,.32)':si===4?'rgba(128,138,98,.3)':'rgba(110,162,62,.36)';
+  rrect(c,px+3,py+16,50,34,6);c.fill();
+  const T=[[14,25],[39,23],[25,40],[45,42],[9,42]];
+  for(let i=0;i<T.length;i++){const [tx,ty]=T[i],bx=px+tx,by=py+ty+5;
+    c.fillStyle='rgba(22,18,10,.22)';c.beginPath();c.ellipse(bx+1,by+.5,6.5,2.2,0,0,7);c.fill();
+    c.fillStyle='#684526';c.fillRect(bx-1.5,by-9,3,9);c.strokeStyle=ink;c.lineWidth=.65;c.strokeRect(bx-1.5,by-9,3,9);
+    if(si>=3){c.strokeStyle=ink;c.lineWidth=1.4;c.lineCap='round';
+      for(const [dx,dy] of [[-5,-15],[5,-15],[0,-17]]){c.beginPath();c.moveTo(bx,by-8);c.lineTo(bx+dx,by+dy);c.stroke();
+        if(si===3){c.fillStyle='#f2f6fa';c.beginPath();c.ellipse(bx+dx,by+dy-.5,2.2,1.1,0,0,7);c.fill();c.strokeStyle=ink;c.lineWidth=.45;c.stroke()}}
+      continue}
+    const dark=si===0?'#4d8836':si===1?'#3b702c':'#8a9630',mid=si===0?'#6eb048':si===1?'#549038':'#b8a636',hi=si===0?'#92cf60':si===1?'#76b24c':'#deb844';
+    for(const [dx,dy,r,col] of [[-4,-12,5.2,dark],[4,-12,5.2,dark],[0,-16,6,mid]]){c.fillStyle=col;c.beginPath();c.arc(bx+dx,by+dy,r,0,7);c.fill();c.strokeStyle=ink;c.lineWidth=.7;c.stroke()}
+    c.fillStyle=hi;c.beginPath();c.arc(bx-1.5,by-16.5,4.2,0,7);c.fill();
+    const dotCol=si===0?'#fce0ea':'#d13422',pts=si===0?[[-4,-13],[1,-17],[4,-12],[-1,-11],[3,-16]]:si===2?[[-4,-12],[1,-16],[4,-12],[-1,-10],[3,-15]]:[[-3,-13],[2,-16],[3,-11]];
+    for(const [dx,dy] of pts){c.fillStyle=dotCol;c.beginPath();c.arc(bx+dx,by+dy,si===0?1.5:1.65,0,7);c.fill();if(si>0){c.fillStyle='rgba(255,255,255,.45)';c.beginPath();c.arc(bx+dx-.5,by+dy-.5,.55,0,7);c.fill()}}
   }
-  if(si===2){c.fillStyle='#a8743e';rrect(c,px+30,py+44,9,6,2);c.fill();c.fillStyle='#c8321e';c.beginPath();c.arc(px+32.5,py+44,1.7,0,7);c.arc(px+36.5,py+44,1.7,0,7);c.fill()}
+  if(si===2){c.fillStyle='#b88242';rrect(c,px+29,py+43,10,6.5,2);c.fill();c.strokeStyle=ink;c.lineWidth=.75;c.stroke();
+    for(const ax of [31.5,34,36.5]){c.fillStyle='#d13422';c.beginPath();c.arc(px+ax,py+43,1.7,0,7);c.fill();c.strokeStyle=ink;c.lineWidth=.45;c.stroke()}}
 }
 function drawStables(c,px,py,si){
   const cx=px+TS/2;shadow(c,cx+3,py+TS-5,29,6);
@@ -3972,39 +4128,88 @@ function paintTerrain(si){
   CHIM=[];WATER=[];MILLS=[];FORGE=[];FLAGS=[];
   const tz=TZHI?2:1,cv=document.createElement('canvas');cv.width=W*tz;cv.height=H*tz;
   const c=cv.getContext('2d');if(tz>1)c.scale(tz,tz);
-  c.fillStyle=PAL.base[si];c.fillRect(0,0,W,H);
+  const bg=c.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,PAL.light[si]);bg.addColorStop(.55,PAL.base[si]);bg.addColorStop(1,PAL.dark[si]);
+  c.fillStyle=bg;c.globalAlpha=.32;c.fillRect(0,0,W,H);c.globalAlpha=1;
+  c.fillStyle=PAL.base[si];c.globalAlpha=.72;c.fillRect(0,0,W,H);c.globalAlpha=1;
   const isW=(x,y)=>x>=0&&y>=0&&x<COLS&&y<ROWS&&G.map[y][x]==='w';
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
     if(isW(x,y))continue;
-    for(let k=0;k<7;k++){
-      const px=(x+th(x,y,k))*TS,py=(y+th(x,y,k+9))*TS,r=10+th(x,y,k+20)*22;
-      c.fillStyle=th(x,y,k+30)<.5?PAL.dark[si]:PAL.light[si];c.globalAlpha=.15+th(x,y,k+40)*.14;
-      c.beginPath();c.arc(px,py,r,0,7);c.fill();
+    // Soft painterly hillock & snowdrift patches (low contrast so walkers pop)
+    for(let k=0;k<5;k++){
+      const px=(x+th(x,y,k))*TS,py=(y+th(x,y,k+9))*TS,rx=14+th(x,y,k+20)*24,ry=7+th(x,y,k+25)*12;
+      c.fillStyle=th(x,y,k+30)<.5?PAL.dark[si]:PAL.light[si];c.globalAlpha=si===3?.09+th(x,y,k+40)*.05:.12+th(x,y,k+40)*.09;
+      c.beginPath();c.ellipse(px,py,rx,ry,th(x,y,k+35)*3,0,7);c.fill();
     }
-    c.globalAlpha=1;c.strokeStyle=PAL.dark[si];c.lineWidth=1.5;c.lineCap='round';
-    for(let k=0;k<5;k++){const px=(x+th(x,y,k+50))*TS,py=(y+.15+th(x,y,k+60)*.8)*TS;c.beginPath();c.moveTo(px-2,py);c.lineTo(px-3,py-5);c.moveTo(px,py);c.lineTo(px,py-6);c.moveTo(px+2,py);c.lineTo(px+3.5,py-4);c.stroke()}
-    if(si<=1&&th(x,y,77)<.5){const cols=['#fbf3d0','#f2d76a','#f4a9bd','#c9b6ec'];for(let k=0;k<3;k++){c.fillStyle=cols[Math.floor(th(x,y,k+80)*4)];c.beginPath();c.arc((x+th(x,y,k+90))*TS,(y+th(x,y,k+100))*TS,1.8,0,7);c.fill()}}
+    c.globalAlpha=1;
+    // Delicate grass tufts (Spring/Summer/bare-winter), fallen leaves (Autumn)
+    if(si<=1||si===4){
+      c.strokeStyle=PAL.dark[si];c.globalAlpha=.55;c.lineWidth=1.05;c.lineCap='round';
+      for(let k=0;k<4;k++){const px=(x+th(x,y,k+50))*TS,py=(y+.15+th(x,y,k+60)*.8)*TS;c.beginPath();c.moveTo(px-1.6,py);c.lineTo(px-2.6,py-4);c.moveTo(px+1,py);c.lineTo(px+2.2,py-3.5);c.stroke()}
+      c.globalAlpha=1;
+    }else if(si===2){
+      const lcols=['#c95a2a','#d98e2c','#b04122','#e0b444'];
+      for(let k=0;k<4;k++){c.fillStyle=lcols[Math.floor(th(x,y,k+80)*4)];c.beginPath();c.ellipse((x+th(x,y,k+90))*TS,(y+th(x,y,k+100))*TS,2.2,1.1,th(x,y,k+95)*3,0,7);c.fill()}
+    }
+    if(si<=1&&th(x,y,77)<.55){
+      const cols=si===0?['#fff5e0','#f4b8c4','#f6dc74','#ffffff']:['#fff4cc','#e86b58','#6fa4dc','#f2cf58'];
+      for(let k=0;k<3;k++){c.fillStyle=cols[Math.floor(th(x,y,k+80)*4)];c.beginPath();c.arc((x+th(x,y,k+90))*TS,(y+th(x,y,k+100))*TS,1.5,0,7);c.fill()}
+    }
   }
   c.globalAlpha=1;
-  // water, shore
+  // water, gently curving shore, reeds & winter ice floes
+  const wg=c.createLinearGradient(0,0,TS*2.4,0);
+  if(si===3){wg.addColorStop(0,'#6d92b0');wg.addColorStop(.55,'#8eb2cc');wg.addColorStop(1,'#b5cde0')}
+  else{wg.addColorStop(0,'#2a5780');wg.addColorStop(.55,'#3d74a0');wg.addColorStop(1,'#5b8fb8')}
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
     if(!isW(x,y))continue;
     WATER.push([x,y]);
-    const g=c.createLinearGradient(x*TS,0,(x+1)*TS,0);g.addColorStop(0,x<=1?'#2c6a8a':'#34779a');g.addColorStop(1,'#3d84a6');
-    c.fillStyle=si===3?'#7fb0c4':g;c.fillRect(x*TS,y*TS,TS+1,TS+1);
-    for(let k=0;k<3;k++){c.fillStyle=th(x,y,k)<.5?'rgba(255,255,255,.07)':'rgba(10,40,70,.12)';c.beginPath();c.ellipse((x+th(x,y,k+3))*TS,(y+th(x,y,k+6))*TS,16,6,0,0,7);c.fill()}
+    c.fillStyle=wg;c.fillRect(x*TS,y*TS,TS+1,TS+1);
+    for(let k=0;k<3;k++){c.fillStyle=th(x,y,k)<.5?'rgba(255,255,255,.08)':'rgba(10,36,64,.12)';c.beginPath();c.ellipse((x+th(x,y,k+3))*TS,(y+th(x,y,k+6))*TS,15,5,0,0,7);c.fill()}
+    if(si===3&&th(x,y,19)<.55){
+      const ix=(x+.25+th(x,y,21)*.5)*TS,iy=(y+.25+th(x,y,22)*.5)*TS;
+      c.fillStyle='rgba(240,248,255,.78)';c.beginPath();c.ellipse(ix,iy,8+th(x,y,23)*5,4+th(x,y,24)*2,th(x,y,25),0,7);c.fill();
+      c.strokeStyle='rgba(90,120,148,.45)';c.lineWidth=.7;c.stroke();
+    }
   }
+  const wave=(a,b)=>Math.sin(a*2.1+b*1.7)*3.4;
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
     if(isW(x,y))continue;
     const sides=[[1,0],[-1,0],[0,1],[0,-1]];
     for(const d of sides){
       if(!isW(x+d[0],y+d[1]))continue;
-      const px=x*TS,py=y*TS;
-      c.fillStyle=si===3?'#e8eef0':'#cdbb8a';
-      if(d[0]===-1)c.fillRect(px,py,9,TS);else if(d[0]===1)c.fillRect(px+TS-9,py,9,TS);else if(d[1]===-1)c.fillRect(px,py,TS,9);else c.fillRect(px,py+TS-9,TS,9);
-      c.strokeStyle='rgba(255,255,255,.65)';c.lineWidth=2;c.beginPath();
-      if(d[0]===-1){c.moveTo(px,py);c.lineTo(px,py+TS)}else if(d[0]===1){c.moveTo(px+TS,py);c.lineTo(px+TS,py+TS)}else if(d[1]===-1){c.moveTo(px,py);c.lineTo(px+TS,py)}else{c.moveTo(px,py+TS);c.lineTo(px+TS,py+TS)}
+      const px=x*TS,py=y*TS,lip=si===3?'#c5d6e3':si===2?'#baa070':'#c7b484';
+      const w1=d[0]?wave(y+.5,x+(d[0]>0?1:0)):wave(x+.5,y+(d[1]>0?1:0));
+      // Extend water cleanly under positive curve excursions (tapered to 0 at corners so perpendicular edges join seamlessly)
+      c.fillStyle=wg;c.beginPath();
+      if(d[0]===-1){c.moveTo(px-1,py);c.lineTo(px,py);c.quadraticCurveTo(px+w1,py+TS/2,px,py+TS);c.lineTo(px-1,py+TS)}
+      else if(d[0]===1){c.moveTo(px+TS+1,py);c.lineTo(px+TS,py);c.quadraticCurveTo(px+TS+w1,py+TS/2,px+TS,py+TS);c.lineTo(px+TS+1,py+TS)}
+      else if(d[1]===-1){c.moveTo(px,py-1);c.lineTo(px,py);c.quadraticCurveTo(px+TS/2,py+w1,px+TS,py);c.lineTo(px+TS,py-1)}
+      else{c.moveTo(px,py+TS+1);c.lineTo(px,py+TS);c.quadraticCurveTo(px+TS/2,py+TS+w1,px+TS,py+TS);c.lineTo(px+TS,py+TS+1)}
+      c.closePath();c.fill();
+      c.fillStyle=lip;c.beginPath();
+      if(d[0]===-1){c.moveTo(px,py);c.quadraticCurveTo(px+w1,py+TS/2,px,py+TS);c.lineTo(px+9,py+TS);c.quadraticCurveTo(px+9+w1*.5,py+TS/2,px+9,py)}
+      else if(d[0]===1){c.moveTo(px+TS,py);c.quadraticCurveTo(px+TS+w1,py+TS/2,px+TS,py+TS);c.lineTo(px+TS-9,py+TS);c.quadraticCurveTo(px+TS-9+w1*.5,py+TS/2,px+TS-9,py)}
+      else if(d[1]===-1){c.moveTo(px,py);c.quadraticCurveTo(px+TS/2,py+w1,px+TS,py);c.lineTo(px+TS,py+9);c.quadraticCurveTo(px+TS/2,py+9+w1*.5,px,py+9)}
+      else{c.moveTo(px,py+TS);c.quadraticCurveTo(px+TS/2,py+TS+w1,px+TS,py+TS);c.lineTo(px+TS,py+TS-9);c.quadraticCurveTo(px+TS/2,py+TS-9+w1*.5,px,py+TS-9)}
+      c.closePath();c.fill();
+      // Subtle sepia waterline + soft foam gleam
+      c.strokeStyle='rgba(45,28,16,.48)';c.lineWidth=1.15;c.beginPath();
+      if(d[0]===-1){c.moveTo(px,py);c.quadraticCurveTo(px+w1,py+TS/2,px,py+TS)}
+      else if(d[0]===1){c.moveTo(px+TS,py);c.quadraticCurveTo(px+TS+w1,py+TS/2,px+TS,py+TS)}
+      else if(d[1]===-1){c.moveTo(px,py);c.quadraticCurveTo(px+TS/2,py+w1,px+TS,py)}
+      else{c.moveTo(px,py+TS);c.quadraticCurveTo(px+TS/2,py+TS+w1,px+TS,py+TS)}
       c.stroke();
+      // Occasional riverbank reeds & pebbles
+      if(th(x,y,d[0]*3+d[1]*5+41)<.55){
+        const rx=d[0]===-1?px+7:d[0]===1?px+TS-7:px+TS*(.25+th(x,y,43)*.5);
+        const ry=d[1]===-1?py+7:d[1]===1?py+TS-7:py+TS*(.25+th(x,y,44)*.5);
+        c.fillStyle=si===3?'#cfdbe4':'#8a8577';c.beginPath();c.ellipse(rx,ry+1.5,3,1.5,0,0,7);c.fill();
+        if(si<3){
+          c.strokeStyle=si===2?'#9e8238':'#4b7633';c.lineWidth=1.1;c.beginPath();
+          c.moveTo(rx-1.5,ry+1);c.lineTo(rx-3,ry-6.5);c.moveTo(rx+1,ry+1);c.lineTo(rx+2,ry-7.5);c.moveTo(rx+3,ry+1);c.lineTo(rx+4.5,ry-5.5);c.stroke();
+        }
+      }
     }
   }
   // roads: dirt lanes and a wider main road; cobbles come with rank (the hall's yard at Barony, the main road at Earldom,
@@ -4012,9 +4217,10 @@ function paintTerrain(si){
   const hx=(HX+.5)*TS,hy=(HY+.5)*TS+12,R=roads(),rk=G.rank||0;
   const ln=(l,w,col,a)=>{c.lineCap=c.lineJoin='round';c.strokeStyle=col;c.lineWidth=w;c.globalAlpha=a;c.beginPath();l.pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();c.globalAlpha=1};
   const cob=l=>l.main?rk>=3:rk>=4&&!l.o,lw=l=>l.main?19:12;
-  for(const l of R.lanes)if(!cob(l))ln(l,lw(l),PAL.path[si],.8);
-  c.fillStyle=PAL.path[si];c.globalAlpha=.85;c.beginPath();c.ellipse(hx,hy,60,36,0,0,7);c.fill();c.globalAlpha=1;
-  for(const l of R.lanes)if(!cob(l))ln(l,l.main?7:4,PAL.light[si],.25);
+  for(const l of R.lanes)if(!cob(l))ln(l,lw(l)+3.5,si===3?'#9cb0c2':'#6a4d28',.32);
+  for(const l of R.lanes)if(!cob(l))ln(l,lw(l),PAL.path[si],.88);
+  c.fillStyle=PAL.path[si];c.globalAlpha=.88;c.beginPath();c.ellipse(hx,hy,60,36,0,0,7);c.fill();c.globalAlpha=1;
+  for(const l of R.lanes)if(!cob(l))ln(l,l.main?8:4.5,PAL.light[si],.28);
   for(const l of R.lanes)if(cob(l))cobble(c,l.pts,lw(l),si);
   for(const l of R.lanes)for(let i=1;i<l.pts.length;i++){const a=l.pts[i-1],b=l.pts[i];if(wetPx((a[0]+b[0])/2,(a[1]+b[1])/2))footbridge(c,a,b)}
   if(rk>=2)cobbleYard(c,hx,hy,56,32,si);
@@ -4178,20 +4384,21 @@ function yardSpot(){
   o.sort((a,b)=>a[2]-b[2]);return o.length?[o[0][0],o[0][1]]:null;
 }
 function initFX(si){
-  FX=[];const W=COLS*TS,H=ROWS*TS,n=[16,18,24,50][si];
+  FX=[];const W=COLS*TS,H=ROWS*TS,n=[24,22,30,56][si]||20;
   for(let i=0;i<n;i++)FX.push({x:Math.random()*W,y:Math.random()*H,ph:Math.random()*6.28,sp:.8+Math.random()*1.6,s:1+Math.random()*2.2,v:[22,0,26,38][si]+Math.random()*24,col:Math.floor(Math.random()*3)});
 }
 function drawFX(ctx,si,dt,now){
   const W=COLS*TS,H=ROWS*TS;
   let fxi=0;for(const p of FX){const fi=fxi++;
     p.ph+=dt*p.sp;
-    if(si===3){p.x+=Math.sin(p.ph)*14*dt;p.y+=p.v*dt*(.6+SNI*.6);if(fi<FX.length*(.08+SNI*.92)){ctx.fillStyle='rgba(255,255,255,.88)';ctx.beginPath();ctx.arc(p.x,p.y,p.s*1.1,0,7);ctx.fill()}}
+    if(si===3){p.x+=Math.sin(p.ph)*14*dt;p.y+=p.v*dt*(.6+SNI*.6);if(fi<FX.length*(.08+SNI*.92)){ctx.fillStyle=`rgba(255,255,255,${(.58+(fi%3)*.14).toFixed(2)})`;ctx.beginPath();ctx.arc(p.x,p.y,p.s*(.85+(fi%2)*.35),0,7);ctx.fill()}}
     else if(WXI>.4){p.y+=p.v*dt}
-    else if(si===2){p.x+=(18+p.v*.4)*dt;p.y+=p.v*dt*.8;ctx.fillStyle=['#e48a2c','#c4501f','#dcb63a'][p.col];ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ph);ctx.beginPath();ctx.ellipse(0,0,p.s*2.2,p.s*1.2,0,0,7);ctx.fill();ctx.restore()}
-    else if(si===0){p.x+=(10+p.v*.3)*dt;p.y+=p.v*dt*.6;ctx.fillStyle='#f8cbd8';ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ph);ctx.beginPath();ctx.ellipse(0,0,p.s*1.8,p.s,0,0,7);ctx.fill();ctx.restore()}
-    else{const nt=DARK>.45;p.x+=Math.cos(p.ph*.7)*(nt?10:26)*dt;p.y+=Math.sin(p.ph*1.3)*(nt?8:20)*dt;
+    else if(si===2){p.x+=(18+p.v*.4)*dt;p.y+=p.v*dt*.8;ctx.fillStyle=['#d65824','#e69a2c','#b83b20'][p.col];ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ph);ctx.beginPath();ctx.ellipse(0,0,p.s*2.2,p.s*1.15,0,0,7);ctx.fill();ctx.strokeStyle='rgba(45,22,10,.4)';ctx.lineWidth=.5;ctx.stroke();ctx.restore()}
+    else if(si===0){p.x+=(10+p.v*.3)*dt;p.y+=p.v*dt*.6;ctx.fillStyle=['#fff4e6','#f8cbd8','#fde2ea'][p.col];ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ph);ctx.beginPath();ctx.ellipse(0,0,p.s*1.85,p.s*.95,0,0,7);ctx.fill();ctx.restore()}
+    else{const nt=DARK>.45;p.x+=Math.cos(p.ph*.7)*(nt?10:22)*dt;p.y+=Math.sin(p.ph*1.3)*(nt?8:16)*dt;
       if(nt){const gl=.45+.55*Math.abs(Math.sin(now/420+p.ph*3));ctx.fillStyle=`rgba(210,255,120,${.16*gl})`;ctx.beginPath();ctx.arc(p.x,p.y,9,0,7);ctx.fill();ctx.fillStyle=`rgba(236,255,170,${.9*gl})`;ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,7);ctx.fill()}
-      else if(fi<7){const fl=Math.abs(Math.sin(now/90+p.ph*4));ctx.fillStyle=['#f2c94c','#f7f2d0','#a8d4f4'][p.col];ctx.beginPath();ctx.ellipse(p.x-2.5,p.y,2.8*fl+.6,3.4,0,0,7);ctx.ellipse(p.x+2.5,p.y,2.8*fl+.6,3.4,0,0,7);ctx.fill()}}
+      else if(fi<7){const fl=Math.abs(Math.sin(now/90+p.ph*4));ctx.fillStyle=['#f2c94c','#f7f2d0','#a8d4f4'][p.col];ctx.beginPath();ctx.ellipse(p.x-2.5,p.y,2.8*fl+.6,3.4,0,0,7);ctx.ellipse(p.x+2.5,p.y,2.8*fl+.6,3.4,0,0,7);ctx.fill()}
+      else{ctx.fillStyle='rgba(255,246,188,.55)';ctx.beginPath();ctx.arc(p.x,p.y,1.3,0,7);ctx.fill()}}
     if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
     if(p.x>W+10)p.x=-10;if(p.x<-10)p.x=W+10;if(p.y<-12)p.y=H+8;
   }
@@ -4754,16 +4961,23 @@ function snowAt(d){
 }
 function drawWeather(c,dt,W,H){
   if(WXI>.02){
-    c.fillStyle=`rgba(40,52,72,${.2*WXI})`;c.fillRect(0,0,W,H);
+    const sg=c.createLinearGradient(0,0,0,H);
+    sg.addColorStop(0,`rgba(20,34,54,${(.28*WXI).toFixed(3)})`);
+    sg.addColorStop(1,`rgba(36,50,68,${(.14*WXI).toFixed(3)})`);
+    c.fillStyle=sg;c.fillRect(0,0,W,H);
     const n=Math.round(150*WXI*(WX==='storm'?1.6:1));
-    while(RAIN.length<n)RAIN.push({x:rnd()*(W+160)-160,y:-rnd()*H,v:520+rnd()*220,l:9+rnd()*8,e:30+rnd()*(H-20)});
+    while(RAIN.length<n)RAIN.push({x:rnd()*(W+160)-160,y:-rnd()*H,v:520+rnd()*220,l:9+rnd()*9,e:30+rnd()*(H-20),d:RAIN.length%3===0?1:0});
     if(RAIN.length>n)RAIN.length=n;
-    c.strokeStyle='rgba(205,220,240,.5)';c.lineWidth=1.2;c.lineCap='round';c.beginPath();
+    c.lineCap='round';
+    c.strokeStyle='rgba(205,222,242,.38)';c.lineWidth=.9;c.beginPath();
     for(const d of RAIN){d.y+=d.v*dt;d.x+=d.v*.2*dt;
-      if(d.y>=d.e){if(SPLASH.length<60)SPLASH.push({x:d.x,y:d.y,t:0});d.x=rnd()*(W+160)-160;d.y=-10-rnd()*40;d.e=30+rnd()*(H-20)}
-      c.moveTo(d.x,d.y);c.lineTo(d.x-d.l*.2,d.y-d.l)}
+      if(d.y>=d.e){if(SPLASH.length<64)SPLASH.push({x:d.x,y:d.y,t:0});d.x=rnd()*(W+160)-160;d.y=-10-rnd()*40;d.e=30+rnd()*(H-20)}
+      if(!d.d){c.moveTo(d.x,d.y);c.lineTo(d.x-d.l*.22,d.y-d.l)}}
     c.stroke();
-    c.strokeStyle='rgba(215,228,245,.55)';c.lineWidth=1;
+    c.strokeStyle='rgba(224,238,252,.6)';c.lineWidth=1.35;c.beginPath();
+    for(const d of RAIN){if(d.d){c.moveTo(d.x,d.y);c.lineTo(d.x-d.l*.22,d.y-d.l)}}
+    c.stroke();
+    c.strokeStyle='rgba(222,236,252,.58)';c.lineWidth=1;
     for(const p of SPLASH){p.t+=dt;c.globalAlpha=Math.max(0,1-p.t/.3);c.beginPath();c.ellipse(p.x,p.y,1+p.t*16,.5+p.t*6,0,0,7);c.stroke()}
     c.globalAlpha=1;SPLASH=SPLASH.filter(p=>p.t<.3);
   }else if(RAIN.length){RAIN=[];SPLASH=[]}
@@ -6262,10 +6476,26 @@ function drawMap(now){
   drawMist(ctx,now,si,W,H);
   drawSky(ctx,now,si);
   drawWeather(ctx,dt,W,H);
-  // light
-  if(si===2){ctx.fillStyle='rgba(228,138,44,.07)';ctx.fillRect(0,0,W,H)}
-  if(si===3){ctx.fillStyle='rgba(190,215,240,.10)';ctx.fillRect(0,0,W,H)}
-  if(si===1){ctx.fillStyle='rgba(255,230,150,.05)';ctx.fillRect(0,0,W,H)}
+  // seasonal atmosphere & light (skipped during heavy rain or deep night)
+  if(WXI<.35&&DARK<.55){
+    if(si===0){const g=ctx.createRadialGradient(W*.15,0,10,W*.25,H*.2,W*.6);g.addColorStop(0,'rgba(255,248,215,.14)');g.addColorStop(1,'rgba(255,248,215,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+    else if(si===1){
+      ctx.fillStyle='rgba(255,242,190,.05)';ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='rgba(255,246,204,.065)';
+      for(const bx of [W*.18,W*.48,W*.78]){ctx.beginPath();ctx.moveTo(bx,0);ctx.lineTo(bx+72,0);ctx.lineTo(bx-48,H);ctx.lineTo(bx-120,H);ctx.closePath();ctx.fill()}
+    }
+    else if(si===2){const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'rgba(246,178,64,.10)');g.addColorStop(1,'rgba(220,130,36,.04)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+    else if(si===3){
+      ctx.fillStyle='rgba(190,215,240,.10)';ctx.fillRect(0,0,W,H);
+      if(SNOWV>.3){
+        for(let i=0;i<CHIM.length&&i<10;i++){
+          const gx=CHIM[i][0]-6,gy=CHIM[i][1]+24,lg=ctx.createRadialGradient(gx,gy,2,gx,gy,26);
+          lg.addColorStop(0,'rgba(255,214,116,.22)');lg.addColorStop(1,'rgba(255,214,116,0)');
+          ctx.fillStyle=lg;ctx.beginPath();ctx.arc(gx,gy,26,0,7);ctx.fill();
+        }
+      }
+    }
+  }
   drawNight(ctx,now,W,H);
   drawNightLife(ctx,now,si,dt,W,H);
   drawFlash(ctx,dt,W,H);
@@ -6485,6 +6715,7 @@ function tick(){
   // rank
   let ni=0;RANKS.forEach((r,i)=>{if(G.renown>=r.r&&folkN()>=r.pop&&(i<4||G.built.palace))ni=i});
   if(ni>G.rank)riseRank(ni);
+  inhTick();// the rolled inheritance: a lost glory won back (08-story.js)
   G.kd=G.rank>=4?(G.kd||0)+1:0;
   if(!G.golden&&G.kd>=GOLDY*DPY&&G.day%12===0)goldenAge();
   G.peak=Math.max(G.peak,G.settlers.length);
@@ -6499,10 +6730,10 @@ function tick(){
 }
 // KNOWN FOR (Specialising part 2): text only, no bonus. G.fsrc counts the year's food by source (work()); at each new year a food starts the name when it made over 55% of the year's food
 // and loses it below 45% (no flicker); a year with under 30 food made keeps the old name. G.known holds it ('' or a place type): the hook for the house-reputation session.
-const KNOWN={field:{w:'its grain',m:['notes that House {h} is known for its grain now. "Bread, bread and more bread," she writes, and means it kindly.','notes that the valley has decided House {h} is a grain house. There are worse things to be known for. She lists several.'],r:['"They say House {h} could feed the valley, if the valley would only stop by," says {l}.','"Their barns are full and their dinners are boring," says {l} of House {h}, wistfully.','"Bread at House {h} again," says {l}. "One day they will serve a pie, and the whole valley will faint."']},
-  fishery:{w:'its fish',m:['notes that House {h} is known for its fish. The hold smells of it, and she has stopped complaining. Mostly.','notes that the valley calls House {h} the river folk now. She finds fish scales in the ink.'],r:['"House {h} lives on fish. One smells them before one sees the hold," says {l}, with a certain respect.','"Their fisherfolk tell tall tales, and the tall tales are all true," says {l} of House {h}.','"Ask House {h} the time and they tell you the tide," says {l}, not unkindly.']},
-  orchard:{w:'its apples',m:['notes that House {h} is known for its apples. She has written "pie" in the margin three times.','notes that House {h} is the apple house of the valley, and has not been seen without a basket since.'],r:['"House {h} lives on apples and cider," says {l}. "Their wars smell of pie."','"Everything at House {h} is baked, stewed or pressed from an apple," says {l}, with a satisfied sigh.','"Their cider could start a war, or end one," says {l} of House {h}. "Nobody can remember which."']},
-  pasture:{w:'its sheep',m:['notes that House {h} is known for its sheep. "Wool in the ink," she adds, "and mutton in the porridge."','notes that House {h} is a shepherd house now. She is not allowed to say what the flock thinks of the choir.'],r:['"House {h} keeps more sheep than sense," says {l}. "Fine mutton, though."','"The folk of House {h} count sheep to fall asleep, and wake up with the right number," says {l}.','"House {h} has more wool than walls," says {l}. "Warm walls, though."']}};
+const KNOWN={field:{w:'its grain',m:['notes that House {h} is known for its grain now. "Bread, bread and more bread," she writes, and means it kindly.','notes that the valley has decided House {h} is a grain house. There are worse things to be known for. She lists several.'],r:['"They say House {h} could feed the valley, if the valley would only stop by," says {l}.','"Their barns are full and their dinners are boring," says {l} of House {h}, wistfully.','"Bread at House {h} again," says {l}. "One day they will serve a pie, and the whole valley will faint."','"House {h} bakes so much bread the crows have gone fat and lazy," says {l}.','"I asked House {h} for a loaf and came home with nine," says {l}. "I only have the one horse."','"They count their wealth in sacks at House {h}," says {l}. "Very large sacks."']},
+  fishery:{w:'its fish',m:['notes that House {h} is known for its fish. The hold smells of it, and she has stopped complaining. Mostly.','notes that the valley calls House {h} the river folk now. She finds fish scales in the ink.'],r:['"House {h} lives on fish. One smells them before one sees the hold," says {l}, with a certain respect.','"Their fisherfolk tell tall tales, and the tall tales are all true," says {l} of House {h}.','"Ask House {h} the time and they tell you the tide," says {l}, not unkindly.','"I dined at House {h}. Fish, then fish, then a pudding that was somehow also fish," says {l}.','"House {h} will sell you an eel for a song, and a song for an eel," says {l}, who has tried both.','"Every cat in the valley is walking to House {h}," says {l}. "I cannot say I blame them."']},
+  orchard:{w:'its apples',m:['notes that House {h} is known for its apples. She has written "pie" in the margin three times.','notes that House {h} is the apple house of the valley, and has not been seen without a basket since.'],r:['"House {h} lives on apples and cider," says {l}. "Their wars smell of pie."','"Everything at House {h} is baked, stewed or pressed from an apple," says {l}, with a satisfied sigh.','"Their cider could start a war, or end one," says {l} of House {h}. "Nobody can remember which."','"Spend a night at House {h} and you wake up smelling of apples," says {l}. "It does not wash off."','"House {h} has more apple trees than folk, and the trees are better behaved," says {l}.','"Their pigs eat the windfalls and walk crooked," says {l} of House {h}. "So do their guests."']},
+  pasture:{w:'its sheep',m:['notes that House {h} is known for its sheep. "Wool in the ink," she adds, "and mutton in the porridge."','notes that House {h} is a shepherd house now. She is not allowed to say what the flock thinks of the choir.'],r:['"House {h} keeps more sheep than sense," says {l}. "Fine mutton, though."','"The folk of House {h} count sheep to fall asleep, and wake up with the right number," says {l}.','"House {h} has more wool than walls," says {l}. "Warm walls, though."','"You hear House {h} before you see it. Bleating, mostly," says {l}.','"Every good cloak in the valley came off a House {h} sheep, one way or another," says {l}.','"House {h} has a dog for every flock and a flock for every hill," says {l}. "And opinions about both."']}};
 function knownYear(){
   const f=G.fsrc||{},tot=FOODP.reduce((a,t)=>a+(f[t]||0),0);G.fsrc={};G.fsrcL=f;// last year's, for the food sheet early in the year
   if(tot<30)return;
@@ -7036,7 +7267,7 @@ function riseRank(ni){
   for(const s of G.settlers)if(!away(s))addBuff(s,'A proud day',4,12);
   life(rl,`Styled ${titleOf(rl)} as the house rises to ${a} ${RANKS[ni].n}.`);
   const pic=holdSnap();G.snaps=(G.snaps||[]).concat(pic);if(G.snaps.length>12)G.snaps.splice(1,1);
-  queueEvent({kind:'A new rank',title:`House ${G.house} is ${a} ${RANKS[ni].n}`,who:[rl],choices:[],pic,res:{dl:{},text:`${(RISEW[ni]||'').replace('{n}',rl.name).replace('{l}',rl.sex==='f'?'my lady':'my lord')}<span class="rl"><b>${rl.name} is now styled ${titleOf(rl)}.</b> All folk: A proud day.</span>`}});
+  queueEvent({kind:'A new rank',title:`House ${G.house} is ${a} ${RANKS[ni].n}`,who:[rl],choices:[],pic,res:{dl:{},text:`${(RISEW[ni]||'').replace('{n}',rl.name).replace('{l}',rl.sex==='f'?'my lady':'my lord')}<span class="rl"><b>${rl.name} is now styled ${titleOf(rl)}.</b> All folk: A proud day.</span>${inhRankFold(ni)}`}});// a lost title won back folds in here (08)
   try{rankScene(was)}catch(e){}
 }
 // a Golden Age: GOLDY years in a row at Kingdom (G.kd, counted in tick; a fall starts it over), an heir of the blood and the crown not hanging by a thread.
@@ -7094,10 +7325,10 @@ const Y1GAP=20000;let Y1Q=0;
 function drawEvent(){
   const D=dif();
   if(G.modal||!ruler())return;
-  if(G.tut>=0){if(TUT[G.tut]&&TUT[G.tut].id==='event'&&!TUTF.ev){if(TUTF.evAt==null)TUTF.evAt=G.day+2;else if(G.day>=TUTF.evAt){TUTF.ev=1;G.lastEv.wanderer=G.lastEvDay=G.day;Y1Q=Y1GAP;queueEvent(evWanderer())}}return}// the guide's own visitor; nothing random while it runs
+  if(G.tut>=0)return;// nothing random while the guide runs
   if(G.day<D.first)return;
-  if(G.day===D.first&&!TUTF.ev){// the guide already brought its own visitor: no second one days later
-    G.lastEv.wanderer=G.day;G.lastEvDay=G.day;Y1Q=Y1GAP;queueEvent(evWanderer());return}
+  if(!G.fv&&G.day<DPY){// the first wanderer, once: on the first day at or after D.first once the guide is over (the guide's own visitor went with its card step, 2026-12-10)
+    G.fv=1;G.lastEv.wanderer=G.day;G.lastEvDay=G.day;Y1Q=Y1GAP;queueEvent(evWanderer());return}
   if(G.day<DPY&&Y1Q>0)return;// year 1: random cards and tips take turns (Y1Q), so a new player is not met by one on top of another
   const since=G.day-(G.lastEvDay||0),okEv=e=>G.day-(G.lastEv[e.id]||-99)>=e.cd&&e.ok();
   if(since<D.gap)return;// any two popups are some days apart, so there is time to play in between
@@ -8375,7 +8606,7 @@ function rivalDies(i,cause){
   return t;
 }
 function evRivalMourn(rv,nm,ep,was){
-  return {kind:'Neighbour',title:`House ${rv.house} mourns`,text:`A rider in black brings the news: ${nm} is dead, ${REPWHY[ep]||'and the valley shrugs'}. ${lordOf(rv)}, aged ${rage(rv)}, now holds House ${rv.house}.${RPTD[rv.pt]?` ${RPTD[rv.pt]}, they say.`:''}`,
+  return {kind:'Neighbour',title:`House ${rv.house} mourns`,text:`A rider in black brings the news: ${nm} is dead, ${REPWHY[ep]||'and the valley shrugs'}. ${lordOf(rv)}, ${rage(rv)<1?'still in the cradle':'aged '+rage(rv)}, now holds House ${rv.house}.${RPTD[rv.pt]?` ${RPTD[rv.pt]}, they say.`:''}`,
     choices:[
       {t:'Send mourning gifts',d:'8 gold. The new ruler warms to you.',dis:G.gold<8,why:'Not enough gold',fn(){G.gold-=Math.min(G.gold,8);moveAtt(rv,12);return `A cart with black ribbons rolls to House ${rv.house}. ${lordOf(rv)} sends thanks, and a cake.`}},
       was<=-20?{t:'Raise a cup',d:'The hold cheers. Word may get back.',fn(){allBuff('Good riddance',3,4);if(chance(.35)){moveAtt(rv,-15);return `The hold drinks to the news, loudly. Word gets back to House ${rv.house}, also loudly.`}return `The hold drinks to the news and somebody sings. House ${rv.house} does not hear of it, yet.`}}
@@ -9391,7 +9622,13 @@ function cqlLines(pk){const l=G&&G.cql||[],out=[],hs=k=>[...new Set(l.filter(x=>
   const many=v.length+s.length+b.length+c.length>1;
   if(me.length)out.push((many?pk(['In all, House {h} ','Over the years House {h} ','Counting it all up, House {h} ']):'Over the years House {h} ').replace('{h}',G.house)+andW(me)+'.'+(kn.length?` It knelt, too, to ${andW(kn)}, which I note in small writing.`:''));
   else if(kn.length)out.push(`House ${G.house} knelt to ${andW(kn)}, and I would rather not say more.`);
-  const nb=l.filter(x=>/^(n(vas|seat|burn|back|claim)|wed|alb|coup)$/.test(x.k)).slice(-3).map(x=>x.k==='nvas'?`House ${x.by} made a vassal of House ${x.h}`:x.k==='nseat'?`House ${x.by} took the seat of House ${x.h}`:x.k==='nburn'?`House ${x.by} burned House ${x.h}`:x.k==='nclaim'?`House ${x.by} took the seat of House ${x.h} by a claim through the blood`:x.k==='wed'?`House ${x.h} and House ${x.by} married into each other`:x.k==='alb'?`House ${x.h} and House ${x.by} fell out`:x.k==='coup'?`House ${x.h} threw out House ${x.by} from within`:`House ${x.h} took its seat back from House ${x.by}`);
+  // deduplicate repeated neighbour deeds (keeping latest) and merge a pair's wedding + fallout into one clause (hunt 19)
+  const rawNb=l.filter(x=>/^(n(vas|seat|burn|back|claim)|wed|alb|coup)$/.test(x.k)),nbDedup=[];
+  for(const x of rawNb){const sym=x.k==='wed'||x.k==='alb',pk2=sym?[x.h,x.by].sort().join('|'):x.h+'>'+x.by;
+    if(x.k==='alb'){const wi=nbDedup.findIndex(z=>z.k==='wed'&&[z.h,z.by].sort().join('|')===pk2);if(wi>=0){for(let j=nbDedup.length-1;j>=0;j--)if((nbDedup[j].k==='wed'||nbDedup[j].k==='alb'||nbDedup[j].k==='wedalb')&&[nbDedup[j].h,nbDedup[j].by].sort().join('|')===pk2)nbDedup.splice(j,1);nbDedup.push({k:'wedalb',h:x.h,by:x.by});continue}}
+    const dup=nbDedup.findIndex(z=>(z.k===x.k||(sym&&z.k==='wedalb'))&&((sym||z.k==='wedalb')?[z.h,z.by].sort().join('|'):z.h+'>'+z.by)===pk2);
+    if(dup>=0)nbDedup.splice(dup,1);nbDedup.push(x)}
+  const nb=nbDedup.slice(-3).map(x=>x.k==='nvas'?`House ${x.by} made a vassal of House ${x.h}`:x.k==='nseat'?`House ${x.by} took the seat of House ${x.h}`:x.k==='nburn'?`House ${x.by} burned House ${x.h}`:x.k==='nclaim'?`House ${x.by} took the seat of House ${x.h} by a claim through the blood`:x.k==='wedalb'?`House ${x.h} and House ${x.by} married into each other and later fell out`:x.k==='wed'?`House ${x.h} and House ${x.by} married into each other`:x.k==='alb'?`House ${x.h} and House ${x.by} fell out`:x.k==='coup'?`House ${x.h} threw out House ${x.by} from within`:`House ${x.h} took its seat back from House ${x.by}`);
   if(nb.length)out.push(pk(['The neighbours were at it too: ','Across the valley, meanwhile, ','Nor were the neighbours idle: '])+andW(nb)+'.');
   return out}
 /* ---------- the valley: neighbours that grow, their chroniclers, the Valley Roll ----------
@@ -10080,6 +10317,9 @@ function valGuardSeason(){if(G.ovg==null)return;if(G.ov==null){delete G.ovg;retu
    - succession and the family tree: syncKin, takeSeat, evSuccession, treeHTML
    - achievements: ACH, gainAch, checkAch
    - naming: cleanName, openNamer
+   - the rolled inheritance (G.inh, made in makeHold): INHNICK, INHHOW, INHLEFT, INHWANT, INHGL, inhLim, INHREL, rollInherit, inhRow, inhGlTrue;
+     the opening card: inhH, inhHolder, inhRel, INHRELIC, INHLAND, INHHOWT, INHLEFTT, INHSELL, INHWANTW, inhFill, inhGlName, inhGlWhere, INHGLIC, inhMedals, inhWho, inhCard, ECHO.inh;
+     winning one back: INHHOWV, inhLeft, inhReward, inhTail, inhMended, inhWinText, inhWin, inhRankFold (from riseRank 06), inhTick (from tick 06), inhMaud
    - More: docs/events.md, docs/rule.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
 /* ---------- choices that come back: G.mem is a hidden book of big choices; a year or more later one may echo, for good or ill.
@@ -11062,7 +11302,7 @@ function openNamer(o){
   const s=G&&byId(o.id);if(!s){if(nameCur)nextName();return}
   if(!nameCur){nameSpeed=speed;setSpeed(0)}
   nameCur=o;const b=o.birth,w=$('#namer');w.hidden=false;
-  w.innerHTML=`<div class="scroll"><div class="roller"></div><div class="unroll fresh"><div class="sheet parch" style="gap:12px"><div class="shead"><div><div class="kind">${b?'A birth':'A new name'}</div><h2>${b?`A ${s.sex==='m'?'son':'daughter'} for House ${G.house}`:`Rename ${s.name}`}</h2></div><div class="waxseal">${ic(b?'renown':'folk',24)}</div></div>`
+  w.innerHTML=`<div class="scroll"><div class="roller"></div><div class="unroll fresh"><div class="sheet parch" style="gap:12px"><div class="shead"><div><div class="kind">${b?'A birth':'A new name'}</div><h2>${b?`A ${s.sex==='m'?'son':'daughter'} for House ${G.house}`:`Rename ${s.name}`}</h2></div>${waxSeal(b?'renown':'folk')}</div>`
     +`<div class="whorow"><figure>${portrait(s,66)}</figure></div>`
     +`<p class="nmtx">${b?`Born to ${b.par}. What will the child be called?`:`What should ${s.name} be called from now on?`}</p>`
     +`<div class="inrow"><input id="nameInput" maxlength="14" autocomplete="off" spellcheck="false" value="${s.name}"><button class="btn" data-act="nameroll">Roll</button></div>`
@@ -11084,6 +11324,189 @@ function nameOk(){
 function nextName(){const o=nameQ.shift();if(o){nameCur=nameCur||{};openNamer(o)}else{nameCur=null;$('#namer').hidden=true;$('#namer').innerHTML='';if(G&&!G.over&&$('#start').hidden&&$('#xfer').hidden)setSpeed(nameSpeed)}}
 function closeNamer(){nextName();refresh()}
 function resetNamer(){nameQ=[];nameCur=null;$('#namer').hidden=true;$('#namer').innerHTML=''}
+/* ---------- the rolled inheritance (plan .work/inheritance/PLAN.md): before this book an ancestor lost the house's glory; every new game rolls
+   who, how, what is left, who holds it, three people with wants and 2-3 lost glories to win back (optional goals).
+   G.inh {anc, ax (the ancestor's name and sex: words only, never a settler, never in the tree or the reign list), nick (INHNICK), how (index into INHHOW),
+   left (INHLEFT), hold (the neighbour row's id, rv.id 1-3, who holds a glory, or 0 = nobody), ppl [[sid, want (INHWANT)] x3: the spouse and two others],
+   gl [{k, v, won}] (k a key of INHGL; v the rank, the Great Work's key or a number; won the day it came back or 0), ch (the opening choice, -1 before),
+   rest (the day the last came back, 0 before), bld0 (buildings standing at the start, so the guide counts only new ones)}.
+   Made once in makeHold (09) by rollInherit; absent on old saves, which then show no inheritance (every reader checks G.inh).
+   Phase 1 only: the roll, the stores, the standing building and the holder's feeling. The card, its words, the ticks and the Next card come in later phases. */
+const INHNICK=['the Spendthrift','the Generous','the Optimist','the Unlucky','the Magnificent','the Bold','the Dreamer','the Gambler','the Openhanded','the Hasty','the Trusting','the Grand'];
+// how it was lost; nb: a neighbour house took something (else it went to the moneylender, the Abbey or nowhere: words only)
+const INHHOW=[{k:'dice',nb:0},{k:'war',nb:1},{k:'bridge',nb:0},{k:'feast',nb:0},{k:'wager',nb:1},{k:'dowry',nb:1},{k:'abbey',nb:0},{k:'feud',nb:1}];
+// what is left: one small building still standing (never the chapel or a hall), and which store leans high (up) and low (dn) within the difficulty's limits
+const INHLEFT=[{k:'granary',b:'granary',up:'food',dn:'gold'},{k:'mill',b:'mill',up:'food',dn:'wood'},{k:'cottage',b:'hut',up:'wood',dn:'stone'},
+  {k:'field',b:'field',up:'stone',dn:'food'},{k:'purse',b:'hut',up:'gold',dn:'food'},{k:'quarry',b:'field',up:'stone',dn:'gold'}];
+const INHWANT=['peace','vengeance','coin','faith','glory','land','feast','home'];
+// the six lost glories: d which difficulties may roll it (Easy, Normal, Hard); near the value reachable in year 1-3 (one roll in every game is near);
+// far the values for a later goal per difficulty (null: none on that difficulty). Hard: title up to Barony, the bridge only, gold never above 40, no relic.
+const INHGL={
+  title:{d:[1,1,1],near:[1,1,1],far:[[2,3],[2,3],[2]]},
+  work:{d:[1,1,1],far:[['bridge','lists','statue','cathedral'],['bridge','lists','statue'],['bridge']]},
+  relic:{d:[1,1,0]},
+  land:{d:[1,1,1]},
+  folk:{d:[1,1,1],near:[12,10,9],far:[[30,40],[25,35],[18,22]]},
+  gold:{d:[1,1,1],near:[100,60,40],far:[[300,600],[150,300],null]}
+};
+// store limits per difficulty (DA fix 7): Easy only adds, up to a fifth; Normal and Hard trade within these
+const inhLim=(diff,k)=>{if(diff===0){const b=DIFF[0][k];return [b,Math.floor(b*1.2)]}return ({food:[[70,90],[55,65]],wood:[[25,40],[15,25]],gold:[[5,30],[0,15]],stone:[[10,30],[5,20]]})[k][diff-1]};
+const INHREL=.18;// a relic is rolled in fewer than one game in four, Easy and Normal only (DA fix 4)
+function rollInherit(diff){
+  if(!(diff>=0&&diff<=2))diff=1;
+  const r=G.settlers.find(s=>s.id===G.rulerId)||G.settlers[0],sp=r&&r.spouse!=null?G.settlers.find(s=>s.id===r.spouse):null;
+  const ax=chance(.5)?'m':'f',np=(ax==='m'?MALE:FEMALE).filter(n=>!G.settlers.some(s=>s.name===n));
+  const hi=R(INHHOW.length),how=INHHOW[hi],li=R(INHLEFT.length),left=INHLEFT[li],hold=how.nb?1+R((G.rivals||[]).length||3):0;
+  // three people: the spouse and two grown others (never the ruler or a child), each with a different want
+  const others=G.settlers.filter(s=>s!==r&&s!==sp&&!isChild(s)).sort(()=>rnd()-.5).slice(0,2),ws=INHWANT.map((w,i)=>i).sort(()=>rnd()-.5);
+  const ppl=[sp,...others].filter(Boolean).map((s,i)=>[s.id,ws[i]]);
+  // the lost glories: one near, then one or two far of other kinds
+  const nearK=pick(['title','folk','gold']),gl=[{k:nearK,v:INHGL[nearK].near[diff],won:0}];
+  const far=k=>k!==nearK&&INHGL[k].d[diff]&&(k==='land'?hold>0:!!(INHGL[k].far&&INHGL[k].far[diff])),pool=['title','work','land','folk','gold'].filter(far).sort(()=>rnd()-.5);
+  const nFar=chance(.5)?2:1;
+  if(INHGL.relic.d[diff]&&chance(INHREL))gl.push({k:'relic',won:0});
+  for(const k of pool){if(gl.length>nFar)break;const f=INHGL[k].far&&INHGL[k].far[diff];gl.push(k==='land'?{k,won:0}:{k,v:pick(f),won:0})}
+  // what is left: the stores within the difficulty's limits, one leaning high and one low (Easy only adds)
+  for(const k of ['food','wood','gold','stone']){const [lo,hi]=inhLim(diff,k),mid=Math.round((lo+hi)/2);G[k]=k===left.up?mid+R(hi-mid+1):k===left.dn?lo+R(mid-lo+1):lo+R(hi-lo+1)}
+  // the standing building, placed as the builders would (takeSlot), so it is in the first picture of the hold
+  const s=takeSlot(left.b==='field');if(s){G.bld.push({type:left.b,x:s[0],y:s[1]});G.built[left.b]=(G.built[left.b]||0)+1}
+  // the holder starts cooler on Normal and Hard (Easy keeps today's feeling)
+  const rv=hold?(G.rivals||[])[hold-1]:null;if(rv&&diff>0)rv.att=clamp(rv.att-(diff===2?15:10),-100,100);
+  G.inh={anc:pick(np.length?np:(ax==='m'?MALE:FEMALE)),ax,nick:pick(INHNICK),how:hi,left:li,hold,ppl,gl,ch:-1,rest:0,bld0:G.bld.length};
+  return G.inh;
+}
+// is this lost glory true now (the daily tick in a later phase reads it). Land: the holder's row (by rv.id, so it follows newcomers) is your vassal
+// (rv.ov 'p'), your kin's seat (rv.held.by 'p') or ashes you made (rv.burnt with rv.bbh your house), or any farmstead or colony of yours stands (G.lands)
+const inhRow=id=>{const rs=G.rivals||[];return rs.find((x,i)=>(x.id!=null?x.id:i+1)===id)||null};
+function inhGlTrue(g){
+  if(!G||!G.inh||!g)return false;
+  switch(g.k){
+    case 'title':return G.rank>=g.v;
+    case 'work':return (G.built[g.v]||0)>0;
+    case 'relic':return (G.relics||0)>0;
+    case 'land':{const rv=inhRow(G.inh.hold);return !!(rv&&(rv.ov==='p'||rv.held&&rv.held.by==='p'||rv.burnt&&rv.bbh===G.house))||(G.lands||[]).some(l=>l.pl)}
+    case 'folk':return folkN()>=g.v;
+    case 'gold':return G.gold>=g.v;
+  }
+  return false;
+}
+/* the opening card (phase 2): "Your inheritance", look B (his pick): the hold's picture, the rolled story (about 45 words), the lost glories as a row of
+   gold-ringed medallions (names only on the card; where each is now goes on the Next card and in Maud's lines), three choices written to the roll.
+   Queued by begin (10) while G.inh.ch is -1, so a reload before choosing shows it again. Each choice moves one or two numbers and leaves a memory (k 'inh', c the choice)
+   that may echo a year or more on (ECHO.inh). Counts: inh-seen, inh-ch0..2. */
+const inhH=I=>{let h=I.how*7;for(const c of I.anc)h+=c.charCodeAt(0);return h};// a fixed number from the roll, for the little words that need not be saved
+const inhHolder=()=>{const I=G.inh;return I&&I.hold?inhRow(I.hold):null};
+const inhRel=I=>I.ax==='m'?['Great-uncle','Great-grandfather'][inhH(I)%2]:['Great-aunt','Great-grandmother'][inhH(I)%2];
+const INHRELIC=["the Saint's Toe","St Hollin's jawbone",'the Blessed Thimble',"St Wendreda's sandal"];
+const INHLAND=['the east meadows','the long acre','the beck pastures','the willow holm'];
+// how it was lost: {A} the ancestor, {n} the nickname, {H} the holder's house, {he}/{his} the ancestor's
+const INHHOWT=[
+  "{A} {n} sat down to dice with a moneylender a lord, and rose at cockcrow a reeve. The moneylender left before breakfast, the deeds in his saddlebag.",
+  "{A} {n} marched on House {H} over a slight nobody now recalls. Forty went, twelve came home, and House {H} kept the meadows.",
+  "{A} {n} spent every coin on a stone bridge to the far bank, which held four sheep and a hermit. The spring flood took the bridge.",
+  "{A} {n} fed the valley for a year to mark a christening, and a second year for the baby's first tooth. The Abbey holds the note still.",
+  "{A} {n} wagered the best land that House {H}'s champion could not lift a loaded cart. He lifted it, and the ox.",
+  "{A} {n} promised House {H} a dowry fit to shame a duke. The wedding fell through. The dowry, somehow, did not.",
+  "{A} {n} gave the Abbey of St Smudge a lead roof, a new bell and, after one stirring sermon, nearly everything else.",
+  "{A} {n} moved House {H}'s boundary stone by moonlight and was caught carrying it. The lawsuit ran nine years."];
+// what is left, one line each (INHLEFT order)
+const INHLEFTT=["{He} left you a sound granary, a cellar of rye and a name the valley smiles at.","{He} left you a windmill that leaks and grain enough to keep it turning.",
+  "{He} left you one stout cottage and a woodpile older than you are.","{He} left you a third field, a heap of dressed stone and the family name.",
+  "{He} left you one cottage with a purse sewn into its thatch.","{He} left you a third field, a cart of quarry stone and not a penny besides."];
+// the last fancy thing to sell (choice 3), by how
+const INHSELL=["{A}'s ivory dice","{A}'s gilded spurs","the bridge's brass plaque","{A}'s silver ladle","{A}'s wagering ring","the dowry's empty chest","{A}'s jewelled psalter","{A}'s lawsuit robes"];
+const INHWANTW={peace:'wants peace',vengeance:'wants the old wrong righted',coin:'wants a full purse',faith:'wants the bell rung again',glory:'wants the house great again',land:'wants the old fields',feast:'wants a feast day',home:'wants a dry roof'};
+const inhFill=(t,I)=>{const rv=inhHolder();return t.replace(/\{A\}/g,I.anc).replace(/\{n\}/g,I.nick).replace(/\{H\}/g,rv?rv.house:'Brackwater').replace(/\{He\}/g,I.ax==='m'?'He':'She').replace(/\{he\}/g,I.ax==='m'?'he':'she').replace(/\{his\}/g,I.ax==='m'?'his':'her')};
+// a lost glory's name, and where it is now (the Next card and Maud; not on the opening card)
+function inhGlName(g){const I=G.inh;switch(g.k){case 'title':return 'the '+RANKS[g.v].n;case 'work':return 'the '+BUILD[g.v].n.toLowerCase();
+  case 'relic':return INHRELIC[inhH(I)%4];case 'land':return INHLAND[inhH(I)%4];case 'folk':return `${g.v} souls`;case 'gold':return `${g.v} gold`}return ''}
+function inhGlWhere(g){const I=G.inh,rv=inhHolder(),H=rv?'House '+rv.house:'';switch(g.k){case 'title':return 'out of reach for now';case 'work':return 'gone for building stone';case 'relic':return rv?`in ${H}'s chapel`:'pawned to the Abbey';
+  case 'land':return rv?`${H}'s sheep graze it`:'gone to the brambles';case 'folk':return 'gone down the valley';case 'gold':return 'spent long ago'}return ''}
+const INHGLIC={title:'renown',work:'bridge',relic:'chapel',land:'field',folk:'folk',gold:'gold'};
+// the medallions (his pick B), lit gold when won back
+const inhMedals=()=>{const I=G.inh;return `<div class="lgh">${I.gl.every(g=>g.won)?'All won back':I.gl.some(g=>g.won)?'Lost, and being won back':'Lost, and yours to win back'}</div><div class="lgb">${I.gl.map(g=>`<div${g.won?' class="won"':''}><i>${ic(INHGLIC[g.k]||'renown',22)}</i><b>${capF(inhGlName(g))}</b></div>`).join('')}</div>`};
+// one of the three people whose want fits, else the fallback
+const inhWho=(ws,fb)=>{const I=G.inh,p=I.ppl.find(([sid,w])=>ws.includes(INHWANT[w])&&byId(sid));return byId(p?p[0]:(I.ppl[fb]||I.ppl[0]||[])[0])||null};
+function inhCard(){
+  const I=G&&G.inh;if(!I||I.ch>=0)return null;const r=ruler();if(!r)return null;
+  const rv=inhHolder(),F=t=>inhFill(t,I),pw=(p,ws)=>{if(!p)return '';const w=INHWANT[(I.ppl.find(x=>x[0]===p.id)||[0,0])[1]];return ws.includes(w)?` ${p.name}, who ${INHWANTW[w]}, is pleased.`:` ${p.name} is pleased.`},wA=['vengeance','glory','land'],wB=rv?['peace','feast','faith']:['home','feast','faith'],wC=['coin'];
+  const pA=inhWho(wA,1),pB=inhWho(wB,2),pC=inhWho(wC,0);
+  const took=(i,p,t)=>{I.ch=i;tally1('inh-ch'+i);if(p){bump(p,r,12);remember('inh',p,{c:i})}if(!(G.tut>=0))log(`${MAUD}: "${maudBridge()}"`,'scribe');return t};// with no guide (Hard, or a reload) Maud's bridging line goes in the log
+  const pic=holdSnap();
+  return {kind:'Your inheritance',title:`What ${I.anc} left`,cls:'inhc',pic,
+    text:`${inhRel(I)} ${F(INHHOWT[I.how])} ${F(INHLEFTT[I.left])}`,post:inhMedals(),
+    choices:[
+      {t:'Swear to win it all back',d:`+5 renown.${pw(pA,wA)}${rv?` House ${rv.house} frowns.`:''}`,fn(){G.renown+=5;if(rv)moveAtt(rv,-8);
+        return took(0,pA,`${r.name} kneels at the cold hearth and swears it, loud enough for the rafters. ${rv?`By Sunday the oath has reached House ${rv.house}, who do not care for it.`:'Sister Maud writes it down, and underlines it twice.'}`)}},
+      rv?{t:`Ride to House ${rv.house} with a gift of rye`,d:`8 food. They warm to you.${pw(pB,wB)}`,fn(){G.food=Math.max(0,G.food-8);moveAtt(rv,12);
+          return took(1,pB,`${lordOf(rv)} receives the rye with a long look, then pours the wine. Nothing is given back, but the door is open.`)}}
+        :{t:F(`Strip {A}'s follies for good timber`),d:`+12 wood.${pw(pB,wB)}`,fn(){G.wood+=12;return took(1,pB,F(`Down come {A}'s painted tower, {his} viewing stand and a door that opened onto nothing. They make fine firewood and better rafters.`))}},
+      {t:F(`Sell ${INHSELL[I.how]} at the fair`),d:`+12 gold.${pw(pC,wC)}`,fn(){G.gold+=12;return took(2,pC,F(`A pedlar from the coast pays twelve gold for ${INHSELL[I.how]}, and rides off whistling. ${r.name} counts the coins twice and wonders what they were really worth.`))}}
+    ]};
+}
+// the opening card's memory, a year or more on: a small gift if it went well, a small grumble if not (one choice, as other old debts)
+ECHO.inh=function(m,s,good,r,yr){
+  const p=byId(m.sid),I=G.inh;if(!p||!I||p.ruler||isChild(p))return null;const A=I.anc,rv=inhHolder();
+  const T=[[`${p.name} has not forgotten the oath on the cold hearth in ${yr}. ${capF(heW(p))} has been asking the old folk where things stood in ${A}'s day, and brings you a list, and a purse found in an old wall.`,'+8 gold, +2 renown.',()=>{G.gold+=8;G.renown+=2}],
+          [`${p.name} remembers the oath on the cold hearth in ${yr}, and has begun asking at supper, in front of everyone, when the winning back will start.`,`${p.name} sulks a while.`,()=>{addBuff(p,'Still waiting on that oath',-4,10)}]],
+    B=rv?[[`${p.name} remembers the rye you sent to House ${rv.house} in ${yr}. This harvest, their carts come the other way, unasked.`,'+15 food.',()=>{G.food+=15}],
+          [`${p.name} remembers the rye you sent to House ${rv.house} in ${yr}, and that they never once sent so much as a sack of oats back.`,`${p.name} thinks less of the whole business.`,()=>{bump(p,r,-6)}]]
+        :[[`${p.name} remembers the year you tore down ${A}'s follies. The last of that timber is still sound, and goes into the stores.`,'+10 wood.',()=>{G.wood+=10}],
+          [`${p.name} remembers the year you tore down ${A}'s follies, and has decided the painted tower was the finest thing the hold ever had.`,`${p.name} sighs at every new building.`,()=>{addBuff(p,'Misses the painted tower',-3,10)}]],
+    C=[[`The pedlar who bought ${inhFill(INHSELL[I.how],I)} in ${yr} is back, sheepish. ${p.name} talks him into paying a little more, for luck.`,'+6 gold.',()=>{G.gold+=6}],
+       [`${p.name} has seen ${inhFill(INHSELL[I.how],I)} again, on a merchant's belt in the market, and says it was worth three times what you took.`,`${p.name} is cross about it.`,()=>{bump(p,r,-6)}]];
+  const [text,d,f]=[T,B,C][m.c||0][good?0:1];
+  return {who:[p],kind:'Old debts',title:good?`${p.name} remembers ${A}`:`${p.name} brings up ${A} again`,text,choices:[{t:good?'Well remembered':'Let it pass',d,fn(){f();return good?`${p.name} looks pleased with ${himW(p)}self.`:`${p.name} lets it drop, for now.`}}]};
+};
+/* winning a lost glory back (phase 4): inhTick (once a day, from tick in 06) ticks the first glory now true (inhGlTrue) and queues the gilded card
+   (kind 'A lost glory', echo 'x+', the golden hold picture, his pick B); a lost title instead folds into the "A new rank" card (inhRankFold, from riseRank).
+   Each: renown 10 (the last 25), +6 mood for 12 days, a Chronicle annal, count inh-won. The last one: G.inh.rest and rid (the ruler then), rc('rs')
+   so the reign's epithet race names them the Restorer (02), and the ancestor's nickname is struck through and mended on the card. Now and then, mid-season,
+   Maud names one still lost in the log (inhMaud). */
+const INHHOWV=['diced away','lost in a war','sank in a river','fed to the valley','wagered away','promised away','gave to the Abbey','lost at law'];
+const inhLeft=()=>G.inh?G.inh.gl.filter(g=>!g.won):[];
+function inhReward(g){
+  const I=G.inh,r=ruler();g.won=G.day||1;const last=!inhLeft().length,rn=last?25:10;
+  G.renown+=rn;allBuff('A lost glory won back',6,12);tally1('inh-won');
+  annal(`${capF(inhGlName(g))}, lost by ${I.anc} ${I.nick}, comes back to House ${G.house}.`,'good');
+  if(last){I.rest=G.day||1;I.rid=r?r.id:0;rc('rs');if(r)life(r,`Wins back the last of what ${I.anc} lost, and is called the Restorer.`)}
+  return {rn,last,r};
+}
+// the closing lines: what is still lost, or the Restorer and the mended nickname
+function inhTail(last,r){const I=G.inh,l=inhLeft().map(inhGlName);
+  return last?`<span class="rl"><b>All that ${I.anc} lost is won back.${r?` The Chronicle will call ${r.name} the Restorer.`:''}</b></span>`:`<span class="rl"><b>Still lost: ${andW(l)}.</b></span>`}
+const inhMended=()=>{const I=G.inh;return `<div class="restor">${I.anc} <span class="strk"><s>${I.nick}</s><ins>the Forgiven</ins></span></div>`};
+function inhWinText(g){
+  const I=G.inh,A=I.anc,n=inhGlName(g),el=G.settlers.filter(s=>!isChild(s)).sort((a,b)=>a.born-b.born)[0],old=el?el.name:'the oldest in the hold';
+  switch(g.k){
+    case 'work':return `${A} let ${n} fall for want of mending, and it went for building stone. It stands again, and ${old} has walked across it four times today just to feel it hold.`;
+    case 'relic':return `${capF(n)} is home, in a little silver box above the altar, as it was before ${A} ${INHHOWV[I.how]} the house's glory. ${old}, who remembers it going, weeps all through Mass.`;
+    case 'land':return `${capF(n)} is ours again. The first plough in forty years turns the ground, and half the hold walks behind it to watch the furrow.`;
+    case 'folk':return `The hold counts ${g.v} souls again, as many as in the best of ${A}'s days. Sister Maud has had to rule more lines in the book.`;
+    case 'gold':return `Once more the coffers hold ${g.v} gold, the most since ${A} ${INHHOWV[I.how]} the rest. The strongbox is counted twice and locked three times.`;
+    case 'title':return `The title ${A} ${INHHOWV[I.how]} is ours again.`;
+  }return ''}
+function inhWin(g){
+  const {rn,last,r}=inhReward(g),n=inhGlName(g),pic=Object.assign(holdSnap(),{g:1});
+  queueEvent({kind:'A lost glory',title:`${capF(n)} ${g.k==='folk'||g.k==='gold'?'again':'comes home'}`,echo:'x+',pic,cls:'inhc',
+    text:`${inhWinText(g)} ${inhTail(last,r)}`,post:inhMedals()+(last?inhMended():''),
+    choices:[{t:last?'Ring every bell in the hold':'Ring the chapel bell',d:`+${rn} renown came with it. All folk: a lost glory won back.`,fn(){return last?`The bells ring from noon to dark, and nobody in the hold says ${G.inh.nick} without smiling for a week.`:'The bell rings out over the fields, and three neighbouring hamlets send to ask what happened.'}}]});
+}
+// a lost title reached: its words, renown and mood fold into the rank card (riseRank), so one card, not two
+function inhRankFold(ni){
+  const I=G&&G.inh;if(!I||I.ch<0)return '';const g=I.gl.find(x=>x.k==='title'&&!x.won&&ni>=x.v);if(!g)return '';
+  const {rn,last,r}=inhReward(g);return ` <span class="rl">${inhWinText(g)} +${rn} renown.</span>${inhTail(last,r)}`;
+}
+function inhTick(){
+  const I=G&&G.inh;if(!I||G.over||I.ch<0)return;
+  for(const g of I.gl)if(!g.won&&inhGlTrue(g)){inhWin(g);return}// one a day
+  if(G.day%DPS===Math.floor(DPS/2)&&chance(.35))inhMaud();
+}
+// Maud names one still lost, and where it is (the log)
+function inhMaud(){const l=inhLeft();if(!l.length)return;const g=pick(l),I=G.inh,n=inhGlName(g);
+  const L=g.k==='relic'?["Relics come home from crusades, when they come home at all. I mention "+n+" only in passing.",`${capF(n)} is ${inhGlWhere(g)}. I pray for its return, and also for whoever has it to stub a toe.`]
+    :[`${capF(n)}: ${inhGlWhere(g)}. I have left a space for it in the book, and the space is getting dusty.`,`${I.anc} lost ${n}. I have it in writing, which is more than ${I.anc} ever had.`];
+  log(`${MAUD}: "${pick(L)}"`,'scribe')}
 /* Contents of 09-family.js: Notable families (a lock exception, his OK 2026-11-22; part A lines and names, part B favour, power, acts and cards, part C council and drama, part D the ladder and strong families).
    - the store: G.fam, famS, famL, famNew, famJoin (arrival), famKid (birth), famRehome (a family that arrives together), famOf, famAll
    - the dead and dying out: famDead (the roster, from kill), famOut (from removeSettler and kill), famSeason (missing lines, seats, pruning)
@@ -11904,7 +12327,7 @@ function rpLgEnd(w){try{if(!w||!w.lg)return;const y=rivals().find(x=>x.id===w.lg
      part 3, a finished place (CLTW, clDone, clTown, clFinish) and Maud's quiet crew line (maudCrewLn); who built it, places raising their own (CLSELFP, CLPRIDE, clPride, CLSLET, clSelf; landCool), the founding family (landFp, landLean, landLeanW) and a lost break-away (landHeel, before landMarch);
      part 2's letters by land kind are tagged lines in LANDGIFT and LANDNEWS (landPick)
    - save: save, loadSave, packSave, unpackSave, file transfer
-   - new game: newGame (hold codes: G.hc), makeHold
+   - new game: newGame (hold codes: G.hc), makeHold (the rolled inheritance on its own stream: rollInherit in 08)
    - More: docs/rule.md, docs/screens.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
 /* ---------- decrees ---------- */
@@ -12257,7 +12680,7 @@ function lawMoods(m,s){for(const k in LAWS){const o=lawOpt(k);if(o.m)m.push([o.l
 const HARSHL={tax:'Heavy taxes',food:'Lean rations',work:'Forced labour',arms:'Sellswords'};
 const harshLaws=()=>Object.keys(HARSHL).filter(k=>law(k)===2);
 // laws that marked a reign: held for at least most of a year and two fifths of it (from G.reign.lw)
-function lawNotes(g){if(!g||!g.lw)return [];const D=Math.max(1,G.day-g.from);return Object.keys(g.lw).filter(k=>g.lw[k]>=Math.max(DPY*.75,D*.4)).sort((a,b)=>g.lw[b]-g.lw[a])}
+function lawNotes(g){if(!g||!g.lw)return [];const D=Math.max(1,G.day-g.from),seen=new Set();return Object.keys(g.lw).filter(k=>g.lw[k]>=Math.max(DPY*.75,D*.4)).sort((a,b)=>g.lw[b]-g.lw[a]).filter(k=>{const b=k.replace(/\d+$/,'');if(seen.has(b))return false;seen.add(b);return true})}
 // each day: pay the arms (never out of tomorrow's wages: unpaid spears just stay home), let justice tip opinions of the ruler, and count days under each law for the reign
 function lawDay(){
   {const c=armsCost();G.armsUnpaid=c>0&&G.gold<c+wages()+ARMSKEEP;if(!G.armsUnpaid)G.gold-=c}
@@ -12380,7 +12803,7 @@ function councilHTML(){
   if(!S.length)return '';// nothing to show until advisers sit (the Later line on Rule says when)
   const once=famS().rp===famSn();// one Replace a season for the whole council (09-family.js)
   for(const [k,s] of S){const w=councilWish(k,s),o=getOp(s,r),feel=s.buffs.some(b=>b.l==='Ignored at council'&&b.until>G.day)?'Sulking':o>=50?'Loyal':o>=15?'Content':o>-20?'Cool':'Wary',why=famRepWhy(k),op=HO.crep===k&&!why;
-    h+=`<div class="prow cnrow">${portrait(s,44)}<div><b>${s.name}</b>, ${COUNCIL[k].n.toLowerCase()} <small>(${feel})</small><div class="sub">${w?`Would like to ${LAWASK[w[0]+w[1]]}.`:k==='spymaster'?'Listening at doors. The whispers are just below.':'Happy with the laws, for now.'}</div></div>`
+    h+=`<div class="prow cnrow">${portrait(s,44)}<div><b class="cnnm">${s.name}</b><small class="cnjob">${cap1(COUNCIL[k].n.toLowerCase())} · ${feel}</small><div class="sub">${w?`Would like to ${LAWASK[w[0]+w[1]]}.`:k==='spymaster'?'Listening at doors. The whispers are just below.':'Happy with the laws, for now.'}</div></div>`
       +`<button class="btn sm crepb${op?' wax':''}" data-act="crep" data-k="${k}"${why?' disabled':''}>${op?'Close':'Replace'}</button></div>`;
     if(op)h+=councilRepHTML(k,s)}
   if(once)h+='<div class="sub crepw">You have changed the council this season. The next change waits for a new season.</div>';
@@ -13069,11 +13492,13 @@ function makeHold(house,diff,f,sig){
   [r,sp,kid,a,b,c].forEach(s=>{G.settlers.push(s)});famAll();r.life=[[0,`Founds House ${house} at the edge of the old forest, as its first ${titleOf(r)}.`]];sp.life=[[0,`Founds the hold beside ${r.name}, and does most of the lifting.`]];kid.life=[[kid.born,`Born to ${r.name} and ${sp.name}. Comes along to the new hold, complaining.`]];a.life=[[0,'One of the first to settle the hold.']];b.life=[[0,'One of the first to settle the hold, and never lets anyone forget it.']];c.life=[[0,'Comes along to the new hold, mostly for the naps.']];
   for(const x of G.settlers)for(const y of G.settlers)if(x!==y)x.op[y.id]=R(7)-2;
   log(`House ${house} founds a hold at the edge of the old forest.`,'story');
-  log(`${MAUDT}, arrives to keep the Chronicle of House ${house}. She has brought far too much ink.`,'scribe');
+  log(`${MAUDT}, has kept the Chronicle of House ${house} since before ${r.name} could walk. She turns to a clean page and trims her quill for better days.`,'scribe');
   log('Give everyone a job in the Folk tab. Raise cottages and fields in the Build tab.','info');
   log(`${r.name} is the ${titleOf(r)}. ${sp.name} is ${hisW(r)} spouse, and little ${kid.name} is the heir.`,'info');
   G.sig=sig?{c:sig.c,e:sig.e,p:sig.p}:sigHash(house);
   mkRivals();
+  // the rolled inheritance (rollInherit, 08-story.js): from the hold code, on a stream of its own, so a code still makes the same map, folk and neighbours as before
+  {const r0=RNDS;if(RNDS)RNDS=rng((Math.imul(RNDB,69069)^0x6a09e667)>>>0);try{rollInherit(diff)}finally{RNDS=r0}}
   syncKin();reign();
   retarget();
   G.settlers.forEach(s=>{s.x=s.tx;s.y=s.ty});
@@ -13193,7 +13618,7 @@ function agLetter(i,a){const rv=rivals()[i],str=Math.round(rivalStr(rv)*(a.bot?.
   const war=pwOn(i)?`The war is all they talk of: ${str} under arms, against your ${fp}.`:rv.att<=-50?`${L} keeps about ${str} under arms, against your ${fp}, and talks of you a great deal, none of it kind.`
     :rv.att<=-20?`${L} keeps about ${str} under arms. They grumble about you over supper, but nobody has sharpened anything.`:rv.att>=20?`${L} keeps about ${str} under arms, and speaks well of you, which makes me feel almost guilty.`:`${L} keeps about ${str} under arms. No talk of war.`;
   let x='';const H=vHeir(rv);if(a.lord!==rv.lord){a.nwx=1;x=` The old ${((rv.past||[]).slice(-1)[0]||{}).sex==='f'?'lady':'lord'} is buried, and ${L} has the seat. Nobody asked me. I still have my place.`;a.lord=rv.lord;a.hr=H.nm}
-  else if(a.hr!==H.nm){a.nwx=1;x=` The heir is ${H.nm}, ${H.age}${H.age<6?', and mostly sticky':H.age<14?', and already bossy':''}.`;a.hr=H.nm}
+  else if(a.hr!==H.nm){a.nwx=1;x=` The heir is ${H.nm}, ${H.age<1?'still in the cradle':H.age}${H.age<1?'':H.age<6?', and mostly sticky':H.age<14?', and already bossy':''}.`;a.hr=H.nm}
   return `${op} ${cw} ${war}${x}${valAgLine(i)}`}// a plot heard of there (valley scheming)
 // the news line only when something changed since the last one (strength by a tenth, their mood, a new lord or heir); the full letter is always on the card
 const agNews=(i,a)=>{const rv=rivals()[i],st=Math.round(rivalStr(rv)*(a.bot?.6:1)),b=pwOn(i)?4:rv.att<=-50?3:rv.att<=-20?2:rv.att>=20?0:1,o=a.nw,nx=a.nwx;a.nwx=0;
@@ -13281,7 +13706,7 @@ const scPips=sc=>{const n=Math.max(1,Math.round((sc.u-sc.d)/DPS)),k=clamp(Math.f
 // the goal list (mock-up 4): costs and odds before you tap. bon: the Spymaster's better odds when the council agreed
 function evScheme(i,bon){const rv=rivals()[i],a=agOf(i),sm=smOf(),nm=agName(a);
   return {kind:'Scheme',seal:shield(rv.house,34),title:`Against House ${rv.house}`,who:sm?[sm]:[],
-    text:`${nm} is in place at House ${rv.house}. ${sm?pick([`${sm.name} spreads a map on the table and weights it with your second-best cup.`,`${sm.name} closes the shutters, checks under the table, and unrolls a map.`,`${sm.name} lays out a map, three candles and a list, and taps the list meaningfully.`,`${sm.name} has drawn House ${rv.house} on the back of a supper bill, with arrows.`]):pick(['You spread a map on the table yourself, since nobody else will.','You unroll a map yourself and weight it with a turnip, for want of a spymaster.'])} One scheme at a time, and the gold goes up front.${a.own?'':` ${nm} is only hired help, and will not touch the riskier work.`}${rv.ov==='p'?' They are your own vassal: a secret is as far as decency goes, for now.':''}`,
+    text:`${nm} is in place at House ${rv.house}. ${sm?pick([`${sm.name} spreads a map on the table and weights it with your second-best cup.`,`${sm.name} closes the shutters, checks under the table, and unrolls a map.`,`${sm.name} lays out a map, three candles and a list, and taps the list meaningfully.`,`${sm.name} has drawn House ${rv.house} on the back of a supper bill, with arrows.`,`${sm.name} pins a map to the wall with a bread knife, which nobody mentions.`,`${sm.name} has carved little wooden figures of everyone at House ${rv.house}, and lines them up on the table.`,`${sm.name} draws the shutters in broad daylight and lowers ${hisW(sm)} voice for no reason at all.`]):pick(['You spread a map on the table yourself, since nobody else will.','You unroll a map yourself and weight it with a turnip, for want of a spymaster.'])} One scheme at a time, and the gold goes up front.${a.own?'':` ${nm} is only hired help, and will not touch the riskier work.`}${rv.ov==='p'?' They are your own vassal: a secret is as far as decency goes, for now.':''}`,
     choices:scGoals(i).map(g=>{const c=scCost(g),w=scGoalWhy(i,g),p=scOdds(i,g,bon);return {t:SCG[g].n,d:`${c} gold. ${SCG[g].d} Odds: ${oddsW(p)}.`,dis:!!w,why:w,fn:()=>scStart(i,g,bon)}})
       .concat([{t:'Not now',d:'The map goes back in the drawer.',fn:()=>`The map goes back in the drawer. ${nm} goes on listening, which is cheaper.`}])}}
 const SCGO={rob:['{n} has found where the strongbox lives, and is making friends with the floorboards.','{n} has learned which stair creaks on the way to the strongbox, and is learning to step over it.','{n} has made friends with the steward, who keeps the strongbox key on a string and talks in his cups.'],burn:'{n} has begun buying lamp oil, a little at a time, from three different pedlars.',
@@ -13548,8 +13973,8 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
   if(X.length)h+='<h3 class="mh">Secrets you hold</h3>'+X.map(([x,j])=>`<div class="secr"><span class="sseal"></span><div><b>${secName(x)}</b><small>${SECN[x.k]} · found ${yearOf(x.d)}</small></div><button class="btn sm" data-act="secret" data-j="${j}" ${G.modal||G.over?'disabled':''}>Use</button></div>`).join('');
   return h+'</div>'}
 /* Contents of 10-screen.js: What is on screen: icons, portraits, the tabs, cards, input and the guide.
-   - icons & portraits: ICONS, ic, gBody, pNeck (necklaces), pScarf, pScar (scars and eyepatches), portrait
-   - rendering: renderTop (with the ruler medallion, medal), alerts, the Hold tab (jobTiles, holdRow, alertsHTML, projCard, renderHold), the Folk tab (People: folkTile, wallSec, peopleHTML; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild, renderHouse, renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war; love cards: loveHearts), refresh, setView, begin, showStart
+   - icons & portraits: ICONS, ic, waxSeal (WAXEMB, WAXN), gBody, pNeck (necklaces), pScarf, pScar (scars and eyepatches), portrait
+   - rendering: renderTop (with the ruler medallion, medal), alerts, the Hold tab (jobTiles, holdRow, alertsHTML, projCard, the Next card: inhLine, inhWhereL, goalCard; renderHold), the Folk tab (People: folkTile, wallSec, peopleHTML; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild, renderHouse, renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war, ev.cls (the opening card: inhc); love cards: loveHearts), refresh, setView, begin, showStart
    - the web of the valley (valley scheming part 4, before HPT): the Neighbours page's picture, VWME, VWP, vwAt, VWIC, VWLS, VWHW, VWLEG, vwWed, valTies, vwPath, vwLine, vwBadge, vwNode, vwLand, valWebHTML, valWebFoot (act vwtip)
    - the House tab (his pick B, 2026-11-25): a picture board, HPT (one entry per tile and its page), hpTile, hpPageHTML (the page in the tab, UI.hp; act hpo; an entry's foot goes under its picture), rulerCard, cellarHTML, bloodHTML, legacyHTML, setHTML, hpArt, hpNoteK, lawsW, renderHouse
    - the hold from the front: the neighbours' pictures (HPROW, hpCot in the house style, the land: hpCrag, hpWood, hpRiver; hpWorks; life: hpWar, hpSnow; nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap; a burned seat hpAsh), holdPic (dusk with p.dk, style p.st, land p.ld, life p.lf, war p.war), holdSnap; nbPageHTML with Declare war (pwPageHTML) and, from valley scheming part 1, the titles line (nbTitles), allies by wedding (nbAllies) and one card per great family (nbFamsHTML, vFamCard, vFeel, VAGL); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
@@ -13560,7 +13985,7 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
    - Families of the Hold (Notable families part B): FAMALL, FAMCOL, famPic, famHomePic (FHPIC), famCol, FAMPW, FAMFL, famChip, famLine, famRowHTML, FAMMAUD2, famListHTML, famTree, famPageHTML, FAMPG, famDemHTML, famRaiseHTML (part D: a waiting demand, Raise them up), famCardLine (the person card's "of the Brannocks")
    - a look back at each season: seasonSnap, levelGains, silverLine, skillGains, SSNQ, seasonReport
    - input; map zoom gestures; tap a building: bldAt, openBinfo, sheets
-   - the first-game guide (told by Sister Maud): TUT, tutStep, and lessons told when things first matter (LESSONS, lessonOn; House notes: noteOn, houseNote); the season report: seasonReport, daily
+   - the first-game guide (told by Sister Maud): TUT, bld0, maudBridge, tutGlories, tutStep, and lessons told when things first matter (LESSONS, lessonOn; House notes: noteOn, houseNote); the season report: seasonReport, daily
    - boot (placeMap: on a computer screen the map moves to #stage on the left)
    - More: docs/screens.md, docs/map.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
@@ -13629,7 +14054,28 @@ const ICONS={
   music:'<path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 9 18zM19 16a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 19 16z"/>'
 };
 function ic(n,sz,cls){return `<svg class="ic${cls?' '+cls:''}" width="${sz||20}" height="${sz||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`}
-const KINDIC={'A new rank':'renown','Golden Age':'renown',Council:'hall','Old debts':'hall',Crusade:'chapel',Raid:'palisade',Visitor:'folk',Trade:'gold',Quarrel:'folk',Courtship:'heart',Sickness:'chapel',Harvest:'food',Hunt:'tower',Intrigue:'renown',Court:'renown',Faith:'chapel',Heir:'renown',Training:'build',Beast:'palisade',Monster:'stone',Haunting:'chapel',Dragon:'renown',Festival:'tavern',Weather:'field',Pestilence:'granary',Kin:'folk',Scandal:'renown',Expedition:'tower',Fire:'hut',Justice:'hall',Craft:'build',Neighbour:'gold','Your lands':'field','Lord of the Valley':'renown','Lady of the Valley':'renown',Letters:'renown',War:'barracks',Treasure:'gold',Elder:'chapel',Murder:'palisade',Revolt:'folk',Succession:'renown',Pretender:'barracks'};
+let WAXN=0;
+const WAXEMB={
+  hall:'<g fill="#63100d"><path d="M50 28L31 43H36V66H45V53H55V66H64V43H69Z"/><rect x="43" y="42" width="14" height="6" rx="1" fill="#821814"/></g>',
+  renown:'<path fill="#63100d" d="M31 62L34 40L43 49L50 35L57 49L66 40L69 62ZM32 65H68V69H32Z"/>',
+  barracks:'<path d="M33 33L67 67M67 33L33 67M30 38L38 30M62 30L70 38M32 62L38 68M62 68L68 62" stroke="#63100d" stroke-width="4.5" stroke-linecap="round" fill="none"/>',
+  palisade:'<path d="M33 33L67 67M67 33L33 67M30 38L38 30M62 30L70 38M32 62L38 68M62 68L68 62" stroke="#63100d" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
+};
+function waxSeal(n){
+  const i=++WAXN,emb=WAXEMB[n]||`<g transform="translate(27,27) scale(1.92)" fill="none" stroke="#63100d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</g>`;
+  return `<div class="waxseal" aria-hidden="true"><svg class="wax-svg" viewBox="0 0 100 100"><defs>`
+    +`<radialGradient id="wg${i}" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#b8322c"/><stop offset="65%" stop-color="#8c1d18"/><stop offset="100%" stop-color="#590d0a"/></radialGradient>`
+    +`<radialGradient id="wl${i}" cx="65%" cy="68%" r="65%"><stop offset="0%" stop-color="#9e241f"/><stop offset="75%" stop-color="#781511"/><stop offset="100%" stop-color="#4d0907"/></radialGradient>`
+    +`<filter id="we${i}" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="1.2" stdDeviation="0.6" flood-color="#ff8a80" flood-opacity="0.35"/><feDropShadow dx="0" dy="-1.2" stdDeviation="0.8" flood-color="#2b0302" flood-opacity="0.75"/></filter>`
+    +`</defs>`
+    +`<path fill="url(#wg${i})" d="M50,4C58,3 65,7 72,10C80,13 88,18 91,26C94,34 97,42 96,51C95,60 93,68 88,76C83,84 76,90 67,93C58,96 49,97 40,95C31,93 22,90 16,83C10,76 5,68 4,59C3,50 4,41 8,32C12,23 18,15 26,10C34,5 42,5 50,4Z"/>`
+    +`<path fill="none" stroke="rgba(255,190,180,.28)" stroke-width="1.5" stroke-linecap="round" d="M26,12C34,7 42,7 50,6C58,5 65,9 72,12C79,15 86,20 89,27"/>`
+    +`<circle cx="50" cy="50" r="33" fill="none" stroke="#520a08" stroke-width="3" opacity=".6"/>`
+    +`<circle cx="50" cy="50" r="31.5" fill="url(#wl${i})" stroke="#c9463e" stroke-width="1.2"/>`
+    +`<g filter="url(#we${i})">${emb}</g>`
+    +`</svg></div>`;
+}
+const KINDIC={'Your inheritance':'house','A lost glory':'renown','A new rank':'renown','Golden Age':'renown',Council:'hall','Old debts':'hall',Crusade:'chapel',Raid:'palisade',Visitor:'folk',Trade:'gold',Quarrel:'folk',Courtship:'heart',Sickness:'chapel',Harvest:'food',Hunt:'tower',Intrigue:'renown',Court:'renown',Faith:'chapel',Heir:'renown',Training:'build',Beast:'palisade',Monster:'stone',Haunting:'chapel',Dragon:'renown',Festival:'tavern',Weather:'field',Pestilence:'granary',Kin:'folk',Scandal:'renown',Expedition:'tower',Fire:'hut',Justice:'hall',Craft:'build',Neighbour:'gold','Your lands':'field','Lord of the Valley':'renown','Lady of the Valley':'renown',Letters:'renown',War:'barracks',Treasure:'gold',Elder:'chapel',Murder:'palisade',Revolt:'folk',Succession:'renown',Pretender:'barracks'};
 // dead: X.X eyes and a flat mouth (the End of a reign card greys it out and adds a skull).
 // A face by age: babies under 2 come swaddled, children have big shiny eyes and rosy cheeks, hair greys from 42 (as on the map).
 // Small touches stay the same for a person (v, from id and birth day): hair style, cheeks, freckles, curls, a moustache, a bald pate after 58.
@@ -13880,11 +14326,17 @@ function nextLine(){const q=nq();if(!q.length)return '';
     return `<div class="actrow nqr"><div class="sub">${q.length>1?i+1+'. ':''}<b>${qName(n)}</b>${sh?` <span class="nqs">needs ${sh}</span>`:i===0?' <span class="nqs">starts as soon as this is done</span>':''}</div><button class="x" data-act="nextclr" data-i="${i}" aria-label="Take ${qName(n)} off the list">×</button></div>`}).join('')+'</div>'}
 // the next rank in view on the Hold tab once the guide is over (2026-11-11, for the drop between year 1 and year 5): renown and folk against what it asks; a tap says how renown comes
 let GOALO=false;
+// the rolled inheritance (his pick C): the title says so when the next rank is a lost one, and one line lists the rest, each ticked as it comes back;
+// at Kingdom the card stays with only that line while any are left. Tapped open, it says where each still-lost one is (inhGlWhere, 08)
+function inhLine(skip){const I=G&&G.inh;if(!I||!I.gl.some(g=>!g.won))return '';const l=I.gl.filter(g=>g!==skip);if(!l.length)return '';
+  return `<span class="glC">${skip?'Also lost':'Lost'} by ${I.anc}: ${l.map(g=>`<span${g.won?' class="ok"':''}>${inhGlName(g)}</span>`).join(', ')}</span>`}
+const inhWhereL=()=>{const I=G.inh;return I?inhLeft().map(g=>`${capF(inhGlName(g))}: ${inhGlWhere(g)}.`).join(' '):''};
 function goalCard(){
-  if(!G||G.tut>=0||G.over)return '';const nx=RANKS[G.rank+1];if(!nx)return '';
+  if(!G||G.tut>=0||G.over)return '';const nx=RANKS[G.rank+1],I=G.inh,lt=nx&&I?I.gl.find(g=>g.k==='title'&&!g.won&&g.v===G.rank+1):null,il=inhLine(lt);
+  if(!nx)return il?`<button class="parch card goal" data-act="goal" aria-expanded="${GOALO}"><span class="grow"><span>Still to win back</span></span>${il}${GOALO?`<span class="sub gh">${inhWhereL()}</span>`:''}</button>`:'';
   const pp=folkN(),f=clamp(Math.min(G.renown/nx.r,pp/nx.pop),0,1);tally1('goal-seen');
-  return `<button class="parch card goal" data-act="goal" aria-expanded="${GOALO}"><span class="grow"><span>Next: <b>${nx.n}</b></span><span class="gn">${G.renown>=nx.r?nx.r+" renown ✓":fmt(Math.floor(G.renown))+" of "+nx.r+" renown"} · ${pp>=nx.pop?nx.pop+" folk ✓":pp+" of "+nx.pop+" folk"}${G.rank===3?' · a Royal Palace':''}</span></span><span class="bar"><i style="width:${Math.round(f*100)}%"></i></span>`
-    +(GOALO?`<span class="sub gh">Renown comes with every new year, and faster with a chapel or a great hall. Feasts, finished buildings and brave choices on the cards add more. Folk come with cottages, weddings and the odd wanderer.</span>`:'')+'</button>'}
+  return `<button class="parch card goal" data-act="goal" aria-expanded="${GOALO}"><span class="grow"><span>Next: <b>${nx.n}</b>${lt?`, <span class="gsub">the title ${I.anc} ${INHHOWV[I.how]}</span>`:''}</span><span class="gn">${G.renown>=nx.r?nx.r+" renown ✓":fmt(Math.floor(G.renown))+" of "+nx.r+" renown"} · ${pp>=nx.pop?nx.pop+" folk ✓":pp+" of "+nx.pop+" folk"}${G.rank===3?' · a Royal Palace':''}</span></span>${il}<span class="bar"><i style="width:${Math.round(f*100)}%"></i></span>`
+    +(GOALO?`<span class="sub gh">Renown comes with every new year, and faster with a chapel or a great hall. Feasts, finished buildings and brave choices on the cards add more. Folk come with cottages, weddings and the odd wanderer.${il?' '+inhWhereL():''}</span>`:'')+'</button>'}
 function projCard(){
   const p=G.proj;if(!p)return nq().length?`<div class="parch card bcard">${nextLine()}</div>`:'';
   const f=Math.min(100,Math.round(p.done/p.need*100)),n=G.settlers.filter(s=>active(s,'build')).length,r=buildRate(),left=r>0?Math.max(1,Math.ceil((p.need-p.done)/r)):0,all=p.done/p.need<.1;
@@ -14212,7 +14664,7 @@ function upgHTML(t){
   const u=UPG[t];if(!u||!G.built[t])return '';const l=lv(t),pips=`<span class="upips">${ULV.map((n,i)=>`<i class="${i<=l?'on':''}">${n}</i>`).join('')}</span>`;
   if(l>=u.length)return `<div class="upg">${pips}<div class="sub">Fully upgraded.</div></div>`;
   const n=u[l],w=upWhy(t);
-  return `<div class="upg">${pips}<div class="sub"><b>${n.n}.</b> ${n.fx} ${cap1(bDays(n.work))}.</div><div class="cost">${Object.entries(ucost(t)).map(([k,v])=>`<span class="cchip${(G[k]||0)<v?' no':''}">${ic(k,15)}${v}</span>`).join('')}</div>${w&&qShow(t,1)?qBtn(t,1).replace('btn sm','btn'):`<button class="btn${w?'':' wax'}" data-act="upg" data-b="${t}" ${w?'disabled':''}>${w||'Upgrade to '+ULV[l+1].toLowerCase()}</button>`}</div>`;
+  return `<div class="upg">${pips}<div class="sub">Built in ${ULV[l].toLowerCase()}. Next: <b>${n.n}.</b> ${n.fx} ${cap1(bDays(n.work))}.</div><div class="cost">${Object.entries(ucost(t)).map(([k,v])=>`<span class="cchip${(G[k]||0)<v?' no':''}">${ic(k,15)}${v}</span>`).join('')}</div>${w&&qShow(t,1)?qBtn(t,1).replace('btn sm','btn'):`<button class="btn${w?'':' wax'}" data-act="upg" data-b="${t}" ${w?'disabled':''}>${w||'Upgrade to '+ULV[l+1].toLowerCase()}</button>`}</div>`;
 }
 let BMORE=false;const BFIRST=['field','hut','granary'];
 const bFolded=t=>G.day<DPY&&!G.rank&&!BMORE&&!BFIRST.includes(t)&&bState(t)==='open';
@@ -14421,7 +14873,9 @@ function lordsHallHTML(){
   }
   return h;
 }
-function greatState(t){const b=BUILD[t];if(G.built[t])return gwCap(t)+(G.gwn&&G.gwn[t]?" ("+b.n+")":"")+": built";if(G.proj&&G.proj.type===t&&!G.proj.up)return b.n+": under way";if(b.req&&!b.req())return b.n+": "+(typeof b.reqT==="function"?b.reqT():b.reqT).replace(/^N/,"n");return b.n+": ready to build"}
+// a Great Work's row on the Legacy page (one row each, his hunt-19 OK; was one long sentence): picture, name (its own name once built), what it is or what it waits for
+function greatState(t){const b=BUILD[t],nm=G.gwn&&G.gwn[t];let a,s;if(G.built[t]){a=gwCap(t);s=nm?b.n+', built':'Built'}else{a=b.n;s=G.proj&&G.proj.type===t&&!G.proj.up?'Under way':b.req&&!b.req()?(typeof b.reqT==='function'?b.reqT():b.reqT):'Ready to build'}
+  return `<div class="gwr${G.built[t]?'':' no'}">${hpArt(t,44,34)}<span><b>${a}</b><small>${s}</small></span></div>`}
 /* ---------- the House tab: a picture board (his pick B, 2026-11-25; mock-ups in mockups-housetab/, untracked) ----------
    The ruler card on top with the ruler's acts, then one tile per part (HPT) under Rule / Court / Story captions, three across:
    a picture from the game's own art, the name, a status word, a red edge when it needs you and a gold glow when all is well
@@ -14632,7 +15086,7 @@ function bloodHTML(){const r=ruler(),sp=byId(r.spouse),kids=livingKids(r),hr=hei
     if(bh){const sib=(bh.parents||[]).some(p=>(r.parents||[]).includes(p));h+=`<figure>${portrait(bh,60)}<span class="badge" title="Heir">${ic('renown',14)}</span><figcaption>${bh.name}</figcaption><small>Heir, ${sib?(bh.sex==='m'?'brother':'sister'):'kin'}, ${age(bh)<1?'babe':age(bh)}</small></figure>`}
     h+=`<div class="sub" style="grid-column:1/-1">${bh?'No spouse or children yet.':'No family yet.'}</div>`}
   return h+'</div><div class="btnrow" style="margin-top:10px"><button class="btn" data-act="tree">Family tree</button><button class="btn" data-act="chron">The Chronicle</button></div><button class="btn" data-act="share" style="margin-top:8px"><span class="t">Share your hold<small>A picture for the comments, with your score</small></span></button></div>'}
-function legacyHTML(){return `<div class="parch card"><div class="sub">Legacy score: <b>${fmt(legacy())}</b>, the measure of your house when its story ends.</div>${G.rank>=1?`<div class="sub">Great Works: ${GREAT.map(greatState).join("; ")}.</div>`:""}<button class="btn" data-act="ach" style="margin-top:8px">${ic('renown',20)}<span class="t">Achievements<small>${ACH.filter(d=>achs()[d.id]).length} of ${ACH.length} won</small></span></button></div>`+annalsCard()}
+function legacyHTML(){return `<div class="parch card"><div class="sub">Legacy score: <b>${fmt(legacy())}</b>, the measure of your house when its story ends.</div>${G.rank>=1?`<div class="gwl"><div class="k">Great Works</div>${GREAT.map(greatState).join('')}</div>`:""}<button class="btn" data-act="ach" style="margin-top:8px">${ic('renown',20)}<span class="t">Achievements<small>${ACH.filter(d=>achs()[d.id]).length} of ${ACH.length} won</small></span></button></div>`+annalsCard()}
 function setHTML(){let h=`<h2 class="hh">Difficulty</h2><div class="diffs dk">${diffsHTML(dif()===DIFF[0]?0:dif()===DIFF[2]?2:1,'setdiff')}</div><div class="sub" style="margin-top:6px">${dif().d} You can change this at any time.</div>`;
   if(fsCan())h+=`<h2 class="hh">Screen</h2><button class="btn" data-act="fs"><span class="t">${fsOn()?'Leave full screen':'Full screen'}<small>${fsOn()?'Back to the window':'Give the hold the whole screen. On a computer, the map sits beside the tabs'}</small></span></button>`;
   h+=`<h2 class="hh">Guide</h2><button class="btn" data-act="tutreplay"><span class="t">Replay tutorial<small>Walk through the basics again</small></span></button>`;
@@ -14711,7 +15165,7 @@ function renderModal(){
   if(ev.oid!=null){const h=ruler();ev.heir=h&&h.id!==ev.oid&&!G.over?h:null}
   // a rank-up's ruler already stands in the picture, so their face is left out to keep Continue on a phone screen
   const who=ev.pic&&ev.kind==='A new rank'?[]:(ev.heir?(ev.who||[]).concat(ev.heir):ev.who||[]).slice(0,3);
-  let h=`<div class="scroll"><div class="roller"></div><div class="unroll${fresh?' fresh':''}"><div class="sheet parch${ev.war?' war':''}">${ev.pic?`<div class="bookb ihead evpic"><div class="hpic">${holdPic(ev.pic)}</div>${VNS}</div>`:''}<div class="shead"><div><div class="kind">${ev.kind}</div><h2>${ev.title}</h2></div>${ev.seal?'<div class="wseal">'+ev.seal+'</div>':`<div class="waxseal">${ic(KINDIC[ev.kind]||'renown',24)}</div>`}</div>`;
+  let h=`<div class="scroll"><div class="roller"></div><div class="unroll${fresh?' fresh':''}"><div class="sheet parch${ev.war?' war':''}${ev.cls?' '+ev.cls:''}">${ev.pic?`<div class="bookb ihead evpic"><div class="hpic">${holdPic(ev.pic)}</div>${VNS}</div>`:''}<div class="shead"><div><div class="kind">${ev.kind}</div><h2>${ev.title}</h2></div>${ev.seal?'<div class="wseal">'+ev.seal+'</div>':waxSeal(KINDIC[ev.kind]||'renown')}</div>`;
   if(who.length)h+=`<div class="whorow">${fresh&&!ev.res&&ev.kind==='Courtship'?loveHearts(ev.tempt):''}${who.map((s,wi)=>`<figure${G.settlers.includes(s)&&!(ev.dead&&s===ev.who[0])?` class="tapme mr${s.mood>=75?' hi':s.mood<25&&!isChild(s)?' low':''}" style="--mc:${moodCol(s.mood)}" data-act="whonote" data-id="${s.id}" role="button" tabindex="0"`:''}>${ev.dead&&s===ev.who[0]?portrait(s,66,1).replace('class="pt"','class="pt dead"')+SKULL:portrait(s,66)}<figcaption>${s.name}${ev.roles&&ev.roles[wi]?`<small class="role">${ev.roles[wi]}</small>`:''}</figcaption></figure>`).join('')}</div><div class="whonote" hidden></div>`;
   if(ev.res)h+=`<p class="out">${ev.res.text}${ev.heir&&ev.dead?`<span class="rl"><b>The old ${RANKS[G.rank][ev.osx==="f"?"tf":"tm"]} is dead. Long live the ${titleOf(ev.heir)}!</b></span>`:""}${ev.heir?`<span class="rl"><b>${ev.heir.name} takes the high seat${age(ev.heir)<16?(age(ev.heir)<1?', still in the cradle':' at '+age(ev.heir)):''}.</b></span>`:''}</p>${resChips(ev.res.dl)}${ev.kind==='End of a reign'?rpReignNote(ev):''}<button class="choice go" data-act="cont"><b>${ev.heir?'Continue as '+ev.heir.name:'Continue'}</b></button>${ev.oid!=null?'<button class="cgo ftcard" data-act="tree">See the family tree ›</button>':''}`;
   else{h+=`<p class="ev-text">${ev.text}</p>${ev.post||''}<div class="chs"><div class="chq">What say you?</div>`;ev.choices.forEach((c,i)=>{h+=`<button class="choice" data-act="choice" data-i="${i}" ${c.dis?'disabled':''}><b>${c.t}</b><span>${c.dis&&c.why?c.why:(c.d||'')+rpFsChoice(ev,c)}</span></button>`});h+='</div>'}// .chs: the choices together (no box on a phone; their own column in a short wide box, his pick C 2026-11-25)
@@ -15042,6 +15496,7 @@ function begin(fresh){
   CROWNQ=0;POPB=FIREB=SCORCH=RIDER=TOURV=WEDV=RANKV=OPENV=BCART=HUNTV=PRISV=HCART=DOG=null;PAIR=OWL=SHOOT=BOAT=DUCKS=MAYV=BONV=CANDV=BRAWL=null;FLOES=[];FLOOD=0;holLast=-1;lantKey='';FISHK='';BRK='';
   PREVRES={};PREVRANK=null;CHTOP=null;
   resetNamer();$('#start').hidden=true;$('#over').hidden=true;
+  if(G.inh&&G.inh.ch<0&&!G.over&&!G.modal){const e=inhCard();if(e){G.modal=e;tally1('inh-seen')}}// the opening card (08-story.js): first, before the guide; again after a reload until it is answered
   menuSpeed=0;setView('hold');renderModal();setSpeed(1);
   tally(fresh?'start-'+(['easy','normal','hard'][G.diff]||'normal'):'continue');if(fresh&&G.maud)tally('maud-on-start');// Maud sees to the work: read first-starve counts with and without her
 }
@@ -15728,7 +16183,9 @@ function hpSet(){return `<rect width="360" height="150" fill="#e6d6b4"/>`+[0,90,
   +`<path d="M140 98 Q160 92 180 98 Q200 92 220 98 L224 112 Q202 106 180 112 Q158 106 136 112Z" fill="#f3e6c4" stroke="#8a6a3a" stroke-width=".8"/><path d="M180 98 V112" stroke="#8a6a3a" stroke-width=".8"/><path d="M146 102 h26 M146 105 h22 M146 108 h24 M186 102 h26 M186 105 h20 M186 108 h24" stroke="#8a6a3a" stroke-width=".6"/><rect x="176" y="112" width="8" height="10" fill="#b3261e"/>`
   +`<rect x="228" y="96" width="8" height="8" fill="#2a1d14"/><path d="M232 96 L244 74" stroke="#f2ecdc" stroke-width="2"/><rect x="118" y="88" width="6" height="12" fill="#f4efe2"/><path d="M121 80 Q124 84 121 88 Q118 84 121 80Z" fill="#fbd06a"/><circle cx="121" cy="84" r="20" fill="url(#hptg)"/>`
   +`<g transform="translate(286 146) rotate(-18)"><ellipse cx="0" cy="-14" rx="13" ry="16" fill="#b8863e" stroke="#5a3a20"/><circle cx="0" cy="-12" r="4" fill="#3b2614"/><rect x="-2.5" y="-62" width="5" height="34" fill="#7a5632" stroke="#3b2614" stroke-width=".6"/><rect x="-4" y="-70" width="8" height="9" fill="#6a4525"/><path d="M-1 -62 V-6 M1 -62 V-6" stroke="#f2ecdc" stroke-width=".4"/></g>`}
-function hpScene(k,hcol,x){const o=HPSC[k];if(o.inside)return `<svg viewBox="0 0 360 150" width="100%" role="img" aria-hidden="true"><defs>${HPDEF}</defs>${o.draw(null,hcol||houseCol(),x)}<rect y="98" width="360" height="14" fill="url(#hpfg)" opacity=".8"/><rect width="360" height="150" fill="url(#hpvi)"/></svg>`;const B=HPBG[o.bg],si=seasonIdx(),g=[PAL.base[si],PAL.dark[si],PAL.light[si],PAL.path[si]],hc=houseCol(),sky=si===3&&o.bg!=='dusk'?['#c8d2da','#efe3c2']:B.sky;
+// each copy gets its own gradient ids: the same picture shows as a page header and a tile, and a first copy in a hidden tab left the sky unpainted (navy; hunt 19)
+var HPSN=0;function hpScene(k,hcol,x){const n=++HPSN;return hpScene0(k,hcol,x).replace(/id="(hp[a-z]+)"/g,`id="$1${n}"`).replace(/url\(#(hp[a-z]+)\)/g,`url(#$1${n})`)};
+function hpScene0(k,hcol,x){const o=HPSC[k];if(o.inside)return `<svg viewBox="0 0 360 150" width="100%" role="img" aria-hidden="true"><defs>${HPDEF}</defs>${o.draw(null,hcol||houseCol(),x)}<rect y="98" width="360" height="14" fill="url(#hpfg)" opacity=".8"/><rect width="360" height="150" fill="url(#hpvi)"/></svg>`;const B=HPBG[o.bg],si=seasonIdx(),g=[PAL.base[si],PAL.dark[si],PAL.light[si],PAL.path[si]],hc=houseCol(),sky=si===3&&o.bg!=='dusk'?['#c8d2da','#efe3c2']:B.sky;
   return `<svg viewBox="0 0 360 150" width="100%" role="img" aria-hidden="true"><defs><linearGradient id="hpsk${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>${HPDEF}</defs>`
     +`<rect width="360" height="150" fill="url(#hpsk${k})"/>`+(o.bg==='dusk'||o.bg==='march'?'':`<circle cx="326" cy="22" r="11" fill="#f4d66a"/><g fill="#fbf6ea" opacity=".85"><ellipse cx="62" cy="24" rx="22" ry="6"/><ellipse cx="78" cy="20" rx="14" ry="6"/><ellipse cx="214" cy="30" rx="18" ry="4.5"/></g>`)
     +(o.bg==='march'?`<circle cx="250" cy="74" r="80" fill="url(#hpsg)"/>`:o.bg==='dusk'?'':`<circle cx="326" cy="22" r="46" fill="url(#hpsg)"/>`)+B.far(g)+`<rect y="50" width="360" height="50" fill="url(#hphz)"/><path d="M0 98 Q100 88 200 96 T360 92 V150 H0Z" fill="${g[0]}"/><rect y="100" width="360" height="50" fill="url(#hpfg)"/>`+(o.bg==='road'||o.bg==='march'?`<path d="M186 100 Q206 112 196 126 T214 152 H162 Q178 130 172 118 T180 100Z" fill="${g[3]}"/>`:'')+clTufts(g)+o.draw(g,hc)+`<rect width="360" height="150" fill="url(#hpvo)"/></svg>`}
@@ -15741,7 +16198,7 @@ function crewFix(lid){const C=crewCands(),n=crewN();if(!CRW||CRW.lid!==lid)CRW={
 function crewSwap(id){if(!CRW)return;const C=crewCands(),nx=C.find(s=>!CRW.ids.includes(s.id)&&!CRW.no.includes(s.id))||C.find(s=>!CRW.ids.includes(s.id)&&s.id!==id);
   if(!nx)return;CRW.no.push(id);CRW.ids=CRW.ids.map(x=>x===id?nx.id:x)}
 function crewPageHTML(lid){const l=lands().find(x=>x.id===lid),why=l?crewWhy(l):'Not yours to build on';
-  const pg=b=>illumPage({kind:l?l.nm:'Your lands',title:'Send a crew',seal:`<span class="waxseal">${ic('build',24)}</span>`,pic:l?landPic(l,1):'',body:b,noClose:1,
+  const pg=b=>illumPage({kind:l?l.nm:'Your lands',title:'Send a crew',seal:waxSeal('build'),pic:l?landPic(l,1):'',body:b,noClose:1,
     maud:['smile',`I have picked the ones the hold can spare, and told the rest it is not personal. It is a little personal.`]});
   if(why)return pg(`<div class="sub">${why}.</div><button class="btn wax" data-act="biclose">Close</button>`);
   const C=crewFix(lid),n=crewN(),spare=C.length>n;
@@ -15858,6 +16315,8 @@ function binfoHTML(){
   let n,fx;
   if(t==='hall'&&!G.built.hall){n='Longhouse';fx='The first home of your house. A Great Hall can replace it once the hold has 8 people.'}
   else{n=BUILD[t].n;fx=BUILD[t].fx}
+  // the seat shows what it has become, as the map draws it: a keep, then a palace (picture and name)
+  const seat=t==='hall'&&G.built.palace?'palace':t==='hall'&&G.built.keep?'keep':t;if(seat==='keep'){n=BUILD.keep.n;fx=BUILD.keep.fx}
   // a named Great Work shows its name, with what it is underneath
   {const gk=t==='chapel'&&G.built.cathedral?'cathedral':t==='hall'&&G.built.palace?'palace':t;if(GREAT.includes(gk)&&G.gwn&&G.gwn[gk]){n=gwCap(gk);fx=BUILD[gk].n+'. '+BUILD[gk].fx}}
   const lt=UPG[t]&&G.built[t]?ULV[lv(t)]:'';
@@ -15871,7 +16330,7 @@ function binfoHTML(){
   if(r)h+=`<h3 class="sh">Lives here</h3>`+(r.length?pchips(r):'<div class="sub">Empty for now.</div>');
   if(t==='chapel'&&!site&&G.built.chapel)h+=relicHTML();
   {const ac=ACTBLD[t];if(ac&&!site&&(G.built[t]||t==='hall'))h+=illumH('What you can do here')+ac.map(actBtn).join('')}
-  return illumPage({kind:site?'Being built':lt?lt+' building':'Building',title:n,seal:`<span class="waxseal">${ic(ICONS[t]?t:'hall',24)}</span>`,pic:bldScene(t,G.built[t]?lv(t):null),body:illumHs(h)});
+  return illumPage({kind:site?'Being built':lt?lt+' building':'Building',title:n,seal:waxSeal(ICONS[t]?t:'hall'),pic:bldScene(seat,seat===t&&G.built[t]?lv(t):null),body:illumHs(h)});
 }
 // the sheet behind a top-bar number: what it is doing, the law that touches it, and the acts that help
 const RESJOB={food:'farm',wood:'wood',stone:'stone',iron:'stone'};
@@ -15917,7 +16376,7 @@ function perkSheetHTML(){
     h+=`<div class="pkrow"><button class="pwho" data-act="whoat" data-id="${s.id}">${portrait(s,46)}<span><b>${s.name}</b><small>${isChild(s)?'Child':jobTitle(s)}, level ${lv} perk${s.perkPts>1?' (2 waiting)':''}</small></span></button>`
       +perkOffer(s).map(k=>{const P=PERKS[k];return `<button class="btn" data-act="learn" data-id="${s.id}" data-k="${k}"><span class="t">${P.n}<small>${P.job?PJOB[P.job]:'For the hold'}: ${P.d[0].toLowerCase()+P.d.slice(1)}</small></span></button>`}).join('')+'</div>';
   }
-  return illumPage({kind:'Training',title:'Ready to learn',seal:`<span class="waxseal">${ic('build',24)}</span>`,body:h,maud:pp.length?['smile','Old dogs, new tricks. I have seen it happen. Once.']:null});
+  return illumPage({kind:'Training',title:'Ready to learn',seal:waxSeal('build'),body:h,maud:pp.length?['smile','Old dogs, new tricks. I have seen it happen. Once.']:null});
 }
 // a past event, reopened from its news line: what happened, what you chose, what came of it, and who was there
 function pastHTML(l){
@@ -15928,29 +16387,32 @@ function pastHTML(l){
   if(gone.length)h+=`<div class="sub">${gone.length>1?gone.slice(0,-1).join(', ')+' and '+gone[gone.length-1]+' are':gone[0]+' is'} no longer in the hold.</div>`;
   h+=`<div class="sub">${e.x}</div>${illumH('What you chose')}<div class="sub"><b>${e.c}.</b> ${l.t}</div>${resChips(e.dl)}`;
   for(const [r,i] of rv)h+=`<button class="btn" data-act="gofix" data-k="r:${i}">See House ${r.house}</button>`;
-  return illumPage({kind:`${e.k}, ${stamp(l.d)} ${yearOf(l.d)}`,title:e.ti,seal:`<span class="waxseal">${ic(KINDIC[e.k]||'renown',24)}</span>`,body:h});
+  return illumPage({kind:`${e.k}, ${stamp(l.d)} ${yearOf(l.d)}`,title:e.ti,seal:waxSeal(KINDIC[e.k]||'renown'),body:h});
 }
 // a perk tag on the Folk card; a job perk sleeps (faded) while they do other work
 function perkTag(s,p){const P=PERKS[p],off=P.job&&s.job!==P.job;return `<span class="tag perk${off?' off':''}" data-act="perktag" data-id="${s.id}" data-t="${p}" role="button">${P.n}</span>`}
 function openSheet(k){if(!resVis(k))return;uiSet('rt',1);const m=TUTF.map;openBinfo({res:k});TUTF.map=m}
 function openBinfo(o){if(!G||G.over&&o.nb==null)return;if(!BI)biSpeed=speed;BI=o;setSpeed(0);TUTF.map=1;$('#binfo').innerHTML=binfoHTML();$('#binfo').hidden=false}
 function closeBinfo(){if(!BI)return;BI=null;$('#binfo').hidden=true;$('#binfo').innerHTML='';if(G&&!G.over&&!G.modal)setSpeed(biSpeed);refresh()}
-/* ---------- the first-game guide (G.tut: step number, -1 when done or skipped; old saves have none) ----------
+/* ---------- the first-game guide (G.tut: step number, -1 when done or skipped; old saves have none; after the inheritance card, Maud's bridging line first, maudBridge) ----------
    Only a brand-new game on Easy or Normal starts it (begin(true)); loading any hold ends it. Action steps wait until the
    player has done the thing (a gold ring points at the button), advice steps have a Got it button. Time runs from the first
-   second (it used to wait for a builder; most new players left before day 2), and no random popups come while it runs except
-   one visitor for the popup step (drawEvent). Each step reached is counted on itch.io (guide-<id>), to see where players stop. */
+   second (it used to wait for a builder; most new players left before day 2), and no popups come while it runs (drawEvent; the first
+   wanderer waits until it is over). Each step reached is counted on itch.io (guide-<id>), to see where players stop. */
 const tutAdult=()=>{const ad=adults().filter(s=>!sick(s)&&!away(s));return ad.find(s=>s.job==='rest')||ad.find(s=>s.job==='wood')||ad.find(s=>s.job!=='farm')||ad[0]};// a woodcutter (at the start, the ruler) so the farms keep feeding everyone: a farmer instead starved 15 of 40 passive test games and ended 5 houses in year 1 (woodcutter: 0 ended, though 28 froze); the idle lesson and the no-woodcutter warning send them back
 const TUT=[
-  {id:'hut',t:'Welcome to your hold! I am Sister Maud, and I write down all you do. Newcomers need beds: open the <b>Build</b> tab and tap <b>Build</b> on the Cottage.',tab:'build',done:()=>!!G.proj||G.bld.length>2,ptr:()=>'[data-act=build][data-b=hut]'},
+  {id:'hut',t:()=>(G.inh?maudBridge()+' ':'Welcome to your hold! I am Sister Maud, and I write down all you do. ')+'Newcomers need beds: open the <b>Build</b> tab and tap <b>Build</b> on the Cottage.',tab:'build',done:()=>!!G.proj||G.bld.length>bld0(),ptr:()=>'[data-act=build][data-b=hut]'},
   {id:'builder',t:()=>{const p=tutAdult();if(p&&p.job==='rest')return gx(`${p.name} is lazing about. I have written "idle", and underlined it. Put them to work on the cottage!`,p);return `No builder, no cottage, and nothing for my page. ${p?`Tap <b>Set ${p.name} to build</b>.`:'Tap <b>Set a builder</b> on the cottage card and pick someone.'}`},keep:1,
     btn:()=>{const p=tutAdult();return p?`Set ${p.name} to build`:''},
-    done:()=>G.settlers.some(x=>!isChild(x)&&x.job==='build')||(!G.proj&&G.bld.length>2)},
-  {id:'event',t:()=>'Now and then the game stops to ask what you will do. Someone is coming now'+(mapOn()?'.':': open the <b>Hold</b> tab to meet them.')+' Read it, pick a choice, and time goes on.',tab:'hold',done:()=>TUTF.ev&&!G.modal},
+    done:()=>G.settlers.some(x=>!isChild(x)&&x.job==='build')||(!G.proj&&G.bld.length>bld0())},
   {id:'map',t:'Tap any building or person on the map to see what they do and who lives there. I peek too.',tab:'hold',got:1,done:()=>TUTF.map},
-  {id:'bye',t:()=>'That is the basics. Use the <b>Folk</b> tab to set jobs (farmers for food, woodcutters for winter fires), and the <b>speed buttons</b> above to pause or move time faster. '+(wide()?'Time moves on while you look at the other tabs.':'Time stops on the other tabs.')+' Tap any number at the top to see what it means. More opens up as the hold grows.',got:1}
+  {id:'bye',t:()=>'That is the basics. Use the <b>Folk</b> tab to set jobs (farmers for food, woodcutters for winter fires), and the <b>speed buttons</b> above to pause or move time faster. '+(wide()?'Time moves on while you look at the other tabs.':'Time stops on the other tabs.')+' Tap any number at the top to see what it means. More opens up as the hold grows.'+tutGlories(),got:1}
 ];
 const TUTB=TUT.findIndex(x=>x.id==='builder');
+// the rolled inheritance (08): the buildings standing at the start (a standing cottage does not finish the cottage step), Maud's bridging line (his pick, draft 1), the goodbye's pointer to the lost glories
+const bld0=()=>G.inh&&G.inh.bld0!=null?G.inh.bld0:2;
+const maudBridge=()=>`I have known you since you were a babe chewing the ribbon of this very book, and I did not raise you to end up like ${G.inh?G.inh.anc:'your forebears'}. A roof first. Glory keeps; rain does not.`;
+const tutGlories=()=>{const I=G.inh;if(!I)return '';const l=I.gl.filter(g=>!g.won).map(inhGlName);return l.length?` And ${I.anc} lost ${andW(l)}: they wait on the Hold tab's Next card, for whenever you are ready.`:''};
 let TUTF={};// what the player has done this session that a step waits for (never saved: a loaded hold has no guide)
 function tutStep(){G.tut++;if(G.tut>=TUT.length){G.tut=-1;G.lastEvDay=G.day;Y1Q=Y1GAP;tally('guide-done')}else tally('guide-'+TUT[G.tut].id)}
 // the builder step's own button: the idler (or whoever tutAdult picks) goes to Build
