@@ -71,10 +71,57 @@ ol,ul{list-style:none}
 .paper-in{position:relative;z-index:1;padding:16px 14px 18px;display:grid;gap:7px;background-image:linear-gradient(180deg,rgba(50,28,8,.5),rgba(50,28,8,0) 14px),var(--paper),radial-gradient(ellipse at 28% 12%,#f3e6c2 0%,#e8d6a8 55%,#d2b97f 100%);color:var(--ink);clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),98% calc(100% - 3px),95% calc(100% - 8px),91% calc(100% - 4px),87% calc(100% - 9px),82% calc(100% - 3px),77% calc(100% - 7px),72% calc(100% - 2px),66% calc(100% - 8px),61% calc(100% - 4px),55% calc(100% - 9px),49% calc(100% - 3px),43% calc(100% - 7px),37% calc(100% - 2px),31% calc(100% - 8px),25% calc(100% - 4px),19% calc(100% - 9px),13% calc(100% - 3px),7% calc(100% - 7px),3% calc(100% - 3px),0 calc(100% - 8px))}
 .paper-in::before{content:"";position:absolute;inset:9px 6px 14px;border:1px solid rgba(142,43,29,.4);outline:1px solid rgba(142,43,29,.22);outline-offset:-4px;border-radius:2px;pointer-events:none}
 #top{position:relative;z-index:2}/* above #main, so the house flag hangs over the cards as they scroll */
-.ribbon{position:absolute;left:20px;bottom:-36px;width:26px;height:66px;z-index:0;pointer-events:none;display:grid;justify-items:center;align-content:start;padding-top:31px;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,0) 30%,rgba(255,255,255,.18) 50%,rgba(0,0,0,0) 70%,rgba(0,0,0,.3)),var(--rc,#6b3f78);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
-.ribbon::before{content:"";position:absolute;left:3px;right:3px;top:0;bottom:6px;border-inline:1px dashed rgba(255,230,170,.45);pointer-events:none}
-.ribbon svg{position:relative}
-#top .ribbon{transition:transform .25s ease}#top.rolled .ribbon{transform:translateY(-40px)}/* rolled up behind the top bar while a tab scrolls (10-screen.js) */
+/* the house banner (#ribbon) and the pennants beside it (#pens; renderPens in 10-screen.js): each a 40px-wide button whose cloth hangs under the top bar.
+   Quiet: short. Needs you: long, a thin gilded edge and a small dot at the tip (red critical, gold wants a look). On scroll all tuck up but the red ones */
+.ribbon,.pen{position:absolute;top:calc(100% - 30px);left:14px;width:40px;height:76px;z-index:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s ease;font:inherit}
+.pens{position:absolute;inset:0;z-index:0;pointer-events:none}.pens .pen{pointer-events:auto;left:calc(14px + var(--i)*40px)}
+.ribbon.long,.pen.long{height:96px}
+.cloth,.pen .pc{position:absolute;left:6px;top:0;width:28px;height:64px;box-sizing:border-box;display:grid;justify-items:center;align-content:start;padding-top:35px;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,0) 30%,rgba(255,255,255,.18) 50%,rgba(0,0,0,0) 70%,rgba(0,0,0,.3)),var(--rc,#6b3f78);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.cloth::before,.pen .pc::before{content:"";position:absolute;left:3px;right:3px;top:0;bottom:6px;border-inline:1px dashed rgba(255,230,170,.45);pointer-events:none}
+.cloth svg,.pen .pc svg{position:relative}.pen .pc svg{width:17px;height:17px}
+.long .cloth,.pen.long .pc{height:90px}
+.ribbon.long,.pen.long{filter:drop-shadow(0 0 .7px #f0cc6a) drop-shadow(0 0 .7px #c9a03e) drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.pdot,.hdot{position:absolute;left:50%;top:80px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#e0b954 55%,#8a6420);box-shadow:0 0 0 1px #59140c,0 1px 2px rgba(0,0,0,.5);pointer-events:none}
+.red .pdot,.hdot.red{background:radial-gradient(circle at 35% 30%,#ffb3a6,#c0392b 50%,#6e140c);box-shadow:0 0 0 1px #f0cc6a,0 1px 2px rgba(0,0,0,.5)}
+.hdot{width:15px;height:15px;margin-left:-7.5px;top:76px;display:grid;place-items:center;font:700 10px/1 var(--f-body);color:#4a1208;font-style:normal}.hdot.red{color:#fff4e0}
+.ribbon:not(.long) .hdot{top:52px}
+.pen.open .pc,.ribbon.open .cloth{filter:brightness(1.18)}
+.ribbon.ptr .cloth{animation:penPtr 1.1s ease-in-out infinite}
+@keyframes penPtr{0%,100%{transform:none}50%{transform:translateY(5px)}}
+#top.rolled :is(.ribbon,.pen):not(.red){transform:translateY(-40px)}#top.rolled :is(.ribbon,.pen).long:not(.red){transform:translateY(-66px)}/* rolled up behind the top bar while a tab scrolls (10-screen.js); red ones stay down */
+/* a pennant's list (penListHTML), look C: the page template with a painted strip, the seal and drop-letter title just below it, red-gem headings, cut gems */
+.penl{position:absolute;z-index:3;top:calc(100% + 34px);left:8px;right:8px;display:flex;flex-direction:column;color:var(--ink);background:radial-gradient(ellipse at 30% 10%,#f6ead0,#e9d6a8 60%,#d9bf86);border-radius:3px;box-shadow:0 10px 22px rgba(0,0,0,.7)}
+.penl::after{content:'';position:absolute;inset:-2px;pointer-events:none;background:var(--vines);z-index:2}
+.penl::before{content:'';position:absolute;top:-6px;left:calc(14px + var(--si,0)*40px + 6px);width:12px;height:12px;transform:rotate(45deg);background:#efe0bb;border-left:1px solid #b98a2c;border-top:1px solid #b98a2c;z-index:1}
+.plin{position:relative;margin:7px;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 12px 9px;border:1px solid #b98a2c;box-shadow:inset 0 0 0 2px #f1e3bb,inset 0 0 0 3px #8e2b1d,0 0 0 1px rgba(122,30,20,.25)}
+.plstrip{position:relative;margin:0 -12px;height:72px;overflow:hidden;border-bottom:2px solid #b98a2c;background:#cfe3ea}
+.plstrip svg{position:absolute;left:0;top:calc(var(--sy,.5)*100%);transform:translateY(calc(var(--sy,.5)*-100%));width:100%;height:auto;display:block}/* each scene's own crop point (sy in PENS): its subject stays in the slice at any height */
+.penl.thin .plstrip{height:40px}.penl.mid .plstrip{height:58px}
+.plttl{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+.plttl .waxseal{width:40px;height:40px}
+.plttl h3{margin:0;flex:1;min-width:0;display:flex;align-items:center;gap:8px;font:400 19px/1.1 var(--f-display);color:var(--rubric)}
+.plttl h3::after{content:'';flex:1;min-width:12px;height:2px;background:linear-gradient(90deg,#b98a2c,rgba(185,138,44,0))}
+.plttl h3 .dl{font-size:27px;line-height:.8;color:#8e2b1d;text-shadow:0 1px 0 #e0b954}
+.penl .ix{position:absolute;top:2px;right:2px;z-index:3;width:40px;height:40px;padding:0;border:0;background:none;display:grid;place-items:center;font:20px/1 var(--f-body);color:#fff6de;text-shadow:0 1px 2px #2a1b10;cursor:pointer}
+.penl .ix::before{content:'';position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(42,27,16,.52);border:1px solid rgba(224,185,84,.55);z-index:-1}
+.penl h2.hh{display:flex;align-items:center;gap:7px;margin:8px 0 3px;font:400 13px/1 var(--f-display);letter-spacing:.06em;color:var(--rubric);justify-content:flex-start}
+.penl h2.hh::before{content:'';flex:none;width:8px;height:8px;transform:rotate(45deg);background:radial-gradient(circle at 35% 30%,#ffb3a6,#c0392b 45%,#6e140c);box-shadow:0 0 0 1px #e0b954}
+.penl h2.hh::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(185,138,44,.7),rgba(185,138,44,0))}
+.plit{display:flex;align-items:center;gap:8px;padding:6px 2px;font-size:14px;line-height:1.25}
+.plit+.plit{border-top:1px dotted rgba(138,106,54,.5)}
+.plit .pltx{flex:1;min-width:0}.plit.none{color:var(--ink2);font-style:italic}
+.plit .g{flex:none;width:10px;height:10px;transform:rotate(45deg);border-radius:2px;background:radial-gradient(circle at 35% 30%,#ffb3a6,#c0392b 45%,#6e140c);box-shadow:0 0 0 1px #e0b954,0 1px 2px rgba(0,0,0,.5)}
+.plit .g.w{background:radial-gradient(circle at 35% 30%,#ffe6a6,#d39522 45%,#7a4c08)}
+.plit .g.i{background:radial-gradient(circle at 35% 30%,#fff,#d9cfbd 50%,#9b8c70)}
+.plit .g.m{background:radial-gradient(circle at 35% 30%,#fff6c8,#e0b954 45%,#8a6420);box-shadow:0 0 0 1px #8e2b1d,0 0 5px 1px rgba(224,185,84,.8)}
+.plit.mv{background:rgba(185,138,44,.12);border-radius:3px;padding:6px;border:0!important;margin:2px 0}
+.plit .bt{flex:none;min-height:34px;min-width:52px;font:400 13px/1 var(--f-display);padding:5px 9px;color:#7a1e14;border:1px solid #b98a2c;border-radius:3px;background:linear-gradient(180deg,#fbf1d6,#ead6a4);box-shadow:inset 0 0 0 2px #f1e3bb,inset 0 0 0 3px rgba(185,138,44,.75),0 1px 3px rgba(60,30,5,.35);cursor:pointer}
+.plit .bt.red{color:#fff6de;background:linear-gradient(180deg,#b43a27,#8e2b1d);border-color:#59140c;box-shadow:0 0 0 2px #e0b954,0 0 0 3.5px #7a1e14,inset 0 1px 0 rgba(255,220,190,.35),0 3px 5px rgba(0,0,0,.4)}
+.plit .plx{flex:none;width:26px;height:34px;margin-right:-4px;padding:0;border:0;background:none;font:18px/1 var(--f-body);color:#8a6a36;cursor:pointer;opacity:.75}.plit .plx:hover,.plit .plx:active{opacity:1;color:var(--rubric)}
+.plmaud{display:flex;align-items:flex-start;gap:7px;margin-top:7px;padding-top:7px;border-top:1px solid rgba(185,138,44,.55);font-size:13.5px;line-height:1.3;color:#5a4228}
+.plmaud .maudpic{flex:none}.plmaud b{font:400 13.5px var(--f-display);color:var(--rubric)}
+body.penon #tip{visibility:hidden}/* Maud's tip waits behind an open list, so it never covers it */
+.plft{display:block;width:100%;margin-top:4px;min-height:36px;border:0;background:none;text-align:center;font:400 14px/1 var(--f-display);color:var(--rubric);letter-spacing:.04em;cursor:pointer}
 .view>.chips:first-child{padding-left:38px}/* leave the house flag room to hang beside the chips */
 .row1,.row2{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
 #hname{flex:1;display:grid;min-width:0;font-weight:400;line-height:1}
@@ -115,7 +162,6 @@ ol,ul{list-style:none}
 canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100%;border:2px solid #e0b954;border-radius:2px;background:#5f9140;box-shadow:0 0 0 1px #7a1e14}
 
 .stack{display:grid;gap:6px}
-.alert{display:flex;gap:10px;align-items:center;padding:7px 12px;font-size:16px;line-height:1.25}
 .bar{height:8px;border-radius:4px;background:rgba(60,40,20,.28);box-shadow:inset 0 1px 2px rgba(0,0,0,.45);overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(180deg,#d0652e,#a2481a);border-radius:4px}
 #chron,.annals{display:grid;gap:8px;margin-top:8px}
@@ -162,7 +208,6 @@ canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100
 .cgo{display:inline-block;margin:5px 6px 0 0;padding:3px 10px;min-height:30px;border-radius:14px;border:1px solid rgba(120,80,30,.45);background:rgba(224,185,84,.22);font-family:var(--f-display);font-size:13.5px;color:var(--rubric)}
 .jumpfx{animation:jumpfx 2.2s ease-out 1}
 @keyframes jumpfx{0%,40%{box-shadow:0 0 0 4px rgba(224,185,84,.95),0 0 18px 6px rgba(224,185,84,.6)}100%{box-shadow:0 0 0 0 rgba(224,185,84,0)}}
-.alert.go{cursor:pointer}.alert.go:after{content:'›';margin-left:auto;font-size:22px;color:var(--rubric)}
 .bhead span{font-style:italic;font-size:14.5px;color:var(--ink2)}
 /* House repute card (09-repute.js rpHTML, mock-up 1B): three wax seals, folded to three dots */
 .rp .rfold{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;text-align:left;color:var(--ink);font-family:var(--f-display);font-size:19px;background:none;border:0;padding:0}
@@ -578,7 +623,7 @@ canvas#map{touch-action:pan-x pan-y}canvas#map.zoomed{touch-action:none}
   body:has(#modal:not([hidden])) #top :is(.row1,.row2),body:has(#binfo:not([hidden])) #top :is(.row1,.row2){display:none}
 }
 body:has(#modal:not([hidden])) #top,body:has(#binfo:not([hidden])) #top{z-index:26;pointer-events:none}
-body:has(#modal:not([hidden])) #top .ribbon,body:has(#binfo:not([hidden])) #top .ribbon{visibility:hidden}
+body:has(#modal:not([hidden])) #top :is(.ribbon,.pens,.penl),body:has(#binfo:not([hidden])) #top :is(.ribbon,.pens,.penl){visibility:hidden}
 body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .seg{opacity:.45}
 .achpop{top:calc(var(--toph,0px) + 4px)}
 /* tucked away while hidden: under the top bar the empty banner used to peek out as a gold strip over the day's gains.
@@ -761,11 +806,6 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 .jt.bad{border-color:var(--rubric2);box-shadow:inset 0 0 10px rgba(180,58,39,.4),0 0 0 1.5px var(--rubric2),0 2px 3px rgba(0,0,0,.4)}
 .jt.none{opacity:.78}.jt.none .jp{filter:saturate(.58)}
 .bedb{position:absolute;right:5px;top:3px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#f6e7c4;background:var(--jc);box-shadow:0 1px 2px rgba(0,0,0,.4)}
-/* warnings: an icon in a seal by how bad it is, a coloured edge; extras fold behind one line (alertsHTML) */
-.alert{border-left:5px solid var(--lapis)}.alert.warn{border-left-color:#c9a23a}.alert.bad{border-left-color:var(--rubric2)}
-.aic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#f6e7c4;background:radial-gradient(circle at 35% 30%,#8aa9c9,#2e4d78);box-shadow:0 1px 2px rgba(0,0,0,.45)}
-.alert.warn .aic{background:radial-gradient(circle at 35% 30%,#f0cf6a,#a8741a)}.alert.bad .aic{background:radial-gradient(circle at 35% 30%,#e0604a,#7d2418)}
-.amore{justify-self:start;min-height:36px;padding:4px 6px;font-family:var(--f-display);font-size:15px;letter-spacing:.04em;color:#e3cf9c}.amore span{color:var(--gold2)}
 /* the project card: the building's picture filling with colour as it rises */
 .pjtop{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}.pjtop:not(:has(.pjpic)){grid-template-columns:1fr}
 .pjt{display:grid;gap:8px;min-width:0}
@@ -877,17 +917,16 @@ body.tipon .toast{bottom:calc(50px + var(--tiph,112px))}body.tipon #main{padding
 #tree .start-in,#achv .start-in{max-width:min(1100px,100%)}
 .maudbust{display:block;position:fixed;z-index:9;pointer-events:none;bottom:-6px;left:calc(50vw - var(--aw)/2 + (var(--aw) - var(--pw) - 22px)/2 - 332px);transform-origin:50% 100%;transform:translate(-40px,105%) rotate(-10deg);transition:transform .9s cubic-bezier(.2,.9,.3,1.15);filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
 .maudbust.in{transform:translate(0,0) rotate(7deg)}body.bust .maudmed{opacity:0}
+/* at the map's top right corner (his pick B, 2026-12-11; --pr set by penSide): the house banner first, then the five; the list hangs from its pennant over the map, the size of a phone list */
+.ribbon{left:auto;right:calc(var(--pr,0px) + 214px)}.pens .pen{left:auto;right:calc(var(--pr,0px) + 14px + (5 - var(--i))*40px)}
+.penl{left:auto;right:calc(var(--pr,0px) + 8px);width:min(clamp(440px,32vw,560px),calc(100vw - var(--pw) - 90px))}.penl::before{left:auto;right:calc(20px + (5 - var(--si,0))*40px)}
+.plstrip{height:clamp(72px,100vh - 700px,190px)}/* more of the scene on a tall window; the itch.io box keeps the phone strip */
 }
 /* a smaller computer window or the itch.io page box (960 wide): the stores drop to a second line of the top bar */
 @media (min-width:900px) and (min-height:500px) and (orientation:landscape) and (max-width:1199px){.paper-in{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}#res{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid rgba(90,66,40,.45);padding-top:6px}}
 /* a short computer window (the itch.io page box is 620 tall): the title page sits tighter so Found the hold shows without scrolling */
 @media (min-width:900px) and (min-height:500px) and (orientation:landscape) and (max-height:760px){.start-in{padding-block:4px}.start-in .sheet{padding-top:16px;gap:9px}.start-in .spage{gap:9px}.stpic .stsky{height:78px}.title{font-size:50px}}
 /* the next-rank goal on the Hold tab (goalCard) */
-.goal{display:grid;gap:5px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:8px 10px}
-.goal .grow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;font-size:15px}
-.goal .gn{font-size:13px;color:#4a3418!important;opacity:1!important}
-.goal .bar i{background:linear-gradient(180deg,#9a6aa8,#6b3f78)}
-.goal .gh{margin:0}
 /* your own war: the battle scene before a battle's card (1C), the war card's look, the war pips, Declare war */
 #modal.bsw{background:rgba(8,4,2,.82)}
 .bscene{position:relative;width:100%;max-width:400px;background:radial-gradient(circle at 50% 40%,#5a2a18,#1d0f08);border:3px solid #7a2a1e;border-radius:10px;padding:14px 12px 10px;color:#f3e6c4;overflow:hidden;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6);animation:bsIn .4s ease-out}
@@ -1037,8 +1076,6 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
 .lgb .won i{filter:none;background:radial-gradient(#fffaea,#f6dc8e);box-shadow:0 0 0 2px #e0b954,0 0 0 4px #7a1e14,0 0 12px 3px rgba(255,210,100,.8)}
 .lgb b{display:block;font-family:var(--f-display);font-weight:400;font-size:14px;color:#3a1a0e}
 /* the Next card's lost-glories line (his pick C) and the won-back card's mended nickname */
-.goal .glC{display:block;font-size:14px;line-height:1.3;color:#4a3418;text-align:left}.goal .glC .ok{text-decoration:line-through;color:#6b5a3a}.goal .glC .ok::after{content:" \2713";color:#3d6b2e;font-weight:700;display:inline-block}
-.goal .gsub{font-size:13.5px;font-style:italic;color:var(--rubric)}
 .restor{text-align:center;font-family:var(--f-display);font-size:16px;color:#3a1a0e;margin-top:10px}
 .strk{position:relative;display:inline-block}.strk s{text-decoration-color:#8e2b1d;text-decoration-thickness:2px}
 .strk ins{position:absolute;left:0;right:0;top:-.95em;text-align:center;text-decoration:none;color:#8e2b1d;font-family:var(--f-title);font-size:.95em;transform:rotate(-4deg)}
@@ -1278,21 +1315,64 @@ span.vwn{cursor:default}
 .stsky .tt .eyebrow{white-space:nowrap}@media (max-width:380px){.stsky .tt .eyebrow{font-size:12.5px;letter-spacing:.08em}}
 
 /* the Hold tab's shortcut row (from year 3; two rows of House-board tiles: Always here / Right now) */
-#jobsum.hhrow{display:block}
-.hhcap{text-align:center;font-family:var(--f-display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:4px 0 2px}
-.hhsep{height:1px;margin:4px 16px 2px;background:linear-gradient(90deg,transparent,rgba(224,185,84,.7),transparent)}
 .hpwin.art{display:grid;place-items:center;background:#cfe3ea}
 .ht.warn{border-color:#c9a23a;box-shadow:inset 0 0 12px rgba(201,162,58,.4),0 0 0 1.5px #c9a23a,0 2px 3px rgba(0,0,0,.4)}
 .ht.warn small{color:#8a5d0e;font-weight:600}
+
+/* under the map (the new Hold screen, session B): Maud's warning line (his pick P C), the work row and its medallions (Q C, R, S A), the rank badge */
+.mwarn{margin:8px 2px 4px;padding:8px 10px;display:grid;gap:6px;background:linear-gradient(180deg,#f7ecd2,#ead8ac);border-radius:4px;border:1px solid #b98a2c;
+  box-shadow:inset 0 0 0 3px #f7ecd2,inset 0 0 0 4px #8e2b1d,inset 5px 0 0 0 #8e2b1d,0 3px 8px rgba(0,0,0,.5)}
+.mwl{display:flex;align-items:center;gap:9px}.mwl.sm{padding:5px 0 0 6px;border-top:1px solid rgba(142,43,29,.3)}
+.mwp{flex:none;display:grid}
+.mwl .t{flex:1;min-width:0;font:500 15px/1.25 var(--f-body);color:#2a1b10}.mwl.sm .t{font-size:14px}
+.mwl .t b{font-family:var(--f-display);font-weight:400;color:var(--rubric)}
+.mwl .more{flex:none;min-height:36px;padding:0 4px;font:italic 13px var(--f-body);color:var(--rubric);white-space:nowrap}
+.gbt{flex:none;min-height:38px;min-width:48px;padding:5px 11px;font:400 15px/1 var(--f-display);color:#fff6de;border:1px solid #59140c;border-radius:4px;background:linear-gradient(180deg,#b43a27,#8e2b1d);
+  box-shadow:0 0 0 2px #e0b954,0 0 0 3.5px #7a1e14,inset 0 1px 0 rgba(255,220,190,.35),0 3px 5px rgba(0,0,0,.4);cursor:pointer}
+.wrow{display:flex;gap:6px;margin:10px 2px 6px}
+.md{position:relative;flex:1;min-width:0;display:flex;align-items:center;background:radial-gradient(ellipse at 30% 10%,#f6ead0,#e9d6a8 60%,#d9bf86);border-radius:30px 6px 6px 30px;
+  box-shadow:inset 0 0 0 1px #b98a2c,inset 0 0 0 3px #f1e3bb,0 3px 8px rgba(0,0,0,.5)}
+.md.wl{border-radius:6px;gap:8px;padding:6px 8px;min-height:44px}
+.mdb{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 6px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border-radius:inherit}
+.md .ring{flex:none;position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--fc,#c0602a) calc(var(--p)*1%),rgba(60,40,20,.25) 0);box-shadow:0 0 0 2px #e0b954,0 0 0 3.5px #7a1e14,0 2px 4px rgba(0,0,0,.5)}
+.md .ring .in{width:42px;height:42px;border-radius:50%;background:#efe0bb;display:grid;place-items:center;overflow:hidden;position:relative}
+.md.af .ring .in svg{width:26px;height:26px}
+.wpic{position:relative;width:40px;height:32px}.wpic img{position:absolute;inset:0;width:100%;height:100%}.wpic img.g{filter:grayscale(1) sepia(.35) opacity(.55)}
+.qbadge{position:absolute;left:38px;bottom:2px;width:24px;height:24px;border-radius:50%;background:#efe0bb;box-shadow:0 0 0 1.5px #e0b954,0 0 0 2.5px #7a1e14,0 2px 3px rgba(0,0,0,.5);overflow:hidden;display:grid;place-items:center;pointer-events:none}
+.qbadge img{width:26px;height:21px}
+.md .tx{min-width:0;display:grid;gap:2px}
+.md .sc{font-family:var(--f-display);color:var(--rubric);font-size:15px;line-height:1.05;overflow:hidden;text-overflow:ellipsis}
+.md .sc .dl{font-size:20px;text-shadow:0 1px 0 #e0b954}
+.md .mini{font-size:12.5px;line-height:1.2;color:#5a4228;font-style:italic}.md .mini.dn{color:var(--rubric);font-weight:600}
+.md.bm.wide .tx{padding-right:62px}.md.bm:not(.wide) .tx{padding-top:8px}
+.md:not(.wide):not(.wl) .sc,.md:not(.wide):not(.wl) .mini{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtab{position:absolute;right:6px;top:-10px;min-height:24px;padding:2px 8px;border-radius:4px;background:linear-gradient(180deg,#8e2b1d,#6b1d12);color:#fff4d8;
+  font:400 12px/1.4 var(--f-display);box-shadow:0 0 0 1px #e0b954,0 2px 3px rgba(0,0,0,.4);cursor:pointer;white-space:nowrap}
+.wtab::before{content:'';position:absolute;inset:-10px -4px}/* a thumb-sized tap area */
+.md.wl .wtab{position:relative;right:auto;top:auto;flex:none;font-size:13px;padding:4px 9px}
+.wtx{flex:1;min-width:0;font-size:14px;line-height:1.3;color:#3a2814;text-align:left}.wtx b{color:var(--rubric)}
+.wtx:has(.wcnt){display:flex;flex-wrap:wrap;gap:2px 9px}.wcnt{white-space:nowrap}
+button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.wtx span{color:var(--rubric);font-style:normal}
+.wkfold{margin:0 2px 8px}.wkfold .mzA{margin:0}
+#rank{position:relative;overflow:hidden;padding-bottom:5px;cursor:pointer;font:inherit;font-family:var(--f-display);min-height:28px}
+#rank .rf{position:absolute;left:0;bottom:0;height:3.5px;background:linear-gradient(90deg,#9a6aa8,#6b3f78);transition:width .6s}
+#rank .rd{display:inline-flex;gap:2px;margin-left:5px;vertical-align:middle}
+#rank .rd i{width:6px;height:6px;border-radius:50%;background:#c9bca0;box-shadow:0 0 0 1px #8a6a36}
+#rank .rd i.on{background:#e0b954;box-shadow:0 0 0 1px #7a1e14}
+.rkn{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:center;font-size:15px}
+.rkbar i{background:linear-gradient(180deg,#9a6aa8,#6b3f78)}
 </style>
 
 <div id="app">
   <header id="top">
     <div class="roller"></div>
-    <div id="ribbon" class="ribbon" aria-hidden="true"></div>
+    <button id="ribbon" class="ribbon" data-act="pen" data-k="house" aria-label="House matters"></button>
+    <div id="pens" class="pens" hidden></div>
+    <div id="penl" class="penl" role="dialog" aria-label="What is going on" hidden></div>
     <div class="paper-in">
       <div id="sfx" class="sfx" aria-hidden="true"></div>
-      <div class="row1"><button id="medal" class="rmedal" data-act="medal" aria-label="Your ruler" hidden></button><h1 id="hname"><small>House</small><span id="hn">Emberholt</span></h1><span id="rank" class="pill">Hamlet</span><button id="sndBtn" class="iconbtn" data-act="snd" aria-label="Toggle sound"></button></div>
+      <div class="row1"><button id="medal" class="rmedal" data-act="medal" aria-label="Your ruler" hidden></button><h1 id="hname"><small>House</small><span id="hn">Emberholt</span></h1><button id="rank" class="pill" data-act="rank" aria-label="Your rank">Hamlet</button><button id="sndBtn" class="iconbtn" data-act="snd" aria-label="Toggle sound"></button></div>
       <div class="row2">
         <div class="dwrap"><span id="date"></span><span id="tod" aria-hidden="true"></span></div>
         <div class="seg" id="speed">
@@ -1310,10 +1390,10 @@ span.vwn{cursor:default}
     <section id="v-hold" class="view">
       <div id="mapwrap"><canvas id="map" width="840" height="616" aria-label="Map of the hold"></canvas><i class="vn vtl"></i><i class="vn vtr"></i><i class="vn vbl"></i><i class="vn vbr"></i><button id="mapzoom" hidden aria-label="Zoom out">1×</button></div>
       <style id="jtpics"></style>
+      <div id="mwarn"></div>
+      <div id="wrow"></div>
       <div id="jobsum" class="jgrid"></div>
       <div id="jobkey" class="sub" hidden>A red edge means that job needs a hand: nobody on it, or too few for the work.</div>
-      <div id="alerts" class="stack"></div>
-      <div id="projcard"></div>
       <div class="parch card"><h2 class="sh">The Chronicle</h2><ol id="chron"></ol></div>
     </section>
     <section id="v-folk" class="view" hidden></section>
@@ -7960,7 +8040,7 @@ function evCousin(){
 function evElder(){
   const e=G.settlers.find(s=>age(s)>=55&&!s.ruler&&!sick(s));if(!e)return null;
   const k=bestSkill(e),yng=homeAd().filter(s=>s!==e&&age(s)<35).sort((a,b)=>a.skills[k]-b.skills[k])[0];
-  return {who:[e],kind:'Elder',title:`${e.name} has something to say`,text:`${e.name} has been watching the hold for years and has opinions about all of them. ${HeW(e)} asks for the floor.`,
+  return {who:[e],kind:'Elder',title:`${e.name} has something to say`,text:`${e.name}, one of the hold's elders, has watched the place grow for years and asks to speak to the hall.`,
     choices:[
       {t:gx('Hear them out',e),d:'Wisdom, and a lot of it. XP for everyone.',fn(){adults().forEach(s=>addXp(s,4));addBuff(e,'Listened to',6,10);return `${e.name} talks until the candles gutter. Everyone learns a surprising amount.`}},
       {t:yng?`Have ${himW(e)} teach ${yng.name}`:`Have ${himW(e)} teach the young`,d:yng?`${yng.name} learns ${SKN[k]}.`:'Nobody young to teach.',dis:!yng,why:'No young apprentice',fn(){if(yng.skills[k]<10)yng.skills[k]=Math.min(10,yng.skills[k]+2);addBuff(e,'Needed',5,10);addXp(yng,8);return `${yng.name} gets two seasons of lessons in a week and a headache.`}},
@@ -12714,6 +12794,8 @@ function goFix(k){
   if(w==='rivals')return house('nb',()=>headAt('Neighbours'));
   if(w==='rp'){HO.rp=1;return house('crown',()=>document.querySelector('#v-house .rp'))}
   if(w==='perks')return openBinfo({perks:1});
+  if(w==='pen')return openPen(v);// a pennant's list, or the house banner's (10-screen.js)
+  if(w==='hp')return house(v,()=>null);// a House page by its key (HPT), '' the board
   if(w==='build'){setView('build');return}
   if(w==='hall')return house('hall',()=>headAt('The Lord\'s Hall'));
   if(w==='law'){if(LAWS[v])HO.law=v;return house('laws',()=>document.querySelector(`#v-house [data-law="${v}"]`)||cardOf('#v-house .laws'))}
@@ -13813,7 +13895,7 @@ const scPips=sc=>{const n=Math.max(1,Math.round((sc.u-sc.d)/DPS)),k=clamp(Math.f
 // the goal list (mock-up 4): costs and odds before you tap. bon: the Spymaster's better odds when the council agreed
 function evScheme(i,bon){const rv=rivals()[i],a=agOf(i),sm=smOf(),nm=agName(a);
   return {kind:'Scheme',seal:shield(rv.house,34),title:`Against House ${rv.house}`,who:sm?[sm]:[],
-    text:`${nm} is in place at House ${rv.house}. ${sm?pick([`${sm.name} spreads a map on the table and weights it with your second-best cup.`,`${sm.name} closes the shutters, checks under the table, and unrolls a map.`,`${sm.name} lays out a map, three candles and a list, and taps the list meaningfully.`,`${sm.name} has drawn House ${rv.house} on the back of a supper bill, with arrows.`,`${sm.name} pins a map to the wall with a bread knife, which nobody mentions.`,`${sm.name} has carved little wooden figures of everyone at House ${rv.house}, and lines them up on the table.`,`${sm.name} draws the shutters in broad daylight and lowers ${hisW(sm)} voice for no reason at all.`]):pick(['You spread a map on the table yourself, since nobody else will.','You unroll a map yourself and weight it with a turnip, for want of a spymaster.'])} One scheme at a time, and the gold goes up front.${a.own?'':` ${nm} is only hired help, and will not touch the riskier work.`}${rv.ov==='p'?' They are your own vassal: a secret is as far as decency goes, for now.':''}`,
+    text:`${nm} is in place at House ${rv.house}. ${sm?`Your spymaster, ${sm.name}, `+pick([`spreads a map on the table and weights it with your second-best cup.`,`closes the shutters, checks under the table, and unrolls a map.`,`lays out a map, three candles and a list, and taps the list meaningfully.`,`has drawn House ${rv.house} on the back of a supper bill, with arrows.`,`pins a map to the wall with a bread knife, which nobody mentions.`,`has carved little wooden figures of everyone at House ${rv.house}, and lines them up on the table.`,`draws the shutters in broad daylight and lowers ${hisW(sm)} voice for no reason at all.`]):pick(['You spread a map on the table yourself, since nobody else will.','You unroll a map yourself and weight it with a turnip, for want of a spymaster.'])} One scheme at a time, and the gold goes up front.${a.own?'':` ${nm} is only hired help, and will not touch the riskier work.`}${rv.ov==='p'?' They are your own vassal: a secret is as far as decency goes, for now.':''}`,
     choices:scGoals(i).map(g=>{const c=scCost(g),w=scGoalWhy(i,g),p=scOdds(i,g,bon);return {t:SCG[g].n,d:`${c} gold. ${SCG[g].d} Odds: ${oddsW(p)}.`,dis:!!w,why:w,fn:()=>scStart(i,g,bon)}})
       .concat([{t:'Not now',d:'The map goes back in the drawer.',fn:()=>`The map goes back in the drawer. ${nm} goes on listening, which is cheaper.`}])}}
 const SCGO={rob:['{n} has found where the strongbox lives, and is making friends with the floorboards.','{n} has learned which stair creaks on the way to the strongbox, and is learning to step over it.','{n} has made friends with the steward, who keeps the strongbox key on a string and talks in his cups.'],burn:'{n} has begun buying lamp oil, a little at a time, from three different pedlars.',
@@ -13974,7 +14056,7 @@ function evUnmask(i,f){const rv=rivals()[i],sm=smOf(),r=ruler(),inH=!!f&&G.settl
   const mine=agOf(i),p=clamp(.3+(r?r.skills.charm:0)*.05+smBonus(),.2,.85),he=f.sex==='m'?'he':'she',his=f.sex==='m'?'his':'her';
   const go=t=>{if(G.settlers.includes(f))removeSettler(f,true,{why:'spy'});return t};
   return {who:[f],kind:'Intrigue',seal:shield(rv.house,34),title:`${f.name} spies for House ${rv.house}`,stale:()=>inH&&!G.settlers.includes(f),
-    text:`${sm?`${sm.name} was right.`:'A stable boy found it by accident.'} ${f.name}, who came to the gate ${inH?'asking for work':'last week, asking for work'}, keeps a letter in ${lordOf(rv)}'s hand in ${his} boot. ${f.sex==='m'?'He':'She'} has been reading yours.${famL(f.tfm)&&!famL(f.tfm).gone?` ${famNm(famL(f.tfm))} gave ${f.sex==='m'?'him':'her'} supper all along, and swear they never guessed.`:''}`,
+    text:`${sm?`Your spymaster, ${sm.name}, was right.`:'A stable boy found it by accident.'} ${f.name}, who came to the gate ${inH?'asking for work':'last week, asking for work'}, keeps a letter in ${lordOf(rv)}'s hand in ${his} boot. ${f.sex==='m'?'He':'She'} has been reading yours.${famL(f.tfm)&&!famL(f.tfm).gone?` ${famNm(famL(f.tfm))} gave ${f.sex==='m'?'him':'her'} supper all along, and swear they never guessed.`:''}`,
     choices:[{t:gx('Throw them in the cellar',f),d:gx('Questioned once: they may give up a secret. House '+rv.house+' will want them back.',f),fn(){lockUp({sid:f.id,name:f.name,sex:f.sex,traits:f.traits.slice(),skills:Object.assign({},f.skills),type:'rival'},`Spied for House ${rv.house}`);moveAtt(rv,-5);
         const q=chance(.5)?secAdd(rv):null;return go(q?`${f.name} goes down the cellar steps, and after a night of questions and no supper, says: "${q.t}" A secret for the Spymaster's box.`:gx(`${f.name} goes down the cellar steps and says nothing at all, which is rather impressive. House ${rv.house} will want them back.`,f))}},
       {t:gx('Turn them',f),d:mine?'You have someone there already.':gx(`Speech: about ${Math.round(p*100)}%. They go home and work for you, free for a year.`,f),dis:!!mine,why:'Someone of yours is there',fn(){
@@ -14037,8 +14119,8 @@ function plotCoup(){const r=ruler(),p=ig().plot,l=p&&byId(p.lead);if(!r||!l)retu
   return clamp(((.2+(l.skills.charm-r.skills.charm)*.03-gc*.04)*dif().coup+.03*(p.help||[]).length)*(p.inf?.35:1),.04,.45*dif().coup)}
 function evRing(){const r=ruler(),p=ig().plot,F=plotFolk(),l=F[0];if(!r||!p||!l||l!==byId(p.lead)){plotEnd();return null}const sm0=smOf(),sm=sm0&&!F.includes(sm0)?sm0:null,hs=F.slice(1),cost=12+6*G.rank,cp=plotCoup();
   const names=hs.length?`${l.name}${famOfW(l)} meets ${andW(hs.map(s=>s.name))} by the well after dark`:`${l.name}${famOfW(l)} meets somebody by the well after dark`;
-  return {who:F.slice(0,3),roles:F.slice(0,3).map((s,j)=>j?'helper':'ringleader'),kind:'Intrigue',title:`Whispers about ${l.name}`,stale:()=>!ig().plot||ruler()!==r,
-    text:`${sm?`${sm.name} has names. `:''}${names}, and they stop talking when the bucket comes up.${p.inf?' Your informer says they mean to move before the next season is out.':''}${p.sec?' Worse: one of them knows something about you that you would rather they did not.':''}`,
+  return {who:F.slice(0,3),roles:F.slice(0,3).map((s,j)=>j?'helper':'ringleader'),kind:'Intrigue',title:'A plot against the seat',stale:()=>!ig().plot||ruler()!==r,
+    text:`${sm?`Your spymaster, ${sm.name}, has uncovered a plot against your seat. `:'Word reaches you of a plot against your seat. '}${names}, and they stop talking when the bucket comes up.${p.inf?' Your informer says they mean to move before the next season is out.':''}${p.sec?' Worse: one of them knows something about you that you would rather they did not.':''}`,
     choices:[{t:'Seize them all',d:`Into the cellar for a while. Their kin will not forgive it soon.${p.sec?' The secret may come out in the shouting.':''}`,fn(){return plotSeize(F,p)}},
       {t:`Buy off ${l.name}`,d:`${cost} gold. The others lose heart.`,get dis(){return G.gold<cost},why:'Not enough gold',fn(){return plotBuy(l,hs,cost)}},
       {t:'Let it ripen',d:`Catch them in the act next season: more renown. About ${Math.round(cp*100)}% chance it ends badly.${dif().exile>=1?' Losing the seat ends your house.':dif().exile?' Losing the seat may end your house.':''}`,fn(){p.rip=G.day;p.since=G.day;return 'You say nothing, and watch. So, you notice, does everyone else.'}},
@@ -14049,7 +14131,7 @@ function plotSeize(F,p){const r=ruler();plotEnd();G.renown=Math.max(0,G.renown-1
   let t=`${andW(F.map(s=>s.name))} spend${F.length>1?'':'s'} eight days in the cellar. The whispers stop, and the stares begin.${famSeize(F)}`;if(p.sec&&chance(.5)){const S=MYSEC();if(S.length)t+=' '+mySecOut(S[0])}return t}
 function plotBuy(l,hs,cost){const r=ruler();plotEnd();G.gold-=cost;bump(l,r,35);addBuff(l,'Well paid',8,10);for(const s of hs)bump(s,r,8);return `${l.name} discovers a sudden fondness for you. The others find they were only out for the air.`}
 // the night comes: the plot works (the seat is lost, a card) or they are caught in the act; '' when it worked, else the caught line
-function plotNight(l,F,cp,inf,at){const r=ruler();plotEnd();if(chance(cp)){queueEvent({who:[l],kind:'Intrigue',title:`${l.name} moves`,text:'The night comes, and so do they.',choices:[{t:'So it ends',d:'The seat is lost.',fn:()=>usurp(l)}]});return ''}
+function plotNight(l,F,cp,inf,at){const r=ruler();plotEnd();if(chance(cp)){queueEvent({who:[l],kind:'Intrigue',title:`${l.name} seizes the seat`,text:`Your gamble failed. In the dark, ${l.name} and ${hisW(l)} ring bar the hall doors and turn the guards. The high seat is lost.`,choices:[{t:'So it ends',d:'The seat is lost.',fn:()=>usurp(l)}]});return ''}
   const g=inf?5:3;G.renown+=g;for(const s of F){s.away=G.day+8;bump(s,r,-15)}annal(`A plot against ${r.name}, led by ${l.name}, is caught in the act.`,'good');
   return `${l.name} and the rest are caught ${at||'by the well'}, in the act, holding a map of the hall and a very large key (+${g} renown). Eight days in the cellar for them all.`}
 // a season on: the card comes (or, let ripen, the moment comes: caught in the act, or the plot works); a family's plot warns, then has its showdown
@@ -14081,7 +14163,7 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
   return h+'</div>'}
 /* Contents of 10-screen.js: What is on screen: icons, portraits, the tabs, cards, input and the guide.
    - icons & portraits: ICONS, ic, waxSeal (WAXEMB, WAXN), gBody, pNeck (necklaces), pScarf, pScar (scars and eyepatches), portrait
-   - rendering: renderTop (with the ruler medallion, medal), alerts, the Hold tab (jobTiles, holdRow, alertsHTML, projCard, the Next card: inhLine, inhWhereL, goalCard; renderHold), the Folk tab (People: folkTile, wallSec, peopleHTML; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild, renderHouse, renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war, ev.cls (the opening card: inhc); love cards: loveHearts), refresh, setView, begin, showStart
+   - rendering: renderTop (with the ruler medallion, medal), alerts, the rank badge and its Next card (myL, rankF, rankBadge, inhWhereL, rankSheetHTML), projCard (the Build tab's), the Hold tab (jobTiles; under the map: EMORD, isEmerg, emSay, MWO, WKO, mwMaud, emList, mWarn, afoot, wdl, wkTab, bMed, afMed, workRow; renderHold), the pennants and the house banner (PENS, PENH, penOf, ALHOME, ALKEY, alertHome, PENBT, ACTBT, penBt, penR, alR, rvOk, houseMoves, PENC, PENDS, penDisKey, penDisOk, penData, PENI, PENSAY, PENO, renderPens, penSide, penListHTML, renderPenList, penFit, openPen, closePen), the Folk tab (People: folkTile, wallSec, peopleHTML; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild, renderHouse, renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war, ev.cls (the opening card: inhc); love cards: loveHearts), refresh, setView, begin, showStart
    - the web of the valley (valley scheming part 4, before HPT): the Neighbours page's picture, VWME, VWP, vwAt, VWIC, VWLS, VWHW, VWLEG, vwWed, valTies, vwPath, vwLine, vwBadge, vwNode, vwLand, valWebHTML, valWebFoot (act vwtip)
    - the House tab (his pick B, 2026-11-25): a picture board, HPT (one entry per tile and its page), hpTile, hpPageHTML (the page in the tab, UI.hp; act hpo; an entry's foot goes under its picture), rulerCard, cellarHTML, bloodHTML, legacyHTML, setHTML, hpArt, hpNoteK, lawsW, renderHouse
    - the hold from the front: the neighbours' pictures (HPROW, hpCot in the house style, the land: hpCrag, hpWood, hpRiver; hpWorks; life: hpWar, hpSnow; nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap; a burned seat hpAsh), holdPic (dusk with p.dk, style p.st, land p.ld, life p.lf, war p.war), holdSnap; nbPageHTML with Declare war (pwPageHTML) and, from valley scheming part 1, the titles line (nbTitles), allies by wedding (nbAllies) and one card per great family (nbFamsHTML, vFamCard, vFeel, VAGL); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
@@ -14105,6 +14187,7 @@ const ICONS={
   stone:'<path d="M3.5 18l3-8 6-4 6 3.5 2 8.5z"/><path d="M6.5 10l5 3 7-3.5M11.5 13l1 5"/>',
   gold:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.2"/><path d="M12 9.5v5M10.4 11h2.6a1 1 0 0 1 0 2h-2.6"/>',
   renown:'<path d="M3.5 18.5L2.5 8l5 4 4.5-7 4.5 7 5-4-1 10.5zM4 21h16"/>',
+  eye:'<path d="M2 12c3-5 6.5-7 10-7s7 2 10 7c-3 5-6.5 7-10 7S5 17 2 12z"/><circle cx="12" cy="12" r="3"/>',
   hold:'<path d="M3.5 21V8.5h3.2V11h2V8.5h2.6V11h2V8.5h3.2V11h2V8.5h3.2V21zM10 21v-5.5a2 2 0 0 1 4 0V21"/>',
   folk:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M16.5 5.5a2.6 2.6 0 0 1 0 5M18 14.5c2 .7 3.5 2.6 3.5 5.5"/>',
   build:'<path d="M13.5 4l6.5 6.5-3 3L10.5 7zM12 9L4 17.5 6.5 20 15 12"/>',
@@ -14347,8 +14430,8 @@ function medal(){const m=$('#medal'),r=ruler();if(!m)return;m.hidden=!r;if(!r)re
   const L=crownLevel(crownThreats()).i;m.dataset.lv=L;m.setAttribute('aria-label',`${r.name}. Crown: ${CROWNL[L][0]}`);setH(m,portrait(r,48))}
 function renderTop(){
   {const si=String(seasonIdx()),fx=$('#sfx');if(fx&&fx.dataset.s!==si){fx.dataset.s=si;fx.className='sfx s'+si;fx.innerHTML='<i></i>'.repeat(6);$('#top').dataset.season=si}}
-  const rb=$('#ribbon'),rbk=G.house+JSON.stringify(sigOf());if(rb&&rb.dataset.h!==rbk){rb.dataset.h=rbk;rb.style.setProperty('--rc',houseCol(G.house));rb.innerHTML=shield(G.house,16)}
-  const rk=$('#rank');if(rk.textContent!==RANKS[G.rank].n){if(PREVRANK!==null&&G.rank>PREVRANK){rk.classList.remove('rise');void rk.offsetWidth;rk.classList.add('rise')}rk.textContent=RANKS[G.rank].n}PREVRANK=G.rank;
+  const rb=$('#ribbon'),rbk=G.house+JSON.stringify(sigOf());if(rb&&rb.dataset.h!==rbk){rb.dataset.h=rbk;rb.style.setProperty('--rc',houseCol(G.house));rb.innerHTML='<span class="cloth">'+shield(G.house,16)+'</span>';delete rb.dataset.pd}
+  const rk=$('#rank');{const n=RANKS[G.rank].n,nx=RANKS[G.rank+1];if(rk.dataset.n!==n){if(PREVRANK!==null&&G.rank>PREVRANK){rk.classList.remove('rise');void rk.offsetWidth;rk.classList.add('rise')}rk.dataset.n=n;rk.setAttribute('aria-label',`${n}${nx?', next '+nx.n:''}. Open the Next card`)}setH(rk,rankBadge())}PREVRANK=G.rank;
   medal();
   {const h=$('#hn'),k=G.house+'|'+G.rank+'|'+(window.innerWidth||0);
    // after the rank pill is set: shrink a long name to fit beside it (Kingdom is the widest) instead of cutting it off; "House" sits small above it,
@@ -14370,16 +14453,16 @@ let FBAND=-1;function foodBand(n){const raw=n<=1.5?0:n<=4?1:n<10?2:-1,up=[2.5,5.
 function alerts(){
   const a=[],pop=G.settlers.length,si=seasonIdx();
   const md=maudCan();// Maud sees to the work: the job warnings she handles say so, and point at the Work view, not at a Move that would pin
-  if(G.starve>0)a.push(['bad',md?'The hold is starving. Maud is sending every hand she can to the fields.':'The hold is starving. Put more people on farms.',md?(G.settlers.filter(s=>s.job==='farm'&&!isChild(s)).length>=wpTotal()?bldFix('field')||'f:farm':'f:farm'):'j:farm']);
-  else{const d=G.dlf==null?G.dl.food||0:G.dlf,n=d<-.05?G.food/-d:99,b=foodBand(n);if(b>=0)a.push(['warn',`Food runs out ${['by tomorrow','in a few days','in about a week'][b]} at this rate.${md?' Maud is on it.':''}`,md?'f:farm':'j:farm'])}// in steps over a few days' average (dlf, 06), so the strip does not change every day
+  if(G.starve>0)a.push(['bad',md?'The hold is starving. Maud is sending every hand she can to the fields.':'The hold is starving. Put more people on farms.',md?(G.settlers.filter(s=>s.job==='farm'&&!isChild(s)).length>=wpTotal()?bldFix('field')||'f:farm':'f:farm'):'j:farm',0,'starve']);
+  else{const d=G.dlf==null?G.dl.food||0:G.dlf,n=d<-.05?G.food/-d:99,b=foodBand(n);if(b>=0)a.push(['warn',`Food runs out ${['by tomorrow','in a few days','in about a week'][b]} at this rate.${md?' Maud is on it.':''}`,md?'f:farm':'j:farm',0,b?'':'tmr'])}// in steps over a few days' average (dlf, 06), so the strip does not change every day
   {const gs=G.food>foodCap()/2&&granShort();if(gs){const nw=bldFix('granary'),up=!nw&&upFix('granary');a.push(['warn',`Your granaries hold ${gs[0]} food; winter will need about ${gs[1]}. `+(nw?(G.built.granary?'Another granary':'A granary')+' would help.':up?'Bigger granaries would help.':'Farm hard and hunt.'),nw||up||'j:farm'])}
   else if(si===2&&doy()%DPS>=4)a.push(['info','Winter is coming. Stock food and firewood.'])}
   if(si===3)a.push(['info',`Winter: fields barely grow and fires burn ${(pop*winterWood()).toFixed(1)} wood a day.`]);
-  if(G.unpaid>G.day)a.push(['bad',`The treasury cannot pay wages (${wages().toFixed(1)} gold a day). People are angry.`,'law:tax']);
-  if(G.freeze)a.push(['bad','No firewood. People are freezing.','j:wood']);
+  if(G.unpaid>G.day)a.push(['bad',`The treasury cannot pay wages (${wages().toFixed(1)} gold a day). People are angry.`,'law:tax',0,'pay']);
+  if(G.freeze)a.push(['bad','No firewood. People are freezing.','j:wood',0,'cold']);
   // nobody chopping: say so before the winter fires go out, not after (a new player's woodcutter often becomes the first builder)
   else if(!md&&!G.settlers.some(s=>active(s,'wood'))){const need=Math.ceil(pop*winterWood()*DPS);if(si<3&&G.wood<need)a.push([si===2||G.wood<5?'warn':'info',`Nobody is chopping wood. Winter fires will need about ${need}, and you have ${fmt(G.wood)}.`,'j:wood']);else if(G.wood<5)a.push(['info','Nobody is chopping wood, and building needs it.','j:wood'])}
-  {const rl=ruler();if(rl&&G.day>=DPY&&!bloodHeir(rl))a.push(['bad',`${rl.name} has no heir of the blood. If ${rl.sex==='m'?'he':'she'} dies, the house ends.`,!rl.spouse&&matchable().includes(rl)?'match':'heir'])}
+  {const rl=ruler();if(rl&&G.day>=DPY&&!bloodHeir(rl))a.push(['bad',`${rl.name} has no heir of the blood. If ${rl.sex==='m'?'he':'she'} dies, the house ends.`,!rl.spouse&&matchable().includes(rl)?'match':'heir',0,'heir'])}
   if(!md&&!G.settlers.some(s=>active(s,'farm')))a.push(['warn','No one is farming.','j:farm']);
   if(G.day<DPY&&!(G.tut>=0)&&!G.built.hut&&!(G.proj&&G.proj.type==='hut')&&!nq().some(q=>(q.type||q)==='hut'))a.push(['info','Newcomers need beds: build a cottage.','b:hut',1]);// the first thing to do, for a player who skipped the guide (first spring, 2026-11-21)
   // someone left on Rest in year 1 (every hold starts with an idler; after a skipped guide one rested 39 days in a playtest, 2026-11-30); not an elder let rest by a card
@@ -14399,10 +14482,10 @@ function alerts(){
   // wood piling up while nobody cuts stone: the careless stall (wood in the hundreds, stone at 0, the Build tab all "short on stone")
   if(G.day>=DPS&&!G.settlers.some(s=>active(s,'stone'))&&G.stone<20&&G.wood>=sellKeep().wood+60)a.push(['info',`Wood is piling up (${fmt(G.wood)}), but nobody is cutting stone. Put someone on Stone.`,'j:stone']);
   const low=G.settlers.filter(s=>s.mood<25&&!isChild(s));
-  if(low.length)a.push(['warn',`${low.length>3?low.slice(0,2).map(s=>s.name).join(', ')+' and '+(low.length-2)+' more':low.map(s=>s.name).join(', ').replace(/, ([^,]*)$/,' and $1')} ${low.length>1?'are':'is'} close to breaking.`,low.length>1?'f:unhappy':'s:'+low[0].id]);
-  {const m=unrest();if(m.length>=3&&m.length>=adults().length*.3)a.push(['bad',`Unrest is spreading: ${m.length} are close to revolt. Feast, or ease the laws.`,'f:unhappy'])}
+  if(low.length)a.push(['info',`${low.length>3?low.slice(0,2).map(s=>s.name).join(', ')+' and '+(low.length-2)+' more':low.map(s=>s.name).join(', ').replace(/, ([^,]*)$/,' and $1')} ${low.length>1?'are':'is'} close to breaking.`,low.length>1?'f:unhappy':'s:'+low[0].id]);
+  {const m=unrest();if(m.length>=3&&m.length>=adults().length*.3)a.push(['bad',`Unrest is spreading: ${m.length} are close to revolt. Feast, or ease the laws.`,'f:unhappy',0,'unrest'])}
   for(const k in G.feud||{}){const f=G.feud[k],x=byId(f.a),y=byId(f.b);if(x&&y&&f.st>=2&&x.job===y.job&&!isChild(x)&&!isChild(y)){a.push(['warn',`${x.name} and ${y.name} are feuding over ${f.w}${f.st>=3?', and breaking things':''}, and work the same job. Tap to move ${x.name.split(' ')[0]} to another job, away from ${y.name.split(' ')[0]}.`,'sj:'+x.id]);break}}
-  if(seasonIdx()===3&&G.built.pasture&&!G.warm)a.push(['warn','Not enough wool for winter cloaks.']);
+  if(seasonIdx()===3&&G.built.pasture&&!G.warm)a.push(['info','Not enough wool for winter cloaks.']);
   // nudges: an act that would help right now, only when it is ready (the button takes you to where the act lives)
   {const rd=k=>!((G.cd[k]||0)>G.day)&&!ACTS[k].need(),ad=adults(),glum=ad.filter(s=>s.mood<40).length;
     if((G.starve>0||(G.dl.food||0)<-.05&&G.food/-(G.dl.food||1)<10)&&rd('hunt'))a.push(['info','A hunt could bring in some game.','a:hunt']);
@@ -14414,7 +14497,7 @@ function alerts(){
   if(!G.built.market&&G.day>=DPY&&G.gold<10&&!pileUp()&&!((G.cd.sell||0)>G.day)&&!ACTS.sell.need())a.push(['info','Short of gold? A pedlar would buy what the hold can spare.','a:sell']);
   {const ho=(G.rivals||[]).filter((r,i)=>r.att<=-50&&rvFree(i));if(ho.length)a.push(['warn',`${andW(ho.map(r=>'House '+r.house))} ${ho.length>1?'are':'is'} hostile. Expect riders.`,'r:'+G.rivals.indexOf(ho[0])])}
   if(G.spy){const s=byId(G.spy.sid),rv=(G.rivals||[])[G.spy.ri];if(s&&rv)a.push(['info',`${s.name} is spying on House ${rv.house}. Back in ${Math.max(0,G.spy.until-G.day)} days.`])}
-  if(crownLevel(crownThreats()).i===3)a.push(['bad',fixOn()?'The crown hangs by a thread. Tap to see why.':'The crown hangs by a thread. See the House tab.','card']);
+  if(crownLevel(crownThreats()).i===3)a.push(['bad',fixOn()?'The crown hangs by a thread. Tap to see why.':'The crown hangs by a thread. See the House tab.','card',0,'crown']);
   if(G.exile&&G.exile.n<2)a.push(['info',`${G.exile.name}, ${G.exile.cl?'who lost a claim to the seat':'once '+G.exile.ttl}, waits in exile and may ${G.exile.cl?'try again':'come back for the seat'}.`]);
   if(prisoners().length)a.push(['info',`${prisoners().length} in the cellar. Decide their fate on the House tab.`,'cellar']);
   if(G.drought>G.day)a.push(['warn',`Drought: fields yield half for ${G.drought-G.day} more days.`]);
@@ -14431,19 +14514,21 @@ const qName=n=>n.up?UPG[n.t][Math.min(lv(n.t),UPG[n.t].length-1)].n:BUILD[n.t].n
 function nextLine(){const q=nq();if(!q.length)return '';
   return `<div class="nql"><div class="sub nqh">${q.length>1?`Then, in turn (${q.length} of ${QMAX}):`:'Next up:'}</div>`+q.map((n,i)=>{const sh=nextShort(n);
     return `<div class="actrow nqr"><div class="sub">${q.length>1?i+1+'. ':''}<b>${qName(n)}</b>${sh?` <span class="nqs">needs ${sh}</span>`:i===0?' <span class="nqs">starts as soon as this is done</span>':''}</div><button class="x" data-act="nextclr" data-i="${i}" aria-label="Take ${qName(n)} off the list">×</button></div>`}).join('')+'</div>'}
-// the next rank in view on the Hold tab once the guide is over (2026-11-11, for the drop between year 1 and year 5): renown and folk against what it asks; a tap says how renown comes
-let GOALO=false;
-// the rolled inheritance (his pick C): the title says so when the next rank is a lost one, and one line lists the rest, each ticked as it comes back;
-// at Kingdom the card stays with only that line while any are left. Tapped open, it says where each still-lost one is (inhGlWhere, 08)
-function inhLine(skip){const I=G&&G.inh;if(!I||!I.gl.some(g=>!g.won))return '';const l=I.gl.filter(g=>g!==skip);if(!l.length)return '';
-  return `<span class="glC">${skip?'Also lost':'Lost'} by ${I.anc}: ${l.map(g=>`<span${g.won?' class="ok"':''}>${inhGlName(g)}</span>`).join(', ')}</span>`}
+// the rank badge in the top bar (his pick S A, 2026-12-11; it replaced the Hold tab's Next card): the rank's name fills purple as renown and folk near
+// the next rank, the lost glories as tiny dots beside it (gold once won back); a tap opens the Next card (rankSheetHTML, in #binfo; goal-tap counts it)
+const myL=()=>(ruler()||{}).sex==='f'?'my lady':'my lord';
+const rankF=()=>{const nx=RANKS[G.rank+1];return nx?clamp(Math.min(G.renown/nx.r,folkN()/nx.pop),0,1):1};
+function rankBadge(){const I=G.inh;return `${RANKS[G.rank].n}${I&&I.gl.length?`<span class="rd" aria-hidden="true">${I.gl.map(g=>`<i${g.won?' class="on"':''}></i>`).join('')}</span>`:''}<i class="rf" style="width:${Math.round(rankF()*100)}%"></i>`}
 const inhWhereL=()=>{const I=G.inh;return I?inhLeft().map(g=>`${capF(inhGlName(g))}: ${inhGlWhere(g)}.`).join(' '):''};
-function goalCard(){
-  if(!G||G.tut>=0||G.over)return '';const nx=RANKS[G.rank+1],I=G.inh,lt=nx&&I?I.gl.find(g=>g.k==='title'&&!g.won&&g.v===G.rank+1):null,il=inhLine(lt);
-  if(!nx)return il?`<button class="parch card goal" data-act="goal" aria-expanded="${GOALO}"><span class="grow"><span>Still to win back</span></span>${il}${GOALO?`<span class="sub gh">${inhWhereL()}</span>`:''}</button>`:'';
-  const pp=folkN(),f=clamp(Math.min(G.renown/nx.r,pp/nx.pop),0,1);tally1('goal-seen');
-  return `<button class="parch card goal" data-act="goal" aria-expanded="${GOALO}"><span class="grow"><span>Next: <b>${nx.n}</b>${lt?`, <span class="gsub">the title ${I.anc} lost</span>`:''}</span><span class="gn">${G.renown>=nx.r?nx.r+" renown ✓":fmt(Math.floor(G.renown))+" of "+nx.r+" renown"} · ${pp>=nx.pop?nx.pop+" folk ✓":pp+" of "+nx.pop+" folk"}${G.rank===3?' · a Royal Palace':''}</span></span>${il}<span class="bar"><i style="width:${Math.round(f*100)}%"></i></span>`
-    +(GOALO?`<span class="sub gh">Renown comes each year, faster with a chapel or a great hall, and from feasts, new buildings and brave choices. Folk come with cottages, weddings and wanderers.</span>`:'')+'</button>'}
+function rankSheetHTML(){const nx=RANKS[G.rank+1],I=G.inh,lt=nx&&I?I.gl.find(g=>g.k==='title'&&!g.won&&g.v===G.rank+1):null,pp=folkN(),left=I?inhLeft():[];
+  let h='';
+  if(nx)h+=`<div class="rkn"><span>${G.renown>=nx.r?nx.r+' renown ✓':fmt(Math.floor(G.renown))+' of '+nx.r+' renown'}</span><span>${pp>=nx.pop?nx.pop+' folk ✓':pp+' of '+nx.pop+' folk'}</span>${G.rank===3?'<span>a Royal Palace</span>':''}</div><div class="bar rkbar"><i style="width:${Math.round(rankF()*100)}%"></i></div>`
+    +'<div class="sub">Renown comes each year, faster with a chapel or a great hall, and from feasts, new buildings and brave choices. Folk come with cottages, weddings and wanderers.</div>';
+  else h+=`<div class="sub">${RANKS[G.rank].n} is as high as a house can climb.</div>`;
+  if(I&&I.gl.length)h+=inhMedals()+(left.length?`<div class="sub">${inhWhereL()}</div>`:'');
+  const say=lt?`${nx.n} is the very title ${I.anc} lost. I should like it back while I still have ink.`:nx&&left.length?`Renown and folk for the ${nx.n}, ${myL()}. What ${I.anc} lost will not walk home by itself.`
+    :nx?`Renown and folk, ${myL()}. Both come to a hold that builds, weds and keeps its head.`:left.length?`The crown is ours. What ${I.anc} lost is still out there.`:'The crown is ours, and all that was lost besides. I may take a nap.';
+  return illumPage({kind:'Your rank: '+RANKS[G.rank].n,title:nx?`Next: ${nx.n}`:RANKS[G.rank].n,seal:waxSeal('renown'),pic:hpScene('crown'),body:h,maud:['smile',say]})}
 function projCard(){
   const p=G.proj;if(!p)return nq().length?`<div class="parch card bcard">${nextLine()}</div>`:'';
   const f=Math.min(100,Math.round(p.done/p.need*100)),n=G.settlers.filter(s=>active(s,'build')).length,r=buildRate(),left=r>0?Math.max(1,Math.ceil((p.need-p.done)/r)):0,all=p.done/p.need<.1;
@@ -14459,7 +14544,7 @@ function logIc(l){if(l.k==="flavor")return ic("folk",17);if(l.k==="scribe")retur
 // the job row: each job's place from the map (the Folk groups' pictures) as a little tile in its colour, gold when the job keeps up, red when it
 // falls behind (jobState), faded with nobody on it; Build shows the building under way; then Children, and Beds (red when crowded). The pictures live in a style block redrawn only when
 // the season or the cottages change, so the daily redraw rewrites only short tiles
-let JTK='',ALO=false,CHO=false;const chShow=()=>G.day<2*DPY?4:8;// the Hold tab Chronicle: 4 lines in the first two years, so the tab is not mostly flavour
+let JTK='',CHO=false;const chShow=()=>G.day<2*DPY?4:8;// the Hold tab Chronicle: 4 lines in the first two years, so the tab is not mostly flavour
 function jobTiles(cnt,kids){
   const pt=G.proj?G.proj.type:'hut',k=seasonIdx()+'|'+lv('hut')+'|'+houseCol()+'|'+pt;
   if(JTK!==k){JTK=k;const P=Object.assign({},JPIC,{build:pt,beds:'hut'});setH($('#jtpics'),Object.keys(P).map(j=>{const u=bPic(P[j],null,64,52);return u?`.jp.p-${j}{background-image:url(${u})}`:''}).join(''))}
@@ -14467,61 +14552,58 @@ function jobTiles(cnt,kids){
   const pop=G.settlers.length,hs=housing();
   return JOBS.map(([j,l])=>t(j,l,cnt[j],j==='build'&&!G.proj?'':jobState(j,cnt[j]),'jobgo')).join('')+t('kids','Children',kids,'','jobgo')+t('beds','Beds',pop+'/'+hs,pop>hs?'bad':'','bedgo',`<span class="bedb">${ic('bed',13)}</span>`);
 }
-// the shortcut row (his pick, 2026-11-26: "the tiles should be shortcuts to other parts of the game ... fixed plus changing"): from year 3 the job
-// tiles give way to two rows of tiles. "Always here" never moves, the things played all the time in general terms (his note: the Chronicle and the Family
-// tree are not that important to always have): Work (to the job that needs a hand, else Farm; red only while a job lacks people, idle builders only a word),
-// Build (the project and its percent, to the Build tab; red with nobody building) and Folk (how many are unhappy, to that Folk list). "Right now" is three
-// House-board tiles picked by what is going on (hhCands: the most pressing first, calm ones fill the rest; a feud on one job brings Family, to its fix),
-// chosen once a day so a tile never swaps under a thumb, their words live. In the first two years the job tiles stay (the guide and the first
-// minutes lean on them). Tiles open the House pages (act hpgo), the Build tab (bedgo, gofix build) or a Folk group (jobgo). Mock-ups: mockups-holdboard/.
-const hhArt=k=>`<span class="hpwin art">${hpArt(k,70,40)}</span>`;
-let HRK={d:-1,k:[]},HRP={d:-1,p:{}};
-const hhPic=(k,f)=>{if(HRP.d!==G.day)HRP={d:G.day,p:{}};return HRP.p[k]||(HRP.p[k]=f())};
-// a neighbour who is only hostile is amber and ranks lower; red is for war and for things you can act on now (measured 2026-11-26: red on most days made it mean nothing)
-const hhNb=x=>{if(x&&x[1].st==='warn')x[0]=55;return x};
-function hhCands(cnt){
-  const pop=G.settlers.length,hs=housing(),hp=k=>{const p=ruler()&&hpOf(k);return p&&p.on()?p.st():null},bad=a=>a&&a[1]==='bad';
-  const nb=hp('nb'),cn=hp('council'),he=hp('heir'),cr=hp('crown'),cl=hp('cellar');
-  const T=(k,n,w,st,pic,act,dk)=>({k,n,w,st,pic,act,dk});
-  const nk=hpNoteK(),page=(k,pri,calm)=>{const p=hpOf(k),a=hp(k);if(!a)return null;const x=[a[1]==='bad'?pri:calm,T(k,p.n,a[0],a[1],()=>hhPic(k,p.pic),'hpgo',k)];if(nk===k){x[0]=Math.max(x[0],74);x[1].dot=1}return x};
-  const L=[];
-  if(pop>=hs-1)L.push([pop>hs?92:68,T('beds','Beds',`${pop} of ${hs}`+(pop>hs?', crowded':''),pop>hs?'bad':'',()=>hhPic('beds',()=>hhArt('hut')),'bedgo','')]);
-  {const fd=feudJobs(),fk=fd.length?(alerts().find(a=>/^sj:/.test(a[2]||''))||[])[2]:'';// two folk quarrelling over one job: the Family tile, to the quarrel's fix
-   if(fk)L.push([fd.some(f=>f.st>=3)?78:66,T('fam','Family',`${fd.length} feud${fd.length>1?'s':''}, same job`,fd.some(f=>f.st>=3)?'bad':'warn',()=>hhPic('fam',()=>hpWinT('heir')),'gofix',fk)])}
-  [page('crown',88,8),page('heir',85,5),page('council',80,7),hhNb(page('nb',90,9)),page('laws',0,10),page('legacy',0,3),page('crus',G.crus?60:4,4),page('cellar',cl?50:0,2)].forEach(x=>{if(x&&x[0])L.push(x)});
-  return L.sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
-}
-function hhTile(t){return `<button class="ht${t.st?' '+t.st:''}" data-act="${t.act}" data-k="${t.dk}" data-row="${t.k||t.n.toLowerCase()}"><span class="hp">${t.pic()}</span><b>${t.n}</b><small>${t.w}</small>${t.dot?'<i class="ndot"></i>':''}</button>`}
-// quarrels between two grown folk who work the same job (the warning strip's own test)
-const feudJobs=()=>{const o=[];for(const k in G.feud||{}){const f=G.feud[k],x=byId(f.a),y=byId(f.b);if(x&&y&&f.st>=2&&x.job===y.job&&!isChild(x)&&!isChild(y))o.push(f)}return o};
-function holdRow(cnt){
-  const need=JOBS.map(j=>j[0]).filter(j=>j!=='rest'&&jobState(j,cnt[j])==='bad'&&!(j==='build'&&!G.proj)),idleB=!G.proj&&cnt.build>0,first=need[0]||(idleB?'build':'farm'),nm=j=>(JOBS.find(x=>x[0]===j)||[0,j])[1];
-  const p=G.proj,pf=p?Math.min(100,Math.round(p.done/p.need*100)):0,bn=G.settlers.filter(s=>active(s,'build')).length,un=unrest().length;
-  // his pick (2026-11-26): the fixed three are the things played all the time, in general terms: the work, the building, the people's mood
-  const fixed=[{n:'Work',w:need.length>1?`${need.length} need a hand`:need.length?`${nm(need[0])} needs a hand`:idleB?'Builders waiting':'All hands set',st:need.length?'bad':idleB?'':'good',pic:()=>hhPic('work',()=>hpWinT('land0')),act:'jobgo',dk:first},
-    {n:'Build',w:p?`${BUILD[p.type].n} ${pf}%`:nq().length?'Next one waits':'Nothing building',st:p&&!bn?'bad':'',pic:()=>hhPic('bpic'+(p?p.type:''),()=>hhArt(p?p.type:'hut')),act:'gofix',dk:'build'},
-    {n:'Folk',w:un>1?`${un} unhappy`:un?'1 unhappy':'All content',st:un>=3?'bad':un?'warn':'good',pic:()=>hhPic('folk',()=>hpWinT('heir')),act:'jobgo',dk:'unhappy'}];
-  if(HRK.d!==G.day){HRK={d:G.day,k:hhCands(cnt).slice(0,3).map(t=>t.k)}}
-  const all=hhCands(cnt),pick=HRK.k.map(k=>all.find(t=>t.k===k)).filter(Boolean);
-  for(const t of all)if(pick.length<3&&!pick.includes(t))pick.push(t);// a kept tile that stopped applying leaves a gap: fill it
-  return `<div class="hhcap">Always here</div><div class="hgrid">${fixed.map(hhTile).join('')}</div><div class="hhsep"></div><div class="hhcap">Right now</div><div class="hgrid">${pick.map(hhTile).join('')}</div>`;
-}
-// warnings, worst first: the bad and the worrying (up to three), the perk note always, then the one-tap nudges; the rest fold behind one line
-const ALIC={farm:'hoe',wood:'axe',stone:'pick',build:'build',guard:'spear',rest:'bed',hunt:'food',feast:'tavern',clothes:'wool',pray:'chapel',tools:'smithy',banish:'palisade',settle:'hut',sell:'market',tax:'gold',match:'heart',heir:'cradle',card:'renown',cellar:'dungeon',perks:'renown'};
-function alertIc(a){const k=a[2]||'',[w,v]=k.split(':'),n=ALIC[v]||ALIC[w]||(ICONS[v]?v:'')||(w==='f'||w==='s'?'folk':w==='r'?'palisade':w==='b'||w==='u'?'build':a[0]==='bad'?'cross':'hold');return ic(n,18)}
-function alertsHTML(){
-  const rank=a=>a[0]==='bad'?0:a[0]==='warn'?1:a[3]?2:/^a:/.test(a[2]||'')?3:4,L=alerts().map((a,i)=>[a,i]).sort((x,y)=>rank(x[0])-rank(y[0])||x[1]-y[1]).map(x=>x[0]);
-  let shown=L.filter(a=>rank(a)<2).slice(0,3).concat(L.filter(a=>rank(a)===2));if(shown.length<3)shown=shown.concat(L.filter(a=>rank(a)===3).slice(0,3-shown.length));
-  const rest=L.filter(a=>!shown.includes(a)),one=a=>`<div class="alert parch ${a[0]}${a[2]&&(a[3]||fixOn())?` go" role="button" tabindex="0" data-act="gofix" data-k="${a[2]}`:''}"><span class="aic">${alertIc(a)}</span><span>${a[1]}</span></div>`;
-  return shown.map(one).join('')+(rest.length?`<button class="amore" data-act="alfold">${ALO?'Fewer':'More matters'} <span>${ALO?'⌄':'›'}</span></button>`+(ALO?rest.map(one).join(''):''):'');
-}
+/* ---------- under the map (the new Hold screen, phase 1 session B, 2026-12-11; plan .work/work-focus/PLAN.md AC6-AC9) ----------
+   Maud's warning line (mWarn, his pick P C): every bad alert, and food running out by tomorrow (isEmerg), in her own words (emSay) on her tip box,
+   red rule, worried face and a red-in-gold Go; the worst first (EMORD), "+N more" (MWO) shows the rest. Every other alert lives only in a pennant's list.
+   The work row (workRow, his picks Q C, R, S A): the mode tab (Maud, or By hand: Maud only once the guide is done, maudCan) folds her switch open (WKO,
+   maudStrip); beside it the job counts (By hand: the job tiles below say them, so the line says what is building). While a building goes up its
+   medallion (bMed) takes the row: a gilded ring filling as it goes, the building's picture filling with colour, the builders, the next queued one as a
+   tiny badge. A second medallion (afMed) joins only while a war, a crusade or a ready scheme is afoot (afoot); a tap opens its pennant's list.
+   Stop work and Set a builder live on the Build tab (projCard). Under By hand the job tiles (jobTiles) follow, in every year. */
+const EMORD=['starve','cold','tmr','crown','unrest','pay','heir'];
+const isEmerg=a=>a[0]==='bad'||a[4]==='tmr';
+function emSay(a){const md=maudCan(),r=ruler(),ml=myL();switch(a[4]){
+  case 'starve':return md?`The hold is starving, ${ml}. I am sending every hand I can spare to the fields.`:`The hold is starving, ${ml}. More hands to the fields, today.`;
+  case 'tmr':return md?'The stores run dry tomorrow. I am moving more hands to the fields.':`The stores run dry tomorrow, ${ml}. More hands to the fields.`;
+  case 'cold':return `No firewood, and the hold is freezing. Axes to the woods, ${ml}.`;
+  case 'crown':return fixOn()?`The crown hangs by a thread, ${ml}. Let me show you who holds the scissors.`:`The crown hangs by a thread, ${ml}. The House tab says who holds the scissors.`;
+  case 'unrest':{const n=unrest().length;return `${capW(n)} of the folk are close to revolt. A feast or gentler laws, before they find the pitchforks.`}
+  case 'pay':return `We cannot pay the wages, ${wages().toFixed(1)} gold a day, and tempers are short. Look to the taxes, ${ml}.`;
+  case 'heir':return r?`If ${r.name} dies without an heir of the blood, House ${G.house} ends with ${r.sex==='m'?'him':'her'}. ${r.spouse?`A cradle, ${ml}, and soon.`:`A wedding first, ${ml}, then a cradle.`}`:a[1]}
+  return a[1]}
+let MWO=false,WKO=false;const MWP={},mwMaud=()=>MWP.w||(MWP.w=maudPic(34,'wince'));
+const emList=()=>alerts().filter(isEmerg).sort((x,y)=>EMORD.indexOf(x[4])-EMORD.indexOf(y[4]));
+function mWarn(){if(!G||G.over)return '';const L=emList();if(!L.length){MWO=false;return ''}
+  const go=a=>a[2]&&(a[3]||fixOn())?`<button class="gbt" data-act="gofix" data-k="${a[2]}">Go</button>`:'';
+  const one=(a,i)=>`<div class="mwl${i?' sm':''}">${i?'':`<span class="mwp">${mwMaud()}</span>`}<span class="t">${i?'':`<b>${MAUD}:</b> `}${emSay(a)}</span>${!i&&L.length>1?`<button class="more" data-act="mwmore" aria-expanded="${MWO}">${MWO?'fewer':'+'+(L.length-1)+' more'}</button>`:''}${go(a)}</div>`;
+  return `<div class="mwarn" role="alert">${(MWO?L:L.slice(0,1)).map(one).join('')}</div>`}
+// what is afoot, the most pressing first (war, then crusade, then a scheme ready to start), for the second medallion; read only, like the pennants (rvOk)
+function afoot(){if(!G||G.tut>=0)return null;const R=rvOk()?G.rivals:[],w=R.findIndex((rv,i)=>rv.war||rv.pend||pwOn(i));
+  if(w>=0){const pw=pwOn(w)&&G.pw,rs=pw?pw.rs||[]:[];return {k:'war',n:'War',s:pw?`won ${rs.filter(x=>x>0).length}, lost ${rs.filter(x=>x<0).length}, with House ${R[w].house}`:`with House ${R[w].house}`,p:pw?Math.min(1,pw.n/4):.5}}
+  if(G.crus){const n=G.crus.n||0;return {k:'cru',n:'Crusade',s:`${n} of 4 battles`,p:n/4}}
+  if(penData().house.mv.some(x=>x.mv==='scheme'))return {k:'plot',n:'Scheme',s:'ready to start',p:1};
+  return null}
+const wdl=t=>`<span class="dl">${t[0]}</span>${t.slice(1)}`;
+const wkTab=()=>`<button class="wtab" data-act="wkmode" aria-expanded="${WKO}" aria-label="How the work is set">${maudCan()?'Maud':'By hand'} ▾</button>`;
+function bMed(half){const p=G.proj,f=Math.min(100,Math.round(p.done/p.need*100)),bn=G.settlers.filter(s=>active(s,'build')).length,u=bPic(p.type,p.up||null,72,58),q=nq(),q1=q[0];
+  const nm=p.up?UPG[p.type][p.up-1].n:half?BUILD[p.type].n:'Raising the '+BUILD[p.type].n.toLowerCase(),then=q1?`then: ${qName(q1)}${q.length>1?', +'+(q.length-1):''}`:'';
+  const pic=u?`<span class="wpic"><img class="g" src="${u}" alt=""><img src="${u}" alt="" style="clip-path:inset(${100-f}% 0 0 0)"></span>`:'';
+  const qb=q1?`<span class="qbadge"><img src="${bPic(q1.t,null,26,21)}" alt=""></span>`:'';
+  return `<div class="md bm${half?'':' wide'}"><button class="mdb" data-act="gofix" data-k="build" aria-label="${nm}, ${f}% done. Open the Build tab"><span class="ring" style="--p:${f}"><span class="in">${pic}</span></span>${qb}<span class="tx"><span class="sc">${wdl(nm)}</span><span class="mini${bn?'':' dn'}">${f}% · ${bn?bn+' builder'+(bn>1?'s':''):'nobody building'}${then&&!half?' · '+then:''}</span></span></button>${wkTab()}</div>`}
+const afMed=a=>{const p=PENS.find(x=>x.k===a.k);return `<div class="md af"><button class="mdb" data-act="gofix" data-k="pen:${a.k}" aria-label="${a.n}: ${a.s}"><span class="ring" style="--p:${Math.round(a.p*100)};--fc:${p.col}"><span class="in" style="background:${p.col}">${p.ic}</span></span><span class="tx"><span class="sc">${wdl(a.n)}</span><span class="mini">${a.s}</span></span></button></div>`};
+function workRow(cnt){const a=afoot(),hand=!maudCan();let h;
+  if(G.proj)h=bMed(!!a);
+  else{const q=nq(),sh=q.length&&nextShort();
+    const tx=hand?`<button class="wtx" data-act="gofix" data-k="build">${q.length?`${qName(q[0])} ${sh?'waits for '+sh:'is next'}`:'Nothing is being built'} <span>›</span></button>`
+      :`<span class="wtx">${JOBS.filter(([j])=>j!=='rest'||cnt.rest).map(([j,l])=>`<span class="wcnt">${l} <b>${cnt[j]}</b></span>`).join('')}</span>`;
+    h=`<div class="md wl">${wkTab()}${tx}</div>`}
+  return `<div class="wrow${a?' two':''}">${h}${a?afMed(a):''}</div>`+(WKO?`<div class="wkfold">${maudStrip()}</div>`:'')}
 function renderHold(){
   const cnt={};JOBS.forEach(j=>cnt[j[0]]=0);let kids=0;
   G.settlers.forEach(s=>{if(isChild(s))kids++;else cnt[s.job]++});
-  {const row=G.day>=2*DPY,js=$('#jobsum');js.className=row?'hhrow':'jgrid';setH(js,row?holdRow(cnt):jobTiles(cnt,kids))}
-  {const jk=$('#jobkey');if(jk)jk.hidden=!(G.day<2*DPY&&$('#jobsum').querySelector('.bad'))}
-  setH($('#alerts'),alertsHTML());
-  setH($('#projcard'),projCard()+goalCard());
+  setH($('#mwarn'),mWarn());
+  setH($('#wrow'),workRow(cnt));
+  {const hand=!maudCan(),js=$('#jobsum');setH(js,hand?jobTiles(cnt,kids):'');const jk=$('#jobkey');if(jk)jk.hidden=!(hand&&G.day<2*DPY&&js.querySelector('.bad'))}
   const nt=G.log[0]!==CHTOP&&CHTOP!==null;CHTOP=G.log[0];
   let yr=null;
   // the newest lines, Older entries for the rest (up to 40); each season's look-back reads like a chapter, its season's mark and a painted first letter
@@ -14531,6 +14613,121 @@ function renderHold(){
       :`<li class="${l.k}${nt&&i===0?' new':''}${l.ev&&!G.over?' tapev" data-act="pastev" data-n="'+l.ev.n+'" role="button" tabindex="0':''}"><span class="dt">${stamp(l.d)}</span><span class="ci">${logIc(l)}</span><span>${l.t}</span></li>`)}).join('')
     +(all.length>chShow()?`<li class="chmore"><button class="older" data-act="chold">${CHO?'Fewer entries':`Older entries (${all.length-chShow()})`} <span>${CHO?'⌄':'›'}</span></button></li>`:''));
 }
+/* ---------- the pennants (the new Hold screen, phase 1 session A, 2026-12-11; plan .work/work-focus/PLAN.md, look C his pick) ----------
+   Five pennants hang beside the house banner under the top bar, always: War, Crusade, Plot, Stores, Folk. Quiet ones hang short; one that needs you
+   hangs long with a gilded edge and a small dot at its tip, red when critical (stays down when the page scrolls) or gold when it wants a look (tucks up
+   with the rest). The house banner (#ribbon) is a button too, with a small gold dot counting your moves. A tap opens a short list in the page-template
+   look (penListHTML): a painted strip, the wax seal and drop-letter title below it, red-gem headings, cut gems (red, amber, pearl; gold for moves),
+   the existing jump buttons (goFix), and Maud's line at the foot (an introduction the first time each is opened, PENI, then how it stands, PENSAY). sy: where its painted strip is cut, as a share of the scene's height, so the subject stays in view.
+   Lists pause time while open (as menus do, honouring the menu-pause setting) and close on a tab switch or a tap outside (not on an event card).
+   On a computer screen they hang over the map, on every tab; on a phone the five show on the Hold tab only.
+   Every alerts() kind has a home (alertHome): a pennant or the house banner's list. Play counts: pen-<k> per pennant tap, mv-<kind> per move opened. */
+const PENS=[
+  {k:'war',n:'War',col:'#8e2316',sy:.74,scene:()=>holdPic(Object.assign(holdSnap(),{war:1})),seal:'barracks',
+    ic:'<svg viewBox="0 0 24 24" fill="none" stroke="#fbe9c0" stroke-width="2.1" stroke-linecap="round"><path d="M5 5l11 11M19 5L8 16"/><path d="M13.5 18.5l5-5M5.5 13.5l5 5" stroke-width="2.4"/><path d="M17 17l2.5 2.5M7 17l-2.5 2.5"/></svg>'},
+  {k:'cru',n:'Crusade',col:'#a9801f',sy:.3,scene:()=>hpScene('crus'),seal:'chapel',
+    ic:'<svg viewBox="0 0 24 24"><path d="M4 3.5h16v7.5c0 5.2-3.6 8.6-8 10-4.4-1.4-8-4.8-8-10z" fill="#fbe9c0"/><path d="M10.6 6h2.8v4.2h4.1v2.7h-4.1v5.4h-2.8v-5.4H6.5v-2.7h4.1z" fill="#a5271b"/></svg>'},
+  {k:'plot',n:'Plot',col:'#2c4a78',sy:.62,scene:()=>hpScene('council'),seal:'eye',
+    ic:'<svg viewBox="0 0 24 24" fill="none" stroke="#fbe9c0" stroke-width="2"><path d="M2 12c3-5 6.5-7 10-7s7 2 10 7c-3 5-6.5 7-10 7S5 17 2 12z"/><circle cx="12" cy="12" r="3.2" fill="#fbe9c0" stroke="none"/></svg>'},
+  {k:'store',n:'Stores',col:'#3d6a2c',sy:.64,scene:()=>hpScene('hall'),seal:'food',
+    ic:'<svg viewBox="0 0 24 24" fill="none" stroke="#fbe9c0" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V9M12 13c-3-1-5-3-5.5-6M12 13c3-1 5-3 5.5-6M12 17c-3-1-5.5-3-6.5-6M12 17c3-1 5.5-3 6.5-6"/><ellipse cx="12" cy="5.5" rx="1.6" ry="2.8" fill="#fbe9c0" stroke="none"/><path d="M8.5 20.5h7" stroke-width="2.4"/></svg>'},
+  {k:'folk',n:'Folk',col:'#2b6a68',sy:.8,scene:()=>hpScene('legacy'),seal:'folk',
+    ic:'<svg viewBox="0 0 24 24" fill="#fbe9c0"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16" cy="9" r="2.7"/><path d="M2.5 20c.4-4.2 2.8-6.6 6-6.6s5.6 2.4 6 6.6z"/><path d="M15.2 20c-.2-2.3-.9-4.1-2-5.3.9-.6 1.8-.9 2.8-.9 2.8 0 4.8 2.1 5.2 6.2z"/></svg>'}];
+const PENH={k:'house',n:'House',sy:.42,scene:()=>hpScene('crown'),seal:'renown'};
+const penOf=k=>k==='house'?PENH:PENS.find(p=>p.k===k);
+// which list an alert lives in, by its jump (a[2]), else by its words: never none (the house banner takes what nothing else claims)
+const ALHOME={j:{farm:'store',wood:'store',stone:'store',guard:'war',build:'folk',rest:'folk'},f:{farm:'store',unhappy:'folk'},
+  a:{hunt:'store',sell:'store',tools:'store',feast:'folk',clothes:'folk',pray:'folk',banish:'folk',settle:'folk'},
+  b:{field:'store',granary:'store',hut:'folk',smithy:'folk'},u:{granary:'store',hut:'folk'},law:{tax:'store'}};
+const ALKEY={s:'folk',sj:'folk',perks:'folk',build:'folk',r:'war',plot:'plot',match:'house',heir:'house',card:'house',rp:'house',cellar:'house'};
+function alertHome(a){const k=a[2]||'',[w,v]=k.split(':'),m=ALHOME[w];if(m&&m[v])return m[v];if(ALKEY[w])return ALKEY[w];if(m)return w==='b'||w==='u'?'folk':'store';
+  const t=a[1]||'';return /spying/.test(t)?'plot':/exile/.test(t)?'house':/raid|guard|hostile/i.test(t)?'war':/food|granar|winter|wood|wool|drought|stone|gold|farm/i.test(t)?'store':/folk|people|mood|unhappy|bed|crowd/i.test(t)?'folk':'house'}
+// the button's word for a jump
+const PENBT={j:'Folk',f:'Folk',s:'See',sj:'Move',r:'See',a:'Go',b:'Build',u:'Build',build:'Build',law:'Taxes',match:'Match',heir:'Heir',card:'Why',rp:'Choose',cellar:'Judge',perks:'Perks',plot:'See',hp:'See',council:'Council'};
+const ACTBT={court:'Court',feast:'Feast',tools:'Tools',clothes:'Clothes',hunt:'Hunt',pray:'Vigil',settle:'Settle',banish:'Banish',sell:'Sell'};
+const penBt=k=>{const [w,v]=k.split(':');if(w==='j')return {farm:'Farms',wood:'Wood',stone:'Stone',guard:'Guards',build:'Builders'}[v]||'Folk';if(w==='a')return ACTBT[v]||'Go';return PENBT[w]||'Go'};
+// one row: g the gem (r bad, w warn, i quiet, m a move), t the words, k the jump (goFix), mv the move's kind for its play count, fix permanent status (not dismissible)
+const penR=(g,t,k,mv,fix)=>({g,t,k,mv,fix});
+const alR=a=>penR(isEmerg(a)?'r':a[0]==='warn'?'w':'i',a[1],a[2]||'');
+// the pennants only read: never call rivals() (it rolls a lord or a valley not yet made, and that shifts the game's luck), only the rows once they are whole
+const rvOk=()=>{const r=G.rivals;return !!(r&&r.length&&r.every(x=>x.id!=null&&x.born!=null&&x.vh))};
+// your moves (the house banner): things worth doing now, each a door to where it is done
+function houseMoves(){const o=[];if(!G||!ruler()||G.tut>=0||!rvOk())return o;
+  {const h=inhHolder(),l=inhLeft().filter(g=>g.k==='relic'||g.k==='land'),i=h?G.rivals.indexOf(h):-1;
+   if(h&&l.length&&i>=0&&!h.burnt)o.push(penR('m',`House ${h.house} holds ${andW(l.map(inhGlName))}, lost by ${G.inh.anc}. Court them, scheme, or win it back.`,'r:'+i,'inh'))}
+  {const y=G.val&&G.val.yc;if(y&&valYcLive()){const i=valRow(y.on);o.push(penR('m',`Your claim on the seat of House ${G.rivals[i].house} still stands.`,'r:'+i,'claim'))}}
+  {const r=ruler(),h=heirOf(r),m=matchable().filter(s=>s===r||s===h);if(m.length)o.push(penR('m',`${andW(m.map(s=>s.name))} could be wed. A good match brings allies.`,'match','match'))}
+  {const n=rpNrOpen();if(n)o.push(penR('m',`${ruler().name} may choose how to carry the house's name.`,'rp','rp'))}
+  {const s=G.ig&&smOf(),fr=!G.ig?[]:G.rivals.map((rv,i)=>i).filter(i=>agOf(i)&&!scWhy(i));if(s&&fr.length)o.push(penR('m',`Your agent at House ${G.rivals[fr[0]].house} waits for a scheme.`,'r:'+fr[0],'scheme'))}
+  return o}
+// every list's rows, worked out once a refresh (PENC, cleared in refresh), with each pennant's state: lv 'bad' (red), 'gold', or '' (quiet)
+// PENDS: dismissed non-critical rows (in-memory, expires after one season); red emergencies and permanent House status rows cannot be dismissed
+let PENC=null,PENDS={};
+const penDisKey=(k,r)=>k+'|'+(r.mv||r.k||r.t.slice(0,32));
+const penDisOk=(k,r)=>!r.fix&&r.g!=='r';
+function penData(){if(PENC)return PENC.p;
+  const P={};for(const p of PENS.concat(PENH))P[p.k]={rows:[],lv:''};const al=alerts();
+  for(const a of al){const h=alertHome(a);if(h==='house'&&(a[2]==='rp'))continue;P[h].rows.push(alR(a))}
+  const R=rvOk()?G.rivals:[];// read only, as houseMoves
+  // war: wars on you, your own war
+  R.forEach((rv,i)=>{if(rv.war||rv.pend||pwOn(i))P.war.rows.unshift(penR('w',`At war with House ${rv.house}.`,'r:'+i))});
+  // crusade: the host away, and whether something can be sent now
+  if(G.crus){const c=G.crus,g=Math.round(crusPledge()/2),ok=c.gcd<=G.day&&G.gold>=g||c.mcd<=G.day&&crusCands().length||c.acd<=G.day&&(G.iron||0)>=10;
+    P.cru.rows.push(penR(ok?'w':'i',`The host is away on the crusade to ${c.to}: ${c.n?c.n+' of 4 battles fought':'no battle fought yet'}.${ok?' You could send help.':''}`,'hp:crus'))}
+  // plot: the spy trip (an alert), agents and their schemes, whispers at home (quiet info clue, not a stuck gold dot)
+  if(G.ig)R.forEach((rv,i)=>{const a=agOf(i);if(!a||rv.burnt)return;const sc=scOf(i);P.plot.rows.push(penR('i',sc?`${agName(a)} at House ${rv.house}: ${SCG[sc.g].n.toLowerCase()}, under way.`:`${agName(a)} is your agent at House ${rv.house}.`,'r:'+i))});
+  {const hs=G.settlers.filter(hinted);if(hs.length)P.plot.rows.push(penR('i',(hs.length>1?`${hs.length} of your folk have been heard whispering.`:`${hs[0].name} has been heard whispering.`)+' Guards on the gate make a coup harder.','plot'))}
+  // the house: moves first, then the heir and the seat when no warning says it already (permanent status, quiet pearl unless critical)
+  const keep=(k,r)=>!(penDisOk(k,r)&&(PENDS[penDisKey(k,r)]||0)>G.day);
+  const mv=houseMoves().filter(r=>keep('house',r));P.house.mv=mv;
+  {const r=ruler();if(r&&!al.some(a=>a[2]==='heir'||a[2]==='match')){const h=heirOf(r)||bloodHeir(r);if(h)P.house.rows.unshift(penR('i',`${h.name} is your heir, ${age(h)<1?'a babe':age(h)}.`,'heir',0,1))}
+   if(r&&!al.some(a=>a[2]==='card')){const L=crownLevel(crownThreats()).i;P.house.rows.unshift(penR('i',`The seat: ${CROWNL[L][0].toLowerCase()}.`,'card',0,1))}}
+  for(const k in P){P[k].rows=P[k].rows.filter(r=>keep(k,r));const rs=P[k].rows;P[k].lv=rs.some(r=>r.g==='r')?'bad':rs.some(r=>r.g==='w')||(P[k].mv||[]).length?'gold':''}
+  if(P.plot.rows.length&&!P.plot.lv&&mv.some(m=>m.mv==='scheme'))P.plot.lv='gold';
+  PENC={p:P};return P}
+// Maud at the foot of a list: an introduction the first time each is opened (UI.pi), after that how it stands, plainly
+const PENI={house:'This is your house banner. Moves worth making wait here, with the business of the house.',war:'The war pennant. Raiders, hostile neighbours and wars all hang here.',
+  cru:'The crusade pennant. When the King calls the faithful east, it hangs long.',plot:'The plot pennant. Spies, agents and schemes, ours and other people’s.',
+  store:'The stores pennant. Food, firewood and goods, and what the winter will want.',folk:'The folk pennant. Moods, quarrels, beds and fevers.'};
+function PENSAY(k,d){const R=rvOk()?G.rivals:[];switch(k){
+  case 'house':return d.mv.length?(d.mv.length>1?`${capW(d.mv.length)} moves wait. I would start at the top.`:'A move waits. I would not keep it waiting long.'):'A quiet season for the house. Enjoy it; they never last.';
+  case 'war':{const w=R.find((rv,i)=>rv.war||rv.pend||pwOn(i)),h=R.filter(rv=>rv.att<=-50&&!rv.burnt);return w?`We are at war with House ${w.house}. Keep the guards fed and the gate shut.`:h.length?`House ${h[0].house} wishes us ill. Guards on the gate would be wise.`:guardCount()?'Nobody is marching on us. Long may it last.':'Nobody is marching on us yet. Nobody guards the gate either.'}
+  case 'cru':return G.crus?`Our host is away in ${G.crus.to}. Their letters are all dust, heat and complaints about the bread.`:G.rank<2?`No king calls a ${RANKS[G.rank].n.toLowerCase()} to crusade. Grow to a Barony first.`:'No call yet. The King has not remembered us. He will.';
+  case 'plot':{const n=G.ig?R.filter((rv,i)=>agOf(i)&&!rv.burnt).length:0;return n?`We have ${n>1?numW(n)+' agents':'an agent'} in the valley. I do not ask what they eat.`:smOf()?'No agents out yet. Your Spymaster could place one.':'No plots that I know of. Which is how good plots look.'}
+  case 'store':{const d=G.dlf==null?G.dl.food||0:G.dlf;return G.starve>0?`The cupboards are bare and the hold is hungry. Fields first, ${myL()}, then everything else.`:d<-.05?`Food for about ${nDays(Math.max(1,Math.floor(G.food/-d)))}, at this rate.`:'The stores are filling. Winter will still try to empty them.'}
+  case 'folk':{const n=G.settlers.length,u=G.settlers.filter(s=>s.mood<35&&!isChild(s)).length;return u?`${n} souls in the hold, and ${u>1?numW(u)+' of them':'one'} in a mood.`:`${n} souls in the hold, and nobody sulking. Mark the day.`}}return ''}
+let PENO=null,penSpeed=0,PENSC=null;const PENMP={},penMaud=f=>PENMP[f]||(PENMP[f]=maudPic(30,f));// the list open now (a key), and the speed to go back to when it closes
+// the pennants and the house banner's dot, redrawn with the top bar (renderPens from refresh)
+function renderPens(){const el=$('#pens'),rb=$('#ribbon');if(!el||!G)return;const P=penData(),show=mapOn();penSide();
+  el.hidden=!show||G.over;
+  setH(el,PENS.map((p,i)=>{const s=P[p.k].lv;return `<button class="pen${s?' long '+(s==='bad'?'red':'gold'):''}${PENO===p.k?' open':''}" style="--rc:${p.col};--i:${i+1}" data-act="pen" data-k="${p.k}" aria-label="${p.n}${s==='bad'?', needs you now':s?', wants a look':''}" aria-expanded="${PENO===p.k}"><span class="pc">${p.ic}</span>${s?'<i class="pdot"></i>':''}</button>`}).join(''));
+  if(rb){const h=P.house,n=h.mv.length,c=(h.lv==='bad'?'r':n?'g':'')+'|'+n;if(rb.dataset.pd!==c){rb.dataset.pd=c;const d=rb.querySelector('.hdot');if(d)d.remove();
+    if(h.lv==='bad'||n){const e=document.createElement('i');e.className='hdot'+(h.lv==='bad'?' red':'');e.textContent=n||'!';rb.appendChild(e)}}
+    rb.classList.toggle('long',!!(n||h.lv==='bad'));rb.classList.toggle('open',PENO==='house');rb.classList.toggle('red',h.lv==='bad');rb.setAttribute('aria-label','House matters'+(n?`, ${n} move${n>1?'s':''} waiting`:''))}
+  if(PENO)renderPenList()}
+// the list: page template, painted strip on top, seal and title below it
+function penListHTML(k){const p=penOf(k),sc=PENSC&&PENSC.k===k?PENSC.h:(PENSC={k,h:p.scene()}).h,d=penData()[k],first=!(UI.pi||{})[k],title=k==='house'?'House '+G.house:p.n;
+  const row=r=>`<div class="plit${r.g==='m'?' mv':''}"><span class="g ${r.g}"></span><span class="pltx">${r.t}</span>${r.k?`<button class="bt${r.g==='m'?' red':''}" data-act="penfix" data-k="${r.k}"${r.mv?` data-mv="${r.mv}"`:''}>${penBt(r.k)}</button>`:''}${penDisOk(k,r)?`<button class="plx" data-act="pendis" data-dk="${penDisKey(k,r).replace(/"/g,'&quot;')}" aria-label="Dismiss">&times;</button>`:''}</div>`;
+  const body=k==='house'?(d.mv.length?illumH('Your moves')+d.mv.map(row).join(''):'')+illumH('The house')+d.rows.map(row).join('')
+    :d.rows.length?d.rows.map(row).join(''):`<div class="plit none"><span class="g i"></span><span class="pltx">${({war:'All quiet on the walls.',cru:'No crusade under way.',plot:'Nothing afoot that we know of.',store:'Nothing wants doing in the stores.',folk:'Nobody needs you just now.'})[k]}</span></div>`;
+  const dl=title.replace(/^(House )?(.)/,(m,h,c)=>(h||'')+`<span class="dl">${c}</span>`);
+  return `<div class="plin"><div class="plstrip" style="--sy:${p.sy}">${sc}</div><div class="plttl">${waxSeal(p.seal)}<h3><span>${dl}</span></h3><button class="ix" data-act="penx" aria-label="Close">&times;</button></div>`
+    +`<div class="plbody">${body}</div><div class="plmaud">${penMaud(d.lv==='bad'&&!first?'sigh':'smile')}<span><b>${MAUD}:</b> <i>${first?PENI[k]+' ':''}${PENSAY(k,d)}</i></span></div>`
+    +(k==='house'?'<button class="plft" data-act="penfix" data-k="hp:">Open the House tab ›</button>':'')+'</div>'}
+function renderPenList(){const L=$('#penl');if(!L||!PENO)return;setH(L,penListHTML(PENO));penFit()}
+// on a computer screen they hang at the map's top right corner (his pick B, 2026-12-11): --pr on #top is the gap from the map's right edge to the bar's
+function penSide(){const t=$('#top'),m=$('#mapwrap');if(!t||!t.style||!t.style.setProperty||!m||!m.getBoundingClientRect)return;const v=wide()?Math.max(0,Math.round(t.getBoundingClientRect().right-m.getBoundingClientRect().right))+'px':'';if(t.dataset.pr!==v){t.dataset.pr=v;t.style.setProperty('--pr',v)}}
+// keep the list above the tab bar (phone) or the screen's foot (computer); the strip goes thin on short screens and grows on tall ones
+function penFit(){const L=$('#penl');if(!L||L.hidden||!L.getBoundingClientRect)return;const top=L.getBoundingClientRect().top,tb=$('#tabs'),foot=wide()?window.innerHeight-10:tb.getBoundingClientRect().top-14;
+  L.style.maxHeight=Math.max(160,foot-top)+'px';L.classList.toggle('thin',!wide()&&window.innerHeight<740);L.classList.toggle('mid',wide()&&window.innerHeight<740);
+  const i=PENO==='house'?0:PENS.findIndex(p=>p.k===PENO)+1;L.style.setProperty('--si',i)}
+function openPen(k){if(!G||G.over)return;if(PENO===k)return closePen();const was=PENO;PENO=k;PENSC=null;tally1('pen-'+k);
+  if(!was&&UI.mp!==false&&speed>0){penSpeed=speed;setSpeed(0)}
+  if(document.body)document.body.classList.add('penon');const L=$('#penl');L.hidden=false;L.className='penl k-'+k;setH(L,'');renderPenList();renderPens();
+  if(k==="house"&&!(UI.ls||{}).banner&&houseMoves().length){uiSet("ls",Object.assign({},UI.ls,{banner:1}));renderTip()}}
+function closePen(){if(!PENO)return;const k=PENO;PENO=null;if(document.body)document.body.classList.remove('penon');const L=$('#penl');if(L){L.hidden=true;setH(L,'')}
+  if(!(UI.pi||{})[k])uiSet('pi',Object.assign({},UI.pi,{[k]:1}));
+  if(penSpeed){if(speed===0&&!BI&&!(G&&G.modal))setSpeed(penSpeed);penSpeed=0}renderPens()}
 // traits are tinted: green for the good ones, red for the troublesome ones
 const TGOOD=['diligent','brave','kind','content','charming'],TBAD=['lazy','craven','cruel','gloomy','greedy','gluttonous','drunkard'];
 const tagHTML=t=>`<span class="tag${TGOOD.includes(t)?' good':TBAD.includes(t)?' bad':''}" data-act="trait" data-t="${t}" role="button">${TRAITS[t].n}</span>`;
@@ -15567,14 +15764,15 @@ function gameOverHTML(){
 }
 function refresh(){
   if(!G)return;
-  renderTop();
+  PENC=null;renderTop();renderPens();
   ({hold:renderHold,folk:renderFolk,build:renderBuild,house:renderHouse})[view]();
   renderTip();jumpFx();buildBadge();tabWarn();
+  {const rb=$('#ribbon');if(rb&&rb.classList)rb.classList.toggle('ptr',!!document.querySelector('#tip:not([hidden]) [data-id="banner"]'))}// Maud points at the house banner (the banner lesson)
 }
 let menuSpeed=0;// speed to go back to when returning to the map from a menu tab (0 = nothing to restore)
 function setView(v){
   if(v!=='hold')tally1('tab-'+v);
-  const from=view;view=v;confirmStop=false;if(v!=='folk')FIXJOB=null;
+  closePen();const from=view;view=v;confirmStop=false;if(v!=='folk')FIXJOB=null;
   // leaving the Folk tab folds it all back up: the open card, the job picker, the groups and the card's own folds
   if(from==='folk'&&v!=='folk'){expanded=null;JP=null;for(const k in FO)delete FO[k]}if(v==='folk'&&from!=='folk'){FSNAP=null;FV='people';JP=null}if(from==='folk'&&v!=='folk'&&(UI.f==='unhappy'||UI.f==='hint'))uiSet('f','all');
   if(G&&!G.over&&UI.mp!==false){
@@ -15596,7 +15794,7 @@ function setSpeed(n){
   if(G)renderTop();
 }
 function begin(fresh){
-  FSNAP=null;FV='people';JP=null;ALO=CHO=false;for(const k in PS)delete PS[k];if(fresh)PLAYSEEN=0;
+  FSNAP=null;FV='people';JP=null;MWO=WKO=CHO=false;PENDS={};for(const k in PS)delete PS[k];if(fresh)PLAYSEEN=0;
   TUTF={};HO={law:null,rv:-1,les:0};if(fresh){G.tut=G.diff===2?-1:0;G.gd=G.tut>=0?1:0}else if(G.tut>=0)G.tut=-1;
   if(BI){BI=null;$('#binfo').hidden=true}
   mzReset();AN=new Map();PARTS=[];FELL.clear();FALL=null;FELLAT=-99;CROWS=[];SPAR=0;HAY.clear();CART=null;RAID=MONV=null;BIRDS=[];GATHER=0;FUN=BIRTHV=MARCH=MARCHIN=CRWOUT=null;COINQ=0;PERKQ=[];SNOWV=-1;RAIN=[];SPLASH=[];
@@ -15746,16 +15944,23 @@ function showStart(){
 }
 
 /* ---------- input ---------- */
+// a tap outside an open pennant list closes it and does nothing else (cards and building boxes on top are left alone)
+document.addEventListener('click',e=>{if(!PENO||!e.target||!e.target.closest)return;if(e.target.closest('#penl,#pens,#ribbon,#modal,#binfo,#namer,#tip,#tabs,#speed'))return;closePen();e.stopPropagation();e.preventDefault()},true);
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t){if(BI&&e.target.closest&&e.target.closest('#binfo')&&!e.target.closest('#binfo .sheet'))closeBinfo();return}// a tap beside a building box closes it (never an event card: those wait for a choice)
-  const a=t.dataset.act;psn('taps');if(speed===0)psn('ptaps');if(a==='tab')psn('tabs');else if(a==='speed')psn('speeds');if(t.dataset.row)tally1('row-'+t.dataset.row);// the Hold row tiles: one anonymous count per tile and game (itch.io only), to see which are used
-  if(['tab','jpick','ffo','fview','open','speed','reroll','jobgo','bedgo','hpgo','medal','alfold','chold','fname','fsex','fage','flk','fbd','ftr','fdice','fmore','fback','sback'].includes(a))auPlay('tap');
+  const a=t.dataset.act;psn('taps');if(speed===0)psn('ptaps');if(a==='tab')psn('tabs');else if(a==='speed')psn('speeds');
+  if(['tab','jpick','ffo','fview','open','speed','reroll','jobgo','bedgo','hpgo','medal','mwmore','wkmode','chold','fname','fsex','fage','flk','fbd','ftr','fdice','fmore','fback','sback'].includes(a))auPlay('tap');
   if(a==='tab')setView(t.dataset.tab);
+  else if(a==='pen'){auPlay('tap');openPen(t.dataset.k)}
+  else if(a==='penx'){auPlay('tap');closePen()}
+  else if(a==='penfix'){auPlay('tap');if(t.dataset.mv)tally1('mv-'+t.dataset.mv);closePen();goFix(t.dataset.k)}
+  else if(a==='pendis'){auPlay('tap');PENDS[t.dataset.dk]=(G?G.day:0)+DPS;PENC=null;renderPens()}
   else if(a==='jobgo'){closeBinfo();uiSet('f',t.dataset.k);selected=null;expanded=null;setView('folk')}
   else if(a==='bedgo'){setView('build')}
   else if(a==='hpgo'){closeBinfo();auPlay('scroll');setView('house');UI.hp=t.dataset.k||null;LANDO=null;renderHouse();$('#main').scrollTop=0}
   else if(a==='medal'){const r=ruler();closeBinfo();if(r)goFix(crownLevel(crownThreats()).i>=2?'card':'s:'+r.id)}
-  else if(a==='alfold'){ALO=!ALO;renderHold()}
+  else if(a==='mwmore'){MWO=!MWO;renderHold()}
+  else if(a==='wkmode'){WKO=!WKO;renderHold()}
   else if(a==='chold'){CHO=!CHO;renderHold()}
   else if(a==='speed'){menuSpeed=0;const v=+t.dataset.v;if(v>=2){PS.fast=1;if(!(UI.ls||{}).speed)uiSet('ls',Object.assign({},UI.ls,{speed:1}))}setSpeed(v);if(v>=2)renderTip()}
   else if(a==='job'){const s=byId(+t.dataset.id);if(s){const o=s.job;s.job=t.dataset.job;JP=null;if(o!==s.job){sealFx(t);maudPin(s);psn('jobs');if(PS.fj==null)PS.fj=G.day}jobReact(s,o);if(FIXJOB&&FIXJOB.j==='wood'&&s.job==='wood'&&jobN('wood')>FIXJOB.n0&&jobYield('wood')>woodBurn()){FIXJOB=null;toast(seasonIdx()===3?'Enough firewood for the fires now.':'Woodcutter set.')}syncRates();retarget();refresh()}}
@@ -15783,7 +15988,7 @@ document.addEventListener('click',e=>{
   else if(a==='crewgo'){const r=BI&&BI.crew!=null&&CRW?crewSend(BI.crew,t.dataset.k,CRW.ids):'';CRW=null;closeBinfo();if(r){log(r,'good');toast(r);SND.seal()}}
   else if(a==='landact'){const r=landAct(+t.dataset.id,t.dataset.k);if(r){log(r,'good');toast(r);SND.seal()}refresh()}
   else if(a==='nextclr'){if(t.dataset.i!=null)nq().splice(+t.dataset.i,1);else G.nq=[];refresh()}
-  else if(a==='goal'){GOALO=!GOALO;if(GOALO)tally1('goal-tap');refresh()}
+  else if(a==='rank'){auPlay('tap');tally1('goal-tap');openBinfo({rank:1})}
   else if(a==='stopproj'){if(confirmStop){confirmStop=false;stopProj()}else confirmStop=true;refresh()}
   else if(a==='grave'){auPlay('tap');graveNote(+t.dataset.i)}
   else if(a==='whoat'){const id=+t.dataset.id;closeBinfo();if(byId(id)){selected=id;expanded=id;if(view!=='folk')UI.f='all';else if(UI.f==='hint')FO.life=1;setView('folk');jumpTo(()=>document.querySelector('#v-folk .folk.sel'))}}
@@ -16413,6 +16618,7 @@ function famCardLine(s){if(s.fm==null||bloodOf(s))return '';const L=famL(s.fm);i
 function binfoHTML(){
   if(BI.fams)return FAMPG!=null?famPageHTML(FAMPG):famListHTML();
   if(BI.res)return sheetHTML(BI.res);
+  if(BI.rank)return rankSheetHTML();
   if(BI.perks)return perkSheetHTML();
   if(BI.past)return pastHTML(BI.past);
   if(BI.nb!=null)return nbPageHTML(BI.nb);
@@ -16513,13 +16719,13 @@ const TUT=[
     btn:()=>{const p=tutAdult();return p?`Set ${p.name} to build`:''},
     done:()=>G.settlers.some(x=>!isChild(x)&&x.job==='build')||(!G.proj&&G.bld.length>bld0())},
   {id:'map',t:'Tap any building or person on the map to see what they do and who lives there. I peek too.',tab:'hold',got:1,done:()=>TUTF.map},
-  {id:'bye',t:()=>'That is the basics. Use the <b>Folk</b> tab to set jobs (farmers for food, woodcutters for winter fires), and the <b>speed buttons</b> above to pause or move time faster. '+(wide()?'Time moves on while you look at the other tabs.':'Time stops on the other tabs.')+' Tap any number at the top to see what it means. More opens up as the hold grows.'+tutGlories(),got:1}
+  {id:'bye',t:()=>'That is the basics. Use the <b>Folk</b> tab to set jobs (farmers for food, woodcutters for winter fires), and the <b>speed buttons</b> above to pause or move time faster. '+(wide()?'Time moves on while you look at the other tabs.':'Time stops on the other tabs.')+' Tap any number at the top to see what it means. More opens up as the hold grows.'+tutGlories(),got:1,ptr:()=>G.inh&&inhLeft().length?'#rank':null}
 ];
 const TUTB=TUT.findIndex(x=>x.id==='builder');
-// the rolled inheritance (08): the buildings standing at the start (a standing cottage does not finish the cottage step), Maud's bridging line (his pick, draft 1), the goodbye's pointer to the lost glories
+// the rolled inheritance (08): the buildings standing at the start (a standing cottage does not finish the cottage step), Maud's bridging line (his pick, draft 1), the goodbye's pointer to the lost glories (the rank badge in the top bar, ringed)
 const bld0=()=>G.inh&&G.inh.bld0!=null?G.inh.bld0:2;
 const maudBridge=()=>`I have known you since you were a babe chewing the ribbon of this very book, and I did not raise you to end up like ${G.inh?G.inh.anc:'your forebears'}. A roof first. Glory keeps; rain does not.`;
-const tutGlories=()=>{const I=G.inh;if(!I)return '';const l=I.gl.filter(g=>!g.won).map(inhGlName);return l.length?` And ${I.anc} lost ${andW(l)}: they wait on the Hold tab's Next card, for whenever you are ready.`:''};
+const tutGlories=()=>{const I=G.inh;if(!I)return '';const l=I.gl.filter(g=>!g.won).map(inhGlName);return l.length?` And ${I.anc} lost ${andW(l)}: they wait behind your rank, up in the top bar, for whenever you are ready.`:''};
 let TUTF={};// what the player has done this session that a step waits for (never saved: a loaded hold has no guide)
 function tutStep(){G.tut++;if(G.tut>=TUT.length){G.tut=-1;G.lastEvDay=G.day;Y1Q=Y1GAP;tally('guide-done')}else tally('guide-'+TUT[G.tut].id)}
 // the builder step's own button: the idler (or whoever tutAdult picks) goes to Build
@@ -16548,7 +16754,7 @@ const LESSONS=[
   {id:"food",urg:1,mv:()=>{if(maudCan())return null;const p=farmHand();return p?[p,"farm"]:null},ok:()=>{const d=G.dl.food||0;return G.starve>0||(d<-.05&&G.food/-d<15)},k:"j:farm",t:()=>maudCan()?"<b>Food is running low.</b> "+(G.settlers.filter(s=>s.job==="farm"&&!isChild(s)).length>=wpTotal()?"Maud has every field full of hands. Another field plot would help.":"Maud is putting more hands on the farms. Everyone eats every day: if it runs out, people starve."):"<b>Food is running low.</b> "+((G.built.fishery||G.built.orchard||G.built.pasture)?"Farm hands bring it in from the fields, the fish, the apples and the sheep":"Farmers grow it")+", and everyone eats every day: if it runs out, people starve. About half your grown-ups should farm."},
   {id:"winter",urg:1,now:1,nohold:1,ok:()=>G.day>=2*DPS&&G.day<3*DPS,k:"j:wood",t:"<b>Winter comes after this season.</b> Fields barely grow in the cold and fires burn wood, so stock up on <b>food</b> and <b>wood</b> now."},
   {id:"speed",urg:1,nohold:1,ptr:'#speed [data-v="2"], #speed [data-v="3"]',ok:()=>G.day<DPY&&speed===1&&!PS.fast&&G.day-(G.lastEvDay||0)>=10,t:"Quiet days in the hold. Tap <b>&gt;&gt;</b> or <b>&gt;&gt;&gt;</b> above to move time along faster."},
-  {id:"row",ok:()=>G.day>=2*DPY,t:"<b>The tiles under the map</b> are shortcuts now. The top three never move: <b>Work</b>, <b>Build</b> and <b>Folk</b>. The bottom three change with the news, a hostile neighbour, a quarrel, a full house. Tap one to go straight there."},
+  {id:"banner",sk:1,ok:()=>houseMoves().length>0,k:"pen:house",t:()=>`Your <b>house banner</b> under the top bar wears a gold dot when a move is waiting. Tap it, ${myL()}.`},
   {id:"bubble",ok:()=>G.day>=DPS,t:"Now and then someone has <b>a thought bubble</b> over their head. Tap them on the map to hear what is on their mind."},
   {id:"laws",at:"rule",ok:()=>G.day>=DPS,t:"<b>The laws of the hold</b>: five standing laws set the taxes, rations, work, justice and arms. Each can change once a season. Most holds leave them be for years."},
   {id:"blood",ok:()=>G.day>=DPY||G.settlers.some(s=>s.born>0&&bloodOf(s)),k:"tree",t:()=>{const r=ruler(),h=r&&heirOf(r);return `Your family is the heart of the game. When ${r?r.name:"your ruler"} dies, ${h?h.name:"the heir"} takes the seat. If no one of the blood is left, your house falls. Marry, have children and keep them safe.`}},
@@ -16561,7 +16767,7 @@ const lsGate=()=>G&&G.diff!==2&&!(G.tut>=0)&&!G.over;// G.gd (the guide ran, not
 let LSHOLD=null;// an urgent pop-up stays up at least 25 s even when its cause eases (the low-food tip was gone in about 7 s)
 // nohold: a tip tied to a time (winter: only in the first autumn) is not held past it; at fast speed 25 s outlasted the winter, and players read "Winter comes after this season" in spring (playtest 2026-11-30)
 const lessonOn=()=>{if(!lsGate())return null;const l=LSHOLD&&Date.now()<LSHOLD.u&&!(UI.ls||{})[LSHOLD.id]?LESSONS.find(l=>l.id===LSHOLD.id):null,h=l&&(!l.nohold||l.ok())?l:null;return h||lessonOn0()};
-const lessonOn0=()=>LESSONS.find(l=>!l.at&&(G.gd||l.urg)&&(l.now||G.lsD==null||G.day-G.lsD>=12)&&!(UI.ls||{})[l.id]&&(l.urg||LSMS<=0&&!(G.day<DPY&&Y1Q>0))&&l.ok());
+const lessonOn0=()=>LESSONS.find(l=>!l.at&&(G.gd||l.urg||l.sk)&&(l.now||G.lsD==null||G.day-G.lsD>=12)&&!(UI.ls||{})[l.id]&&(l.urg||LSMS<=0&&!(G.day<DPY&&Y1Q>0))&&l.ok());
 function lessonGot(go,id,mv){const l=lessonOn();if(!l||id&&l.id!==id)return;const m=mv&&l.mv&&l.mv();uiSet("ls",Object.assign({},UI.ls,{[l.id]:1}));G.lsD=G.day;LSMS=LSGAP;Y1Q=Y1GAP;if(m){moveTo(m[0],m[1]);maudPin(m[0]);go=0}if(go&&l.k){const k=typeof l.k==="function"?l.k():l.k;if(k==="tree")openTree();else goFix(k);if(view!=='hold'&&!wide())toast('Time waits while you look.')}renderTip()}
 // the House note waiting now (the first ready one in LESSONS order), and its card, drawn above what it explains
 const noteOn=()=>lsGate()&&G.gd&&LESSONS.find(l=>l.at&&!(UI.ls||{})[l.id]&&l.ok())||null;
