@@ -8325,7 +8325,7 @@ const afFeudOk=s=>!!s&&G.settlers.includes(s)&&!isChild(s)&&!s.ruler;
 // the Idle Tongues opening: where the two were seen, by season and by what the hold has built; never the same one twice running (pickLine)
 const IDLE=[
   [()=>1,(a,b)=>`The washerwomen have a new favourite subject: ${a} and ${b}, and how often the two of them need something from the hayloft at the same time.`],
-  [()=>G.built.mill,(a,b)=>`The miller swears ${a} and ${b} were up at the windmill after dark. The sails were not turning.`],
+  [()=>G.built.mill,(a,b)=>`The miller swears ${a} and ${b} were up at the windmill after dark, and not to grind any flour.`],
   [()=>seasonIdx()===0&&G.built.pasture,(a,b)=>`${a} and ${b} have both taken a sudden interest in the new lambs, always at dusk, and always the same lamb.`],
   [()=>seasonIdx()===1,(a,b)=>`On the hottest day of the year, ${a} and ${b} slipped off to the river together. They came back with wet hair, red faces and no fish.`],
   [()=>seasonIdx()===2&&G.built.orchard,(a,b)=>`${a} and ${b} spent all afternoon in the orchard together and came back with three apples between them.`],
