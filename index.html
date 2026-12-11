@@ -891,6 +891,7 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 .maudby{display:flex;align-items:center;gap:10px;margin:2px 0 10px}.maudby p{margin:0;font-style:italic;color:var(--ink2);font-size:14px}.maudpic{flex:none;filter:drop-shadow(0 1px 1px rgba(42,27,16,.25))}
 /* her face: a medallion on the corner of her guide steps (the box is no taller), in place of the quill by her notes, and a bust that leans in on computer screens */
 .tip{overflow:visible}.maudmed{position:absolute;left:-8px;top:-18px;line-height:0;transition:opacity .5s}.maudmed .maudpic{filter:drop-shadow(0 2px 2px rgba(42,27,16,.45))}.maudmed+.tiptx>small{padding-left:38px}
+.tgoal{display:block;margin-top:6px;padding-top:5px;border-top:1px solid rgba(150,110,40,.35);font-size:.92em;font-style:italic}/* the guide's last step: the next rank as the goal (2026-12-11) */
 #chron li.scribe .ci{margin:-3px 0 0 -3px;line-height:0}
 .maudbust{display:none}
 .chron s{text-decoration-thickness:1.5px;text-decoration-color:rgba(42,27,16,.7);color:var(--ink2)}
@@ -2974,7 +2975,7 @@ function lightState(){
   const s=Math.sin((CLK*24-6)/24*Math.PI*2);
   DARK=clamp((.16-s)/.7,0,1);
   DUSK=DARK<.9?clamp(1-Math.abs(s-.05)/.32,0,1):0;
-  if(typeof G!=='undefined'&&G&&G.tut>=0&&typeof TUT!=='undefined'&&TUT[G.tut]&&TUT[G.tut].id==='map'){DARK=0;DUSK=0}// the tap-anyone guide step is read in daylight
+  if(typeof G!=='undefined'&&G&&G.tut>=0&&typeof TUT!=='undefined'&&TUT[G.tut]&&TUT[G.tut].id==='speed'){DARK=0;DUSK=0}// the guide's last step, on the map, is read in daylight
 }
 function updateTod(){
   const h=CLK*24,k=h>=5&&h<8?'dawn':h<17&&h>=8?'day':h>=17&&h<20?'dusk':'night';
@@ -11593,7 +11594,7 @@ function inhCard(){
   const I=G&&G.inh;if(!I||I.ch>=0)return null;const r=ruler();if(!r)return null;
   const rv=inhHolder(),F=t=>inhFill(t,I),pw=(p,ws)=>{if(!p)return '';const w=INHWANT[(I.ppl.find(x=>x[0]===p.id)||[0,0])[1]];return ws.includes(w)?` ${p.name}, who ${INHWANTW[w]}, is pleased.`:` ${p.name} is pleased.`},wA=['vengeance','glory','land'],wB=rv?['peace','feast','faith']:['home','feast','faith'],wC=['coin'];
   const pA=inhWho(wA,1),pB=inhWho(wB,2),pC=inhWho(wC,0);
-  const took=(i,p,t)=>{I.ch=i;tally1('inh-ch'+i);if(p){bump(p,r,12);remember('inh',p,{c:i})}if(!(G.tut>=0))log(`${MAUD}: "${maudBridge()}"`,'scribe');return t};// with no guide (Hard, or a reload) Maud's bridging line goes in the log
+  const took=(i,p,t)=>{I.ch=i;tally1('inh-ch'+i);if(p){bump(p,r,12);remember('inh',p,{c:i})}if(!(G.tut>=0))log(`${MAUD}: "${maudBridge()}"`,'scribe');return t};// with no guide (Hard, or a reload) Maud's bridging line goes in the log; with the guide it opens step 1
   const pic=holdSnap(),ban=(typeof INHBAN!=='undefined'&&INHBAN[INHHOW[I.how].k])||'';// a painted banner for this way if there is one (08-banners.js), else the hold's picture
   return {kind:'Your inheritance',title:`What ${I.anc} left`,cls:ban?'inhc ib ib-'+INHHOW[I.how].k:'inhc',pic,ban,
     text:`${inhRel(I)} ${F(INHHOWT[I.how])} ${F(INHLEFTT[I.left])}`,post:inhLost(F(INHASK[I.how])),
@@ -14174,7 +14175,7 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
    - Families of the Hold (Notable families part B): FAMALL, FAMCOL, famPic, famHomePic (FHPIC), famCol, FAMPW, FAMFL, famChip, famLine, famRowHTML, FAMMAUD2, famListHTML, famTree, famPageHTML, FAMPG, famDemHTML, famRaiseHTML (part D: a waiting demand, Raise them up), famCardLine (the person card's "of the Brannocks")
    - a look back at each season: seasonSnap, levelGains, silverLine, skillGains, SSNQ, seasonReport
    - input; map zoom gestures; tap a building: bldAt, openBinfo, sheets
-   - the first-game guide (told by Sister Maud): TUT, bld0, maudBridge, tutGlories, tutStep, and lessons told when things first matter (LESSONS, lessonOn; House notes: noteOn, houseNote); the season report: seasonReport, daily
+   - the first-game guide (told by Sister Maud): TUT, bld0, maudBridge, tutGoal, tutStep, TUTGO, and lessons told when things first matter (LESSONS, lessonOn; House notes: noteOn, houseNote); the season report: seasonReport, daily
    - boot (placeMap: on a computer screen the map moves to #stage on the left)
    - More: docs/screens.md, docs/map.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
@@ -15795,7 +15796,7 @@ function setSpeed(n){
 }
 function begin(fresh){
   FSNAP=null;FV='people';JP=null;MWO=WKO=CHO=false;PENDS={};for(const k in PS)delete PS[k];if(fresh)PLAYSEEN=0;
-  TUTF={};HO={law:null,rv:-1,les:0};if(fresh){G.tut=G.diff===2?-1:0;G.gd=G.tut>=0?1:0}else if(G.tut>=0)G.tut=-1;
+  TUTF={};TUTGO=-1;HO={law:null,rv:-1,les:0};if(fresh){G.tut=G.diff===2?-1:0;G.tutD=G.day;G.gd=G.tut>=0?1:0}else if(G.tut>=0)G.tut=-1;
   if(BI){BI=null;$('#binfo').hidden=true}
   mzReset();AN=new Map();PARTS=[];FELL.clear();FALL=null;FELLAT=-99;CROWS=[];SPAR=0;HAY.clear();CART=null;RAID=MONV=null;BIRDS=[];GATHER=0;FUN=BIRTHV=MARCH=MARCHIN=CRWOUT=null;COINQ=0;PERKQ=[];SNOWV=-1;RAIN=[];SPLASH=[];
   CROWNQ=0;POPB=FIREB=SCORCH=RIDER=TOURV=WEDV=RANKV=OPENV=BCART=HUNTV=PRISV=HCART=DOG=null;PAIR=OWL=SHOOT=BOAT=DUCKS=MAYV=BONV=CANDV=BRAWL=null;FLOES=[];FLOOD=0;holLast=-1;lantKey='';FISHK='';BRK='';
@@ -15962,7 +15963,7 @@ document.addEventListener('click',e=>{
   else if(a==='mwmore'){MWO=!MWO;renderHold()}
   else if(a==='wkmode'){WKO=!WKO;renderHold()}
   else if(a==='chold'){CHO=!CHO;renderHold()}
-  else if(a==='speed'){menuSpeed=0;const v=+t.dataset.v;if(v>=2){PS.fast=1;if(!(UI.ls||{}).speed)uiSet('ls',Object.assign({},UI.ls,{speed:1}))}setSpeed(v);if(v>=2)renderTip()}
+  else if(a==='speed'){menuSpeed=0;const v=+t.dataset.v;if(v>=2){PS.fast=1;TUTF.fast=1;if(!(UI.ls||{}).speed)uiSet('ls',Object.assign({},UI.ls,{speed:1}))}setSpeed(v);if(v>=2)renderTip()}
   else if(a==='job'){const s=byId(+t.dataset.id);if(s){const o=s.job;s.job=t.dataset.job;JP=null;if(o!==s.job){sealFx(t);maudPin(s);psn('jobs');if(PS.fj==null)PS.fj=G.day}jobReact(s,o);if(FIXJOB&&FIXJOB.j==='wood'&&s.job==='wood'&&jobN('wood')>FIXJOB.n0&&jobYield('wood')>woodBurn()){FIXJOB=null;toast(seasonIdx()===3?'Enough firewood for the fires now.':'Woodcutter set.')}syncRates();retarget();refresh()}}
   else if(a==='maudtog'){auPlay('tap');maudOn(!G.maud);syncRates();refresh()}
   else if(a==='unpin'){const s=byId(+t.dataset.id);if(s){delete s.pin;auPlay('tap');refresh()}}
@@ -16714,20 +16715,21 @@ function closeBinfo(){if(!BI)return;BI=null;$('#binfo').hidden=true;$('#binfo').
    wanderer waits until it is over). Each step reached is counted on itch.io (guide-<id>), to see where players stop. */
 const tutAdult=()=>{const ad=adults().filter(s=>!sick(s)&&!away(s));return ad.find(s=>s.job==='rest')||ad.find(s=>s.job==='wood')||ad.find(s=>s.job!=='farm')||ad[0]};// a woodcutter (at the start, the ruler) so the farms keep feeding everyone: a farmer instead starved 15 of 40 passive test games and ended 5 houses in year 1 (woodcutter: 0 ended, though 28 froze); the idle lesson and the no-woodcutter warning send them back
 const TUT=[
-  {id:'hut',t:()=>(G.inh?maudBridge()+' ':'Welcome to your hold! I am Sister Maud, and I write down all you do. ')+'Newcomers need beds: open the <b>Build</b> tab and tap <b>Build</b> on the Cottage.',tab:'build',done:()=>!!G.proj||G.bld.length>bld0(),ptr:()=>'[data-act=build][data-b=hut]'},
+  {id:'hut',t:()=>(G.inh?maudBridge():'Welcome to your hold! I am Sister Maud, and I write down all you do.')+' Newcomers need beds: build a <b>Cottage</b>.',tab:'build',done:()=>!!G.proj||G.bld.length>bld0(),ptr:()=>'[data-act=build][data-b=hut]'},
   {id:'builder',t:()=>{const p=tutAdult();if(p&&p.job==='rest')return gx(`${p.name} is lazing about. I have written "idle", and underlined it. Put them to work on the cottage!`,p);return `No builder, no cottage, and nothing for my page. ${p?`Tap <b>Set ${p.name} to build</b>.`:'Tap <b>Set a builder</b> on the cottage card and pick someone.'}`},keep:1,
     btn:()=>{const p=tutAdult();return p?`Set ${p.name} to build`:''},
     done:()=>G.settlers.some(x=>!isChild(x)&&x.job==='build')||(!G.proj&&G.bld.length>bld0())},
-  {id:'map',t:'Tap any building or person on the map to see what they do and who lives there. I peek too.',tab:'hold',got:1,done:()=>TUTF.map},
-  {id:'bye',t:()=>'That is the basics. Use the <b>Folk</b> tab to set jobs (farmers for food, woodcutters for winter fires), and the <b>speed buttons</b> above to pause or move time faster. '+(wide()?'Time moves on while you look at the other tabs.':'Time stops on the other tabs.')+' Tap any number at the top to see what it means. More opens up as the hold grows.'+tutGlories(),got:1,ptr:()=>G.inh&&inhLeft().length?'#rank':null}
+  // the last step: back on the map (go: a phone leaves the Build tab for it, once), >> ringed, the next rank as the goal; it ends on >>, on Done, or by itself after 4 days, so it never holds back the cards (none come while the guide runs)
+  {id:'speed',t:()=>'Now let it rise. Tap <b>&gt;&gt;</b> to hurry the days along.'+tutGoal(),tab:'hold',go:1,got:1,done:()=>!!TUTF.fast||speed>=2||G.tutD!=null&&G.day-G.tutD>=4,ptr:()=>'#speed [data-v="2"]'}
 ];
 const TUTB=TUT.findIndex(x=>x.id==='builder');
 // the rolled inheritance (08): the buildings standing at the start (a standing cottage does not finish the cottage step), Maud's bridging line (his pick, draft 1), the goodbye's pointer to the lost glories (the rank badge in the top bar, ringed)
 const bld0=()=>G.inh&&G.inh.bld0!=null?G.inh.bld0:2;
 const maudBridge=()=>`I have known you since you were a babe chewing the ribbon of this very book, and I did not raise you to end up like ${G.inh?G.inh.anc:'your forebears'}. A roof first. Glory keeps; rain does not.`;
-const tutGlories=()=>{const I=G.inh;if(!I)return '';const l=I.gl.filter(g=>!g.won).map(inhGlName);return l.length?` And ${I.anc} lost ${andW(l)}: they wait behind your rank, up in the top bar, for whenever you are ready.`:''};
+// the last step's goal line: the next rank with its folk and renown, and the lost glories behind the same badge (the rolled inheritance)
+const tutGoal=()=>{const nx=RANKS[G.rank+1];if(!nx)return '';const I=G.inh,gl=I&&inhLeft().length?`, and ${I.anc}'s lost glories too`:'';return `<span class="tgoal">Next: <b>${nx.n}</b>, at ${nx.pop} folk and ${nx.r} renown. The badge up top keeps the tally${gl}.</span>`};
 let TUTF={};// what the player has done this session that a step waits for (never saved: a loaded hold has no guide)
-function tutStep(){G.tut++;if(G.tut>=TUT.length){G.tut=-1;G.lastEvDay=G.day;Y1Q=Y1GAP;tally('guide-done')}else tally('guide-'+TUT[G.tut].id)}
+function tutStep(){G.tut++;G.tutD=G.day;if(G.tut>=TUT.length){G.tut=-1;G.lastEvDay=G.day;Y1Q=Y1GAP;tally('guide-done')}else tally('guide-'+TUT[G.tut].id)}
 // the builder step's own button: the idler (or whoever tutAdult picks) goes to Build
 function tutBuilder(){const p=tutAdult();if(!p||!G.proj)return;const o=p.job;p.job='build';jobReact(p,o);syncRates();retarget();refresh();renderTip()}
 // one-tap job moves on the idle-builder and low-food tips and the rescue card: who could go to the farms without leaving a job empty
@@ -16738,8 +16740,8 @@ function moveTo(p,j){if(!p||!G.settlers.includes(p)||p.job===j)return;const o=p.
 const mvLabel=m=>m[1]==='farm'?(m[0].job==='build'?`Send ${m[0].name} to the fields`:`Put ${m[0].name} on the farms`):`Send ${m[0].name} to the woods`;
 function tutNext(){if(!G||!(G.tut>=0))return;tutStep();renderTip()}
 function tutEnd(skip){if(!G||!(G.tut>=0))return;if(skip){tally('guide-skipped');if(TUT[G.tut])tally('guide-skipped-'+TUT[G.tut].id)}G.tut=-1;if(skip)G.gd=0;G.lastEvDay=G.day;if(skip)toast('Guide skipped. You can replay it from the House tab, in its settings.');renderTip()}
-function tutReplay(){if(!G||G.over)return;TUTF={};G.tut=0;G.gd=1;uiSet('ls',{});if(speed>0){menuSpeed=0;setSpeed(0)}setView('hold')}
-let tutSeen='',MAUDSTEP='';// MAUDSTEP: the hold and guide step her bust last leaned in for (computer screens)
+function tutReplay(){if(!G||G.over)return;TUTF={};TUTGO=-1;G.tut=0;G.tutD=G.day;G.gd=1;uiSet('ls',{});if(speed>0){menuSpeed=0;setSpeed(0)}setView('hold')}
+let tutSeen='',MAUDSTEP='',TUTGO=-1;// TUTGO: the step a phone was last sent to its tab for (once each); MAUDSTEP: the hold and guide step her bust last leaned in for (computer screens)
 /* lessons: what the guide no longer says on day one, told the first time it matters. Only in a game that ran the guide (G.gd), never on Hard,
    each once per device (UI.ls). Two kinds (2026-11-06, he found tips and cards piling up in the first minutes):
    - pop-ups (no at): shown in #tip on the map, never over a card, one at a time, 12+ days apart (G.lsD) and LSGAP of running time apart
@@ -16753,9 +16755,10 @@ const LESSONS=[
   {id:"idle",urg:1,mv:()=>{if(maudCan())return null;const b=G.settlers.find(s=>active(s,"build"));return b?[b,G.settlers.some(s=>active(s,"wood"))&&G.food<foodCap()?"farm":"wood"]:null},ok:()=>{if(maudCan()||G.day>=DPY||!(G.built.hut&&!G.proj&&!nq().length&&G.settlers.some(s=>active(s,"build")))){IDLE0=0;return false}if(!IDLE0){IDLE0=Date.now();setTimeout(()=>{try{renderTip()}catch(e){}},2100)}return Date.now()-IDLE0>=2000},k:()=>G.settlers.some(s=>active(s,"wood"))&&G.food<foodCap()?"j:farm":"j:wood",t:()=>{const b=G.settlers.find(s=>active(s,"build")),w=!G.settlers.some(s=>active(s,"wood"))||G.food>=foodCap();return gx(`The cottage is up, and ${b?b.name:"your builder"} has nothing to build. Put them to work in ${w?"the woods":"the fields"}, or pick a new building.`,b)}},
   {id:"food",urg:1,mv:()=>{if(maudCan())return null;const p=farmHand();return p?[p,"farm"]:null},ok:()=>{const d=G.dl.food||0;return G.starve>0||(d<-.05&&G.food/-d<15)},k:"j:farm",t:()=>maudCan()?"<b>Food is running low.</b> "+(G.settlers.filter(s=>s.job==="farm"&&!isChild(s)).length>=wpTotal()?"Maud has every field full of hands. Another field plot would help.":"Maud is putting more hands on the farms. Everyone eats every day: if it runs out, people starve."):"<b>Food is running low.</b> "+((G.built.fishery||G.built.orchard||G.built.pasture)?"Farm hands bring it in from the fields, the fish, the apples and the sheep":"Farmers grow it")+", and everyone eats every day: if it runs out, people starve. About half your grown-ups should farm."},
   {id:"winter",urg:1,now:1,nohold:1,ok:()=>G.day>=2*DPS&&G.day<3*DPS,k:"j:wood",t:"<b>Winter comes after this season.</b> Fields barely grow in the cold and fires burn wood, so stock up on <b>food</b> and <b>wood</b> now."},
-  {id:"speed",urg:1,nohold:1,ptr:'#speed [data-v="2"], #speed [data-v="3"]',ok:()=>G.day<DPY&&speed===1&&!PS.fast&&G.day-(G.lastEvDay||0)>=10,t:"Quiet days in the hold. Tap <b>&gt;&gt;</b> or <b>&gt;&gt;&gt;</b> above to move time along faster."},
+  {id:"roof",urg:1,now:1,tab:"build",ok:()=>G.day<DPY&&!G.proj&&!nq().length&&G.bld.length<=bld0(),k:"b:hut",t:"Before anything else, <b>a roof</b>. Newcomers need beds: build a <b>Cottage</b>."},// after a skipped guide: the first thing to do, at once (his pick 2026-12-11)
+  {id:"speed",urg:1,nohold:1,ptr:'#speed [data-v="2"], #speed [data-v="3"]',ok:()=>G.day<DPY&&speed===1&&!PS.fast&&G.day-(G.lastEvDay||0)>=6,t:"Quiet days in the hold. Tap <b>&gt;&gt;</b> or <b>&gt;&gt;&gt;</b> above to move time along faster."},
   {id:"banner",sk:1,ok:()=>houseMoves().length>0,k:"pen:house",t:()=>`Your <b>house banner</b> under the top bar wears a gold dot when a move is waiting. Tap it, ${myL()}.`},
-  {id:"bubble",ok:()=>G.day>=DPS,t:"Now and then someone has <b>a thought bubble</b> over their head. Tap them on the map to hear what is on their mind."},
+  {id:"bubble",ok:()=>G.day>=DPS,t:"Tap anyone or any building on <b>the map</b> to see what they do and who lives there. A <b>thought bubble</b> over a head means something is on their mind."},
   {id:"laws",at:"rule",ok:()=>G.day>=DPS,t:"<b>The laws of the hold</b>: five standing laws set the taxes, rations, work, justice and arms. Each can change once a season. Most holds leave them be for years."},
   {id:"blood",ok:()=>G.day>=DPY||G.settlers.some(s=>s.born>0&&bloodOf(s)),k:"tree",t:()=>{const r=ruler(),h=r&&heirOf(r);return `Your family is the heart of the game. When ${r?r.name:"your ruler"} dies, ${h?h.name:"the heir"} takes the seat. If no one of the blood is left, your house falls. Marry, have children and keep them safe.`}},
   {id:"zoom",ok:()=>G.day>=DPY&&!UI.mz,t:"Double-tap or pinch <b>the map</b> to look closer."},
@@ -16783,10 +16786,12 @@ function renderTip(){
     // a step undone later (the builder moved off Build before the cottage is up) is waited on again
     if(G.tut>TUTB&&!TUT[TUTB].done())G.tut=TUTB;
     let g=0;while(G.tut>=0&&TUT[G.tut].done&&TUT[G.tut].done()&&g++<TUT.length)tutStep();
+    // a step marked go takes a phone to its tab once (the speed step: off the Build tab, where time stands still, back to the running map)
+    const gs=G.tut>=0&&TUT[G.tut];if(gs&&gs.go&&TUTGO!==G.tut&&!G.modal){TUTGO=G.tut;if(view!==gs.tab&&!wide())setView(gs.tab)}
     on=G.tut>=0&&!G.modal;
   }
   const ls=G&&!on&&!G.modal&&!BI&&mapOn()&&$('#start').hidden?lessonOn():null;
-  const s=on?TUT[G.tut]:ls?{tab:null,t:ls.t,ls:1,k:ls.k,id:ls.id,ptr:ls.ptr,mv:ls.mv&&ls.mv()}:null,nt=!on&&noteOn();
+  const s=on?TUT[G.tut]:ls?{tab:ls.tab||null,t:ls.t,ls:1,k:ls.k,id:ls.id,ptr:ls.ptr,mv:ls.mv&&ls.mv()}:null,nt=!on&&noteOn();
   document.querySelectorAll('#tabs button').forEach(b=>{b.classList.toggle('nudge',!!s&&s.tab===b.dataset.tab&&view!==b.dataset.tab&&!(s.tab==='hold'&&wide()));b.classList.toggle('dot',!!nt&&b.dataset.tab==='house'&&view!=='house')});
   if(document.body)document.body.classList.toggle('tipon',!!s);
   if(!s){el.hidden=true;return}
@@ -16800,7 +16805,7 @@ function renderTip(){
   // point at the exact button once the player is on the right tab; when the step first shows there, scroll #main so the button sits clear
   // above this box (2026-11-30: scrollIntoView 'nearest' counted the strip under the box as in view, so on phones under ~750px tall the
   // ringed Cottage button stayed hidden under step 1 and only Skip the guide was left to tap; 6 of 7 skips came at step 1)
-  const sel=s.ptr&&(!s.tab||view===s.tab)?s.ptr():null,tg=sel&&document.querySelector(sel),key=G.tut+view;
+  const sel=s.ptr&&(!s.tab||view===s.tab||s.tab==='hold'&&wide())?s.ptr():null,tg=sel&&document.querySelector(sel),key=G.tut+view;
   if(tg&&tg.classList){tg.classList.add('tutp');if(tutSeen!==key&&$('#main').contains(tg)&&tg.scrollIntoView){const m=$('#main'),mr=m.getBoundingClientRect&&m.getBoundingClientRect(),tr=tg.getBoundingClientRect&&tg.getBoundingClientRect(),tb=el.getBoundingClientRect&&el.getBoundingClientRect();const bot=mr&&tb&&tb.top>mr.top&&tb.left<mr.right&&tb.right>mr.left?Math.min(mr.bottom,tb.top-8):mr?mr.bottom:0;
     if(!mr||!tr||!m.scrollBy)tg.scrollIntoView({block:'nearest',behavior:'smooth'});
     else if(tr.top<mr.top+8)m.scrollBy({top:tr.top-mr.top-12,behavior:'smooth'});
