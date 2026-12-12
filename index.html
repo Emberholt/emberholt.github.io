@@ -1379,6 +1379,80 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 #rank .rd i.on{background:#e0b954;box-shadow:0 0 0 1px #7a1e14}
 .rkn{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:center;font-size:15px}
 .rkbar i{background:linear-gradient(180deg,#9a6aa8,#6b3f78)}
+/* ---------- the great hall (Folk tab, Hall view; 10-hall.js) ---------- */
+.fvsw{position:relative;display:flex;justify-content:space-evenly;margin:2px 6px 0 50px;padding-top:9px;height:78px;box-sizing:border-box}/* Hall / Work: banners on a rod, clear of the house banner (10-hall.js fvSwitch) */
+.fvsw .rod{position:absolute;left:4px;right:4px;top:4px;height:7px;border-radius:4px;background:linear-gradient(#a8743f,#5e3a1a);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.fvsw .rod::before,.fvsw .rod::after{content:'';position:absolute;top:-3px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4a63a 55%,#7a5a10)}.fvsw .rod::before{left:-6px}.fvsw .rod::after{right:-6px}
+.fvsw button{position:relative;width:46%;height:64px;padding:0 0 12px;border:0;background:none;cursor:pointer;font:inherit;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));transition:transform .2s ease;-webkit-tap-highlight-color:transparent}
+.fvsw .cl{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0) 25%,rgba(255,255,255,.16) 50%,rgba(0,0,0,0) 75%,rgba(0,0,0,.28)),var(--bc)}
+.fvsw .cl::before{content:'';position:absolute;left:5px;right:5px;top:0;bottom:12px;border-inline:1.5px dashed rgba(255,226,160,.6)}
+.fvsw .tx{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;font:400 19px var(--f-display);letter-spacing:.06em;color:#fbecc4;text-shadow:0 1px 2px rgba(0,0,0,.6)}.fvsw .tx svg{width:20px;height:20px}
+.fvsw button.off{transform:translateY(-10px)}.fvsw button.off .cl{--bc:#6a5440;filter:saturate(.5) brightness(.85)}.fvsw button.off .tx{color:#e3d2a8;opacity:.85}.fvsw button.off:active{transform:translateY(-4px)}
+.fvsw button.on::after{content:'';position:absolute;left:50%;bottom:4px;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4a63a 55%,#7a5a10)}
+.ghk{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin:4px 8px 6px;font-size:14px;color:#e9cf8f}.ghk span{display:flex;align-items:center;gap:4px}.ghk svg{width:13px;height:13px}
+.gh{position:relative;margin:2px 4px 10px;border-radius:6px;overflow:hidden;background:#2a1b10;box-shadow:0 0 0 2px #c9a24a,0 0 0 5px #6e1a10,0 0 0 6px #c9a24a,0 10px 24px rgba(0,0,0,.65)}
+.gh svg.ghall{display:block;width:100%;height:auto}
+.gh .flk{transform-box:fill-box;transform-origin:50% 100%;animation:ghflk 1.6s ease-in-out infinite alternate}
+@keyframes ghflk{from{transform:scale(1,1)}to{transform:scale(.9,1.12)}}
+.gp{position:absolute;transform:translate(-50%,-26%);display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;cursor:pointer;z-index:2;color:inherit;-webkit-tap-highlight-color:transparent}
+.gp .fc{position:relative;display:block;border-radius:50%;line-height:0;background:#f3e4bf;box-shadow:0 0 0 2px #e6c67c,0 0 0 3px #3d2410,0 3px 6px rgba(0,0,0,.55);transition:transform .15s}
+.gp:active .fc{transform:scale(.94)}
+.gp .fc>svg{border-radius:50%;display:block}
+.gp.king .fc{box-shadow:0 0 0 2.5px #f5d478,0 0 0 4px #7a1e14,0 4px 10px rgba(0,0,0,.65)}
+.gp.sick .fc{filter:saturate(.55)}
+.gp .nm{margin-top:3px;max-width:80px;padding:0 4px;border-radius:3px;background:rgba(30,15,5,.42);overflow:hidden;text-overflow:ellipsis;font:400 12px/1.1 var(--f-display);letter-spacing:.02em;color:#fbf0d6;white-space:nowrap;text-shadow:0 1px 2px #140a03,0 0 4px #140a03,0 0 6px #140a03}
+.gp .tt{margin-top:1px;padding:1px 6px;font:400 10px/1.15 var(--f-display);letter-spacing:.04em;color:#fbf0d6;white-space:nowrap;background:linear-gradient(180deg,#a8331f,#751b0e);border:1px solid #d9b25a;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.gp .fe{position:absolute;right:-5px;bottom:-3px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fbf1d6;border:1px solid #7a5a10;box-shadow:0 1px 2px rgba(0,0,0,.45)}.gp .fe svg{width:12px;height:12px}
+.gp .pbadge{top:-9px;bottom:auto;font-size:9px;padding:1px 4px}
+.gp.empty{cursor:default}.gp.empty .fc{width:40px;height:40px;background:radial-gradient(circle,rgba(40,24,10,.55),rgba(40,24,10,.25));box-shadow:0 0 0 2px rgba(230,198,124,.55),inset 0 2px 6px rgba(0,0,0,.5)}.gp.empty .tt{opacity:.7}
+.gyard{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:3;min-height:34px;padding:4px 14px;white-space:nowrap;border-radius:6px;border:1.5px solid #b98a2c;background:linear-gradient(#f8eed4,#e2cc98);color:#46220e;font:400 14px var(--f-display);letter-spacing:.03em;box-shadow:inset 0 0 0 1px #f6ead0,0 2px 6px rgba(0,0,0,.55)}
+.ghm{margin:0 8px 12px;padding:8px 10px;border-radius:4px;border:1px solid #b98a2c;background:radial-gradient(ellipse at 30% 10%,#f8edd4,#e9d6a8 60%,#d9bf86);box-shadow:inset 0 0 0 1px #f4e6c2,0 3px 8px rgba(0,0,0,.4)}
+.gback{display:inline-flex;align-items:center;min-height:36px;margin:2px 8px 6px;padding:2px 12px;border-radius:4px;border:1px solid #b98a2c;background:linear-gradient(#f8eed4,#e2cc98);color:#5a1910;font:400 14px var(--f-display)}
+@media (prefers-reduced-motion:reduce){.gh .flk{animation:none}}
+/* the zoom from the map into the hall (A1b, 10-hall.js): the doorway's dark over #main (a phone), the map kept in its frame while it leans in, the hall picture keeping the page's own zoom out of a pinch, and the way out through the doorway */
+#hzdim{position:fixed;z-index:1;opacity:0;pointer-events:auto;background:radial-gradient(ellipse at 50% 60%,#2b190b,#0b0603 70%)}
+/* the hall's picture as a prepared image (HPLATE, 10-hall.js): the image, and over it the picture's flames and lettering alone (hallFx) */
+.gh .ghimg{display:block;width:100%;height:auto}
+.gh svg.ghfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#mapwrap.hzon{overflow:hidden;overflow:clip;overflow-clip-margin:7px}/* the corner vines hang 6px outside */
+.gh{touch-action:pan-y}
+.gdoor{position:absolute;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:0 0 2px;border:0;background:none;color:#fbeecb;font:400 12px var(--f-display);letter-spacing:.06em;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.9);-webkit-tap-highlight-color:transparent}
+/* ---------- the person page (in the pennant list's frame, #penl; 10-hall.js) ---------- */
+.penl.k-person{background:radial-gradient(ellipse at 50% 0%,#fff4d6 0%,#f0dcae 45%,#dcbd80 100%)}
+.penl.k-person::before{display:none}
+.plin.pers{padding-top:12px}
+.pers .pcandle{position:absolute;right:30px;top:6px;width:70px;height:80px;pointer-events:none;background:radial-gradient(circle at 50% 30%,rgba(255,210,120,.55),rgba(255,210,120,0) 65%)}
+.poil{display:flex;gap:12px;align-items:center;margin:2px 0 6px}
+.pframe{position:relative;flex:none;padding:6px;border-radius:50%/46%;background:linear-gradient(135deg,#e8c56a,#a8792a 40%,#f0d58a 60%,#8a5e1e);box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 0 0 2px #6b4a12;line-height:0}
+.pframe .pin2{display:block;border-radius:50%/46%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#5a6a4a,#2a3424);line-height:0;box-shadow:0 0 0 2px var(--mc)}
+.pframe .pbadge{bottom:-4px}
+.pers .pr{flex:1;min-width:0}
+.pers .pr h3{display:flex;align-items:center;gap:4px;margin:0;font:400 25px/1.05 var(--f-display);color:#7c1d10;overflow-wrap:anywhere}
+.pers .pr h3 .dl{font-size:33px;color:#a8331f;text-shadow:0 1px 0 #e0b954}
+.pquill{flex:none;display:grid;place-items:center;width:34px;height:34px;margin-left:2px;padding:0;border:0;border-radius:50%;background:rgba(122,30,20,.08);color:#7c1d10}
+.prib{display:inline-block;margin:2px 0 3px;padding:1px 14px;font:400 13px/1.3 var(--f-display);letter-spacing:.03em;color:#f6e7c1;background:linear-gradient(#b8432f,#7c1d10);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.phearts{display:flex;gap:3px;margin-top:3px}.phearts svg{width:17px;height:17px;flex:none}
+.pfeel{font:italic 16px/1.2 var(--f-body);color:#3d6a2c}
+.ptags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:4px 0 2px}
+.ptags .tag.mood{display:inline-flex;align-items:center;gap:3px;border-style:solid;border-color:var(--mc);color:var(--mc)}
+.pseals{display:flex;justify-content:center;margin:4px 0 2px}
+.pseal{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px;padding:2px;border:0;background:none;font:600 15px/1.1 var(--f-body);color:#4a2410}
+.pseal .pws{display:block;width:58px;height:58px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}.pseal .pws .waxseal{width:58px!important;height:58px!important;position:static!important;margin:0!important}
+.pseal.on .pws{transform:scale(.94)}
+.pseatf{margin:4px 0;padding:6px 8px;border:1px solid rgba(185,138,44,.6);border-radius:4px;background:rgba(255,248,225,.5)}
+.pseatf .crep{margin-top:4px}
+.psign{display:flex;width:100%;align-items:center;gap:8px;min-height:42px;margin:8px 0 0;padding:6px 12px;border:0;border-radius:3px;background:linear-gradient(#8a5a2c,#6b4422);color:#f6e7c1;font:600 15px var(--f-body);text-align:left;box-shadow:inset 0 1px 0 rgba(255,230,180,.35),0 2px 4px rgba(0,0,0,.35)}
+.psign span{flex:1}.psign b{color:#ffd979;font-weight:600}.psign.off{background:linear-gradient(#9c8a6a,#7d6d52)}
+.pers .jpick{margin-top:6px}
+.pmore{display:block;width:100%;min-height:40px;margin-top:6px;padding:6px;border:1px solid #9a7a2e;border-radius:4px;background:rgba(255,248,225,.55);font:600 15px var(--f-body);color:#7c1d10}
+.pers .btn.wax[data-act=perks]{width:100%;margin:2px 0 4px}
+.pers.story .pstop{margin:0 -4px}.pers.story .gback{margin:0}
+.pers .pmini{line-height:0;border-radius:50%;box-shadow:0 0 0 2px #d9b25a}
+.pers .detail{padding:0}
+@media (max-height:700px){.poil .pframe .pin2>svg{width:84px;height:84px}.pers .pr h3{font-size:22px}.pseal .pws{width:48px;height:48px}.pseal .pws .waxseal{width:48px!important;height:48px!important}}
+.gp.kid .nm{max-width:54px;font-size:10.5px}
+.pers .pr h3 .pnm{min-width:0}
+.pers .sub{color:#5a4228;font-style:normal}.pers .crep .sub{margin-bottom:2px}.pers .prow b{color:#3b2410}.pers .prow small{color:#6b4a2a}
 </style>
 
 <div id="app">
@@ -1417,6 +1491,7 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
     <section id="v-build" class="view" hidden></section>
     <section id="v-house" class="view" hidden></section>
   </main>
+  <div id="hzdim" hidden></div>
   <div class="roller troller"></div>
   <nav id="tabs">
     <button data-act="tab" data-tab="hold" class="on"><span class="seal" data-ic="hold"></span>Hold</button>
@@ -12877,10 +12952,11 @@ function goFix(k){
   selected=null;expanded=null;
   if(w==='f'){uiSet('f',v);setView('folk');return jumpTo(()=>document.querySelector('#v-folk .asked')||(v==='kids'?document.querySelector('#v-folk .pwhead[data-s="kids"]')||document.querySelector('#v-folk .pwhead[data-s="house"]'):document.querySelector(`#v-folk .fgrp[data-g="${v}"] .ghead`)))}
   if(w==='j'){FIXJOB={j:v,k:x?v+':'+x:v,n0:jobN(v)};FO['g:'+v]=true;uiSet('f','all');setView('folk');jumpTo(()=>document.querySelector(`#v-folk .fgrp[data-g="${v}"] .ghead`));return}
-  if(w==='s'){const s=byId(+v);if(!s)return;selected=expanded=s.id;uiSet('f','all');setView('folk');return jumpTo(()=>document.querySelector('#v-folk .folk.sel [data-act="perks"]')||document.querySelector('#v-folk .folk.sel'))}
-  if(w==='sj'){const s=byId(+v);if(!s)return;selected=expanded=s.id;uiSet('f','all');setView('folk');JP=s.id;renderFolk();return jumpTo(()=>document.querySelector('#v-folk .folk.sel')||document.querySelector('#v-folk .ptile.sel'))}// a feud's strip: their card with the job picker already open, so one tap moves them apart
-  if(w==='plot'){const p=G.settlers.filter(hinted);if(p.length===1){selected=expanded=p[0].id;FO.life=1}uiSet('f',p.length>1?'hint':'all');setView('folk');
-    jumpTo(()=>p.length===1?document.querySelector('#v-folk .folk.sel .life')||document.querySelector('#v-folk .folk.sel'):document.querySelector('#v-folk .asked'))}
+  // a person: their page in the great hall (10-hall.js); sj: with the job picker open, so one tap moves them (a feud's strip, an idler)
+  if(w==='s'||w==='sj'){const s=byId(+v);if(!s)return;uiSet('f','all');setView('folk');return openPerson(s.id,w==='sj'?{jp:1}:null)}
+  // the muttering: one, their story (the life story open); several, the yard with them listed
+  if(w==='plot'){const p=G.settlers.filter(hinted);uiSet('f',p.length>1?'hint':'all');setView('folk');if(p.length===1){FO.life=1;return openPerson(p[0].id,{v:'story'})}
+    jumpTo(()=>document.querySelector('#v-folk .asked'))}
 }
 function heirOf(r){if(!r)return null;const k=livingKids(r);if(G.heirId){const h=k.find(x=>x.id===G.heirId);if(h)return h}return k[0]||null}
 function troublemaker(){
@@ -14229,9 +14305,348 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
   {const t=Object.values(ig().their).find(t=>t.hint&&byId(t.sid));if(t)h+=`<div class="warnline">${t.ht||THHINT[0]} ${sm?`${sm.name} is watching the newer faces.`:'Nobody is keeping watch.'}</div>`}
   if(X.length)h+='<h3 class="mh">Secrets you hold</h3>'+X.map(([x,j])=>`<div class="secr"><span class="sseal"></span><div><b>${secName(x)}</b><small>${SECN[x.k]} · found ${yearOf(x.d)}</small></div><button class="btn sm" data-act="secret" data-j="${j}" ${G.modal||G.over?'disabled':''}>Use</button></div>`).join('');
   return h+'</div>'}
+/* Contents of 10-hall.js: the great hall and the person page (Folk moves part A1, 2026-12-12; looks only, no rule changes).
+   - the room: hallSVG (Gemini's pass-3 art, a room for each rank, in the house's colours), hallLay (where the tables and benches go)
+   - who sits where: HSEAT (memory only: fixed at the turn of a season, never while you look), HBENCH, hallTrouble, hallProm, hallSeats, hallNames (same first names get an initial)
+   - the Hall view (the Folk tab): FEELW, feelOf, hallFeel, hallFace, hallMaud, hallHTML; the yard (everyone else, today's portrait wall with its filters): yardHTML
+   - the Hall / Work switch (two banners on a rod in the house colour): fvSwitch
+   - the person page, in the pennant list's frame (#penl, PENO 'person'): PERS, openPerson, persRib, persSign, persSeat, persMaud, personHTML (the portrait in oils), its story view (folkDetail, 10-screen.js)
+   - the hall's picture as a prepared image (A1b): HPLATE, HPFLK, HPTXT, hpKey, hallPic, hallFx, hallPlate
+   - the zoom from the map into the hall (Folk moves part A1b, 2026-12-12): hallDoorW, hallDoorBtn, HZ, HZS, HZB, HZAN, HZT, HZX, hzA, hzRM, hzNow, hzDoor, hzOnSeat, hzOk, hzOrig, hzStep, hzFrames, hzDim, hzEnd, hzStart, hzHall, hzIn, hzOut, hzBand, hzBandEnd, hzSpring, the hall's own pinch
+   More: docs/screens.md The great hall. Names: docs/where.md. */
+
+/* ---------- the room ---------- */
+// where things stand in the hall's picture (viewBox 400 wide): the council table (cY, none before a council sits), the bench of honour (hY), the benches (bY), the hearth (fY) and the height (H)
+function hallLay(rk,council,nb){
+  const cY=council?254:null,next=council?300:236,hY=next+40,b0=hY+92,bY=[];
+  for(let i=0;i<nb;i++)bY.push(b0+i*94);
+  const fY=(nb?bY[nb-1]+44:hY+44)+58;
+  return {rk,cY,hY,bY,fY,H:fY+116}}// 40 more under the hearth (A1b): the yard button stands on the floor, the doorway below it leads out to the map
+// the room by rank: hamlet longhouse, village hall, stone barony, earldom with stained glass, kingdom with throne (art: Gemini, mockups-folk-moves/hall-ranks.js); banners in the house's colours
+function hallSVG(L,hc,sh){
+  const rk=L.rk,W=400,Hh=L.H,FB=Hh-38,p='gh';
+  const bannerShield=(cx,y)=>sh.replace('<svg ',`<svg x="${cx-15}" y="${y}" `);
+  let wall='';
+  if(rk===0){
+    wall=`<rect width="${W}" height="206" fill="#7c522c"/>`+[22,42,62,82,102,122,142,162,182].map(y=>`<path d="M0 ${y}H400" stroke="#462810" stroke-width="1.6"/><path d="M0 ${y+2}H400" stroke="#9e6d3d" stroke-opacity=".28" stroke-width="1"/>`).join('')
+      +`<g fill="#5b381b" stroke="#2d1c10" stroke-width="1.5"><rect x="34" y="14" width="11" height="192"/><rect x="136" y="14" width="11" height="192"/><rect x="253" y="14" width="11" height="192"/><rect x="355" y="14" width="11" height="192"/></g>`;
+  }else if(rk===1){
+    wall=`<rect width="${W}" height="206" fill="url(#${p}gw)"/><rect y="164" width="${W}" height="42" fill="#6b4423" stroke="#2d1c10" stroke-width="1.4"/><rect y="164" width="${W}" height="4" fill="#8c5b30" stroke="#2d1c10" stroke-width=".9"/>`
+      +`<g fill="#5b381b" stroke="#2d1c10" stroke-width="1.5"><rect x="34" y="14" width="10" height="192"/><rect x="136" y="14" width="10" height="192"/><rect x="254" y="14" width="10" height="192"/><rect x="356" y="14" width="10" height="192"/><path d="M44 16L68 42v-8L50 16zM136 16L112 42v-8L130 16zM264 16L288 42v-8L270 16zM356 16L332 42v-8L350 16z"/></g>`;
+  }else if(rk===4){
+    wall=`<rect width="${W}" height="206" fill="url(#${p}gwK)"/><rect width="${W}" height="160" fill="url(#${p}gst)"/><rect y="152" width="${W}" height="54" fill="#4a2812" stroke="#2d1c10" stroke-width="1.5"/><rect y="152" width="${W}" height="7" fill="#d4a63a" stroke="#2d1c10" stroke-width="1.2"/>`
+      +[24,62,100,298,336,374].map(x=>`<rect x="${x}" y="164" width="26" height="34" rx="2" fill="#381d0c" stroke="#c99a2e" stroke-width="1.1"/>`).join('')
+      +`<g fill="#c2b296" stroke="#2d1c10" stroke-width="1.5"><rect x="31" y="16" width="14" height="190"/><rect x="126" y="16" width="12" height="190"/><rect x="262" y="16" width="12" height="190"/><rect x="355" y="16" width="14" height="190"/></g>`
+      +`<g fill="#f0cc6a" stroke="#2d1c10" stroke-width=".9"><rect x="29" y="23" width="18" height="6" rx="1"/><rect x="124" y="23" width="16" height="6" rx="1"/><rect x="260" y="23" width="16" height="6" rx="1"/><rect x="353" y="23" width="18" height="6" rx="1"/></g>`;
+  }else{
+    wall=`<rect width="${W}" height="206" fill="url(#${p}gw)"/><rect width="${W}" height="162" fill="url(#${p}gst)"/><rect y="156" width="${W}" height="50" fill="#5e3c1e" stroke="#2d1c10" stroke-width="1.5"/><rect y="156" width="${W}" height="6" fill="#8c5e32" stroke="#2d1c10" stroke-width="1.2"/>`
+      +[30,68,106,144,256,294,332,370].map(x=>`<rect x="${x}" y="166" width="26" height="34" rx="2" fill="#4c2f16" stroke="#2d1c10" stroke-width="1"/>`).join('')
+      +`<g fill="#543318" stroke="#2d1c10" stroke-width="1.5"><rect x="34" y="14" width="9" height="192"/><rect x="136" y="14" width="9" height="192"/><rect x="255" y="14" width="9" height="192"/><rect x="357" y="14" width="9" height="192"/></g>`;
+  }
+  let roof=`<rect width="${W}" height="14" fill="#462810" stroke="#221208" stroke-width="1.5"/>`;
+  if(rk>=3)roof=`<rect width="${W}" height="16" fill="#3c220f"/><path d="M0 16Q50 42 100 16Q150 42 200 16Q250 42 300 16Q350 42 400 16V0H0Z" fill="${rk===4?'#381e0c':'#4e2e16'}" stroke="#221208" stroke-width="1.5"/><path d="M0 16Q50 38 100 16Q150 38 200 16Q250 38 300 16Q350 38 400 16" fill="none" stroke="${rk===4?'#f2cf6d':'#9c6835'}" stroke-width="${rk===4?2.2:1.3}" opacity="${rk===4?.92:.6}"/>`
+    +(rk===4?[50,150,250,350].map(x=>`<circle cx="${x}" cy="24" r="4.5" fill="#f0cc6a" stroke="#2d1c10"/><circle cx="${x}" cy="24" r="1.6" fill="#9e2a1c"/>`).join(''):'');
+  let win='';
+  if(rk===0)win=`<rect x="178" y="42" width="44" height="44" fill="#5e87a8" stroke="#2d1c10" stroke-width="2"/><path d="M178 72q22-8 44 0v14h-44z" fill="#6b8e4e"/><path d="M200 42v44M178 64h44" stroke="#462810" stroke-width="2.5"/><rect x="165" y="42" width="13" height="44" fill="#6b4220" stroke="#2d1c10" stroke-width="1.4"/><rect x="222" y="42" width="13" height="44" fill="#6b4220" stroke="#2d1c10" stroke-width="1.4"/>`;
+  else if(rk===1)win=`<rect x="178" y="36" width="44" height="58" rx="3" fill="#4c749e" stroke="#2d1c10" stroke-width="2"/><path d="M200 36v58M178 55h44M178 74h44M178 36l44 58M222 36l-44 58" stroke="#2d1c10" stroke-width="1.1" opacity=".7"/><rect x="174" y="92" width="52" height="6" fill="#6b4220" stroke="#2d1c10" stroke-width="1.3"/>`;
+  else if(rk===2)win=`<polygon points="180,110 220,110 248,240 152,240" fill="url(#${p}gsun)" opacity=".45"/><path d="M174 110V54Q174 26 200 23Q226 26 226 54V110Z" fill="#7c6e5c" stroke="#2d1c10" stroke-width="2"/><path d="M180 106V56Q180 34 200 31Q220 34 220 56V106Z" fill="url(#${p}gwin)" stroke="#2d1c10" stroke-width="1.5"/><path d="M200 31V106M180 62H220M180 84H220" stroke="#2d1c10" stroke-width="1.5"/><rect x="170" y="108" width="60" height="6" fill="#9a8b76" stroke="#2d1c10" stroke-width="1.3"/>`;
+  else if(rk===3)win=`<polygon points="176,114 224,114 264,265 136,265" fill="url(#${p}gsun)" opacity=".65"/><path d="M172 114V56Q172 24 200 21Q228 24 228 56V114Z" fill="#7c6e5c" stroke="#2d1c10" stroke-width="2"/><path d="M178 110V58Q178 32 200 29Q222 32 222 58V110Z" fill="url(#${p}gwin)" stroke="#2d1c10" stroke-width="1.6"/><circle cx="200" cy="46" r="10" fill="#b83227" fill-opacity=".78" stroke="#2d1c10" stroke-width="1.4"/><circle cx="200" cy="46" r="5" fill="#e6be58" stroke="#2d1c10"/><path d="M200 56V110M178 68H222M178 88H222M180 68L200 88L220 68M180 88L200 108L220 88" stroke="#2d1c10" stroke-width="1.3" fill="none"/><rect x="168" y="112" width="64" height="6" rx="1" fill="#9a8b76" stroke="#2d1c10" stroke-width="1.4"/>`;
+  else win=`<polygon points="142,116 258,116 312,310 88,310" fill="url(#${p}gsun)"/>`+[153,247].map(cx=>`<path d="M${cx-13} 112V62Q${cx-13} 40 ${cx} 37Q${cx+13} 40 ${cx+13} 62V112Z" fill="#9c8d74" stroke="#2d1c10" stroke-width="1.6"/><path d="M${cx-9} 108V64Q${cx-9} 46 ${cx} 44Q${cx+9} 46 ${cx+9} 64V108Z" fill="url(#${p}gwin)" stroke="#2d1c10" stroke-width="1.2"/><path d="M${cx} 44V108M${cx-9} 72H${cx+9}M${cx-9} 90H${cx+9}" stroke="#2d1c10"/><circle cx="${cx}" cy="56" r="4.2" fill="#e8c15a" stroke="#2d1c10" stroke-width=".9"/>`).join('')
+    +`<path d="M170 114V50Q170 17 200 14Q230 17 230 50V114Z" fill="#b0a084" stroke="#2d1c10" stroke-width="2"/><path d="M176 110V52Q176 25 200 22Q224 25 224 52V110Z" fill="url(#${p}gwin)" stroke="#2d1c10" stroke-width="1.6"/><circle cx="200" cy="43" r="13" fill="#b83227" fill-opacity=".86" stroke="#f0cc6a" stroke-width="1.6"/><circle cx="200" cy="43" r="6" fill="#f7d97e" stroke="#2d1c10"/><path d="M200 56V110M176 68H224M176 88H224M178 68L200 88L222 68M178 88L200 108L222 88" stroke="#2d1c10" stroke-width="1.3" fill="none"/><rect x="136" y="112" width="128" height="6" rx="1" fill="#c2b296" stroke="#2d1c10" stroke-width="1.4"/>`;
+  let ban='';
+  if(rk===1)ban=`<path d="M80 44h22v17q0 10-11 14q-11-4-11-14z" fill="${hc}" stroke="#e0b954" stroke-width="2"/><path d="M298 44h22v17q0 10-11 14q-11-4-11-14z" fill="${hc}" stroke="#e0b954" stroke-width="2"/>`;
+  else if(rk>=2)ban=(rk===4?[82,318]:[89,311]).map(cx=>`<path d="M${cx-25} 30h50v${rk===4?74:68}l-25-13-25 13z" fill="#1a0d05" opacity=".28"/><rect x="${cx-32}" y="22" width="64" height="5" rx="2" fill="#462812" stroke="#2d1c10" stroke-width="1.1"/><circle cx="${cx-32}" cy="24.5" r="3.5" fill="#f0cc6a" stroke="#2d1c10"/><circle cx="${cx+32}" cy="24.5" r="3.5" fill="#f0cc6a" stroke="#2d1c10"/>`
+    +`<path d="M${cx-25} 27h50v${rk===4?72:66}l-25-13-25 13z" fill="${hc}" stroke="#2d1c10" stroke-width="1.5"/><path d="M${cx-21} 27v${rk===4?65:60}l21-11 21 11v-${rk===4?65:60}" fill="none" stroke="#f0cc6a" stroke-width="${rk===4?1.6:1.2}"${rk===4?'':' stroke-dasharray="3 2"'} opacity=".88"/>${bannerShield(cx,36)}`).join('');
+  if(rk===3)ban+=`<rect x="148" y="88" width="22" height="5" rx="1" fill="#5b381b" stroke="#2d1c10" stroke-width="1.2"/><rect x="152" y="74" width="14" height="14" rx="2" fill="#dce2e8" stroke="#2d1c10" stroke-width="1.2"/><path d="M159 76.5v9M155 81h8" stroke="#c99a2e" stroke-width="1.7"/><path d="M230 66h22v17q0 10-11 14q-11-4-11-14z" fill="#27477e" stroke="#e0b954" stroke-width="2"/><path d="M235 72l12 12M247 72l-12 12" stroke="#e0b954" stroke-width="1.8"/>`;
+  const torch=[17,383].map(tx=>`<circle cx="${tx}" cy="60" r="${rk>=3?46:34}" fill="url(#${p}gtorch)"/><path d="M${tx-4} 68h8l-2 17h-4z" fill="${rk===4?'#d4a63a':'#3a2d24'}" stroke="#2d1c10" stroke-width="1.1"/><path class="flk" d="M${tx} 49q6.5 9 0 18q-6.5-9 0-18z" fill="#ef7e20"/><path d="M${tx} 54q3.2 5.5 0 11q-3.2-5.5 0-11z" fill="#fff09c"/>`).join('');
+  const throne=rk===4?`<path d="M164 146V84q36-15 72 0v62z" fill="#4a2810" stroke="#2d1c10" stroke-width="1.8"/><path d="M172 144V90q28-10 56 0v54z" fill="${hc}" stroke="#f0cc6a" stroke-width="1.8"/><circle cx="164" cy="83" r="4.5" fill="#f0cc6a" stroke="#2d1c10"/><circle cx="236" cy="83" r="4.5" fill="#f0cc6a" stroke="#2d1c10"/><path d="M191 77l4.5-9 4.5 5.5 4.5-5.5 4.5 9z" fill="#f0cc6a" stroke="#2d1c10" stroke-width="1.1"/>`:'';
+  // the floor, from the back wall to the doorway in the front wall
+  const fh=FB-206;let floor='';
+  if(rk===0)floor=`<rect y="206" width="${W}" height="${fh}" fill="#8c6d48"/><g stroke="#c9a85c" stroke-width="1.6" stroke-linecap="round" opacity=".52">${Array.from({length:Math.floor(fh/60)},(_,i)=>{const x=40+(i*97)%320,y=240+i*60;return `<path d="M${x} ${y}l14 4M${x+6} ${y-5}l10 8"/>`}).join('')}</g>`;
+  else if(rk===1)floor=`<rect y="206" width="${W}" height="${fh}" fill="#8c633b"/>`+Array.from({length:Math.ceil(fh/36)},(_,i)=>{const y=236+i*36,jx=(i%3)*120+70;return `<path d="M0 ${y}H400" stroke="#543318" stroke-opacity=".44" stroke-width="1.3"/><path d="M${jx} ${y-36}V${y}" stroke="#543318" stroke-opacity=".32" stroke-width="1.1"/>`}).join('');
+  else{const K=rk===4,rw=K?156:rk===3?132:96,rx=(W-rw)/2;
+    floor=`<rect y="206" width="${W}" height="${fh}" fill="url(#${p}${K?'gfK':'gf'})"/><rect y="206" width="${W}" height="${fh}" fill="url(#${p}${K?'gmarb':'gflag'})"/><rect x="${rx}" y="206" width="${rw}" height="${fh}" fill="url(#${p}grug)" opacity="${K?.93:rk===3?.87:.76}"/>`
+      +(K?`<rect x="129" y="206" width="142" height="${fh}" fill="none" stroke="#f0cc6a" stroke-width="2.2"/>`+Array.from({length:Math.floor((fh-90)/80)},(_,i)=>{const y=310+i*80;return `<path d="M200 ${y-16}l14 16-14 16-14-16z" fill="none" stroke="#f0cc6a" stroke-width="1.3" opacity=".46"/>`}).join('')
+        :`<rect x="${rx+7}" y="206" width="${rw-14}" height="${fh}" fill="none" stroke="#e0b954" stroke-width="1.5" stroke-dasharray="6 4" opacity=".74"/>`)+`<path d="M${rx} 206V${FB}M${rx+rw} 206V${FB}" stroke="#3c150c" stroke-width="1.6"/>`}
+  const side=rk<=1?'#4e2e16':rk===4?'#9a8a70':'#6c5c48';
+  floor+=`<rect y="206" width="${W}" height="18" fill="url(#${p}gwsh)"/><rect x="0" y="206" width="7" height="${fh}" fill="${side}" stroke="#2d1c10" stroke-width="1.2"/><rect x="${W-7}" y="206" width="7" height="${fh}" fill="${side}" stroke="#2d1c10" stroke-width="1.2"/>`;
+  if(rk===4)floor+=Array.from({length:Math.floor((fh-120)/102)},(_,i)=>{const y=320+i*102;return `<rect x="0" y="${y}" width="11" height="22" rx="1" fill="#b5a48a" stroke="#2d1c10" stroke-width="1.1"/><rect x="${W-11}" y="${y}" width="11" height="22" rx="1" fill="#b5a48a" stroke="#2d1c10" stroke-width="1.1"/><circle cx="8" cy="${y+11}" r="18" fill="url(#${p}gtorch)" opacity=".55"/><circle cx="${W-8}" cy="${y+11}" r="18" fill="url(#${p}gtorch)" opacity=".55"/>`}).join('');
+  // the dais and the high table
+  let dais='';
+  if(rk===0)dais=`<rect x="66" y="176" width="268" height="10" rx="4" fill="#1a0d05" opacity=".28"/><rect x="64" y="142" width="272" height="32" rx="3" fill="url(#${p}gwood)" stroke="#2d1c10" stroke-width="1.5"/><rect x="74" y="174" width="10" height="16" fill="#462810"/><rect x="316" y="174" width="10" height="16" fill="#462810"/><ellipse cx="86" cy="154" rx="10" ry="5" fill="#d9b26a" stroke="#2d1c10"/>`;
+  else if(rk===1)dais=`<rect x="34" y="206" width="332" height="8" fill="#1a0d05" opacity=".26"/><rect x="34" y="174" width="332" height="34" rx="2" fill="#6b4423" stroke="#2d1c10" stroke-width="1.4"/><rect x="34" y="174" width="332" height="5" fill="#8c5b30"/><rect x="60" y="142" width="280" height="14" rx="2" fill="url(#${p}gwood)" stroke="#2d1c10" stroke-width="1.4"/><rect x="60" y="154" width="280" height="30" fill="#efe2c4" stroke="#2d1c10" stroke-width="1.3"/>`;
+  else{const dx=rk===4?18:24,dw=rk===4?364:352;
+    dais=`<rect x="${dx}" y="214" width="${dw}" height="10" fill="#1a0d05" opacity=".32"/><rect x="${dx}" y="172" width="${dw}" height="44" rx="2" fill="${rk===4?'#968468':'#7c684d'}" stroke="#2d1c10" stroke-width="1.5"/><rect x="${dx}" y="172" width="${dw}" height="7" fill="${rk===4?'#d4c2a0':'#a28c6b'}"/>`
+      +`<rect x="54" y="142" width="292" height="14" rx="2" fill="url(#${p}gwood)" stroke="#2d1c10" stroke-width="1.4"/><rect x="54" y="154" width="292" height="34" fill="url(#${p}gcloth)" stroke="#2d1c10" stroke-width="1.4"/><path d="M54 158h292M54 182h292" stroke="${rk===4?'#f0cc6a':'#c99a2e'}" stroke-width="${rk===4?2.5:2}"/>`
+      +(rk>=3?`<path d="M170 154h60v36l-30-9-30 9z" fill="${hc}" stroke="#2d1c10" stroke-width="1.2"/><path d="M175 154v31l25-7.5 25 7.5v-31" fill="none" stroke="#f0cc6a" stroke-width="1.3"/>`:'')
+      +(rk===4?[36,364].map(bx=>`<circle cx="${bx}" cy="196" r="26" fill="url(#${p}gtorch)"/><ellipse cx="${bx}" cy="202" rx="11" ry="5.5" fill="#462810" stroke="#f0cc6a" stroke-width="1.5"/><path class="flk" d="M${bx-6} 201q6-18 12 0z" fill="#e8621a"/><path d="M${bx-3} 201q3-11 6 0z" fill="#ffe68a"/>`).join(''):'')}
+  // a long table or bench at y, with its shadow and legs; a candle at one end from the barony up
+  const plank=(y,h,i,cl)=>`<rect x="20" y="${y+h+2}" width="360" height="10" rx="4" fill="#1a0d05" opacity=".26"/><rect x="18" y="${y}" width="364" height="${h}" rx="3" fill="url(#${p}gwood)" stroke="#2d1c10" stroke-width="1.5"/><path d="M20 ${y+2}H380" stroke="${rk===4?'#f0cc6a':'#b57d47'}" opacity="${rk===4?.62:.4}"/><rect x="26" y="${y+h}" width="10" height="16" fill="#462a13"/><rect x="364" y="${y+h}" width="10" height="16" fill="#462a13"/>${cl||''}`
+    +(rk>=2&&i!=null?`<circle cx="${i%2?26:374}" cy="${y+8}" r="22" fill="url(#${p}gtorch)"/><rect x="${(i%2?26:374)-2}" y="${y+4}" width="4" height="11" fill="#f6ead0" stroke="#2d1c10" stroke-width=".8"/><path class="flk" d="M${i%2?26:374} ${y-3}q3 4 0 7q-3-3 0-7z" fill="#ffb838"/>`:'');
+  const council=L.cY?plank(L.cY,24,null,`<rect x="34" y="${L.cY+5}" width="12" height="6" rx="2" fill="#f4e6c2" stroke="#2d1c10" stroke-width=".9"/><circle cx="360" cy="${L.cY+8}" r="3.5" fill="#2d1c10"/>`):'';
+  // the bench of honour: cushioned in the house's colour, kept empty until you raise someone to it (part A3)
+  const honour=plank(L.hY,24,null,[60,130,200,270,340].map(x=>`<rect x="${x-24}" y="${L.hY-7}" width="48" height="10" rx="5" fill="${hc}" stroke="#2d1c10" stroke-width="1.1"/><path d="M${x-20} ${L.hY-4}h40" stroke="#f0cc6a" stroke-width=".9" opacity=".7"/>`).join(''))
+    +`<rect x="150" y="${L.hY+7}" width="100" height="13" rx="2" fill="#e8d6a2" stroke="#8a6420" stroke-width="1"/><text x="200" y="${L.hY+17}" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="8.5" font-weight="700" fill="#5a1910" letter-spacing=".5">SEATS OF HONOUR</text>`;
+  const benches=L.bY.map((y,i)=>plank(y,26,i)).join('');
+  // the sunken hearth, the hound asleep on its rug, the doorway out to the yard
+  const f=L.fY;
+  const hearth=rk===0?`<g transform="translate(62 ${f-12})"><ellipse cx="0" cy="14" rx="56" ry="26" fill="url(#${p}gtorch)" opacity=".72"/><ellipse cx="0" cy="14" rx="40" ry="20" fill="#6b5c49" stroke="#2d1c10" stroke-width="1.6"/><ellipse cx="0" cy="13" rx="31" ry="14" fill="#231208"/><path d="M-18 16l34-6M-16 10l32 8" stroke="#4a2810" stroke-width="5" stroke-linecap="round"/><path class="flk" d="M-14 14c-1-12 5-18 9-25c3 8 6 5 8-3c3 8 8 6 10 0c2 10 6 14 4 28z" fill="#e05818"/><path d="M-8 15c0-8 4-13 6-18c2 6 5 4 7-2c2 7 5 9 4 20z" fill="#f7a828"/><path d="M-3 15c0-5 2-8 4-11c2 4 3 6 2 11z" fill="#fff2a6"/></g>`
+    :`<g transform="translate(62 ${f-18})"><ellipse cx="0" cy="16" rx="64" ry="30" fill="url(#${p}gtorch)" opacity=".82"/><polygon points="-32,-8 32,-8 46,8 46,24 32,38 -32,38 -46,24 -46,8" fill="${rk===4?'#c2b296':'#8e7d63'}" stroke="#2d1c10" stroke-width="1.8"/><polygon points="-25,-2 25,-2 37,10 37,22 25,32 -25,32 -37,22 -37,10" fill="#231208" stroke="${rk===4?'#f0cc6a':'#2d1c10'}" stroke-width="1.5"/><ellipse cx="0" cy="18" rx="26" ry="11" fill="#8e200a"/><path d="M-20 20l38-8M-18 12l36 10" stroke="#4a2810" stroke-width="5.5" stroke-linecap="round"/><path class="flk" d="M-18 18c-2-14 6-22 10-31c3 10 7 7 10-5c4 10 9 7 11-1c3 12 8 18 6 37z" fill="#e05818"/><path d="M-12 19c-1-10 4-16 8-22c2 8 6 5 8-3c3 9 7 12 5 25z" fill="#f7a828"/><path d="M-5 19c0-6 3-10 5-14c3 5 4 8 3 14z" fill="#fff2a6"/></g>`;
+  const hy=f+20,hound=(rk===0?`<ellipse cx="142" cy="${hy}" rx="33" ry="13" fill="#b89852" opacity=".5"/>`:`<ellipse cx="142" cy="${hy+2}" rx="35" ry="14" fill="#1a0d05" opacity=".24"/><ellipse cx="142" cy="${hy}" rx="35" ry="14" fill="${rk>=3?'#8e2b1d':'#7a5a32'}" stroke="#2d1c10" stroke-width="1.4"/><ellipse cx="142" cy="${hy}" rx="28" ry="10" fill="none" stroke="#f0cc6a" stroke-width="1.2" stroke-dasharray="4 3"/>`)
+    +`<g class="hound" transform="translate(149 ${hy-1}) scale(.84)"><ellipse cx="0" cy="2" rx="19" ry="9" fill="#9c6434" stroke="#2d1c10" stroke-width="1.4"/><ellipse cx="-2" cy="5" rx="12" ry="4.5" fill="#d9b482"/><path d="M16 0q11-7 10 3q-1 5-6 4" fill="none" stroke="#8a5426" stroke-width="4" stroke-linecap="round"/><ellipse cx="-20" cy="6" rx="5" ry="2.8" fill="#d9b482" stroke="#2d1c10" stroke-width="1.1"/><path d="M-13 -4q4 6 0 11" fill="none" stroke="#b83227" stroke-width="2.6"/><ellipse cx="-18" cy="-2" rx="8.5" ry="7" fill="#a86d3a" stroke="#2d1c10" stroke-width="1.3"/><ellipse cx="-24" cy="0" rx="4.5" ry="3.4" fill="#d9b482" stroke="#2d1c10" stroke-width="1.1"/><circle cx="-27.5" cy="-1" r="1.8" fill="#2d1c10"/><path d="M-21 -3q2 1.8 4 0" fill="none" stroke="#2d1c10" stroke-width="1.3" stroke-linecap="round"/><path d="M-14 -7c4-1 6 5 3 9c-2 2-5 0-4-4z" fill="#6b3d1c" stroke="#2d1c10" stroke-width="1.2"/></g>`;
+  const wc=rk<=1?'#4e2e16':rk===4?'#9a8a70':'#70604c',dW=hallDoorW(rk),d0=(W-dW)/2,d1=d0+dW,gl=rk===4?'#f0cc6a':'#8a6a44',jamb=rk<=1?'#5b381b':rk===4?'#c2b296':'#85745c';
+  const door=`<rect x="0" y="${FB}" width="${d0}" height="38" fill="${wc}" stroke="#2d1c10" stroke-width="1.8"/><rect x="${d1}" y="${FB}" width="${W-d1}" height="38" fill="${wc}" stroke="#2d1c10" stroke-width="1.8"/><rect x="0" y="${FB-2}" width="${d0}" height="6" fill="${gl}" stroke="#2d1c10" stroke-width="1.2"/><rect x="${d1}" y="${FB-2}" width="${W-d1}" height="6" fill="${gl}" stroke="#2d1c10" stroke-width="1.2"/>`
+    +`<rect x="${d0}" y="${FB}" width="${dW}" height="38" fill="${rk<=1?'#755c3c':rk===4?'#d4c2a0':'#9c8a6e'}" stroke="#2d1c10" stroke-width="1.4"/><path d="M${d0} ${FB-24}L${d0+26} ${FB-24}" stroke="none"/><path d="M${d0} ${FB}L${d0+26} ${FB-24}L${d0+32} ${FB-19}L${d0+6} ${FB+4}Z" fill="#6e421e" stroke="#2d1c10" stroke-width="1.5"/><path d="M${d1} ${FB}L${d1-26} ${FB-24}L${d1-32} ${FB-19}L${d1-6} ${FB+4}Z" fill="#6e421e" stroke="#2d1c10" stroke-width="1.5"/>`
+    +`<rect x="${d0-8}" y="${FB-6}" width="12" height="44" rx="2" fill="${jamb}" stroke="#2d1c10" stroke-width="1.5"/><rect x="${d1-4}" y="${FB-6}" width="12" height="44" rx="2" fill="${jamb}" stroke="#2d1c10" stroke-width="1.5"/>`
+    +(rk>=3?`<circle cx="${d0-2}" cy="${FB+4}" r="20" fill="url(#${p}gtorch)"/><circle cx="${d1+2}" cy="${FB+4}" r="20" fill="url(#${p}gtorch)"/><circle cx="${d0-2}" cy="${FB+4}" r="3.6" fill="#ffe68a" stroke="#2d1c10"/><circle cx="${d1+2}" cy="${FB+4}" r="3.6" fill="#ffe68a" stroke="#2d1c10"/>`:'');
+  return `<svg class="ghall" viewBox="0 0 ${W} ${Hh}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>`
+    +`<linearGradient id="${p}gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ad7c"/><stop offset=".35" stop-color="#dec79b"/><stop offset="1" stop-color="#bea06e"/></linearGradient>`
+    +`<linearGradient id="${p}gwK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3d5b8"/><stop offset=".4" stop-color="#f2e6cb"/><stop offset="1" stop-color="#d4c29c"/></linearGradient>`
+    +`<linearGradient id="${p}gwsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d05" stop-opacity=".34"/><stop offset="1" stop-color="#1a0d05" stop-opacity="0"/></linearGradient>`
+    +`<linearGradient id="${p}gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9e825a"/><stop offset=".45" stop-color="#856b46"/><stop offset="1" stop-color="#685033"/></linearGradient>`
+    +`<linearGradient id="${p}gfK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2c09e"/><stop offset=".5" stop-color="#baa480"/><stop offset="1" stop-color="#9c8662"/></linearGradient>`
+    +`<linearGradient id="${p}gwin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#223e68"/><stop offset=".5" stop-color="#4875a8"/><stop offset=".85" stop-color="#92b0c8"/><stop offset="1" stop-color="#e4c778"/></linearGradient>`
+    +`<linearGradient id="${p}gsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2bd" stop-opacity=".36"/><stop offset="1" stop-color="#fff2bd" stop-opacity="0"/></linearGradient>`
+    +`<linearGradient id="${p}grug" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e1a10"/><stop offset=".5" stop-color="#ab3422"/><stop offset="1" stop-color="#6e1a10"/></linearGradient>`
+    +`<linearGradient id="${p}gwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#986638"/><stop offset=".28" stop-color="#784c25"/><stop offset="1" stop-color="#523115"/></linearGradient>`
+    +`<linearGradient id="${p}gcloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ebd0"/><stop offset=".6" stop-color="#e8d6ac"/><stop offset="1" stop-color="#cbb27c"/></linearGradient>`
+    +`<radialGradient id="${p}gtorch"><stop offset="0" stop-color="#ffe89c" stop-opacity=".86"/><stop offset=".42" stop-color="#ffaa3b" stop-opacity=".3"/><stop offset="1" stop-color="#ffaa3b" stop-opacity="0"/></radialGradient>`
+    +`<radialGradient id="${p}gfire" cx=".16" cy="${((f)/Hh).toFixed(2)}" r=".42"><stop offset="0" stop-color="#ffae38" stop-opacity=".42"/><stop offset="1" stop-color="#e8742a" stop-opacity="0"/></radialGradient>`
+    +`<radialGradient id="${p}gvig" cx=".5" cy=".42" r=".74"><stop offset=".6" stop-color="#1a0f05" stop-opacity="0"/><stop offset="1" stop-color="#1a0f05" stop-opacity=".42"/></radialGradient>`
+    +`<pattern id="${p}gst" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 18H36M18 0V9M0 9H36M36 9V18" stroke="#7c6240" stroke-opacity=".22"/></pattern>`
+    +`<pattern id="${p}gflag" width="44" height="24" patternUnits="userSpaceOnUse"><path d="M0 24H44M22 0V12M0 12H44M44 12V24" stroke="#45311c" stroke-opacity=".35"/></pattern>`
+    +`<pattern id="${p}gmarb" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#eee0c2" fill-opacity=".24"/><rect x="24" y="24" width="24" height="24" fill="#eee0c2" fill-opacity=".24"/><path d="M0 24H48M24 0V48M0 48H48M48 0V48" stroke="#7c6648" stroke-opacity=".26"/></pattern>`
+    +`</defs>${wall}${roof}${win}${ban}${torch}${throne}${floor}${dais}${council}${honour}${benches}${hearth}${hound}${door}<rect width="${W}" height="${Hh}" fill="url(#${p}gfire)"/><rect width="${W}" height="${Hh}" fill="url(#${p}gvig)" pointer-events="none"/></svg>`;
+}
+
+/* ---------- who sits where ---------- */
+let HSEAT=null;// the bench seats this season {g: the game, n: season number, ids: bench order, kids: by the hearth}; memory only, fixed at the turn of a season so nobody moves while you look
+const HBENCH=[2,2,3,3,4],HPER=5;// benches by rank (hamlet to kingdom), five to a bench
+// troublemakers always get a seat, where you can see them: cold to you, in a bad feud, or heard muttering about the seat
+const hallTrouble=(s,r)=>getOp(s,r)<=-40||feudsOf(s).some(([,f])=>f.st>=2)||hinted(s);
+// prominence: family heads, masters of their trade, elders, then the most skilled and the eldest
+function hallProm(s){const k=JOBSKILL[s.job],a=age(s),L=famOn()&&s.fm!=null&&famKin(s)?famOf(s):null;
+  return (L&&famHead(L)===s?10:0)+(k&&s.skills[k]>=9?6:0)+(a>=55?5:0)+Math.max(...Object.values(s.skills))*.4+a*.02}
+// the dais (ruler, spouse, heir) and the council row (seat, person): live, so a new heir or councillor shows at once
+function hallTop(){const r=ruler();if(!r)return {dais:[],cn:[]};const sp=byId(r.spouse),h=heirOf(r);
+  const dais=[sp&&!away(sp)?sp:null,r,h&&!away(h)?h:null];
+  const cn=Object.keys(COUNCIL).map(k=>[k,councillor(k)]);return {dais,cn:cn.some(x=>x[1])?cn.map(([k,s])=>[k,s&&!away(s)?s:null]):[]}}
+function hallSeats(){const sn=Math.floor(G.day/DPS);
+  if(HSEAT&&HSEAT.g===G&&HSEAT.n===sn&&HSEAT.rk===G.rank)return HSEAT;
+  const r=ruler(),T=hallTop(),up=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id)),cap=HBENCH[Math.min(4,G.rank||0)]*HPER;
+  const c=G.settlers.filter(s=>!isChild(s)&&!s.ruler&&!away(s)&&!up.has(s.id)),bad=r?c.filter(s=>hallTrouble(s,r)).sort((a,b)=>getOp(a,r)-getOp(b,r)):[];
+  const good=c.filter(s=>!bad.includes(s)).sort((a,b)=>hallProm(b)-hallProm(a)||a.id-b.id),pick=[...bad,...good].slice(0,cap);
+  // the prominent sit nearest the high table; the troublemakers glare from the back
+  const ids=[...good.filter(s=>pick.includes(s)),...bad.filter(s=>pick.includes(s))].map(s=>s.id);
+  const rk=r?livingKids(r).map(s=>s.id):[],kids=G.settlers.filter(s=>isChild(s)&&!away(s)&&!up.has(s.id)).sort((a,b)=>(rk.includes(b.id)-rk.includes(a.id))||age(b)-age(a)).slice(0,4).map(s=>s.id);
+  return HSEAT={g:G,n:sn,rk:G.rank,ids,kids}}
+// names on the hall: first names, and an initial where two share one ("Ingrid B.": a surname, their family's name, else a parent's initial)
+function hallNames(list){const fn=s=>firstName(s),n={},out=new Map();list.forEach(s=>{n[fn(s)]=(n[fn(s)]||0)+1});
+  list.forEach(s=>{const f=fn(s);if(n[f]<2){out.set(s.id,f);return}
+    const L=s.fm!=null&&famL(s.fm),par=parsOf(s).map(byId).filter(Boolean)[0],i=s.sn?s.sn[0]:L&&L.sn?L.sn[0]:par?firstName(par)[0]:'';out.set(s.id,i?`${f} ${i}.`:f)});
+  // still the same (no surname, no parents): number them, eldest first
+  const seen={};[...list].sort((a,b)=>a.born-b.born).forEach(s=>{const v=out.get(s.id);if(n[firstName(s)]>1&&[...out.values()].filter(x=>x===v).length>1){seen[v]=(seen[v]||0)+1;if(seen[v]>1)out.set(s.id,`${v} ${['','','II','III','IV','V'][seen[v]]||seen[v]}`)}});
+  return out}
+
+/* ---------- the Hall view ---------- */
+// how they feel about you, in a word and in hearts (0-5); the hall's marks: a heart when fond, a frown when cool, a storm when they hate you
+const FEELW=[[60,'Devoted to you'],[30,'Fond of you'],[10,'Warm to you'],[-10,'Civil to you'],[-40,'Cold to you'],[-999,'Hates you']];
+const feelOf=(s,r)=>{const o=r&&s!==r?getOp(s,r):0;return {o,w:FEELW.find(x=>o>=x[0])[1],h:Math.max(0,Math.min(5,Math.round((o+100)/40)))}};
+const HHEART='M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z';
+const HFEEL={fond:`<svg viewBox="0 0 24 24"><path d="${HHEART}" fill="#c0301c"/></svg>`,cool:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e8c766" stroke="#6b4a12" stroke-width="1.6"/><circle cx="9" cy="10" r="1.3" fill="#3b2410"/><circle cx="15" cy="10" r="1.3" fill="#3b2410"/><path d="M8.5 16.5q3.5-3 7 0" fill="none" stroke="#3b2410" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  storm:`<svg viewBox="0 0 24 24"><path d="M6 15a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 17 6.5 4 4 0 0 1 18 15z" fill="#5a5a66"/><path d="M12 15l-2 4h3l-2 4" stroke="#e0b020" stroke-width="1.8" fill="none"/></svg>`};
+const hallFeel=(s,r)=>{if(!r||s===r)return '';const o=getOp(s,r);return o>=30?'fond':o<=-40?'storm':o<=-10?'cool':''};
+// a face in the hall: x, y in the picture's units, size in px; o.tt a ribbon (their seat), o.k the ruler's face
+function hallFace(s,x,y,sz,L,N,r,o){o=o||{};const f=hallFeel(s,r),pk=!isChild(s)&&s.perkPts>0;
+  return `<button class="gp${o.k?' king':''}${o.kid?' kid':''}${sick(s)?' sick':''}" style="left:${(x/4).toFixed(2)}%;top:${(y/L.H*100).toFixed(2)}%" data-act="open" data-id="${s.id}" aria-label="${s.name}${o.tt?', '+o.tt:''}"><span class="fc">${portrait(s,sz)}${f?`<span class="fe ${f}">${HFEEL[f]}</span>`:''}${pk?'<span class="pbadge">Perk</span>':''}</span><span class="nm">${N.get(s.id)||firstName(s)}</span>${o.tt?`<span class="tt">${o.tt}</span>`:''}</button>`}
+function hallMaud(T,bench,r){const bad=bench.filter(s=>hallTrouble(s,r)),cold=bad.sort((a,b)=>getOp(a,r)-getOp(b,r))[0];
+  if(cold)return gx(`${firstName(cold)} sits at the back and glowers at the high table. I would keep an eye on ${himW(cold)}.`,cold);
+  const fond=bench.filter(s=>getOp(s,r)>=30).length;
+  if(T.cn.length&&T.cn.some(x=>!x[1]))return 'A seat at the council table stands empty. People notice an empty chair.';
+  if(bench.length&&fond>=bench.length/2)return 'A warm hall tonight. Most of these faces are glad to see you.';
+  return bench.length?'Supper in the hall. The great and the grumbling sit nearest; the rest eat in the yard.':'A quiet hall. The benches will fill as the hold grows.'}
+function hallHTML(){const r=ruler(),rk=Math.min(4,G.rank||0),T=hallTop(),S=hallSeats();
+  const here=s=>s&&!away(s)&&G.settlers.includes(s),up=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id));
+  const bench=S.ids.map(byId).filter(s=>here(s)&&!isChild(s)&&!s.ruler&&!up.has(s.id)),kids=S.kids.map(byId).filter(s=>here(s)&&isChild(s)&&!up.has(s.id));
+  const nb=Math.ceil(bench.length/HPER),L=hallLay(rk,T.cn.length>0,nb),shown=[...T.dais.filter(Boolean),...T.cn.map(x=>x[1]).filter(Boolean),...bench,...kids],N=hallNames(shown);
+  let f='';
+  // the dais: spouse, ruler, heir
+  const [sp,ru,he]=T.dais;
+  if(ru)f+=hallFace(ru,200,124,54,L,N,r,{k:1,tt:titleOf(ru)});
+  if(sp)f+=hallFace(sp,108,132,44,L,N,r,{tt:sp.sex==='f'?'Lady':'Lord'});
+  if(he)f+=hallFace(he,292,132,44,L,N,r,{tt:'Heir'});
+  // the council row: each seat with its ribbon, an empty chair where no one sits
+  T.cn.forEach(([k,s],i)=>{const x=56+i*96;f+=s?hallFace(s,x,L.cY-12,40,L,N,r,{tt:COUNCIL[k].n}):`<span class="gp empty" style="left:${x/4}%;top:${((L.cY-12)/L.H*100).toFixed(2)}%"><span class="fc"></span><span class="tt">${COUNCIL[k].n}</span></span>`});
+  // the benches, five a bench, filled from the front
+  bench.forEach((s,i)=>{const b=Math.floor(i/HPER),c=i%HPER,n=Math.min(HPER,bench.length-b*HPER),x=200+(c-(n-1)/2)*72;f+=hallFace(s,x,L.bY[b]-8,36,L,N,r)});
+  // the children by the hearth
+  kids.forEach((s,i)=>{f+=hallFace(s,206+i*56,L.fY-14,32,L,N,r,{kid:1})});
+  const yard=G.settlers.filter(s=>!shown.includes(s)).length;
+  const key=`<div class="ghk"><span>${HFEEL.fond}fond of you</span><span>${HFEEL.cool}cool</span><span>${HFEEL.storm}hates you</span></div>`;
+  return `<div class="gh r${rk}">${hallPic(L,hallSVG(L,houseCol(G.house),shield(G.house,30)))}${f}<button class="gyard" data-act="yard" style="bottom:${(46/L.H*100).toFixed(2)}%">${yard?`${yard} more in the yard`:'The yard'} ›</button>${hallDoorBtn(L)}</div>`
+    +`<div class="plmaud ghm">${penMaud(bench.some(s=>hallTrouble(s,r))?'sigh':'smile')}<span><b>${MAUD}:</b> <i>${hallMaud(T,bench,r)}</i></span></div>`+key}
+// the yard: everyone not seated in the hall, as today's portrait wall (the Unhappy and Muttering filters land here)
+function yardHTML(common){const T=hallTop(),S=hallSeats(),inHall=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id).concat(S.ids,S.kids)),ord=(a,b)=>FSNAP.o.get(a.id)-FSNAP.o.get(b.id);
+  const grown=G.settlers.filter(s=>!isChild(s)&&!inHall.has(s.id)).sort(ord),kids=G.settlers.filter(isChild).sort((a,b)=>age(b)-age(a));
+  return `<button class="gback" data-act="hallbk">‹ Back to the hall</button>`+(grown.length?wallSec('folk',`In the yard (${grown.length})`,grown,common,famOn()&&!G.over?' <button class="cgo" data-act="fams">Families ›</button>':''):'<div class="sub">Everyone grown has a seat in the hall.</div>')+wallSec('kids','The children',kids,common)}
+
+/* ---------- the person page (look 3, the portrait in oils, in the pennant list's frame) ---------- */
+let PERS=null;// whose page is open {id, v: '' or 'story', jp: the job picker open, seat: the council seat fold open}; memory only
+function openPerson(id,o){const s=byId(id);if(!s||!G||G.over)return;const was=PENO;PERS=Object.assign({id},o||{});PENO='person';PENSC=null;tally1('pers-open');
+  if(!was&&UI.mp!==false&&speed>0){penSpeed=speed;setSpeed(0)}
+  if(document.body)document.body.classList.add('penon');const L=$('#penl');L.hidden=false;L.className='penl k-person';setH(L,'');renderPenList();renderPens();const i=L.querySelector&&L.querySelector('.plin');if(i)i.scrollTop=0}
+// the ribbon under the name: their title, their seat, or what makes them prominent
+function persRib(s){const r=ruler();if(s.ruler)return titleOf(s);if(r&&r.spouse===s.id)return s.sex==='f'?'Lady':'Lord';if(r&&heirOf(r)===s)return 'Heir';
+  const k=Object.keys(COUNCIL).find(k=>councillor(k)===s);if(k)return COUNCIL[k].n;if(isChild(s))return '';
+  const L=famOn()&&s.fm!=null&&famKin(s)?famOf(s):null;if(L&&famHead(L)===s)return 'Head of '+famName(L).replace(/^the /,'the ');
+  const j=JOBSKILL[s.job];if(j&&s.skills[j]>=9)return 'Master '+({farm:'farmer',wood:'woodcutter',stone:'mason',build:'builder',guard:'of arms'}[s.job]||'hand');
+  return age(s)>=60?'Elder':''}
+// the job sign: what they do, and Move (opens the job picker on the page)
+function persSign(s){const ch=isChild(s),a=age(s),lrn=a>=7&&s.ap&&TRADE[s.ap.j]&&!s.ap.r?s.ap.j:null;
+  if(ch)return `<div class="psign off">${ic(lrn?JOBIC[lrn]:'cradle',16)}<span>${lrn?`Learning ${jobL(lrn).toLowerCase()} work`:'Too young to work'}</span></div>`;
+  if(sick(s)||away(s))return `<div class="psign off">${ic(sick(s)?'infirmary':'house',16)}<span>${sick(s)?'Down with fever':agWhere(s)||'Away from the hold'}</span></div>`;
+  const W={farm:({field:'Works the fields',fishery:'Fishes the river',orchard:'Tends the orchard',pasture:'Herds the sheep'})[s.wp&&typeof wpOf==='function'?wpOf(s):'field']||'Works the fields',wood:'Cuts wood',stone:'Quarries stone',build:'Builds',guard:'Stands guard',rest:'Rests, for now'}[s.job]||jobL(s.job);
+  return `<button class="psign" data-act="pjob" aria-expanded="${!!(PERS&&PERS.jp)}">${ic(JOBIC[s.job],16)}<span>${W}</span><b>${PERS&&PERS.jp?'Close':'Move ›'}</b></button>`}
+// the one seal in part A1: Council seat, which is the House tab's Replace, from their side
+function persSeat(s){const S=Object.keys(COUNCIL),mine=S.find(k=>councillor(k)===s),once=famS().rp===famSn();
+  if(mine){const why=famRepWhy(mine);return `<div class="pseatf"><div class="sub">${firstName(s)} sits on the council as ${COUNCIL[mine].n.toLowerCase()}, for ${COUNCIL[mine].d}.${why?` ${why}.`:' Someone else could take the seat:'}</div>${why?'':councilRepHTML(mine,s)}</div>`}
+  const fits=S.map(k=>[k,famRepFits(k).find(x=>x.s===s)]).filter(x=>x[1]&&councillor(x[0]));
+  if(!fits.length)return `<div class="pseatf"><div class="sub">${firstName(s)} is not among the best three for any seat just now. The council asks for skill: the land and the purse, the spears, souls, and whispers.</div></div>`;
+  return `<div class="pseatf"><div class="sub">${once?'You have changed the council this season. The next change waits for a new season.':'One change a season, for the whole council. Whoever gives up the seat will feel passed over.'}</div>`
+    +fits.map(([k,f])=>{const o=councillor(k),why=f.why||famRepWhy(k);return `<div class="prow cfit">${portrait(o,34)}<div><b>${COUNCIL[k].n}</b><small>in place of ${o.name} · ${famFitW(k,s,o)}</small>${why?`<small class="dn">${why}</small>`:''}</div><button class="btn sm${why?'':' wax'}" data-act="crepgo" data-k="${k}" data-id="${s.id}"${why?' disabled':''}>Seat</button></div>`}).join('')+'</div>'}
+// Maud's word on them: their trouble first, then what is worth knowing
+function persMaud(s){const r=ruler(),f=feelOf(s,r),n=firstName(s),he=heW(s),He=HeW(s),his=hisW(s);
+  if(s.ruler)return s.mood<35?`You look tired. The hold can spare you for an afternoon, whatever you think.`:`The hold is yours to keep. I only write it down.`;
+  if(isChild(s))return age(s)<3?`${n} mostly sleeps and wails. A fine voice for a herald, one day.`:`${n} is underfoot everywhere. I am told that is what children are for.`;
+  const fd=feudsOf(s).find(([,x])=>x.st>=2);if(fd)return gx(`${n} and ${fd[0].name} are at each other's throats over ${fd[1].w}. Work them apart, or judge it.`,s);
+  if(hinted(s))return gx(`${n} has been heard muttering about the seat. I write down what I hear. So, it seems, does ${he}.`,s);
+  if(f.o<=-40)return gx(`${n} has no love for you. I would not turn my back on ${himW(s)} at supper.`,s);
+  if(s.mood<35)return gx(`${n} is unhappy: ${topWhy(s,new Set()).replace(/<[^>]+>/g,'').toLowerCase()||'a long list of small things'}.`,s);
+  if(s.perkPts>0)return gx(`${n} has learned something new and wants to show you. Choose ${his} perk.`,s);
+  if(f.o>=60)return gx(`${n} would walk into a river for you. Please do not ask ${himW(s)} to.`,s);
+  if(f.o>=30)return gx(`${n} speaks well of you at supper. That is worth more than ${he} knows.`,s);
+  if(s.traits.includes('greedy'))return gx(`${n} counts ${his} coins twice and yours three times.`,s);
+  if(s.traits.includes('kind'))return gx(`${n} is the first to bring soup when someone is ill. Every hold needs one.`,s);
+  if(s.traits.includes('lazy'))return gx(`${n} works hard at finding a soft spot in the sun.`,s);
+  return gx(`${n} works hard and asks for little. ${He} would not say no to a kind word.`,s)}
+function personHTML(){const s=PERS&&byId(PERS.id);if(!s)return '<div class="plin"></div>';const r=ruler(),f=feelOf(s,r),nm=s.name,rib=persRib(s),he=s.sex==='m';
+  const x=`<button class="ix" data-act="penx" aria-label="Close">&times;</button>`;
+  if(PERS.v==='story')return `<div class="plin pers story">${x}<div class="pstop"><button class="gback" data-act="pstory">‹ ${firstName(s)}</button></div><div class="plttl"><span class="pmini">${portrait(s,40)}</span><h3><span><span class="dl">${nm[0]}</span>${nm.slice(1)}</span></h3></div><div class="plbody">${illumH('Friends, rivals and story')}${folkDetail(s,new Set())}</div></div>`;
+  const hearts=s.ruler?'':`<div class="phearts" aria-label="${f.w}">${[0,1,2,3,4].map(i=>`<svg viewBox="0 0 24 24"><path d="${HHEART}" fill="${i<f.h?'#c0301c':'none'}" stroke="#a8331f" stroke-width="1.8"/></svg>`).join('')}</div><div class="pfeel">${f.w}</div>`;
+  const tags=`<div class="ptags"><span class="tag mood" style="--mc:${moodCol(s.mood)}">${moodFace(s.mood,13)}${moodW(s.mood)}</span><span class="tag">${ageW(age(s))}</span>${s.traits.map(tagHTML).join('')}${(s.perks||[]).map(p=>perkTag(s,p)).join('')}</div>`;
+  const canSeat=!s.ruler&&!isChild(s)&&Object.keys(COUNCIL).some(councillor);
+  const seal=canSeat?`${illumH('Your moves')}<div class="pseals"><button class="pseal${PERS.seat?' on':''}" data-act="pseat" aria-expanded="${!!PERS.seat}"><span class="pws">${waxSeal('renown')}</span>Council seat</button></div>${PERS.seat?persSeat(s):''}`:'';
+  const jp=PERS.jp&&!isChild(s)&&!sick(s)&&!away(s)?jobPick(s):'';
+  return `<div class="plin pers"><span class="pcandle"></span>${x}<div class="poil"><span class="pframe" style="--mc:${moodCol(s.mood)}"><span class="pin2">${portrait(s,100)}</span>${!isChild(s)&&s.perkPts>0?'<span class="pbadge">Perk</span>':''}</span>`
+    +`<div class="pr"><h3><span class="pnm"><span class="dl">${nm[0]}</span>${nm.slice(1)}</span><button class="pquill" data-act="rename" data-id="${s.id}" aria-label="Rename ${nm}">${ic('quill',15)}</button></h3>${rib?`<span class="prib">${rib}</span>`:''}${hearts}</div></div>${tags}`
+    +`<div class="plbody">${s.perkPts>0?perkBtn(s):''}${seal}${persSign(s)}${jp}<button class="pmore" data-act="pstory">Friends, rivals and ${s.ruler||isChild(s)?'':he?'his ':'her '}story ›</button></div>`
+    +`<div class="plmaud">${penMaud(s.mood<35||f.o<=-40?'sigh':'smile')}<span><b>${MAUD}:</b> <i>${persMaud(s)}</i></span></div></div>`}
+
+// the Hall / Work switch: two banners in the house colour on an oak rod; the open one hangs low with a gold stud, the other is pulled up and greyed
+function fvSwitch(){const cur=FV==='yard'?'hall':FV,hc=houseCol(G.house);
+  return `<div class="fvsw" role="tablist"><span class="rod"></span>${[['hall','Hall','hall'],['work','Work','axe']].map(([k,l,i])=>`<button class="${k===cur?'on':'off'}" role="tab" aria-selected="${k===cur}" data-act="fview" data-k="${k}" style="--bc:${hc}"><span class="cl"></span><span class="tx">${ic(i,20)}${l}</span></button>`).join('')}</div>`}
+
+/* ---------- the hall's picture as a prepared image (HPLATE; A1b, 2026-12-12) ----------
+   The first time a browser paints the hall's many shadings itself it can freeze the screen for a second or more (traced on Edge: its graphics engine preparing a program
+   for each kind of shading, every session; a phone's may too). So once the picture is known it is painted on the processor into a plain image, which any screen shows at once,
+   and the hall shows that image with the flames and the lettering live on top (the same picture again, all but those hidden: .ghfx). Until it is ready, the picture as before. */
+let HPLATE=null;// {k: the picture, url, w: its width in pixels} or {busy: the picture being made}; memory only
+const HPFLK=/<path class="flk"[^>]*\/>/g,HPTXT=/<text[^>]*>[^<]*<\/text>/g;
+const hpKey=svg=>svg.replace(/shc\d+/g,"shc");// the shield numbers its clip anew each time it is drawn
+function hallPic(L,svg){if(HPLATE&&HPLATE.k===hpKey(svg)&&HPLATE.url)return `<img class="ghimg" src="${HPLATE.url}" width="400" height="${L.H}" alt="">${hallFx(svg)}`;hallPlate(L,svg);return svg}
+// over the image: the picture's flames and lettering only, in their groups (so each stays where the picture puts it), with no shadings and nothing else;
+// a flame's inner tongues (the plain paths right after it, up to two) come too, so they stay in front of it as in the picture
+function hallFx(svg){let o='',d=0,tx=0,inner=0;svg.replace(/<[^>]+>|[^<]+/g,t=>{const was=inner;inner=0;
+  if(t.startsWith('<svg')){if(!d++)o+=t.replace('class="ghall"','class="ghfx"')}else if(t==='</svg>'){if(!--d)o+=t}
+  else if(d===1){if(/^<g[\s>]/.test(t))o+=t.replace(/ (fill|stroke|clip-path|mask|filter)="url\([^)]*\)"/g,'');else if(t==='</g>')o+=t;else if(t.startsWith('<path class="flk"')){o+=t;inner=2}else if(was&&/^<path d="[^"]*" fill="#[0-9a-f]{3,6}"\/>$/i.test(t)){o+=t;inner=was-1}else if(t.startsWith('<text')){tx=1;o+=t}else if(t==='</text>'){tx=0;o+=t}else if(tx&&t[0]!=='<')o+=t}
+  return t});return o}
+function hallPlate(L,svg){if(typeof Image!=='function'||typeof Blob!=='function'||typeof URL==='undefined'||!URL.createObjectURL||!document.createElement)return;if(HPLATE&&HPLATE.busy===hpKey(svg))return;
+  const old=HPLATE,job={busy:hpKey(svg)};HPLATE=job;const m=$('#main'),dpr=typeof devicePixelRatio==='number'?devicePixelRatio:1,W=Math.round(clamp(((m&&m.clientWidth)||400)-8,240,640)*clamp(dpr,1,2)),H=Math.round(W*L.H/400);
+  const img=new Image(),src=URL.createObjectURL(new Blob([svg.replace(HPFLK,'').replace(HPTXT,'')],{type:'image/svg+xml'})),fail=()=>{if(HPLATE===job)HPLATE=old};img.src=src;
+  img.decode().then(()=>{URL.revokeObjectURL(src);if(HPLATE!==job)return;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});// willReadFrequently: a canvas painted on the processor
+    x.drawImage(img,0,0,W,H);c.toBlob(b=>{if(!b||HPLATE!==job)return fail();const url=URL.createObjectURL(b),im=new Image();im.src=url;
+      im.decode().then(()=>{if(HPLATE!==job){URL.revokeObjectURL(url);return}if(old&&old.url)URL.revokeObjectURL(old.url);HPLATE={k:job.busy,url,w:W,im}}).catch(fail)},'image/png')}).catch(fail)}
+
+/* ---------- the zoom from the map into the hall (Folk moves A1b, 2026-12-12; looks and motion only) ----------
+   In: zoomed all the way in on the map, pinch on past 3x over the seat (or wheel on, or tap the seat): the map leans in toward the door, the doorway's dark falls (#hzdim, a phone),
+   and the Folk tab opens on the Hall as the dark lifts. Out: pinch in on the hall picture, ctrl-wheel out on it, or tap its doorway (hallDoorBtn): the dark falls, the map comes back
+   at the seat, close in, and eases out to where it was. On a computer screen the map stays in view on the left: no dark, the right column fades over. Reduced motion: only the dark, quick.
+   Every step uses element.animate (transform and opacity only, so a busy page cannot stutter it); where nothing animates (the tests' fake page) every step runs at once. */
+// the doorway's width in the hall picture by rank (hallSVG draws it; the way out lies over it)
+function hallDoorW(rk){return rk>=3?156:rk===2?116:92}
+function hallDoorBtn(L){const w=hallDoorW(L.rk);return `<button class="gdoor" data-act="hzout" style="left:${((400-w)/8).toFixed(2)}%;width:${(w/4).toFixed(2)}%;height:${(38/L.H*100).toFixed(2)}%">Out to the hold</button>`}
+// HZ: a glide under way {d:'in'|'out'} (memory only; nothing else starts while it runs), HZS: the way back {from: the tab left, mz: the map's zoom then}, HZB: the map's rubber band {s, r: the map's box before it}
+// HZAN: the running animations, HZT: the safety timer, HZX: when the last glide ended (a short rest before the next, so a wheel's coast cannot bounce straight back in)
+let HZ=null,HZS=null,HZB=null,HZAN=[],HZT=0,HZX=-1e9;
+const hzA=()=>typeof Element==='function'&&!!Element.prototype.animate&&typeof requestAnimationFrame==='function';
+const hzRM=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hzNow=()=>typeof performance!=='undefined'?performance.now():Date.now();
+const hzDoor=()=>({wx:(HX+.5)*TS,wy:(HY+.95)*TS});// the seat's door, in the map's own pixels
+const hzOnSeat=(wx,wy)=>{const rx=wx/TS,ry=wy/TS;return rx>HX-.8&&rx<HX+1.8&&ry>HY-.9&&ry<HY+1.5};
+const hzOk=tap=>!!G&&!G.over&&!G.modal&&!HZ&&!nameCur&&!BI&&(tap||hzNow()-HZX>700);// the rest after a glide is for a pinch or a wheel's coast, not a tap
+// the door's place on the map canvas, as a transform origin
+function hzOrig(){const d=hzDoor(),fx=(d.wx-MZ.x)/(COLS*TS/MZ.z),fy=(d.wy-MZ.y)/(ROWS*TS/MZ.z);return `${(clamp(fx,0,1)*100).toFixed(1)}% ${(clamp(fy,0,1)*100).toFixed(1)}%`}
+function hzStep(el,kf,ms,ease,then){if(!hzA()||!el||!el.animate){if(then)then();return}
+  const a=el.animate(kf,{duration:ms,easing:ease,fill:'forwards'});HZAN.push(a);a.onfinish=()=>{if(HZ&&then)try{then()}catch(e){hzEnd()}}}
+// under the dark: wait until the new page paints (three frames in a row each under 90 ms, at most 1.5 s; a slow phone draws the map at 30 a second, a stall takes far longer), so the browser's first paint of it (on some computers the hall's
+// first paint stalls the screen for a second or more) happens while all is dark, and the dark then lifts without a hitch
+function hzFrames(then){if(!hzA()){then();return}let last=0,ok=0;const t0=hzNow(),f=t=>{if(!HZ)return;ok=last&&t-last<90?ok+1:0;last=t;if(ok>=3||t-t0>1500)try{then()}catch(e){hzEnd()}else requestAnimationFrame(f)};requestAnimationFrame(f)}
+function hzDim(){const d=$('#hzdim'),r=$('#main').getBoundingClientRect();if(d&&d.style){Object.assign(d.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',opacity:0});d.hidden=false}return d}
+// the end of every glide (and the safety net 3.6 s in): all animations cleared, the dark gone
+function hzEnd(){clearTimeout(HZT);MMOVED=0;for(const a of HZAN)try{a.cancel()}catch(e){}HZAN=[];HZ=null;HZB=null;HZX=hzNow();
+  const d=$('#hzdim');if(d)d.hidden=true;for(const el of [MAPC,$('#v-folk'),$('#v-hold'),$('#main'),document.querySelector('#v-folk .gh')])if(el&&el.style)el.style.transform=el.style.opacity=el.style.transformOrigin='';
+  const w=$('#mapwrap');if(w&&w.classList)w.classList.remove('hzon')}
+function hzStart(d){HZ={d};clearTimeout(HZT);HZT=setTimeout(hzEnd,3600);MP.clear();MPG=null;MMOVED=1;if(MTAP){clearTimeout(MTAP.h);MTAP=null}
+  const w=$('#mapwrap');if(w&&w.classList)w.classList.add('hzon')}
+// open the Hall view under the dark, with no fade of its own
+function hzHall(){FIXJOB=null;if(UI.f!=='all')uiSet('f','all');if(view==='folk'){FV='hall';JP=null;renderFolk();$('#main').scrollTop=0}else setView('folk');const v=$('#v-folk');if(v&&v.classList)v.classList.remove('enter')}
+// in: how is 'pinch', 'wheel' or 'tap'
+function hzIn(how){if(!hzOk(how==='tap')||view==='folk'&&FV==='hall')return false;const W=wide(),rm=hzRM(),cv=MAPC,s0=HZB?HZB.s:1,from=view;
+  HZS={from,mz:{z:MZ.z,x:MZ.x,y:MZ.y,a:MZ.a,ak:MZ.ak}};hzStart('in');
+  if(W){// the map settles onto the seat on the left; the column fades over to the hall
+    if(s0>1&&!rm)hzStep(cv,[{transform:`scale(${s0})`},{transform:'none'}],320,'ease-out');else cv.style.transform='';
+    const d=hzDoor();mzSet(3,{wx:d.wx,wy:d.wy,fx:.5,fy:.55},1);
+    const m=$('#main');hzStep(m,[{opacity:1},{opacity:0}],rm?90:150,'ease-in',()=>{hzHall();hzFrames(()=>hzStep(m,[{opacity:0},{opacity:1}],rm?110:260,'ease-out',hzEnd))});
+    return true}
+  const dim=hzDim();cv.style.transformOrigin=hzOrig();
+  if(!rm)hzStep(cv,[{transform:`scale(${s0})`},{transform:'scale(1.9)'}],360,'cubic-bezier(.45,0,.75,.3)');
+  hzStep(dim,[{opacity:0},{opacity:1}],rm?120:360,rm?'linear':'cubic-bezier(.55,0,.85,.45)',()=>{
+    hzHall();cv.style.transform='';// the hall itself never scales: letting go of a scale makes the browser paint the whole hall again, a visible hitch the first time
+    hzFrames(()=>{for(const a of HZAN.splice(0))try{a.cancel()}catch(e){}dim.style.opacity=1;
+      hzStep(dim,[{opacity:1},{opacity:0}],rm?120:420,'cubic-bezier(.3,0,.4,1)',hzEnd)})});
+  return true}
+// out: back to the map at the seat, then out to the zoom it had before (a way in from the Folk tab button: the zoom it has now)
+function hzOut(){if(!G||HZ||view!=='folk'||G.modal)return false;const W=wide(),rm=hzRM(),cv=MAPC,S=HZS,now={z:MZ.z,x:MZ.x,y:MZ.y,a:MZ.a,ak:MZ.ak},back=S&&S.mz||now,
+    to=W&&S&&S.from&&S.from!=='folk'?S.from:'hold';HZS=null;hzStart('out');
+  // the map at the seat, close in: as it was at the way in if that was close, else 3x with the door in the middle; then it eases back out to `back`
+  const seat=()=>{MZ.g=null;MZ.a=0;if(back.z>=2.9){MZ.z=back.z;MZ.x=back.x;MZ.y=back.y}else{const d=hzDoor();MZ.z=3;MZ.x=d.wx-COLS*TS/6;MZ.y=d.wy-ROWS*TS/6;mzClamp()}},
+    ease=()=>{if(Math.abs(back.z-MZ.z)>.01||Math.abs(back.x-MZ.x)>.5||Math.abs(back.y-MZ.y)>.5)MZ.g={z:back.z,wx:back.x+COLS*TS/back.z/2,wy:back.y+ROWS*TS/back.z/2,fx:.5,fy:.5,s:4};MZ.a=back.a;MZ.ak=back.ak;mzUI()},
+    land=()=>{setView(to);const v=$('#v-'+to);if(v&&v.classList)v.classList.remove('enter')};
+  if(W){const m=$('#main');ease();hzStep(m,[{opacity:1},{opacity:0}],rm?90:150,'ease-in',()=>{land();hzFrames(()=>hzStep(m,[{opacity:0},{opacity:1}],rm?110:240,'ease-out',hzEnd))});return true}
+  const dim=hzDim(),v=$('#v-folk'),h=$('#main').clientHeight||600;
+  if(!rm){v.style.transformOrigin=`50% ${Math.round(h*.6)}px`;hzStep(v,[{transform:'none'},{transform:'scale(.94)'}],280,'ease-in')}
+  hzStep(dim,[{opacity:0},{opacity:1}],rm?120:280,rm?'linear':'cubic-bezier(.5,0,.8,.5)',()=>{
+    land();seat();mzUI();for(const a of HZAN.splice(0))try{a.cancel()}catch(e){}dim.style.opacity=1;v.style.transform='';
+    if(!rm){cv.style.transformOrigin=hzOrig();cv.style.transform='scale(1.7)'}
+    try{drawMap(hzNow())}catch(e){}// the map's first frame now, not when the next animation frame comes round
+    hzFrames(()=>{if(!rm)hzStep(cv,[{transform:'scale(1.7)'},{transform:'none'}],480,'cubic-bezier(.2,.75,.3,1)');hzStep(dim,[{opacity:1},{opacity:0}],rm?120:340,'ease-out',()=>{ease();hzEnd()})})});
+  return true}
+// the map's rubber band, pinching (or wheeling) on past 3x over the seat: r is how far past (raw zoom / 3); the map leans in a little, past 1.35 the glide in starts; let go before, it springs back
+function hzBand(r){const cv=MAPC;if(r<=1.005){hzBandEnd();return}
+  if(!HZB){HZB={s:1};cv.style.transformOrigin=hzOrig();const w=$('#mapwrap');if(w&&w.classList)w.classList.add('hzon')}HZB.s=1+Math.min(r-1,.5)*.6;if(!hzRM())cv.style.transform=`scale(${HZB.s.toFixed(3)})`;if(r>=1.35)hzIn('pinch')}
+function hzBandEnd(){if(!HZB||HZ)return;HZB=null;hzSpring(MAPC);const w=$('#mapwrap');if(w&&w.classList)setTimeout(()=>{if(!HZB&&!HZ)w.classList.remove('hzon')},200)}
+function hzSpring(el){if(!el||!el.style)return;const t=el.style.transform;el.style.transform='';if(t&&t!=='none'&&hzA()&&el.animate)el.animate([{transform:t},{transform:'none'}],{duration:180,easing:'ease-out'})}
+// the hall's own pinch (two fingers on the picture; one finger still scrolls, and .gh's touch-action keeps the page's zoom out of it), and ctrl-wheel out on a computer
+{const v=$('#v-folk'),gh=e=>view==='folk'&&FV==='hall'&&e.target&&e.target.closest?e.target.closest('.gh'):null,dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)||1;let P=null,WZ=0,WT=0;
+ if(v&&v.addEventListener){
+  v.addEventListener('touchstart',e=>{P=e.touches.length===2&&!HZ&&gh(e)?{d:dist(e.touches),el:gh(e)}:null},{passive:true});
+  v.addEventListener('touchmove',e=>{if(!P||e.touches.length<2||HZ)return;const r=dist(e.touches)/P.d;if(!hzRM()&&P.el.style){P.el.style.transformOrigin='50% 50%';P.el.style.transform=r<.97?`scale(${(1-(1-r)*.4).toFixed(3)})`:''}if(r<.72){const el=P.el;P=null;if(!hzOut())hzSpring(el)}},{passive:true});
+  const up=e=>{if(P&&e.touches.length<2){hzSpring(P.el);P=null}};v.addEventListener('touchend',up,{passive:true});v.addEventListener('touchcancel',up,{passive:true});
+  v.addEventListener('gesturestart',e=>{if(gh(e))e.preventDefault()});// an iPhone's own page zoom, on the hall picture
+  v.addEventListener('wheel',e=>{if(!e.ctrlKey||!gh(e))return;e.preventDefault();if(HZ)return;const t=hzNow();if(t-WT>250)WZ=0;WT=t;if(e.deltaY>0){WZ+=e.deltaY;if(WZ>40){WZ=0;hzOut()}}},{passive:false})}}
 /* Contents of 10-screen.js: What is on screen: icons, portraits, the tabs, cards, input and the guide.
    - icons & portraits: ICONS, ic, waxSeal (WAXEMB, WAXN), gBody, pNeck (necklaces), pScarf, pScar (scars and eyepatches), portrait
-   - rendering: renderTop (with the ruler medallion, medal), alerts, the rank badge and its Next card (myL, rankF, rankBadge, inhWhereL, rankSheetHTML), projCard (the Build tab's), the Hold tab (jobTiles; under the map: EMORD, isEmerg, emSay, MWO, WKO, mwMaud, emList, mWarn, afoot, wdl, wkTab, bMed, afMed, workRow; renderHold), the pennants and the house banner (PENS, PENH, penOf, ALHOME, ALKEY, alertHome, PENBT, ACTBT, penBt, penR, alR, rvOk, houseMoves, PENC, PENDS, penDisKey, penDisOk, penData, PENI, PENSAY, PENO, renderPens, penSide, penListHTML, renderPenList, penFit, openPen, closePen), the Folk tab (People: folkTile, wallSec, peopleHTML; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild (the calling card: callOpen, callCard), renderHouse (rulerCard with the callings title), renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war, ev.cls (the opening card: inhc); love cards: loveHearts), refresh, setView, begin, showStart
+   - rendering: renderTop (with the ruler medallion, medal), alerts, the rank badge and its Next card (myL, rankF, rankBadge, inhWhereL, rankSheetHTML), projCard (the Build tab's), the Hold tab (jobTiles; under the map: EMORD, isEmerg, emSay, MWO, WKO, mwMaud, emList, mWarn, afoot, wdl, wkTab, bMed, afMed, workRow; renderHold), the pennants and the house banner (PENS, PENH, penOf, ALHOME, ALKEY, alertHome, PENBT, ACTBT, penBt, penR, alR, rvOk, houseMoves, PENC, PENDS, penDisKey, penDisOk, penData, PENI, PENSAY, PENO, renderPens, penSide, penListHTML, renderPenList, penFit, openPen, closePen), the Folk tab (the yard behind the Hall: folkTile, wallSec; folkCard and folkDetail, also the person page's story; the Hall and the person page are in 10-hall.js; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild (the calling card: callOpen, callCard), renderHouse (rulerCard with the callings title), renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war, ev.cls (the opening card: inhc); love cards: loveHearts), refresh, setView, begin, showStart
    - the web of the valley (valley scheming part 4, before HPT): the Neighbours page's picture, VWME, VWP, vwAt, VWIC, VWLS, VWHW, VWLEG, vwWed, valTies, vwPath, vwLine, vwBadge, vwNode, vwLand, valWebHTML, valWebFoot (act vwtip)
    - the House tab (his pick B, 2026-11-25): a picture board, HPT (one entry per tile and its page), hpTile, hpPageHTML (the page in the tab, UI.hp; act hpo; an entry's foot goes under its picture), rulerCard, cellarHTML, bloodHTML, legacyHTML, setHTML, hpArt, hpNoteK, lawsW, renderHouse
    - the hold from the front: the neighbours' pictures (HPROW, hpCot in the house style, the land: hpCrag, hpWood, hpRiver; hpWorks; life: hpWar, hpSnow; nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap; a burned seat hpAsh), holdPic (dusk with p.dk, style p.st, land p.ld, life p.lf, war p.war), holdSnap; nbPageHTML with Declare war (pwPageHTML) and, from valley scheming part 1, the titles line (nbTitles), allies by wedding (nbAllies) and one card per great family (nbFamsHTML, vFamCard, vFeel, VAGL); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
@@ -14241,7 +14656,7 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
    - colonies part 1: the drawn place and the Send a crew page (CLS, CLMAP, clArt, clWall, CLPOS, clLane, clImg, clPlot, clCrew, clTufts, PALP, LANDBK, landPic, CRW, crewFix, crewSwap, crewPageHTML; acts crewpg, crewsw, crewgo; BI.crew)
    - Families of the Hold (Notable families part B): FAMALL, FAMCOL, famPic, famHomePic (FHPIC), famCol, FAMPW, FAMFL, famChip, famLine, famRowHTML, FAMMAUD2, famListHTML, famTree, famPageHTML, FAMPG, famDemHTML, famRaiseHTML (part D: a waiting demand, Raise them up), famCardLine (the person card's "of the Brannocks")
    - a look back at each season: seasonSnap, levelGains, silverLine, skillGains, SSNQ, seasonReport
-   - input; map zoom gestures; tap a building: bldAt, openBinfo, sheets
+   - input; map zoom gestures (and the way into the hall past 3x: HZWG, 10-hall.js hzBand); tap a building: bldAt, openBinfo, sheets
    - the first-game guide (told by Sister Maud): TUT, bld0, maudBridge, tutGoal, tutStep, TUTGO, and lessons told when things first matter (LESSONS, lessonOn; House notes: noteOn, houseNote); the season report: seasonReport, daily
    - boot (placeMap: on a computer screen the map moves to #stage on the left)
    - More: docs/screens.md, docs/map.md
@@ -14783,7 +15198,7 @@ function penListHTML(k){const p=penOf(k),sc=PENSC&&PENSC.k===k?PENSC.h:(PENSC={k
   return `<div class="plin"><div class="plstrip" style="--sy:${p.sy}">${sc}</div><div class="plttl">${waxSeal(p.seal)}<h3><span>${dl}</span></h3><button class="ix" data-act="penx" aria-label="Close">&times;</button></div>`
     +`<div class="plbody">${body}</div><div class="plmaud">${penMaud(d.lv==='bad'&&!first?'sigh':'smile')}<span><b>${MAUD}:</b> <i>${first?PENI[k]+' ':''}${PENSAY(k,d)}</i></span></div>`
     +(k==='house'?'<button class="plft" data-act="penfix" data-k="hp:">Open the House tab ›</button>':'')+'</div>'}
-function renderPenList(){const L=$('#penl');if(!L||!PENO)return;setH(L,penListHTML(PENO));penFit()}
+function renderPenList(){const L=$('#penl');if(!L||!PENO)return;if(PENO==='person'&&!(PERS&&byId(PERS.id)))return closePen();const i=L.querySelector&&L.querySelector('.plin'),y=i?i.scrollTop:0;setH(L,PENO==='person'?personHTML():penListHTML(PENO));const j=L.querySelector&&L.querySelector('.plin');if(j&&y)j.scrollTop=y;penFit()}// the person page (10-hall.js) shares the frame; a redraw keeps its place
 // on a computer screen they hang at the map's top right corner (his pick B, 2026-12-11): --pr on #top is the gap from the map's right edge to the bar's
 function penSide(){const t=$('#top'),m=$('#mapwrap');if(!t||!t.style||!t.style.setProperty||!m||!m.getBoundingClientRect)return;const v=wide()?Math.max(0,Math.round(t.getBoundingClientRect().right-m.getBoundingClientRect().right))+'px':'';if(t.dataset.pr!==v){t.dataset.pr=v;t.style.setProperty('--pr',v)}}
 // keep the list above the tab bar (phone) or the screen's foot (computer); the strip goes thin on short screens and grows on tall ones
@@ -14794,7 +15209,7 @@ function openPen(k){if(!G||G.over)return;if(PENO===k)return closePen();const was
   if(!was&&UI.mp!==false&&speed>0){penSpeed=speed;setSpeed(0)}
   if(document.body)document.body.classList.add('penon');const L=$('#penl');L.hidden=false;L.className='penl k-'+k;setH(L,'');renderPenList();renderPens();
   if(k==="house"&&!(UI.ls||{}).banner&&houseMoves().length){uiSet("ls",Object.assign({},UI.ls,{banner:1}));renderTip()}}
-function closePen(){if(!PENO)return;const k=PENO;PENO=null;if(document.body)document.body.classList.remove('penon');const L=$('#penl');if(L){L.hidden=true;setH(L,'')}
+function closePen(){if(!PENO)return;const k=PENO;PENO=null;PERS=null;if(document.body)document.body.classList.remove('penon');const L=$('#penl');if(L){L.hidden=true;setH(L,'')}
   if(!(UI.pi||{})[k])uiSet('pi',Object.assign({},UI.pi,{[k]:1}));
   if(penSpeed){if(speed===0&&!BI&&!(G&&G.modal))setSpeed(penSpeed);penSpeed=0}renderPens()}
 // traits are tinted: green for the good ones, red for the troublesome ones
@@ -14896,34 +15311,37 @@ function folkCard(s,common,grp,inPanel){
   h+='</div>';
   if(!inPanel&&TALK&&TALK.id===s.id&&Date.now()-TALK.t<6000)h+=`<div class="ftalk${TALK.glad?' glad':''}" style="animation-delay:-${((Date.now()-TALK.t)/1000).toFixed(2)}s">“${TALK.l}”</div>`;
   if(JP===s.id&&!ch&&!busy)h+=jobPick(s);
-  if(open){
-    h+=`<div class="detail"><div class="meta">${s.ruler?titleOf(s)+', ':heir?'Heir, ':wardRow(s)?`Ward of House ${wardRow(s).house}, `:''}${ageW(a)}${sp?', wed to '+sp.name:''}${famCardLine(s)}</div>`;
-    if(s.traits.length||(s.perks||[]).length)h+=`<div class="tags">${s.traits.map(tagHTML).join('')}${(s.perks||[]).map(p=>perkTag(s,p)).join('')}</div>`;
-    {const mk=scarCard(s);if(mk)h+=`<div class="mks">${mk}</div>`}// a scar, an eyepatch or a crusader's cross, told wryly
-    if(!ch)h+=perkBtn(s);
-    h+=`<div class="mood"><span class="ml">Mood</span><div class="bar"><i style="width:${s.mood}%;background:${moodBg(s.mood)}"></i></div><b style="color:${moodCol(s.mood)}">${fmt(s.mood)}</b></div>`;
-    {const d=moodAim(s)-s.mood,m=Math.abs(d);if(m>=1)h+=`<div class="mtr ${d>0?'up':'dn'}" title="${d>0?'Mood is rising':'Mood is falling'}${m>=10?' fast':''}" aria-label="${d>0?'Mood rising':'Mood falling'}${m>=10?' fast':''}">${(d>0?'▲':'▼').repeat(m>=10?2:1)}</div>`}// an arrow under the number: one for a slight drift, two for a big one (moodAim, where it is heading)
-    const mm=moodMods(s).filter(m=>m[1]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
-    // the three biggest lifts and the three biggest drags; the rest wait behind a fold (his playthrough, 2026-11-20: the list ran to 24 lines)
-    const mrow=m=>`<div><span>${m[0]}</span><span class="${m[1]>0?'up':'dn'}">${m[1]>0?'+':''}${m[1]}</span></div>`+(/ the ruler$/.test(m[0])&&m[1]<0?`<p class="opw">${opReason(s)}</p>`:'');
-    const top=new Set([...mm.filter(m=>m[1]>0).slice(0,3),...mm.filter(m=>m[1]<0).slice(0,3)]),rest=mm.filter(m=>!top.has(m));
-    h+='<div class="kv"><span class="sh">What moves the mood</span>'+(mm.length?mm.filter(m=>top.has(m)).map(mrow).join(''):'<div><span>Nothing much either way</span><span></span></div>')+'</div>';
-    if(rest.length)h+=fold('mm',`All ${mm.length} reasons`,'<div class="kv">'+mm.map(mrow).join('')+'</div>');
-    if(ch)h+=`<div class="note">${childNote(s)}</div>`;
-    else{h+=lvlRow(s);if(busy)h+=`<div class="note">${sick(s)?'Bedridden with fever.':'Away from the hold.'}</div>`}
-    h+=fold('sk','Skills','<div class="skills">'+Object.keys(SKL).map(k=>`<div class="sk"><span>${k==='farm'?foodL(s,2):SKL[k]}<small>${skRank(s.skills[k])}</small></span><span class="bar"><i style="width:${s.skills[k]*10}%"></i></span><b>${s.skills[k]}</b></div>`).join('')+'</div>');
-    h+=fold('tr','Traits',s.traits.length?'<div class="kv">'+s.traits.map(t=>`<div class="trl"><b>${TRAITS[t].n}</b> ${TFX[t]||''}</div>`).join('')+'</div>':'');
-    const rel=G.settlers.filter(o=>o!==s).map(o=>({o,v:getOp(s,o)}));
-    const fr=rel.filter(r=>r.v>=20).sort((x,y)=>y.v-x.v).slice(0,3),ri=rel.filter(r=>r.v<=-20).sort((x,y)=>x.v-y.v).slice(0,3);
-    const kids=s.children.map(byId).filter(Boolean),par=parsOf(s).map(byId).filter(Boolean);
-    const hp=households().of.get(s.id),mates=hp?households().at.get(hp).filter(o=>o!==s):[];
-    const homeRow=hp?`<div><span>Home</span><span>${homeName(hp)}${mates.length?', with '+(mates.length>4?mates.slice(0,3).map(o=>o.name).join(', ')+` and ${mates.length-3} more`:mates.map(o=>o.name).join(', ')):', alone'}</span></div>`:'';
-    h+=fold('fam','Friends and family','<div class="kv">'+(fr.length?`<div><span>Friends</span><span class="up">${fr.map(r=>r.o.name+' '+r.v).join(', ')}</span></div>`:'')+(ri.length?`<div><span>Rivals</span><span class="dn">${ri.map(r=>r.o.name+' '+r.v).join(', ')}</span></div>`:'')+(!fr.length&&!ri.length?'<div><span>No strong feelings yet</span><span></span></div>':'')+(basShown(s)?`<div><span>Born</span><span>Out of wedlock${s.ad?`, and given the name of House ${G.house}`:', and not in line'}</span></div>`:'')+(s.of?`<div><span>Old flame</span><span>${byId(s.of.i)?byId(s.of.i).name:s.of.n+', long gone'}</span></div>`:'')+feudsOf(s).map(([o,f])=>`<p class="opw">Feud with ${o.name} over ${f.w}${famFeud(s,o)?`, ${famFeudW(s,o)}`:''}: ${FEUDST[f.st]}${f.st>=2?'. Judge it, or set them to work apart.':'.'}</p>`).join('')
-      +homeRow+(par.length?`<div><span>Parents</span><span>${par.map(p=>p.name).join(', ')}</span></div>`:'')+(kids.length?`<div><span>Children</span><span>${kids.map(k=>k.name).join(', ')}</span></div>`:'')+(s.tl&&s.tl.n>=2&&TRADE[s.tl.j]?`<div><span>Trade</span><span>${tradeLine(s)}</span></div>`:'')+(G.kin&&G.kin[s.id]?'<div><span>Line</span><span><button class="cgo" data-act="tree">See the family tree ›</button></span></div>':'')+'</div>');
-    h+=fold('life','Life story',s.life&&s.life.length?lifeHTML(s.life):'');
-    h+=`<button class="btn" data-act="rename" data-id="${s.id}">Rename ${s.name}</button></div>`;
-  }
+  if(open)h+=folkDetail(s,common,`<button class="btn" data-act="rename" data-id="${s.id}">Rename ${s.name}</button>`);
   return h+'</article>';
+}
+// what is known about someone: the meta line, tags, mood and its reasons, skills, traits, friends and family, life story (the Folk card's open part, and the person page's "Friends, rivals and story")
+function folkDetail(s,common,tail){
+  const ch=isChild(s),a=age(s),sp=byId(s.spouse),busy=sick(s)||away(s),r=ruler(),heir=r&&!s.ruler&&heirOf(r)===s;let h='';
+  h+=`<div class="detail"><div class="meta">${s.ruler?titleOf(s)+', ':heir?'Heir, ':wardRow(s)?`Ward of House ${wardRow(s).house}, `:''}${ageW(a)}${sp?', wed to '+sp.name:''}${famCardLine(s)}</div>`;
+  if(s.traits.length||(s.perks||[]).length)h+=`<div class="tags">${s.traits.map(tagHTML).join('')}${(s.perks||[]).map(p=>perkTag(s,p)).join('')}</div>`;
+  {const mk=scarCard(s);if(mk)h+=`<div class="mks">${mk}</div>`}// a scar, an eyepatch or a crusader's cross, told wryly
+  if(!ch)h+=perkBtn(s);
+  h+=`<div class="mood"><span class="ml">Mood</span><div class="bar"><i style="width:${s.mood}%;background:${moodBg(s.mood)}"></i></div><b style="color:${moodCol(s.mood)}">${fmt(s.mood)}</b></div>`;
+  {const d=moodAim(s)-s.mood,m=Math.abs(d);if(m>=1)h+=`<div class="mtr ${d>0?'up':'dn'}" title="${d>0?'Mood is rising':'Mood is falling'}${m>=10?' fast':''}" aria-label="${d>0?'Mood rising':'Mood falling'}${m>=10?' fast':''}">${(d>0?'▲':'▼').repeat(m>=10?2:1)}</div>`}// an arrow under the number: one for a slight drift, two for a big one (moodAim, where it is heading)
+  const mm=moodMods(s).filter(m=>m[1]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
+  // the three biggest lifts and the three biggest drags; the rest wait behind a fold (his playthrough, 2026-11-20: the list ran to 24 lines)
+  const mrow=m=>`<div><span>${m[0]}</span><span class="${m[1]>0?'up':'dn'}">${m[1]>0?'+':''}${m[1]}</span></div>`+(/ the ruler$/.test(m[0])&&m[1]<0?`<p class="opw">${opReason(s)}</p>`:'');
+  const top=new Set([...mm.filter(m=>m[1]>0).slice(0,3),...mm.filter(m=>m[1]<0).slice(0,3)]),rest=mm.filter(m=>!top.has(m));
+  h+='<div class="kv"><span class="sh">What moves the mood</span>'+(mm.length?mm.filter(m=>top.has(m)).map(mrow).join(''):'<div><span>Nothing much either way</span><span></span></div>')+'</div>';
+  if(rest.length)h+=fold('mm',`All ${mm.length} reasons`,'<div class="kv">'+mm.map(mrow).join('')+'</div>');
+  if(ch)h+=`<div class="note">${childNote(s)}</div>`;
+  else{h+=lvlRow(s);if(busy)h+=`<div class="note">${sick(s)?'Bedridden with fever.':'Away from the hold.'}</div>`}
+  h+=fold('sk','Skills','<div class="skills">'+Object.keys(SKL).map(k=>`<div class="sk"><span>${k==='farm'?foodL(s,2):SKL[k]}<small>${skRank(s.skills[k])}</small></span><span class="bar"><i style="width:${s.skills[k]*10}%"></i></span><b>${s.skills[k]}</b></div>`).join('')+'</div>');
+  h+=fold('tr','Traits',s.traits.length?'<div class="kv">'+s.traits.map(t=>`<div class="trl"><b>${TRAITS[t].n}</b> ${TFX[t]||''}</div>`).join('')+'</div>':'');
+  const rel=G.settlers.filter(o=>o!==s).map(o=>({o,v:getOp(s,o)}));
+  const fr=rel.filter(r=>r.v>=20).sort((x,y)=>y.v-x.v).slice(0,3),ri=rel.filter(r=>r.v<=-20).sort((x,y)=>x.v-y.v).slice(0,3);
+  const kids=s.children.map(byId).filter(Boolean),par=parsOf(s).map(byId).filter(Boolean);
+  const hp=households().of.get(s.id),mates=hp?households().at.get(hp).filter(o=>o!==s):[];
+  const homeRow=hp?`<div><span>Home</span><span>${homeName(hp)}${mates.length?', with '+(mates.length>4?mates.slice(0,3).map(o=>o.name).join(', ')+` and ${mates.length-3} more`:mates.map(o=>o.name).join(', ')):', alone'}</span></div>`:'';
+  h+=fold('fam','Friends and family','<div class="kv">'+(fr.length?`<div><span>Friends</span><span class="up">${fr.map(r=>r.o.name+' '+r.v).join(', ')}</span></div>`:'')+(ri.length?`<div><span>Rivals</span><span class="dn">${ri.map(r=>r.o.name+' '+r.v).join(', ')}</span></div>`:'')+(!fr.length&&!ri.length?'<div><span>No strong feelings yet</span><span></span></div>':'')+(basShown(s)?`<div><span>Born</span><span>Out of wedlock${s.ad?`, and given the name of House ${G.house}`:', and not in line'}</span></div>`:'')+(s.of?`<div><span>Old flame</span><span>${byId(s.of.i)?byId(s.of.i).name:s.of.n+', long gone'}</span></div>`:'')+feudsOf(s).map(([o,f])=>`<p class="opw">Feud with ${o.name} over ${f.w}${famFeud(s,o)?`, ${famFeudW(s,o)}`:''}: ${FEUDST[f.st]}${f.st>=2?'. Judge it, or set them to work apart.':'.'}</p>`).join('')
+    +homeRow+(par.length?`<div><span>Parents</span><span>${par.map(p=>p.name).join(', ')}</span></div>`:'')+(kids.length?`<div><span>Children</span><span>${kids.map(k=>k.name).join(', ')}</span></div>`:'')+(s.tl&&s.tl.n>=2&&TRADE[s.tl.j]?`<div><span>Trade</span><span>${tradeLine(s)}</span></div>`:'')+(G.kin&&G.kin[s.id]?'<div><span>Line</span><span><button class="cgo" data-act="tree">See the family tree ›</button></span></div>':'')+'</div>');
+  h+=fold('life','Life story',s.life&&s.life.length?lifeHTML(s.life):'');
+  return h+(tail||"")+"</div>";
 }
 // the Farm card's chips (Specialising part 2): one per place in use, the game's own icon, people there and the food they bring in a day
 // "Where they work" (Specialising part 3): once there are two kinds of food place (wpOn), in the open Farm group, a - and + per food place in use and an Auto switch. Tapping - or + turns Auto off; the targets are kept when it goes back on
@@ -14955,8 +15373,8 @@ let UI=(()=>{try{const u=Object.assign({},UI0,JSON.parse(localStorage.getItem('e
 function uiSet(k,v){UI[k]=v;try{localStorage.setItem('emberholt.ui',JSON.stringify(UI))}catch(e){}}
 function chips(act,list,cur){return `<div class="chips">${list.map(([k,n,c,lab])=>`<button class="chip${k===cur?' on':''}" data-act="${act}" data-k="${k}"${lab?` aria-label="${lab}"`:''}>${n}${c?`<b>${c}</b>`:''}</button>`).join('')}</div>`}
 const FFIL=[['all','All',()=>true],['unhappy','Unhappy',s=>s.mood<35],['kids','Children',isChild],['farm','Farm',s=>!isChild(s)&&s.job==='farm'],['wood','Wood',s=>!isChild(s)&&s.job==='wood'],['stone','Stone',s=>!isChild(s)&&s.job==='stone'],['build','Build',s=>!isChild(s)&&s.job==='build'],['guard','Guard',s=>!isChild(s)&&s.job==='guard'],['hint','Muttering',s=>hinted(s)],['rest','Rest',s=>!isChild(s)&&s.job==='rest']];
-// two views: People (opens first, a portrait wall of everyone) and Work (the job groups). Not saved: People on every visit unless a jump asks for Work
-let FV='people';
+// three views: Hall (opens first: the great hall, 10-hall.js), the yard behind it (everyone not seated, the portrait wall with its filters) and Work (the job groups). Not saved: the Hall on every visit unless a jump asks for another
+let FV='hall';
 // a face on the wall: portrait with its mood ring, name, mood word (and the reason when unhappy), badges, and the job strip that is the Move button
 // grp: the job group it sits in on the Work view (the button says Move, or where they just went); none on the People view
 function folkTile(s,common,grp){
@@ -14985,11 +15403,6 @@ function tileGrid(list,common,grpOf){
     if(e)h+=`<div class="ppanel">${folkCard(e,common,null,true)}</div>`;
     else if(p)h+=`<div class="ppanel"><div class="parch card ppick"><div class="pph"><b>${p.name}</b>, pick a job<button class="x" data-act="jpick" data-id="${p.id}" aria-label="Close">×</button></div>${jobPick(p)}</div></div>`}
   return h+'</div>';
-}
-function peopleHTML(common){
-  const r=ruler(),fam=r?[r,byId(r.spouse),...livingKids(r)].filter(Boolean):[],ord=(a,b)=>FSNAP.o.get(a.id)-FSNAP.o.get(b.id);
-  const others=G.settlers.filter(s=>!fam.includes(s)),grown=others.filter(s=>!isChild(s)).sort(ord),kids=others.filter(isChild).sort((a,b)=>age(b)-age(a));
-  return wallSec('house',`House ${G.house}`,fam,common,G.kin&&r&&G.kin[r.id]?' <button class="cgo" data-act="tree">Family tree ›</button>':'')+wallSec('folk','Your folk',grown,common,famOn()&&!G.over?' <button class="cgo" data-act="fams">Families ›</button>':'')+wallSec('kids','Their children',kids,common);
 }
 // Maud sees to the work (part 2, mock-up A): a slim strip at the top of the Work view, her face, her latest line and the On/Off switch (maudOn, 06-day.js)
 function maudStrip(){const on=!!G.maud,ln=G.maudLn&&G.maudLn.t;
@@ -15022,14 +15435,14 @@ function renderFolk(){
   // which view: a job jump or a job fix wants Work, the children or the unhappy want People; the jump is used once
   let goTo=null;
   if(JOBIC[UI.f]){goTo=UI.f;FO['g:'+UI.f]=true;FV='work';uiSet('f','all')}
-  else if(UI.f==='kids'){goTo='kids';FV='people';uiSet('f','all')}
-  else if(UI.f==='unhappy'||UI.f==='hint')FV='people';
+  else if(UI.f==='kids'){goTo='kids';FV='yard';uiSet('f','all')}
+  else if(UI.f==='unhappy'||UI.f==='hint')FV='yard';
   if(FIXJOB)FV='work';
-  let h=chips('fview',[['people','People'],['work','Work']],FV)+`<div class="sub">${G.settlers.length} souls, ${housing()} beds. ${FV==='people'?'Tap a face to see more, or the job beneath it to change it.':'Tap Move to change someone\'s job, or a face to see more.'}</div>`;
+  let h=fvSwitch()+`<div class="sub">${G.settlers.length} souls, ${housing()} beds. ${FV==='hall'?'Tap a face to see them.':FV==='yard'?'Tap a face to see them, or the job beneath it to change it.':'Tap Move to change someone\'s job, or a face to see more.'}</div>`;
   // asked for the unhappy or the mutterers (a Hold warning, the crown card): them first, with a way to cheer the hold up
-  if(FV==='people'&&(UI.f==='unhappy'||UI.f==='hint')){const f=FFIL.find(x=>x[0]===UI.f)[2],l=G.settlers.filter(f);
+  if(FV==='yard'&&(UI.f==='unhappy'||UI.f==='hint')){const f=FFIL.find(x=>x[0]===UI.f)[2],l=G.settlers.filter(f);
     h+=`<div class="parch card asked"><button class="x" data-act="ffil" data-k="all" aria-label="Close">×</button><h3 class="sh">${UI.f==='unhappy'?'Unhappy':'Muttering about the seat'} (${l.length})</h3>${l.length?l.map(s=>`<button class="cgo" data-act="whoat" data-id="${s.id}">${s.name} ›</button>`).join(''):'<div class="sub">No one, for now.</div>'}${UI.f==='unhappy'?`<div class="moodacts">${ACTMOOD.map(actBtn).join('')}<button class="btn" data-act="gofix" data-k="law:work">Or ease the laws</button></div>`:''}</div>`}
-  h+=FV==='people'?peopleHTML(common):workHTML(common);
+  h+=FV==='hall'?hallHTML():FV==='yard'?yardHTML(common):workHTML(common);
   $('#v-folk').innerHTML=h;
   if(goTo)jumpTo(()=>goTo==='kids'?document.querySelector('#v-folk .pwhead[data-s="kids"]')||document.querySelector('#v-folk .pwhead[data-s="house"]'):document.querySelector(`#v-folk .fgrp[data-g="${goTo}"] .ghead`));
 }
@@ -15850,9 +16263,9 @@ function refresh(){
 let menuSpeed=0;// speed to go back to when returning to the map from a menu tab (0 = nothing to restore)
 function setView(v){
   if(v!=='hold')tally1('tab-'+v);
-  closePen();const from=view;view=v;confirmStop=false;if(v!=='folk')FIXJOB=null;
+  closePen();const from=view;view=v;confirmStop=false;if(v!=='folk')FIXJOB=null;if(from==='folk'&&v!=='folk'&&!HZ)HZS=null;// left the hall by a tab: no way back by the door (A1b)
   // leaving the Folk tab folds it all back up: the open card, the job picker, the groups and the card's own folds
-  if(from==='folk'&&v!=='folk'){expanded=null;JP=null;for(const k in FO)delete FO[k]}if(v==='folk'&&from!=='folk'){FSNAP=null;FV='people';JP=null}if(from==='folk'&&v!=='folk'&&(UI.f==='unhappy'||UI.f==='hint'))uiSet('f','all');
+  if(from==='folk'&&v!=='folk'){expanded=null;JP=null;for(const k in FO)delete FO[k]}if(v==='folk'&&from!=='folk'){FSNAP=null;FV='hall';JP=null}if(from==='folk'&&v!=='folk'&&(UI.f==='unhappy'||UI.f==='hint'))uiSet('f','all');
   if(G&&!G.over&&UI.mp!==false){
     if(from==='hold'&&v!=='hold'&&speed>0&&!wide()){menuSpeed=speed;setSpeed(0)}// on a computer the map stays in view, so time keeps moving
     else if(v==='hold'&&menuSpeed){if(speed===0&&!BI&&!nameCur)setSpeed(menuSpeed);menuSpeed=0}
@@ -15872,7 +16285,9 @@ function setSpeed(n){
   if(G)renderTop();
 }
 function begin(fresh){
-  FSNAP=null;FV='people';JP=null;MWO=WKO=CHO=false;PENDS={};for(const k in PS)delete PS[k];if(fresh)PLAYSEEN=0;
+  if(HZ)hzEnd();HZS=null;HZB=null;
+  setTimeout(()=>{const f=()=>{if(G&&!G.over&&!HPLATE)try{hallHTML()}catch(e){}};if(typeof requestIdleCallback==='function')requestIdleCallback(f,{timeout:4000});else f()},2500);// the hall's prepared picture, made while the player looks at the map (10-hall.js HPLATE)
+  FSNAP=null;FV='hall';HSEAT=null;JP=null;MWO=WKO=CHO=false;PENDS={};for(const k in PS)delete PS[k];if(fresh)PLAYSEEN=0;
   TUTF={};TUTGO=-1;HO={law:null,rv:-1,les:0};if(fresh){G.tut=G.diff===2?-1:0;G.tutD=G.day;G.gd=G.tut>=0?1:0}else if(G.tut>=0)G.tut=-1;
   if(BI){BI=null;$('#binfo').hidden=true}
   mzReset();AN=new Map();PARTS=[];FELL.clear();FALL=null;FELLAT=-99;CROWS=[];SPAR=0;HAY.clear();CART=null;RAID=MONV=null;BIRDS=[];GATHER=0;FUN=BIRTHV=MARCH=MARCHIN=CRWOUT=null;COINQ=0;PERKQ=[];SNOWV=-1;RAIN=[];SPLASH=[];
@@ -16024,7 +16439,8 @@ function showStart(){
 
 /* ---------- input ---------- */
 // a tap outside an open pennant list closes it and does nothing else (cards and building boxes on top are left alone)
-document.addEventListener('click',e=>{if(!PENO||!e.target||!e.target.closest)return;if(e.target.closest('#penl,#pens,#ribbon,#modal,#binfo,#namer,#tip,#tabs,#speed'))return;closePen();e.stopPropagation();e.preventDefault()},true);
+document.addEventListener('click',e=>{if(!PENO||!e.target||!e.target.closest)return;if(e.target.closest('#penl,#pens,#ribbon,#modal,#binfo,#namer,#tip,#tabs,#speed'))return;if(PENO==='person'&&e.target.closest('#v-folk [data-act="open"]'))return;// another face: their page instead
+closePen();e.stopPropagation();e.preventDefault()},true);
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t){if(BI&&e.target.closest&&e.target.closest('#binfo')&&!e.target.closest('#binfo .sheet'))closeBinfo();return}// a tap beside a building box closes it (never an event card: those wait for a choice)
   const a=t.dataset.act;psn('taps');if(speed===0)psn('ptaps');if(a==='tab')psn('tabs');else if(a==='speed')psn('speeds');
@@ -16051,8 +16467,14 @@ document.addEventListener('click',e=>{
   else if(a==='wpa'){wpAuto(!(G.wpAuto!==false));syncRates();renderTop();renderFolk()}
   else if(a==='ffo'){const k=t.dataset.k,o=t.getAttribute('aria-expanded')==='true';FO[k]=!o;
     // one job group open at a time: opening one folds the others and closes any open card
-    if(!o&&k.startsWith('g:')){for(const [j] of JOBS.concat([['kids']]))if('g:'+j!==k)FO['g:'+j]=false;expanded=selected=JP=null}if(o&&k.startsWith('g:')){const g=t.closest('.fgrp'),ids=g?[...g.querySelectorAll('[data-act="open"]')].map(e=>+e.dataset.id):[];if(ids.includes(expanded))expanded=null;if(ids.includes(selected))selected=null;if(ids.includes(JP))JP=null}renderFolk()}
-  else if(a==='open'){const id=+t.dataset.id;expanded=expanded===id?null:id;selected=id;JP=null;refresh()}
+    if(!o&&k.startsWith('g:')){for(const [j] of JOBS.concat([['kids']]))if('g:'+j!==k)FO['g:'+j]=false;expanded=selected=JP=null}if(PENO==='person'&&t.closest('#penl')){renderPenList();return}if(o&&k.startsWith('g:')){const g=t.closest('.fgrp'),ids=g?[...g.querySelectorAll('[data-act="open"]')].map(e=>+e.dataset.id):[];if(ids.includes(expanded))expanded=null;if(ids.includes(selected))selected=null;if(ids.includes(JP))JP=null}renderFolk()}
+  else if(a==='open'){const id=+t.dataset.id;JP=null;auPlay('scroll');openPerson(id)}
+  else if(a==='pjob'){if(PERS){PERS.jp=!PERS.jp;renderPenList()}}
+  else if(a==='pseat'){auPlay('tap');if(PERS){PERS.seat=!PERS.seat;renderPenList()}}
+  else if(a==='pstory'){auPlay('tap');if(PERS){PERS.v=PERS.v==='story'?'':'story';PERS.jp=false;renderPenList();const i=$('#penl .plin');if(i)i.scrollTop=0}}
+  else if(a==='yard'){auPlay('tap');FV='yard';renderFolk();$('#main').scrollTop=0}
+  else if(a==='hzout'){auPlay('tap');hzOut()}// the hall's doorway: out to the map (A1b, 10-hall.js)
+  else if(a==='hallbk'){auPlay('tap');FV='hall';if(UI.f!=='all')uiSet('f','all');renderFolk();$('#main').scrollTop=0}
   else if(a==='build'){const ok=canBuild(t.dataset.b).ok;startBuild(t.dataset.b);refresh();if(ok&&$('#main'))$('#main').scrollTop=0;if(ok)sealFx($('#v-build .pjpic')||t)}
   else if(a==='bfold'){uiSet('bl',!UI.bl);renderBuild()}
   else if(a==='bmore'){BMORE=!BMORE;renderBuild()}
@@ -16070,7 +16492,7 @@ document.addEventListener('click',e=>{
   else if(a==='rank'){auPlay('tap');tally1('goal-tap');openBinfo({rank:1})}
   else if(a==='stopproj'){if(confirmStop){confirmStop=false;stopProj()}else confirmStop=true;refresh()}
   else if(a==='grave'){auPlay('tap');graveNote(+t.dataset.i)}
-  else if(a==='whoat'){const id=+t.dataset.id;closeBinfo();if(byId(id)){selected=id;expanded=id;if(view!=='folk')UI.f='all';else if(UI.f==='hint')FO.life=1;setView('folk');jumpTo(()=>document.querySelector('#v-folk .folk.sel'))}}
+  else if(a==='whoat'){const id=+t.dataset.id;closeBinfo();if(byId(id)){const st=view==='folk'&&UI.f==='hint';if(view!=='folk')UI.f='all';if(st)FO.life=1;setView('folk');openPerson(id,st?{v:'story'}:null)}}
   else if(a==='biclose')closeBinfo();
   else if(a==='tipnext')tutNext();
   else if(a==='lesgo'||a==='lesok'||a==='lesmv'){auPlay('tap');lessonGot(a==='lesgo',t.dataset.id,a==='lesmv')}
@@ -16116,7 +16538,7 @@ document.addEventListener('click',e=>{
   else if(a==='treeclose')closeTree();
   else if(treeZ&&(a==='kinlife'||a==='kinfolk'||a==='treein'))treeZoom(0,treeAt(e),t.closest('.fn'));
   else if(a==='treezoom')treeZoom(!treeZ);
-  else if(a==='kinfolk'){const id=+t.dataset.id;closeTree();if(byId(id)){closeBinfo();selected=id;expanded=id;UI.f='all';setView('folk');jumpTo(()=>document.querySelector('#v-folk .folk.sel'))}}
+  else if(a==='kinfolk'){const id=+t.dataset.id;closeTree();if(byId(id)){closeBinfo();UI.f='all';setView('folk');openPerson(id)}}
   else if(a==='kinlife'){const id=+t.dataset.id;treeOpen=treeOpen===id?null:id;redrawTree();const ts=treeOpen!=null&&$('#tree .tstory');if(ts&&ts.scrollIntoView)ts.scrollIntoView({behavior:'smooth',block:'nearest'})}
   else if(a==='ach')openAch();
   else if(a==='rename'){if(G&&!G.over&&!nameCur&&byId(+t.dataset.id))openNamer({id:+t.dataset.id})}
@@ -16184,16 +16606,24 @@ MAPC.addEventListener('pointerdown',e=>{MP.set(e.pointerId,{x:e.clientX,y:e.clie
   else if(MP.size===2){const [a,b]=[...MP.values()];MPG={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:MZ.z,p:mzAt((a.x+b.x)/2,(a.y+b.y)/2)};MMOVED=1;MZ.g=null}
   if(mzOn()||MP.size>1)try{MAPC.setPointerCapture(e.pointerId)}catch(x){}});
 MAPC.addEventListener('pointermove',e=>{const p=MP.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(MP.size>=2&&MPG){const [a,b]=[...MP.values()],z=MPG.z*Math.hypot(a.x-b.x,a.y-b.y)/MPG.d;
+    // past 3x in a pinch begun close in over the seat: the rubber band into the hall (hzBand, 10-hall.js); the map holds still meanwhile
+    if((z>3||HZB)&&MPG.z>=2.9&&hzOnSeat(MPG.p.wx,MPG.p.wy)&&hzOk()){hzBand(z/3);if(HZB||HZ)return}
+    const r=MAPC.getBoundingClientRect();mzSet(z,{wx:MPG.p.wx,wy:MPG.p.wy,fx:((a.x+b.x)/2-r.left)/r.width,fy:((a.y+b.y)/2-r.top)/r.height});return}
   const r=MAPC.getBoundingClientRect();
-  if(MP.size>=2&&MPG){const [a,b]=[...MP.values()];mzSet(MPG.z*Math.hypot(a.x-b.x,a.y-b.y)/MPG.d,{wx:MPG.p.wx,wy:MPG.p.wy,fx:((a.x+b.x)/2-r.left)/r.width,fy:((a.y+b.y)/2-r.top)/r.height});return}
   if(!mzOn()||(!MMOVED&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<8))return;
   MMOVED=1;MZ.g=null;MZ.x-=dx/r.width*COLS*TS/MZ.z;MZ.y-=dy/r.height*ROWS*TS/MZ.z;mzClamp()});
-const mpEnd=e=>{if(!MP.delete(e.pointerId))return;if(MP.size<2&&MPG){MPG=null;if(MZ.z<1.1)mzSet(1,{wx:MZ.x+COLS*TS/MZ.z/2,wy:MZ.y+ROWS*TS/MZ.z/2,fx:.5,fy:.5},1)}};
+const mpEnd=e=>{if(!MP.delete(e.pointerId))return;if(MP.size<2)hzBandEnd();if(MP.size<2&&MPG){MPG=null;if(MZ.z<1.1)mzSet(1,{wx:MZ.x+COLS*TS/MZ.z/2,wy:MZ.y+ROWS*TS/MZ.z/2,fx:.5,fy:.5},1)}};
 MAPC.addEventListener('pointerup',mpEnd);MAPC.addEventListener('pointercancel',mpEnd);
 // keep the page and the browser's own zoom out of a pinch, or of a drag while zoomed (touch-action does the same where it is supported)
 MAPC.addEventListener('touchmove',e=>{if(e.touches.length>1||mzOn())e.preventDefault()},{passive:false});
 // a computer: the mouse wheel zooms around the pointer (a trackpad pinch comes as a wheel with ctrl, on any screen)
-MAPC.addEventListener('wheel',e=>{if(!G||!(wide()||e.ctrlKey))return;e.preventDefault();const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1),z=clamp(MZ.z*Math.exp(-d*(e.ctrlKey?.01:.0015)),1,3),p=mzAt(e.clientX,e.clientY);
+// on in, over the seat, in a wheel turn begun at 3x (a pause first, so the coast of a spin that reached 3x does not carry on in): the rubber band into the hall
+const HZWG={t:0,on:0,acc:0,h:0};
+MAPC.addEventListener('wheel',e=>{if(!G||!(wide()||e.ctrlKey))return;e.preventDefault();const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1),k=e.ctrlKey?.01:.0015,z=clamp(MZ.z*Math.exp(-d*k),1,3),p=mzAt(e.clientX,e.clientY);
+  {const t=performance.now();if(t-HZWG.t>200){HZWG.on=MZ.z>=2.99;HZWG.acc=0}HZWG.t=t;clearTimeout(HZWG.h);
+   if(HZWG.on&&d<0&&hzOnSeat(p.wx,p.wy)&&hzOk()){HZWG.acc+=-d*k;hzBand(Math.exp(HZWG.acc));HZWG.h=setTimeout(()=>{HZWG.acc=0;hzBandEnd()},260);return}
+   if(HZB){HZWG.acc=0;hzBandEnd()}}
   if(z<1.03)mzSet(1,{wx:MZ.x+COLS*TS/MZ.z/2,wy:MZ.y+ROWS*TS/MZ.z/2,fx:.5,fy:.5});else mzSet(z,p)},{passive:false});
 MAPC.addEventListener('click',e=>{
   if(!G)return;psn('taps');if(speed===0)psn('ptaps');if(MMOVED){MMOVED=0;return}
@@ -16217,8 +16647,8 @@ function mapTap(cx,cy){
   for(const s of G.settlers){const an=AN.get(s.id);if(an&&an.in)continue;const d=Math.hypot(s.x-px,s.y-py);if(d<bd){bd=d;best=s}}
   if(bd>=.3){const gi=graveAt(px+.5,py+.7);if(gi>=0){auPlay('tap');graveNote(gi);return}}
   const bl=bd<.3?null:bldAt(rx,ry);
-  if(bl){openBinfo(bl);return}
-  if(best){TUTF.map=1;selected=best.id;expanded=best.id;UI.f='all';setView('folk')}
+  if(bl){if(bl.x===HX&&bl.y===HY&&MZ.z>=2.9&&!MZ.a){hzIn('tap');return}openBinfo(bl);return}// all the way in, the seat is its door: into the hall (A1b, 10-hall.js); its card opens from further out
+  if(best){TUTF.map=1;UI.f='all';setView('folk');openPerson(best.id)}
 }
 
 /* ---------- tap a building: what it does, its upgrade, who works and lives there ---------- */
