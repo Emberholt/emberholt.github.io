@@ -678,6 +678,22 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 /* Build tab: upgrades on top, picture tiles two across, the built as icons */
 .dfold{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:40px;margin-top:10px}.dfold .chev{font-size:20px;letter-spacing:0}
 .bkind{font-family:var(--f-display);font-size:15px;color:var(--gold2);margin:10px 4px 4px;display:flex;align-items:center;gap:8px}.bkind::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(224,185,84,.5),transparent)}
+/* the calling card on Build (callCard in 10-screen.js): a gilded card holding a rank's two or three buildings; the Earldom's three stack as rows (the Build column is narrow on a computer too) */
+.callc{border:1.5px solid #b98a2c;box-shadow:inset 0 0 0 2px #f4e6c2,inset 0 0 0 3px #8e2b1d,0 4px 12px rgba(0,0,0,.45)}
+.callh{display:flex;align-items:center;gap:6px;margin-bottom:3px;font:400 14px/1 var(--f-display);letter-spacing:.06em;color:var(--rubric);text-transform:uppercase}
+.callh::before{content:'';width:7px;height:7px;transform:rotate(45deg);background:#c0392b;box-shadow:0 0 0 1px #e0b954;flex:none}
+.callh::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(185,138,44,.7),transparent)}
+.callc>.sub{font-style:italic;margin-bottom:7px}
+.bcall{font:italic 14px/1.15 var(--f-body);color:#8e2b1d;margin:1px 0 2px}
+.bcall small{display:block;font-style:normal;font-size:12px;line-height:1.2;color:#5a4228;margin-top:1px}
+.callm{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;font:italic 13.5px/1.3 var(--f-body);color:#5a4228}
+.callm .maudpic{flex:none}
+.callc.n3 .btiles{grid-template-columns:1fr}
+.callc.n3 .btile{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:9px;row-gap:1px;text-align:left;align-items:start}
+.callc.n3 .btile>.bpic,.callc.n3 .btile>.noimg{grid-row:1/span 8;margin:2px 0 0}
+.callc.n3 .btile>:not(.bpic):not(.noimg){grid-column:2}
+.callc.n3 .btile .cost{justify-content:flex-start}
+.callt{font:italic 15px/1.15 var(--f-body);color:#8e2b1d;margin:1px 0 2px}
 .btiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .btile{margin:0;padding:6px 7px 7px;display:flex;flex-direction:column;gap:2px;text-align:center;min-width:0}
 .btile .bpic,.btile .noimg{display:block;width:100%;max-width:132px;height:auto;aspect-ratio:132/62;margin:0 auto 2px;border-radius:50%/40%}
@@ -1456,7 +1472,7 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 /* Contents of 01-basics.js: Tables and small helpers every other part leans on.
    - tables: traits, jobs, BUILD, GREAT (gwName, gwCap), UPG, BCAT, OUTER, ranks, names; helpers: setH, R/chance/pick/pickLine, rnd (RNDS), rng, holdCode/codeNum, andW, nDays/nYears, gx (they -> he/she), gainFood, isHead
    - wide/mapOn: a computer screen, where the map shows on every tab
-   - date & basics: dateStr, byId, ruler, annal, log; tally (anonymous play counts on itch.io), PS/psn/psList/psSend (play-style counts)
+   - date & basics: dateStr, byId, ruler, annal, CALLS, CALLW, calling, callList, callName, callTitle (house callings), log; tally (anonymous play counts on itch.io), PS/psn/psList/psSend (play-style counts)
    - More: docs/basics.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
 const $=s=>document.querySelector(s);
@@ -1731,6 +1747,18 @@ const annals=()=>G.annals||(G.annals=[]);
 // when full, the oldest small entry (a birth, a building, a wedding, a death outside the ruling seat) goes first, so the big moments stay for the Chronicle
 const annalMinor=t=>/is born to| is raised\.$| weds |loses a child/.test(t)||(/aged \d+\.$/.test(t)&&!/ of House /.test(t));
 function annal(t,k){if(!G)return;const a=annals();a.push({d:G.day,t,k:k||'story'});if(a.length>160){const i=a.findIndex((e,j)=>j>0&&annalMinor(e.t));a.splice(i>0?i:1,1)}}
+/* house callings (his OK 2026-12-11; docs/basics.md House callings): at Village, Barony and Earldom the first of a group finished names the house.
+   G.calls = {rank: building type}, set once per rank by callTick (06-day.js); each bonus reads calling(t) where the building's own effect lives */
+const CALLS=[{r:1,b:['library','barracks']},{r:2,b:['guildhall','stables']},{r:3,b:['palace','cathedral','gwall']}];
+const CALLW={library:{w:'letters',fx:'+10% learning'},barracks:{w:'arms',fx:'guards fight 10% harder'},guildhall:{w:'coin',fx:'selling pays 10% more'},
+  stables:{w:'whispers',fx:'spies and agents a little likelier to succeed'},palace:{w:'royal',adj:1,fx:'feasts spread your name further, +0.2 renown a day'},
+  cathedral:{w:'bells',fx:'+1 mood for all, the restless dead kept off better'},gwall:{w:'stone',fx:'raiders and beasts a further tenth weaker'}};
+const calling=t=>!!(G&&G.calls)&&Object.values(G.calls).includes(t);
+const callList=()=>G&&G.calls?CALLS.map(c=>G.calls[c.r]).filter(t=>t&&CALLW[t]):[];
+const callName=t=>CALLW[t].adj?`a ${CALLW[t].w} house`:`a house of ${CALLW[t].w}`;
+// the stacked title: "a royal house of letters and coin"
+function callTitle(){const l=callList();if(!l.length)return '';const a=l.filter(t=>CALLW[t].adj).map(t=>CALLW[t].w),n=l.filter(t=>!CALLW[t].adj).map(t=>CALLW[t].w);
+  return `a ${a.length?a.join(' ')+' ':''}house${n.length?' of '+andW(n):''}`}
 function log(t,k,toastFlag){G.log.unshift({d:G.day,t,k:k||'info'});if(G.log.length>80)G.log.pop();if(toastFlag)toast(t,k)}
 /* toasts take turns (TQ): one used to wipe out the one before, so three in a second meant two never read. At most 3 wait; a waiting one
    cuts the one showing to 2 s, so a reply to a tap is never long behind. A note with buttons (noteHTML) is never cut short. */
@@ -1891,7 +1919,7 @@ function guardCount(){return G.settlers.filter(s=>active(s,'guard')).length}
 function fightPower(o){
   o=o||{};let p=0;const not=o.not||[];
   const gs=G.settlers.filter(s=>active(s,'guard')&&!not.includes(s));
-  const bk=G.built.barracks?1.3*(1+up('barracks',.1,.15)):1;
+  const bk=(G.built.barracks?1.3*(1+up('barracks',.1,.15)):1)*(calling('barracks')?1.1:1);
   for(const s of gs)p+=bk*Math.max(0,1.5+s.skills.fight*.4+traitSum(s,'fight')*.5)*Math.max(.4,wm(s))*(hasPerk(s,'veteran')?1.5:1)+(hasPerk(s,'sentinel')?3:0);
   if(!o.gates){
     const oth=G.settlers.filter(s=>!isChild(s)&&!gs.includes(s)&&!not.includes(s)&&!sick(s)&&!away(s)).map(s=>Math.max(0,s.skills.fight+traitSum(s,'fight'))).sort((a,b)=>b-a).slice(0,3);
@@ -1912,7 +1940,7 @@ function moodMods(s){
   if(G.built.chapel){m.push(['Chapel',4+up('chapel',2,0)]);if(s.traits.includes('pious'))m.push(['Devout',4])}
   if(G.relics&&s.traits.includes('pious'))m.push(['Holy relics',Math.min(6,2*G.relics)]);
   if(relicN())m.push(['Relics in the chapel',relicN()]);
-  if(G.built.cathedral){m.push(['Cathedral',4]);if(s.traits.includes('pious'))m.push(['Awed',2])}
+  if(calling('cathedral'))m.push(['A house of bells',1]);if(G.built.cathedral){m.push(['Cathedral',4]);if(s.traits.includes('pious'))m.push(['Awed',2])}
   if(spl().tapestry)m.push(['Fine hall',2]);
   if(G.built.hall)m.push(['Great Hall',2]);
   if(G.built.keep)m.push(['Safe behind stone',2]);
@@ -6640,7 +6668,7 @@ function frame(now){
    - construction: bcost, canBuild, startBuild, startUpgrade, mendOld, finishBuild, Great Works' opening day and names (GWNOUN, GWFOLK, GWLINE, founderK, evNameWork)
    - food workers (Specialising part 1, above `yWood`): FOODP, WPN, WPSH, wpCap, wpTotal, wpOf, pickDay, yPlace, wpAnnual, foodWork, wpCheck, fillWP (the Farm job's work places, auto fill, the autumn apple picking in `work`); part 3 (the Barony setting): wpMan, wpFw, wpSeed, wpSet, wpAuto (targets G.wpT, G.wpO, G.wpAuto; fillWP's manual branch), BOUNTY (the bounty card by food); part 2: FOODL, foodL, aN (Farmer/Fisherman/Apple picker/Shepherd words), foodBy, foodLead, MASTF (masters by place), wpRoom, wpMove, wpBack ("move the workers"), KNOWN, knownYear, knownSeason (known for, text only; G.fsrc, G.known)
    - Maud sees to the work (part 1, just above `yWood`): MJ, MSK, maudCan, maudUp, maudTeach, maudWho, maudWorst, maudFarmers, maudWn, maudPl, maudFull (the full-stores mark), maudWant, maudTarget, maudMove, maudSplit, maudBuild, maudNew, maudHungry, maudTick, maudOn, maudPin, MSAYJ, maudSay, maudLog (G.maud: Sister Maud sets the jobs, food first)
-   - the day: tick, work, eat, relations, births, riseRank, goldenAge (its life lines GOLDLF), tourney, pedlars, headDay
+   - the day: tick, work, eat, relations, births, riseRank, house callings (CALLL, callTick, CALLM, callMaud), goldenAge (its life lines GOLDLF), tourney, pedlars, headDay
    - family trades: tradeSeason, teach, grownTrade
    - events: queueEvent (a gentle third card on one day waits: LATER, nextCard, laterCard), DIFF, dif, drawEvent, choose, EVENTS, everyday events
    - levels, perks and monsters: PERKS, addXp, evWolves ... evWyrm
@@ -6819,6 +6847,7 @@ function tick(){
   // rank
   let ni=0;RANKS.forEach((r,i)=>{if(G.renown>=r.r&&folkN()>=r.pop&&(i<4||G.built.palace))ni=i});
   if(ni>G.rank)riseRank(ni);
+  callTick();// house callings: a rank's first building of its group names the house (below)
   inhTick();// the rolled inheritance: a lost glory won back (08-story.js)
   G.kd=G.rank>=4?(G.kd||0)+1:0;
   if(!G.golden&&G.kd>=GOLDY*DPY&&G.day%12===0)goldenAge();
@@ -7122,7 +7151,7 @@ function work(si){
       if(d0===DPS-1){log(`Apple picking is done: the orchards gave ${Math.round(G.apl)} food this autumn. `+pick(['Ladders are put away, sticky hands are washed.','The whole hold smells of cider, and the pigs have been at the windfalls.','The storeroom smells like a pie waiting to happen.','Only one ladder fell into a hedge, which counts as a record.']),'good');G.apl=0;G.frost=0}}}
   {const w=wages();if(w){if(G.gold>=w)G.gold-=w;else{G.gold=0;G.unpaid=G.day+2;allBuff('Wages unpaid',-12,2)}}}
   lawDay();
-  G.renown+=.05+(.3+up('chapel',.2,.3))*G.built.chapel+.6*G.built.hall+(.2+up('library',.1,.1))*(G.built.library||0)+.6*(G.built.keep||0)+(G.built.cathedral||0)+.3*(G.built.guildhall||0)+.4*(G.built.bridge||0)+.5*(G.built.lists||0)+(G.built.palace||0)+.4*(G.built.gwall||0)+.3*(G.built.statue||0)+.2*(G.built.harbour||0);
+  G.renown+=.05+(.3+up('chapel',.2,.3))*G.built.chapel+.6*G.built.hall+(.2+up('library',.1,.1))*(G.built.library||0)+.6*(G.built.keep||0)+(G.built.cathedral||0)+.3*(G.built.guildhall||0)+.4*(G.built.bridge||0)+.5*(G.built.lists||0)+(G.built.palace||0)+.4*(G.built.gwall||0)+.3*(G.built.statue||0)+.2*(G.built.harbour||0)+(calling('palace')?.2:0);
   dogDay();
   if(G.built.lists&&doy()===DPS){G.renown+=10;allBuff('Summer tourney',5,7);tourney()}
   if(si===1&&G.food>30)G.food-=(G.food-30)*.012*(G.built.granary?.4:1)*(lv('granary')>=2?.5:1);
@@ -7152,7 +7181,7 @@ function syncRates(){
   const wool=pa-(si===3&&G.wool>=G.settlers.length*.15?G.settlers.length*.15:0);
   const w=wages(),ac=armsCost();
   const gold=taxHead()+taxMul()*((.5+.5*lv('tavern'))*G.built.tavern+G.built.hall+(1.5+up('market',1,1.5))*(G.built.market||0)+(G.built.keep||0)+(2+up('guildhall',1,0))*(G.built.guildhall||0)+2*(G.built.bridge||0)+2*(G.built.palace||0)+2*(G.built.harbour||0)+.5*relicN())+(br?1.5+up('brewery',.75,.75):0)-(w&&G.gold>=w?w:0)-(ac>0&&G.gold>=ac+w+ARMSKEEP?ac:0);
-  const renown=.05+(.3+up('chapel',.2,.3))*G.built.chapel+.6*G.built.hall+(.2+up('library',.1,.1))*(G.built.library||0)+.6*(G.built.keep||0)+(G.built.cathedral||0)+.3*(G.built.guildhall||0)+.4*(G.built.bridge||0)+.5*(G.built.lists||0)+(G.built.palace||0)+.4*(G.built.gwall||0)+.3*(G.built.statue||0)+.2*(G.built.harbour||0);
+  const renown=.05+(.3+up('chapel',.2,.3))*G.built.chapel+.6*G.built.hall+(.2+up('library',.1,.1))*(G.built.library||0)+.6*(G.built.keep||0)+(G.built.cathedral||0)+.3*(G.built.guildhall||0)+.4*(G.built.bridge||0)+.5*(G.built.lists||0)+(G.built.palace||0)+.4*(G.built.gwall||0)+.3*(G.built.statue||0)+.2*(G.built.harbour||0)+(calling('palace')?.2:0);
   G.dl={food,wood,stone,iron,wool,gold,renown};
 }
 function eat(si){
@@ -7377,6 +7406,32 @@ function riseRank(ni){
   queueEvent({ban,kind:'A new rank',title:`House ${G.house} is ${a} ${RANKS[ni].n}`,who:[rl],choices:[],pic,res:{dl:{},text:`${(RISEW[ni]||'').replace('{n}',rl.name).replace('{l}',rl.sex==='f'?'my lady':'my lord')}<span class="rl"><b>${rl.name} is now styled ${titleOf(rl)}.</b> All folk: A proud day.</span>${fold}`}});
   try{rankScene(was)}catch(e){}
 }
+/* house callings (CALLS in 01-basics.js; docs/basics.md House callings): once a day, each rank reached whose calling is still open takes the
+   one of its group that stands (an early Barracks or Stables wins on the day the rank comes; two on one day, or an old save with both: the
+   higher upgrade level, else the first listed). quiet: on loading a save (begin in 10-screen.js), no Chronicle line. Maud remarks now and then (callMaud). */
+const CALLL={library:h=>`Since the Scriptorium went up, the valley calls House ${h} a house of letters. Half the hold still signs with a cross, but nobody needs to know.`,
+  barracks:h=>`With the Barracks up, the valley calls House ${h} a house of arms. The guards have started polishing things that do not need polishing.`,
+  guildhall:h=>`The Guildhall stands, and the valley calls House ${h} a house of coin. Pedlars now bow before they haggle.`,
+  stables:h=>`The Stables stand, and down the valley they call House ${h} a house of whispers. Nobody can say who started it, which rather proves the point.`,
+  palace:h=>`The Palace stands, and the valley calls House ${h} a royal house. Even the rats in the old hall have started putting on airs.`,
+  cathedral:h=>`The Cathedral bell rings out, and the valley calls House ${h} a house of bells. Folk three valleys over now know when it is noon, like it or not.`,
+  gwall:h=>`The Great Wall stands, and the valley calls House ${h} a house of stone. Raiders now stop at the foot of the hill, look up, and go home to think.`};
+function callTick(quiet){if(!G||G.over)return;
+  for(const c of CALLS){if(G.rank<c.r||(G.calls&&G.calls[c.r]))continue;
+    const up=c.b.filter(t=>G.built[t]>0);if(!up.length)continue;
+    const t=up.slice().sort((a,b)=>lv(b)-lv(a))[0];(G.calls||(G.calls={}))[c.r]=t;
+    if(quiet)continue;
+    log(CALLL[t](G.house),'story',true);annal(`House ${G.house} becomes ${callName(t)}, by its ${BUILD[t].n}.`)}
+  if(!quiet&&G.calls&&G.day%DPS===3&&chance(.12))callMaud()}
+const CALLM={library:()=>'Our scribes copied a herbal this week. Two mistakes in it, and both of them improvements.',
+  barracks:()=>'The guards have taken to marching to supper. In step. I fear for the pudding.',
+  guildhall:()=>'A pedlar tried to cheat our steward today. He left apologising, and somehow owing us money.',
+  stables:()=>`I hear things, ${myL()}. Mostly from the stable boys, who hear them from the horses.`,
+  palace:()=>'Strangers take the long road past the Palace just to look at it. Some bring gifts. Most bring their aunts.',
+  cathedral:()=>'The bell rang twelve at eleven today. Nobody minded. They just had dinner early.',
+  gwall:()=>'A raider came up to the Wall yesterday, looked at it a long while, and left. I like to think he learned something.'};
+function callMaud(){const l=callList();if(!l.length)return;const t=pick(l);
+  log(`${MAUD}: "${l.length>1&&chance(.3)?`They call us ${callTitle()} now, down the valley. I write it in the book in my best hand.`:CALLM[t]()}"`,'scribe')}
 // a Golden Age: GOLDY years in a row at Kingdom (G.kd, counted in tick; a fall starts it over), an heir of the blood and the crown not hanging by a thread.
 // Comes once (G.golden = the day); End the tale here closes the game happily (G.endWhy 'golden'), Play on leaves a button in House settings (goldEnd)
 const GOLDY=10;
@@ -7698,7 +7753,7 @@ function evBounty(){
     ]};
 }
 function evRaid(){
-  const str=Math.round((3.5+(G.day/DPY)*1.8+G.renown/22+G.rank*4*rkNow())*(.85+rnd()*.5)*dif().foe*(G.built.gwall?.8:1)*10)/10;
+  const str=Math.round((3.5+(G.day/DPY)*1.8+G.renown/22+G.rank*4*rkNow())*(.85+rnd()*.5)*dif().foe*wallF()*10)/10;
   const who=pick(['Marsh bandits','Hungry deserters','River raiders','Hill reavers','Masterless sellswords']);
   const cost=Math.round(str*2.5)+2;
   const hint=p=>!guardCount()?'You have no guards, only willing hands.':p>=str*1.25?'You look strong enough.':p>=str*.9?'It could go either way.':'You look outmatched.';
@@ -7785,7 +7840,7 @@ function headDay(){const hd=G.hd||(G.hd={}),told=G.hdx||(G.hdx=[]);
     const key=j+':'+b.id;if(G.day-h.since>=DPS&&!told.includes(key)){told.push(key);if(told.length>60)told.shift();log(pick((j==='farm'&&wpOf(b)!=='field'?MASTF[wpOf(b)]:MASTW[k])||[`{n} has mastered ${SKN[k]}.`]).replace('{n}',b.name)+` ${HeW(b)} is now ${j==='farm'?foodL(b,3):HEADT[j]}, with the feathered cap to prove it.`,'good')}}}
 function addXp(s,n){
   if(!s||s.lvl>=10)return;
-  s.xp+=G.built.library?n*(1.3+up('library',.1,.1)):n;
+  s.xp+=(G.built.library?n*(1.3+up('library',.1,.1)):n)*(calling('library')?1.1:1);
   while(s.lvl<10&&s.xp>=xpNeed(s.lvl)){
     s.xp-=xpNeed(s.lvl);s.lvl++;
     const k=s.agt!=null?'charm':JOBSKILL[s.job==='rest'?jobFor(bestSkill(s)):s.job];// an agent abroad learns speech
@@ -7830,9 +7885,12 @@ function learnPerk(s,k){
 const strHint=(p,str)=>!guardCount()?'You have no guards, only willing hands.':p>=str*1.25?'You look strong enough.':p>=str*.9?'It could go either way.':'You look outmatched.';
 // renown adds at most 15, so a famous hold with a strong guard can still win (it once grew without end: no wyrm was ever slain)
 // monsters' strength; the Great Wall takes a fifth off it (and off raiders')
-function mstr(b,per){return Math.round((b+(G.day/DPY)*per+Math.min(15,G.renown/30))*(.85+rnd()*.5)*(G.built.gwall?.8:1)*10)/10}
+// the Great Wall: raiders and beasts come a fifth weaker, and a further tenth with the calling of stone (01-basics.js CALLS)
+const wallF=()=>G.built.gwall?(calling('gwall')?.72:.8):1;
+function mstr(b,per){return Math.round((b+(G.day/DPY)*per+Math.min(15,G.renown/30))*(.85+rnd()*.5)*wallF()*10)/10}
 function mauled(pDie,k,strife,not){const v=pick(homeAd().filter(s=>s!==not));if(!v)return '';if(chance(pDie)){kill(v,/^(wolf|troll|wyrm)$/.test(k)?'beast':strife?'strife':'raid');return ` ${v.name} is killed.`}injure(v,7,k||'battle');return ` ${v.name} is badly hurt.`}
-function holy(){return (G.built.chapel?5+(lv('chapel')>=2?4:0):0)+(G.built.cathedral?6:0)+G.settlers.filter(s=>!isChild(s)&&!sick(s)&&!away(s)&&s.traits.includes('pious')).length*2}
+function holy(){return holy0()*(calling('cathedral')?1.1:1)}// the calling of bells (01-basics.js CALLS)
+function holy0(){return (G.built.chapel?5+(lv('chapel')>=2?4:0):0)+(G.built.cathedral?6:0)+G.settlers.filter(s=>!isChild(s)&&!sick(s)&&!away(s)&&s.traits.includes('pious')).length*2}
 function evWolves(){
   const str=mstr(3,1),fp=fightPower(),gp=fightPower({gates:true}),bait=15,night=DARK>.55;
   return {monster:'wolves',kind:'Beast',title:night?'Wolves circle in the dark':'A wolf pack at the fields',
@@ -8760,7 +8818,7 @@ function rivalAct(i,m,v){
 }
 function evRivalRaid(){
   const rv=hostileRival(-40);if(!rv)return null;rvc(rv,'rd');rv.lr=G.day;
-  const str=Math.round(rivalStr(rv)*(.85+rnd()*.3)*(G.built.gwall?.8:1)*10)/10,kn=knows(rv),vh=vasHelp(),fp=fightPower()+vh,gp=fightPower({gates:true}),pay=Math.round(str*3)+5;
+  const str=Math.round(rivalStr(rv)*(.85+rnd()*.3)*wallF()*10)/10,kn=knows(rv),vh=vasHelp(),fp=fightPower()+vh,gp=fightPower({gates:true}),pay=Math.round(str*3)+5;
   const fight=b=>{
     if((fightPower()+vh)*b*(.75+rnd()*.5)>=str){const g=Math.round(4+str),loot=Math.round(str*1.5);G.renown+=g;G.gold+=loot;guardsXp(10);allBuff('Victory',6,6);rv.mult=Math.max(.5,rv.mult-.25);moveAtt(rv,15);
       gainAch('host');annal(`The host of House ${rv.house} is broken ${G.built.palisade?'at the gates':'in the fields'}.`,'good');rvc(rv,'rl');vNudge(rv,-.03,-.03,0);const ol=lordOf(rv),fell=chance(.06)?rivalDies(rivals().indexOf(rv),'gates'):'';return `House ${rv.house}'s riders break and scatter. Your name grows (+${g} renown, +${loot} gold in dropped arms and horses).${fell?` ${ol} was among the fallen.`:''}`+famGate()}
@@ -8957,7 +9015,7 @@ const PWYR=2*DPY;// Declare war opens in year 3
 const pwOn=i=>!!(G&&G.pw)&&i>=0&&G.pw.t===i;
 // the guards free to march: on guard duty and at home (a crusade or a spy is away already), never the ruler
 const guardsFree=()=>G.settlers.filter(s=>active(s,'guard')&&!s.ruler&&s.ward==null);
-const pwMan=s=>{const bk=G.built.barracks?1.3*(1+up('barracks',.1,.15)):1;return bk*Math.max(0,1.5+s.skills.fight*.4+traitSum(s,'fight')*.5)*Math.max(.4,wm(Object.assign({},s,{away:0})))*(hasPerk(s,'veteran')?1.5:1)+(hasPerk(s,'sentinel')?3:0)};// in the field: being away from home does not count against them
+const pwMan=s=>{const bk=(G.built.barracks?1.3*(1+up('barracks',.1,.15)):1)*(calling('barracks')?1.1:1);return bk*Math.max(0,1.5+s.skills.fight*.4+traitSum(s,'fight')*.5)*Math.max(.4,wm(Object.assign({},s,{away:0})))*(hasPerk(s,'veteran')?1.5:1)+(hasPerk(s,'sentinel')?3:0)};// in the field: being away from home does not count against them
 // your host in the field: the guards who march, the smithy's, stables' and arms law's kit (all of it takes three to carry, most of it goes with the whole guard),
 // the ruler if they lead, sworn allies. Walls and towers stay home.
 // bonds in the host (his idea, 2026-11-12): a spouse, kin or a close friend (both 50+) beside you, +15%; beside someone you both loathe (both -40 or less), -10%;
@@ -12551,7 +12609,7 @@ function startTutor(f){
 }
 function tutorTick(){
   const tu=G.tutor;if(!tu)return;const h=byId(tu.id);if(!h){G.tutor=null;return}
-  const T=TUTOR[tu.f],t=byId(tu.tid),q=(.1+(t?t.skills[T.sk[0]]*.012:0))*(G.built.library?1.3+up('library',.1,.1):1);
+  const T=TUTOR[tu.f],t=byId(tu.tid),q=(.1+(t?t.skills[T.sk[0]]*.012:0))*(G.built.library?1.3+up('library',.1,.1):1)*(calling('library')?1.1:1);
   if(!away(h)&&!sick(h)){for(const k of T.sk)if(h.skills[k]<10&&chance(q/T.sk.length))h.skills[k]++;if(!isChild(h))addXp(h,1)}
   if(G.day>=tu.until){G.tutor=null;h.tut=(h.tut||0)+1;log(`${h.name} finishes a season of ${T.l}.`+lessonDone(h,tu.f),'good',true)}
 }
@@ -13504,7 +13562,7 @@ const ACTS={
       if(G.settlers.length>=housing())return !F.length?'No family can go':(G.food<10||G.wood<10)&&fdWhy(fdFams()[0])?'Needs 10 food and 10 wood':'';
       const c=fdCost();if(!F.length||G.wood<c.wood/2||G.stone<c.stone/2)return 'There is room enough';return fdWhy(fdFams()[0])},
     fn(){queueEvent(evSettle());return G.settlers.length<housing()?'Word goes round that the hold means to found a farmstead, and the carters start looking busy.':'Word goes round that there is land to be had past the far woods.'}},
-  feast:{n:'Hold a feast',d:'20 food, 4 gold. Everyone cheers and your name spreads.',cd:14,need:()=>G.food<20?'Needs 20 food':G.gold<4?'Needs 4 gold':'',fn(){G.food-=20;G.gold-=4;allBuff('Feast',10,6);G.renown+=3;return pick(['The long tables come out. By midnight someone is singing on one.','A pig, two barrels and a fiddler. Nobody remembers the end of the evening.','The hall roars till dawn. The dogs eat better than they have all year.','Roast meats, spiced ale and three separate toasts to the roof. Even the grumpy ones grin.','Lanterns in the yard, pies on the boards, and a dance that knocks over two benches.','The kitchen empties itself onto the high table. Everyone goes home full and fond of each other.'])}},
+  feast:{n:'Hold a feast',d:'20 food, 4 gold. Everyone cheers and your name spreads.',cd:14,need:()=>G.food<20?'Needs 20 food':G.gold<4?'Needs 4 gold':'',fn(){G.food-=20;G.gold-=4;allBuff('Feast',10,6);G.renown+=calling('palace')?4:3;return pick(['The long tables come out. By midnight someone is singing on one.','A pig, two barrels and a fiddler. Nobody remembers the end of the evening.','The hall roars till dawn. The dogs eat better than they have all year.','Roast meats, spiced ale and three separate toasts to the roof. Even the grumpy ones grin.','Lanterns in the yard, pies on the boards, and a dance that knocks over two benches.','The kitchen empties itself onto the high table. Everyone goes home full and fond of each other.'])}},
   sell:{n:'Sell goods',get d(){const p=sellPlan();if(p.g<1)return 'Sell what the hold can spare for gold.';return G.built.market?`The cart takes ${sellList(p)} to market for ${p.g} gold.`:`A pedlar would give ${p.g} gold for ${sellList(p)}. A market pays better.`},cd:8,need:()=>sellPlan().g<1?'Nothing spare to sell':'',fn(){
     const p=sellPlan(),l=sellList(p);for(const k of SELLK)G[k]-=p.n[k];G.gold+=p.g;auPlay('coin');coinPuff();
     return G.built.market?pick([`The cart goes to market with ${l} and comes back with ${p.g} gold.`,`Market day: ${l} sold for ${p.g} gold, plus a heated argument over the price of turnips.`,`The cart rolls back from market lighter by ${l} and heavier by ${p.g} gold.`,`Good trade at the cross: ${l} brings in ${p.g} gold and a very smug carter.`,`The market stalls clear out ${l} before noon, leaving ${p.g} gold in the purse.`]):pick([`A pedlar haggles over ${l}, sighs a great deal, and pays ${p.g} gold.`,`A travelling pedlar swears ${l} is barely worth carrying, then buys the lot for ${p.g} gold.`,`The pedlar counts out ${p.g} gold for ${l} coin by coin, hoping someone will soften. Nobody does.`,`A passing trader loads up ${l} and leaves ${p.g} gold, grumbling all the way down the lane.`])}},
@@ -13715,7 +13773,7 @@ function makeHold(house,diff,f,sig){
 const ig=()=>{const g=G.ig||(G.ig={});for(const k of ['ag','sc','scd','their','lies','tried'])if(!g[k]||typeof g[k]!=='object')g[k]={};if(!Array.isArray(g.sec))g.sec=[];return g};
 const smOf=()=>councillor('spymaster');
 // the Spymaster's help to a trip or an agent: speech and a charming tongue
-const smBonus=()=>{const s=smOf();return s?s.skills.charm*.01+(s.traits.includes('charming')?.03:0):0};
+const smBonus=()=>{const s=smOf();return (s?s.skills.charm*.01+(s.traits.includes('charming')?.03:0):0)+(calling('stables')?.05:0)};// + the calling of whispers (01-basics.js CALLS)
 /* ---------- the spy trip: one rider, a few days, one report and one deed ---------- */
 // the Spymaster picks who rides (never themself: they run the trips from the hall)
 function bestSpy(){const sm=smOf();return adults().filter(s=>!s.ruler&&!sick(s)&&!away(s)&&s.ward==null&&s!==sm&&s.ta==null).sort((a,b)=>b.skills.charm-a.skills.charm)[0]||null}
@@ -14164,7 +14222,7 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
   return h+'</div>'}
 /* Contents of 10-screen.js: What is on screen: icons, portraits, the tabs, cards, input and the guide.
    - icons & portraits: ICONS, ic, waxSeal (WAXEMB, WAXN), gBody, pNeck (necklaces), pScarf, pScar (scars and eyepatches), portrait
-   - rendering: renderTop (with the ruler medallion, medal), alerts, the rank badge and its Next card (myL, rankF, rankBadge, inhWhereL, rankSheetHTML), projCard (the Build tab's), the Hold tab (jobTiles; under the map: EMORD, isEmerg, emSay, MWO, WKO, mwMaud, emList, mWarn, afoot, wdl, wkTab, bMed, afMed, workRow; renderHold), the pennants and the house banner (PENS, PENH, penOf, ALHOME, ALKEY, alertHome, PENBT, ACTBT, penBt, penR, alR, rvOk, houseMoves, PENC, PENDS, penDisKey, penDisOk, penData, PENI, PENSAY, PENO, renderPens, penSide, penListHTML, renderPenList, penFit, openPen, closePen), the Folk tab (People: folkTile, wallSec, peopleHTML; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild, renderHouse, renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war, ev.cls (the opening card: inhc); love cards: loveHearts), refresh, setView, begin, showStart
+   - rendering: renderTop (with the ruler medallion, medal), alerts, the rank badge and its Next card (myL, rankF, rankBadge, inhWhereL, rankSheetHTML), projCard (the Build tab's), the Hold tab (jobTiles; under the map: EMORD, isEmerg, emSay, MWO, WKO, mwMaud, emList, mWarn, afoot, wdl, wkTab, bMed, afMed, workRow; renderHold), the pennants and the house banner (PENS, PENH, penOf, ALHOME, ALKEY, alertHome, PENBT, ACTBT, penBt, penR, alR, rvOk, houseMoves, PENC, PENDS, penDisKey, penDisOk, penData, PENI, PENSAY, PENO, renderPens, penSide, penListHTML, renderPenList, penFit, openPen, closePen), the Folk tab (People: folkTile, wallSec, peopleHTML; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild (the calling card: callOpen, callCard), renderHouse (rulerCard with the callings title), renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war, ev.cls (the opening card: inhc); love cards: loveHearts), refresh, setView, begin, showStart
    - the web of the valley (valley scheming part 4, before HPT): the Neighbours page's picture, VWME, VWP, vwAt, VWIC, VWLS, VWHW, VWLEG, vwWed, valTies, vwPath, vwLine, vwBadge, vwNode, vwLand, valWebHTML, valWebFoot (act vwtip)
    - the House tab (his pick B, 2026-11-25): a picture board, HPT (one entry per tile and its page), hpTile, hpPageHTML (the page in the tab, UI.hp; act hpo; an entry's foot goes under its picture), rulerCard, cellarHTML, bloodHTML, legacyHTML, setHTML, hpArt, hpNoteK, lawsW, renderHouse
    - the hold from the front: the neighbours' pictures (HPROW, hpCot in the house style, the land: hpCrag, hpWood, hpRiver; hpWorks; life: hpWar, hpSnow; nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap; a burned seat hpAsh), holdPic (dusk with p.dk, style p.st, land p.ld, life p.lf, war p.war), holdSnap; nbPageHTML with Declare war (pwPageHTML) and, from valley scheming part 1, the titles line (nbTitles), allies by wedding (nbAllies) and one card per great family (nbFamsHTML, vFamCard, vFeel, VAGL); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
@@ -14979,8 +15037,10 @@ function renderBuild(){
   if(view==='build')bSeen(1);
   let h=`<div class="sub">Food store ${fmt(G.food)} of ${foodCap()}. ${adults().length} adults.</div>`;
   h+=projCard();
+  // a rank's calling still open: its buildings sit together in one gilded card at the top and leave the lists below (callCard)
+  const cg=callOpen();if(cg)h+=callCard(cg);
   // one list, no tabs: upgrades on top, new buildings as picture tiles two across, the built as a row of icons, the locked folded away
-  const ts=Object.keys(BUILD),ups=ts.filter(upOpen).sort((a,b)=>!upWhy(b)-!upWhy(a)),grp={open:[],done:[],lock:[]};ts.forEach(t=>grp[bState(t)].push(t));
+  const ts=Object.keys(BUILD).filter(t=>!cg||!cg.b.includes(t)),ups=ts.filter(upOpen).sort((a,b)=>!upWhy(b)-!upWhy(a)),grp={open:[],done:[],lock:[]};ts.forEach(t=>grp[bState(t)].push(t));
   const more=upLater();
   if(ups.length||more&&G.rank>=1)h+='<div class="dcat">Upgrade</div>'+(more?`<div class="sub upmore">${more}</div>`:'')+ups.map(uCard).join('');
   // year 1 at Hamlet: the three a new hold needs first up front, the rest behind More buildings (BMORE; a fix pointing at one opens it)
@@ -15036,6 +15096,11 @@ const picImg=(t,L,w,h,cl)=>{const u=bPic(t,L,w,h);return u?`<img class="${cl}" s
 // a tile: picture, name, what it does, how many, cost and the Build button
 function bTile(t){const b=BUILD[t],c=canBuild(t);
   return `<div class="parch card btile" data-k="${t}">${picImg(t,null,132,62,'bpic')}<h3>${b.n}</h3><div class="bfx">${b.fx}</div><div class="bcount">${G.built[t]} of ${b.max} built${lvTag(t)} · ${bDays(b.work)}</div><div class="cost">${chipsOf(bcost(t))}</div>${!c.ok&&qShow(t)?qBtn(t,0):`<button class="btn sm${c.ok?' wax':''}" data-act="build" data-b="${t}" ${c.ok?'':'disabled'}>${c.ok?'Build':c.why}</button>`}</div>`}
+// the calling card (house callings, CALLS in 01-basics.js): the lowest rank reached whose calling is still open; each side is its own Build tile
+// with the calling it would bring under its name. the Earldom's three stack as rows (style.css .callc)
+const callOpen=()=>G&&!(G.tut>=0)&&!G.over?CALLS.find(c=>G.rank>=c.r&&!(G.calls&&G.calls[c.r])&&!c.b.some(t=>G.built[t])):null;
+function callCard(c){const n=c.b.length,tl=t=>bTile(t).replace('</h3>',`</h3><div class="bcall">${callName(t)}<small>Calling: ${CALLW[t].fx}.</small></div>`);
+  return `<div class="parch card callc n${n}"><div class="callh">The ${RANKS[c.r].n.toLowerCase()} calling</div><div class="sub">${n>2?'All three':'Both'} can be built. The first one finished names the house${c.r===3?'. Only the Palace leads to a crown':''}.</div><div class="btiles">${c.b.map(tl).join('')}</div><div class="callm">${maudPic(26)}<span>"Whichever stands first, ${myL()}, the valley will know us by it."</span></div></div>`}
 // an upgrade card: small now -> after pictures beside the text, cost and button on one row
 function uCard(t){const n=UPG[t][lv(t)],l=lv(t),w=upWhy(t);
   return `<div class="parch card ucard${w?' short':''}" data-k="${t}"><div class="uhead"><div class="upics">${picImg(t,l,52,44,'upic')}<span class="uarr">➜</span>${picImg(t,l+1,52,44,'upic')}</div><div><h3>${BUILD[t].n} <small>${ULV[l]} → ${ULV[l+1]} · ${bDays(n.work)}</small></h3><div class="ufx"><b>${n.n}.</b> ${n.fx}</div></div></div><div class="actrow"><div class="cost">${chipsOf(ucost(t))}</div>${w&&qShow(t,1)?qBtn(t,1):`<button class="btn sm${w?'':' wax'}" data-act="upg" data-b="${t}" ${w?'disabled':''}>${w||'Upgrade'}</button>`}</div></div>`}
@@ -15060,6 +15125,7 @@ function sellPlan(){const kp=sellKeep(),n={},m=G.built.market?1:.5;let bc=bulkCa
   for(const k of SELLK){const bulk=k!=='iron'&&k!=='wool',x=Math.max(0,Math.min(bulk?bc:cc,Math.floor(((G[k]||0)-kp[k])/2)));
     n[k]=x;if(bulk)bc-=x;else cc-=x;g+=x*SELLP[k]*(bulk?1:m)}
   if(rpTouch('r'))g*=1.05;// a House of Riches (09-repute.js)
+  if(calling('guildhall'))g*=1.1;// the calling of coin (01-basics.js CALLS)
   return {n,g:Math.floor(g)}}
 function sellList(p){const b=SELLK.filter(k=>p.n[k]).map(k=>p.n[k]+' '+k);return b.length>1?b.slice(0,-1).join(', ')+' and '+b[b.length-1]:b[0]||'nothing'}
 const clothWool=()=>Math.max(6,Math.ceil(G.settlers.length*.5));
@@ -15369,9 +15435,10 @@ const hpNoteK=()=>{const n=noteOn();const p=n&&HPT.find(x=>x.note===n.id&&x.on()
 function hpTile(p){const [w,st,c]=p.st(),nk=hpNoteK()===p.k;
   return `<button class="ht${st?' '+st:''}" data-act="hpo" data-k="${p.k}"><span class="hp">${p.pic()}</span><b>${p.n}</b><small>${w}</small>${c?`<span class="hpn">${c}</span>`:nk?'<i class="ndot"></i>':''}</button>`}
 function rulerCard(){const r=ruler(),nx=RANKS[G.rank+1];
-  let h=`<div class="parch card bcard"><div class="rtop">${portrait(r,84)}<div><div class="kind">${titleOf(r)} of</div><div class="ruler-name">House ${G.house}</div><div class="meta">${r.name}, ${ageW(age(r))}</div><div class="tags">${r.traits.map(tagHTML).join('')}</div></div>${shield(G.house,44)}</div>`;
+  let h=`<div class="parch card bcard"><div class="rtop">${portrait(r,84)}<div><div class="kind">${titleOf(r)} of</div><div class="ruler-name">House ${G.house}</div>${callTitle()?`<div class="callt">${callTitle()}</div>`:''}<div class="meta">${r.name}, ${ageW(age(r))}</div><div class="tags">${r.traits.map(tagHTML).join('')}</div></div>${shield(G.house,44)}</div>`;
   if(nx){const f=clamp(G.renown/nx.r,0,1);h+=`<div class="sub">Next rank: ${nx.n}. Needs ${nx.r} renown and ${nx.pop} people${G.rank===3?", and a Royal Palace":""}.</div><div class="bar"><i style="width:${f*100}%;background:linear-gradient(180deg,#9a6aa8,#6b3f78)"></i></div><div class="sub">${G.renown>=nx.r?nx.r+" renown ✓":fmt(Math.floor(G.renown))+" of "+nx.r+" renown"}, ${G.settlers.length>=nx.pop?nx.pop+" people ✓":G.settlers.length+" of "+nx.pop+" people"}</div>`}
   else h+='<div class="sub">The highest rank. Now keep it.</div>';
+  {const l=callList();if(l.length)h+=`<div class="sub callfx">${l.map(t=>`<b>${cap1(CALLW[t].w)}:</b> ${CALLW[t].fx}.`).join(' ')}</div>`}// house callings (06-day.js callTick)
   if(G.known&&KNOWN[G.known])h+=`<div class="sub">The valley knows House ${G.house} for ${KNOWN[G.known].w}.</div>`;
   // only acts that could be done now (or are cooling down after use); none, no heading
   const ra=ACTRULE.filter(k=>!ACTS[k].need());
@@ -15802,6 +15869,7 @@ function begin(fresh){
   CROWNQ=0;POPB=FIREB=SCORCH=RIDER=TOURV=WEDV=RANKV=OPENV=BCART=HUNTV=PRISV=HCART=DOG=null;PAIR=OWL=SHOOT=BOAT=DUCKS=MAYV=BONV=CANDV=BRAWL=null;FLOES=[];FLOOD=0;holLast=-1;lantKey='';FISHK='';BRK='';
   PREVRES={};PREVRANK=null;CHTOP=null;
   resetNamer();$('#start').hidden=true;$('#over').hidden=true;
+  if(!fresh)try{callTick(1)}catch(e){}// house callings for a save from before them, quietly (06-day.js)
   if(G.inh&&G.inh.ch<0&&!G.over&&!G.modal){const e=inhCard();if(e){G.modal=e;tally1('inh-seen')}}// the opening card (08-story.js): first, before the guide; again after a reload until it is answered
   menuSpeed=0;setView('hold');renderModal();setSpeed(1);
   tally(fresh?'start-'+(['easy','normal','hard'][G.diff]||'normal'):'continue');if(fresh&&G.maud)tally('maud-on-start');// Maud sees to the work: read first-starve counts with and without her
