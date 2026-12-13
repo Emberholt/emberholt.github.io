@@ -723,6 +723,7 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 /* a warning to fix on that tab, years 1-2 (tabWarn, 10-screen.js): a red dot on the left of the seal; the gold count (.tbadge) sits on the right */
 .twarn{position:absolute;top:0;left:calc(50% - 25px);width:11px;height:11px;border-radius:50%;background:#c43d2a;box-shadow:0 0 0 2px #2a1a0c,0 0 7px 1px rgba(214,70,48,.85);pointer-events:none;animation:twarn 1.8s ease-in-out infinite}
 @keyframes twarn{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.twarn.gold{background:#e0b954;box-shadow:0 0 0 2px #2a1a0c,0 0 7px 1px rgba(224,185,84,.85)}/* holding court (A2): someone waits in the hall */
 @media (prefers-reduced-motion:reduce){.twarn{animation:none}}
 /* folded House-tab rows: a law or a neighbour on one line, tap to open (HO in 08-story.js) */
 .lrow{display:block;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1404,7 +1405,7 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 .gp .tt{margin-top:1px;padding:1px 6px;font:400 10px/1.15 var(--f-display);letter-spacing:.04em;color:#fbf0d6;white-space:nowrap;background:linear-gradient(180deg,#a8331f,#751b0e);border:1px solid #d9b25a;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .gp .fe{position:absolute;right:-5px;bottom:-3px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fbf1d6;border:1px solid #7a5a10;box-shadow:0 1px 2px rgba(0,0,0,.45)}.gp .fe svg{width:12px;height:12px}
 .gp .pbadge{top:-9px;bottom:auto;font-size:9px;padding:1px 4px}
-.gp.empty{cursor:default}.gp.empty .fc{width:40px;height:40px;background:radial-gradient(circle,rgba(40,24,10,.55),rgba(40,24,10,.25));box-shadow:0 0 0 2px rgba(230,198,124,.55),inset 0 2px 6px rgba(0,0,0,.5)}.gp.empty .tt{opacity:.7}
+.gp.empty{cursor:pointer}.gp.empty .fc{width:40px;height:40px;background:radial-gradient(circle,rgba(40,24,10,.55),rgba(40,24,10,.25));box-shadow:0 0 0 2px rgba(230,198,124,.55),inset 0 2px 6px rgba(0,0,0,.5)}.gp.empty .tt{opacity:.7}
 .gyard{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:3;min-height:34px;padding:4px 14px;white-space:nowrap;border-radius:6px;border:1.5px solid #b98a2c;background:linear-gradient(#f8eed4,#e2cc98);color:#46220e;font:400 14px var(--f-display);letter-spacing:.03em;box-shadow:inset 0 0 0 1px #f6ead0,0 2px 6px rgba(0,0,0,.55)}
 .ghm{margin:0 8px 12px;padding:8px 10px;border-radius:4px;border:1px solid #b98a2c;background:radial-gradient(ellipse at 30% 10%,#f8edd4,#e9d6a8 60%,#d9bf86);box-shadow:inset 0 0 0 1px #f4e6c2,0 3px 8px rgba(0,0,0,.4)}
 .gback{display:inline-flex;align-items:center;min-height:36px;margin:2px 8px 6px;padding:2px 12px;border-radius:4px;border:1px solid #b98a2c;background:linear-gradient(#f8eed4,#e2cc98);color:#5a1910;font:400 14px var(--f-display)}
@@ -1435,10 +1436,15 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 .pfeel{font:italic 16px/1.2 var(--f-body);color:#3d6a2c}
 .ptags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:4px 0 2px}
 .ptags .tag.mood{display:inline-flex;align-items:center;gap:3px;border-style:solid;border-color:var(--mc);color:var(--mc)}
-.pseals{display:flex;justify-content:center;margin:4px 0 2px}
-.pseal{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px;padding:2px;border:0;background:none;font:600 15px/1.1 var(--f-body);color:#4a2410}
-.pseal .pws{display:block;width:58px;height:58px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}.pseal .pws .waxseal{width:58px!important;height:58px!important;position:static!important;margin:0!important}
-.pseal.on .pws{transform:scale(.94)}
+/* the kind moves (A3): four seals in one row; a used one greys and says when it returns */
+.pseals{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:4px 0 2px}
+.pseal{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:2px 0;border:0;background:none;font:600 14px/1.1 var(--f-body);color:#4a2410}
+.pseal .pws{display:block;width:48px;height:48px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}.pseal .pws .waxseal{width:48px!important;height:48px!important;position:static!important;margin:0!important}
+.pseal.on .pws{transform:scale(.92)}.pseal.on .pl{text-decoration:underline;text-decoration-color:#b98a2c;text-underline-offset:3px}
+.pseal.used .pws{filter:grayscale(.85) opacity(.55)}.pseal small{font:400 11px/1.1 var(--f-body);color:#7a5a38;white-space:nowrap}.pseal:disabled{opacity:1}
+.pprom{display:flex;align-items:center;gap:6px;margin:3px 0;padding:3px 8px;border-radius:4px;background:rgba(185,138,44,.14);font-size:13px;line-height:1.2;color:#4a2410}.pprom span{flex:1}.pprom .btn{flex:none}
+.pkmsg{margin:3px 0;padding:4px 8px;border-left:3px solid #b98a2c;font-style:italic;font-size:13.5px;line-height:1.3;color:#4a2410}
+.prow.kmr{display:flex;align-items:center;gap:8px;padding:3px 0}.prow.kmr>div{flex:1;min-width:0}.prow.kmr b{display:block;font-size:14px}.prow.kmr small{display:block;font-size:12px;color:#6a4e30;line-height:1.2}.pseatf .pmore{margin-top:4px}
 .pseatf{margin:4px 0;padding:6px 8px;border:1px solid rgba(185,138,44,.6);border-radius:4px;background:rgba(255,248,225,.5)}
 .pseatf .crep{margin-top:4px}
 .psign{display:flex;width:100%;align-items:center;gap:8px;min-height:42px;margin:8px 0 0;padding:6px 12px;border:0;border-radius:3px;background:linear-gradient(#8a5a2c,#6b4422);color:#f6e7c1;font:600 15px var(--f-body);text-align:left;box-shadow:inset 0 1px 0 rgba(255,230,180,.35),0 2px 4px rgba(0,0,0,.35)}
@@ -1449,10 +1455,25 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 .pers.story .pstop{margin:0 -4px}.pers.story .gback{margin:0}
 .pers .pmini{line-height:0;border-radius:50%;box-shadow:0 0 0 2px #d9b25a}
 .pers .detail{padding:0}
-@media (max-height:700px){.poil .pframe .pin2>svg{width:84px;height:84px}.pers .pr h3{font-size:22px}.pseal .pws{width:48px;height:48px}.pseal .pws .waxseal{width:48px!important;height:48px!important}}
+@media (max-height:700px){.poil .pframe .pin2>svg{width:84px;height:84px}.pers .pr h3{font-size:22px}.pseal .pws{width:42px;height:42px}.pseal .pws .waxseal{width:42px!important;height:42px!important}}
 .gp.kid .nm{max-width:54px;font-size:10.5px}
+/* holding court (A2): those who want a word stand on the audience floor with a gold dot; an empty council chair has one too (red after a season) */
+.cdot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#e0b954;box-shadow:0 0 0 2px #2a1a0c,0 0 7px 1px rgba(224,185,84,.8);animation:twarn 1.8s ease-in-out infinite}.cdot.red{background:#c43d2a;box-shadow:0 0 0 2px #2a1a0c,0 0 7px 1px rgba(214,70,48,.85)}
+.gp.wait .tt{background:linear-gradient(180deg,#c9a03a,#8a6420);color:#2a1606;border-color:#f0d58a}
+@media (prefers-reduced-motion:reduce){.cdot{animation:none}}
+.cnempty .cnchair{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle,rgba(40,24,10,.35),rgba(40,24,10,.12));box-shadow:inset 0 2px 6px rgba(0,0,0,.4);opacity:.75}.cncl{color:#8a2c14;font-weight:700}
 .pers .pr h3 .pnm{min-width:0}
 .pers .sub{color:#5a4228;font-style:normal}.pers .crep .sub{margin-bottom:2px}.pers .prow b{color:#3b2410}.pers .prow small{color:#6b4a2a}
+
+/* hunt-A1 fixes (Gemini, 2026-12-12) */
+.pers .pr h3{padding-right:30px;overflow-wrap:break-word}.pers .pr h3.lng{font-size:21px}.pers .pr h3.lng .dl{font-size:28px}/* the name and its quill stay clear of the page's close button; a long name a size smaller, never split mid-word */
+.fvsw{margin:6px 6px 0 58px}/* the rod's knob clears a long house banner with its count */
+@media (min-width:900px) and (min-height:500px) and (orientation:landscape){.fvsw{margin:2px 6px 0}}/* the house banner hangs over the map there: centre the rod over the hall */
+.pfeel.f-civil{color:#5a4228}.pfeel.f-cold{color:#6b5a3a}.pfeel.f-hate{color:#8e2b1d}
+.gp.kid .nm{max-width:50px;font-size:10px}
+@media (max-height:700px){.pers .btn.wax{min-height:40px;padding-block:3px}.pers .btn.wax small{display:none}}
+.plin.pers{background:linear-gradient(rgba(220,189,128,0),#dcbd80 70%) 0 100%/100% 22px no-repeat local,radial-gradient(farthest-side at 50% 100%,rgba(70,34,14,.35),rgba(70,34,14,0)) 0 100%/100% 12px no-repeat scroll}/* a soft shade at the foot while more of the page waits below (hunt-A1 #7) */
+.pers .pr h3{flex-wrap:wrap}.pers .pr h3 .pnm{min-width:auto}@media (max-width:380px){.pers .pr h3.lng{font-size:19px}.pers .pr h3.lng .dl{font-size:25px}}/* a long name wraps whole words only; the quill drops beside the last line */
 </style>
 
 <div id="app">
@@ -1912,7 +1933,8 @@ function baseOp(a,b){
   if(b.traits.includes('kind'))v+=5;if(b.traits.includes('cruel'))v-=5;if(b.traits.includes('charming'))v+=6;
   return v;
 }
-function getOp(a,b){let v=baseOp(a,b)+(a.op[b.id]||0);if(a.spouse===b.id)v+=35;if(isKin(a,b))v+=12;return clamp(v,-100,100)}
+function getOp(a,b){let v=baseOp(a,b)+(a.op[b.id]||0)+(b.ruler&&a!==b?kmFsOp():0);// a Forsworn house is trusted less (09-moves.js)
+if(a.spouse===b.id)v+=35;if(isKin(a,b))v+=12;return clamp(v,-100,100)}
 function bump(a,b,v){if(!a||!b)return;// a card answered after someone died (a council ask outliving the ruler) has nobody to like
   const o=a.op[b.id]||0;a.op[b.id]=clamp(o+v,-60,60);if(G&&b.id===G.rulerId&&a!==b)opWhy(a,b,o)}
 /* ---------- why folk dislike the ruler ---------- */
@@ -1946,6 +1968,7 @@ function opReason(s,r){
   const w=s.ow&&s.ow.r===r.id?s.ow:{},ks=opKeys(w);
   for(const k of ks)c.push([w[k],(k==='deed'?(w.e?`Still sore about "${w.e}"`:'Still sore over a choice of yours'):OPWL[k]||'Holds a grudge')+(opOn(k)?'. The law keeps it fresh':'. It is fading')]);
   const g=-(s.op[r.id]||0)-ks.reduce((a,k)=>a+w[k],0);if(g>=3){const i=G.reign&&G.reign.id===r.id&&G.reign.lw&&G.reign.lw.just2>=DPS;c.push([g,(i?OPWL.just2:'An old grudge')+(i&&law('just')===2?'. The law keeps it fresh':'. It is fading')])}
+  {const f=-kmFsOp();if(f)c.push([f,`Remembers the broken promises of House ${G.house}. It is fading`])}
   c.sort((a,b)=>b[0]-a[0]);return c.length?c[0][1]+'.':'';
 }
 function bump2(a,b,v){bump(a,b,v);bump(b,a,v)}
@@ -2002,6 +2025,7 @@ function fightPower(o){
   }
   p+=(G.built.palisade*(6+up('palisade',6,5))+G.built.tower*(5+up('tower',4,6))+(4+up('smithy',3,3))*(G.built.smithy||0)+6*(G.built.keep||0)+(4+up('stables',3,0))*(G.built.stables||0))*(o.civil?.3:1)+armsDef();
   if(!o.gates&&!o.civil)p+=3*(G.rivals||[]).filter(r=>r.att>=50).length;
+  p*=1+seatPerk('marshal');// the Marshal's perk (A2)
   return o.gates?p*(lv('palisade')>=2?1.45:1.25):p;
 }
 // where someone's mood settles: 50 plus every reason; each day it moves a third of the way there
@@ -2018,6 +2042,7 @@ function moodMods(s){
   if(calling('cathedral'))m.push(['A house of bells',1]);if(G.built.cathedral){m.push(['Cathedral',4]);if(s.traits.includes('pious'))m.push(['Awed',2])}
   if(spl().tapestry)m.push(['Fine hall',2]);
   if(G.built.hall)m.push(['Great Hall',2]);
+  {const c=seatPerk('chaplain'),g=seatGrumble();if(c)m.push(["The chaplain's sermons",c]);if(g)m.push(['An empty seat at council',g])}// the Chaplain's perk, a seat empty two seasons (A2)
   if(G.built.keep)m.push(['Safe behind stone',2]);
   if(G.built.palace)m.push(['Royal splendour',4]);if(G.built.lists)m.push(['Tourneys',2]);if(G.built.statue)m.push(["Founder's Statue",1]);
   if(G.built.bakery)m.push(['Fresh bread',3+up('bakery',0,2)]);
@@ -2029,7 +2054,7 @@ function moodMods(s){
   {const c=m.reduce((a,x)=>a+Math.max(0,x[1]),0)-(s.traits.reduce((a,t)=>a+Math.max(0,TRAITS[t].mood||0),0));if(c>20)m.push(['Used to comforts',-Math.round((c-20)/2)])}
   {const rl=ruler();if(rl&&rl!==s&&!isChild(s)){const o=getOp(s,rl);if(o<=-45)m.push(['Hates the ruler',-12]);else if(o<=-20)m.push(['Resents the ruler',-6]);else if(o>=50)m.push(['Loyal to the ruler',3])}}
   {const ex=Math.round(([0,3,8,13,18][G.rank]||0)*dif().late);if(ex)m.push(['Great expectations',-ex]);const st=Math.min(8,2*Math.floor(Math.max(0,G.settlers.length-15)/5));if(st)m.push(['Many strangers',-st])}
-  lawMoods(m,s);rpMood(s,m);famMood(s,m);
+  lawMoods(m,s);rpMood(s,m);famMood(s,m);kmMood(s,m);
   {const dm=dif().mood;if(dm)m.push([dm>0?'Gentle times':'Hard times',dm])}
   if(G.starve>0)m.push(['Starving',-25]);else if(G.food<adults().length*2)m.push(['Low stores',-6]);
   const cr=G.settlers.length-housing();if(cr>0&&!(G.tut>=0&&!G.built.hut))m.push(['Crowded',-Math.min(12,cr*3)]);
@@ -2144,6 +2169,7 @@ function epithet(g,how,ag,yrs,tr,bas){
     ['the Hammer',q('ww')/(2+.15*y)],// wars you started and won: three in a long reign
     ['the Bastard',bas?1.05:0],// born out of wedlock, and ruled anyway: a name for a reign with nothing louder to tell
     ['the Fruitful',q('ch')/4],
+    ['the Forsworn',q('fs')>=3?1.3:0],// three promises broken in the reign (kmBreak, 09-moves.js)
     ['the Great',ru/2],
     ['the Beloved',(md-58)/12],
     ['the Grim',(42-md)/12],
@@ -2163,7 +2189,7 @@ function epithet(g,how,ag,yrs,tr,bas){
   tr=tr||[];let b=[tr.includes('lazy')?'the Lazy':tr.includes('drunkard')?'the Thirsty':tr.includes('gloomy')?'the Dreary':EPDULL[g.id%EPDULL.length],1];for(const e of c)if(e[1]>=b[1]&&e[1]>=1)b=e;return b[0];
 }
 const REIGNDIE={war:'fell in battle at the head of the host',age:'died of old age',fever:'died of fever',starvation:'starved',raid:'fell defending the hold',beast:'was killed by a beast',strife:'was killed in the strife within the hold',chill:'was taken by a wraith',hunt:'was killed on a hunt',murder:'was murdered',spy:'was hanged',crusade:'fell on crusade',childbirth:'died in childbirth'};
-const EPWHY={'the Restorer':'Remembered for winning back all that the old house had lost.','the Builder':'Remembered for the works raised.','the Bold':'Remembered for battles won.','the Conqueror':'Remembered for houses brought to heel.','the Victorious':'Remembered for battle after battle won.','the Peaceful':'Remembered for wars not fought.','the Peacemaker':'Remembered for a war between neighbours brought to an end.','the Hammer':'Remembered for wars started and won.','the Penniless':'Remembered for an empty strongbox.','the Bastard':'Remembered as the child nobody planned, who ruled anyway.','the Ancient':'Remembered for outliving almost everyone.','the Diplomat':'Remembered for wars turned away at the gate.','the Good Neighbour':'Remembered for gifts and pacts up and down the valley.','the Matchmaker':'Remembered for pacts sealed at the altar.','the Bane of the Valley':'Remembered for a hall burned to the ground.','the Scourge of the Valley':'Remembered, warily, for halls burned to the ground.','the Kind':'Remembered for mercy and open doors.','the Stern':'Remembered for a hard hand.','the Cruel':'Remembered with fear.','the Pious':'Remembered for prayer and the chapel.','the Rich':'Remembered for a full treasury.','the Fruitful':'Remembered for a house full of children.','the Great':'Remembered for raising the house high.','the Beloved':'Remembered fondly by the hold.','the Grim':'Remembered for hard, joyless years.','the Unlucky':'Remembered for ill fortune.','the Steadfast':'Remembered for holding the seat against all comers.','the Wandering':'Remembered for a wandering eye.','the Poisoner':'Remembered for a lord next door who did not wake up, and the questions after.','the Founder of Farmsteads':'Remembered for the farmsteads past the far woods.','the Town-Maker':'Remembered for farmsteads raised into towns.','the Young':'Gone too young.','the Old':'Remembered for a long life.','the Brief':'The reign was over almost before it began.','the Deposed':'Remembered for the seat that was lost.','the Usurped':'Remembered for the seat that was taken.','the Grasping':'Remembered for heavy taxes.','the Openhanded':'Remembered for light taxes and full purses.','the Bountiful':'Remembered for big ladles.','the Lean':'Remembered for small ladles.','the Taskmaster':'Remembered for long, hard days.','the Easygoing':'Remembered for days of rest.','the Lazy':'Remembered mostly for naps.','the Thirsty':'Remembered fondly by the tavern.','the Dreary':'Remembered for a long face.','the Boring':'Nothing much happened, and the hold was grateful.','the Droll':'Remembered for a dry wit, and little else.','the Middling':'Neither good nor bad, at anything.','the Forgettable':'Sister Maud struggled to fill a page.','the Unremarkable':'Ruled, ate, slept. Much like everyone.'};
+const EPWHY={'the Restorer':'Remembered for winning back all that the old house had lost.','the Builder':'Remembered for the works raised.','the Bold':'Remembered for battles won.','the Conqueror':'Remembered for houses brought to heel.','the Victorious':'Remembered for battle after battle won.','the Peaceful':'Remembered for wars not fought.','the Peacemaker':'Remembered for a war between neighbours brought to an end.','the Hammer':'Remembered for wars started and won.','the Penniless':'Remembered for an empty strongbox.','the Bastard':'Remembered as the child nobody planned, who ruled anyway.','the Forsworn':'Remembered for promises made at supper and forgotten by breakfast.','the Ancient':'Remembered for outliving almost everyone.','the Diplomat':'Remembered for wars turned away at the gate.','the Good Neighbour':'Remembered for gifts and pacts up and down the valley.','the Matchmaker':'Remembered for pacts sealed at the altar.','the Bane of the Valley':'Remembered for a hall burned to the ground.','the Scourge of the Valley':'Remembered, warily, for halls burned to the ground.','the Kind':'Remembered for mercy and open doors.','the Stern':'Remembered for a hard hand.','the Cruel':'Remembered with fear.','the Pious':'Remembered for prayer and the chapel.','the Rich':'Remembered for a full treasury.','the Fruitful':'Remembered for a house full of children.','the Great':'Remembered for raising the house high.','the Beloved':'Remembered fondly by the hold.','the Grim':'Remembered for hard, joyless years.','the Unlucky':'Remembered for ill fortune.','the Steadfast':'Remembered for holding the seat against all comers.','the Wandering':'Remembered for a wandering eye.','the Poisoner':'Remembered for a lord next door who did not wake up, and the questions after.','the Founder of Farmsteads':'Remembered for the farmsteads past the far woods.','the Town-Maker':'Remembered for farmsteads raised into towns.','the Young':'Gone too young.','the Old':'Remembered for a long life.','the Brief':'The reign was over almost before it began.','the Deposed':'Remembered for the seat that was lost.','the Usurped':'Remembered for the seat that was taken.','the Grasping':'Remembered for heavy taxes.','the Openhanded':'Remembered for light taxes and full purses.','the Bountiful':'Remembered for big ladles.','the Lean':'Remembered for small ladles.','the Taskmaster':'Remembered for long, hard days.','the Easygoing':'Remembered for days of rest.','the Lazy':'Remembered mostly for naps.','the Thirsty':'Remembered fondly by the tavern.','the Dreary':'Remembered for a long face.','the Boring':'Nothing much happened, and the hold was grateful.','the Droll':'Remembered for a dry wit, and little else.','the Middling':'Neither good nor bad, at anything.','the Forgettable':'Sister Maud struggled to fill a page.','the Unremarkable':'Ruled, ate, slept. Much like everyone.'};
 const GOODEP=['the Restorer','the Builder','the Bold','the Conqueror','the Victorious','the Hammer','the Ancient','the Peaceful','the Peacemaker','the Diplomat','the Good Neighbour','the Matchmaker','the Kind','the Pious','the Rich','the Fruitful','the Great','the Beloved','the Steadfast','the Openhanded','the Bountiful','the Old','the Founder of Farmsteads','the Town-Maker'];
 function reignLines(g){
   const q=k=>g.n[k]||0,pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`,L=[],w=q('w'),l=q('l'),gd=G.gold-g.gold,ru=G.rank-g.rank,md=g.md?g.mood/g.md:50;
@@ -2205,6 +2231,7 @@ const CHEP={'the Poisoner':['{n} was never asked to supper again, by anyone, in 
   'the Conqueror':['{n} brought proud houses to heel, and made them say thank you.','Neighbours learned to say the name of {n} quietly, and from far away.'],
   'the Hammer':['{n} picked quarrels with the neighbours and won them, one after another, like nails.','When {n} sent a herald, the neighbours checked their gates before they read the letter.'],
   'the Penniless':['{n} spent the strongbox down to the hinges, and then sold the hinges.','Under {n} the treasurer took up prayer, and then drink.'],
+  'the Forsworn':['{n} promised a great deal, to a great many people. The valley kept count, even when {n} did not.'],
   'the Bastard':['{n} was born on the wrong side of the blanket and sat in the high seat all the same.','Nobody planned {n}, and the valley never quite got over it.'],
   'the Ancient':['{n} outlived three physicians, two priests and most of the people who had opinions about it.','{n} grew so old that the young folk assumed the hall had been built around them.'],
   'the Peacemaker':['{n} stood between two angry houses and talked until both forgot what they were angry about.','{n} once ended a war with nothing but a long supper and a short temper.'],
@@ -6754,7 +6781,7 @@ function frame(now){
    - Maud sees to the work (part 1, just above `yWood`): MJ, MSK, maudCan, maudUp, maudTeach, maudWho, maudWorst, maudFarmers, maudWn, maudPl, maudFull (the full-stores mark), maudWant, maudTarget, maudMove, maudSplit, maudBuild, maudNew, maudHungry, maudTick, maudOn, maudPin, MSAYJ, maudSay, maudLog (G.maud: Sister Maud sets the jobs, food first)
    - the day: tick, work, eat, relations, births, riseRank, house callings (CALLL, callTick, CALLM, callMaud), goldenAge (its life lines GOLDLF), tourney, pedlars, headDay
    - family trades: tradeSeason, teach, grownTrade
-   - events: queueEvent (a gentle third card on one day waits: LATER, nextCard, laterCard), DIFF, dif, drawEvent, choose, EVENTS, everyday events
+   - events: queueEvent (a gentle third card on one day waits: LATER, nextCard, laterCard; holding court, Folk moves A2: AUD, AUDN, AUDW, courtGone, courtHold, courtNow, courtShow, courtList, courtFace, courtTick, courtSlight, courtWaitName, courtOpen), DIFF, dif, drawEvent, choose, EVENTS, everyday events
    - levels, perks and monsters: PERKS, addXp, evWolves ... evWyrm
    - More: docs/basics.md, docs/events.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
@@ -6876,7 +6903,7 @@ function tick(){
   for(const s of G.settlers)if(fastKid(s))s.born=Math.round((s.born-CHACC)*100)/100;// a commoner's childhood runs fast (01-basics CHYRS); a neighbour's ward keeps the long one, so the oath runs its sixteen years
   const d=doy(),si=seasonIdx();
   if(d===0){log(`A new year dawns: ${yearNum()}.`,'info');knownYear();G.renown+=2;const y=G.day/DPY;if([1,5,10,25,50,100].includes(y))tally('year-'+y);if(y===1||y===5)psSend('y'+y)}
-  if(d%DPS===0){seasonReport();try{seasonBanner()}catch(e){}log(`${SEASONS[si]} arrives.`,'info');rivalsSeason();try{knownSeason()}catch(e){}crusSeason();exileSeason();feudSeason();affairSeason();basSeason();tradeSeason();famSeason();postSeason();lifeHints();save()}
+  if(d%DPS===0){seasonReport();try{seasonBanner()}catch(e){}log(`${SEASONS[si]} arrives.`,'info');rivalsSeason();try{knownSeason()}catch(e){}crusSeason();exileSeason();feudSeason();affairSeason();basSeason();tradeSeason();famSeason();kmSeason();postSeason();lifeHints();save()}
   crusDay();
   try{maudDay()}catch(e){}
   valleyDay();
@@ -6941,7 +6968,7 @@ function tick(){
   {const d=G.food-prev.food;G.dlf=G.dlf==null?d:G.dlf*.65+d*.35}// food change, averaged over the last few days (the Food runs out warning)
   G.dl={food:G.food-prev.food,wood:G.wood-prev.wood,stone:G.stone-prev.stone,iron:G.iron-prev.iron,wool:G.wool-prev.wool,gold:G.gold-prev.gold,renown:G.renown-prev.renown};
   retarget();
-  laterCard();drawEvent();
+  kmPrDay();courtTick();laterCard();drawEvent();// promises kept or broken (09-moves.js)
   if(G.modal&&!G.over){freshModal();renderModal()}
   daily();
 }
@@ -7207,7 +7234,7 @@ function jobYield(j){const si=seasonIdx(),tl=workTl(),w=G.settlers.filter(s=>act
 function work(si){
   G.ale=false;if(G.built.brewery&&G.food>=12){G.food-=1;G.gold+=1.5+up('brewery',.75,.75);G.ale=true}
   const tl=workTl();
-  const fwk=foodWork(si,tl);G.food+=fwk.tot;
+  const fwk=foodWork(si,tl),stw=1+seatPerk('steward');G.food+=fwk.tot*stw;// the Steward's perk (A2)
   const fsr=(t,v)=>{const f=G.fsrc||(G.fsrc={});f[t]=(f[t]||0)+v};for(const t in fwk.by)fsr(t,fwk.by[t]);// G.fsrc: the year's food made by each source (workers and buildings only), for what the hold is known for (knownYear)
   G.settlers.filter(s=>active(s,'wood')).forEach(s=>{G.wood+=yWood(s,tl)});
   G.settlers.filter(s=>active(s,'stone')).forEach(s=>{G.stone+=yStone(s,tl);if(G.built.mine)G.iron+=.7*(1+up('mine',.3,.25))*sf(s,'mine')*wm(s);if(chance(.05*wm(s)*(hasPerk(s,'prospector')?3:1))){const g=1+R(3);G.gold+=g;silverFx(s);if(G.ssn){G.ssn.ag=(G.ssn.ag||0)+1;G.ssn.agg=(G.ssn.agg||0)+g}}});
@@ -7225,7 +7252,7 @@ function work(si){
         
         if(v+1===9){life(s,`Becomes a master of ${k==='farm'?foodL(s,2).toLowerCase():SKN[k]}. ${pick(['Others come to watch.','Now corrects the work of everyone else, unasked.',s.ruler?'The hold pretends not to notice the ruler in the mud.':'Now has an eye on the feathered cap.','Takes it very seriously indeed.'])}`)}}}}
   for(const s of G.settlers){if(!isChild(s)&&!sick(s)&&!away(s)&&s.job!=='rest')addXp(s,1)}
-  G.gold+=taxHead()+taxMul()*((.5+.5*lv('tavern'))*G.built.tavern+G.built.hall+(1.5+up('market',1,1.5))*(G.built.market||0)+(G.built.keep||0)+(2+up('guildhall',1,0))*(G.built.guildhall||0)+2*(G.built.bridge||0)+2*(G.built.palace||0)+2*(G.built.harbour||0)+.5*relicN());
+  G.gold+=stw*(taxHead()+taxMul()*((.5+.5*lv('tavern'))*G.built.tavern+G.built.hall+(1.5+up('market',1,1.5))*(G.built.market||0)+(G.built.keep||0)+(2+up('guildhall',1,0))*(G.built.guildhall||0)+2*(G.built.bridge||0)+2*(G.built.palace||0)+2*(G.built.harbour||0)+.5*relicN()));
   {const pa=(G.built.pasture||0)*1.5**lv('pasture');G.wool+=pa;G.food+=.4*pa;fsr('pasture',.4*pa)}
   // free food at the buildings, worked or not: a fishery lands 1 a day (half in winter), the harbour adds a flat 2 (1), orchards give a little a day and their apples come in over the whole autumn
   {const ff=(G.built.fishery||0)*(si===3?.5:1)*1.5**lv('fishery')*(G.nobite>G.day?.5:1)+(G.built.harbour?(si===3?1:2):0),fo=(.5+up('orchard',.25,0))*(G.built.orchard||0);G.food+=ff+fo;fsr('fishery',ff);fsr('orchard',fo)}
@@ -7536,7 +7563,31 @@ function goldEnd(){
   const rl=ruler();G.endWhy='golden';G.lastOf=rl?rl.name:'';
   gameOver();
 }
-function queueEvent(ev){if(!ev)return;tally1('ev-'+String(ev.kind||'other').toLowerCase());if(G.modal)G.queue.push(ev);else{G.modal=ev;cardShown();renderModal()}}
+function queueEvent(ev){if(!ev)return;tally1('ev-'+String(ev.kind||'other').toLowerCase());if(courtHold(ev))return;if(G.modal)G.queue.push(ev);else{G.modal=ev;cardShown();renderModal()}}
+/* holding court (Folk moves A2, 2026-12-12): an ask or an offer that cannot hurt you (ev.ct: 1 for one of your own folk, else the visitor's words, "a tinker") waits in the
+   great hall's "wants a word" strip instead of popping: folk petitions, council asks, pedlars, envoys. Threats, letters, news and festivals keep their old ways (his pick).
+   AUD: [card, game, day it reached the strip or null] in memory only, like LATER (a reload clears it, F1); AUDN show at once, the rest queue behind; a tap opens one
+   (courtOpen, dropped quietly if its people are dead, away or jailed, or its stale() says so); left a year (AUDW running days, the same on every level) they go, a little slighted. */
+let AUD=[];const AUDN=3,AUDW=DPY;
+const courtGone=ev=>(ev.cw||[]).some(s=>!G.settlers.includes(s)||away(s))||!!(ev.stale&&ev.stale());
+function courtHold(ev){if(!ev.ct||ev.res||!G||G.over||G.tut>=0||!ruler())return false;
+  ev.cw=(ev.who||[]).filter(s=>s&&G.settlers.includes(s));if(ev.ct===1&&!ev.cw.length)return false;
+  courtNow();if(!AUD.some(x=>x[0].title===ev.title))AUD.push([ev,G,null]);courtShow();return true}// the same ask twice waits once
+function courtNow(){AUD=AUD.filter(x=>x[1]===G&&!courtGone(x[0]))}
+function courtShow(){let n=AUD.filter(x=>x[2]!=null).length;for(const x of AUD)if(x[2]==null&&n<AUDN){x[2]=G.day;n++}}
+const courtList=()=>{if(!G)return [];courtNow();courtShow();return AUD.filter(x=>x[2]!=null)};
+// who it is in the strip: your own (the first asker), or a stranger drawn from a seed (portrait draws any face from an id and a look)
+function courtFace(ev){if(ev.ct===1)return ev.cw[0];if(ev.cv)return ev.cv;let h=0;for(const c of String(ev.ct)+ev.title)h=(h*31+c.charCodeAt(0))>>>0;
+  return ev.cv={id:900000+h%90000,lk:h%60,born:0,ag:26+h%34,sex:/^(Sister|Madge)/.test(ev.ct)?'f':/^(Orrin|Old Wat|Brother|Father|a tinker|a master|the riders|riders)/.test(ev.ct)?'m':h%2?'m':'f',traits:[],buffs:[],mood:62,job:'rest',col:['#5b4a78','#4f6a3a','#7a4a2a','#3a5a7a'][h%4],gone:1,name:cap1(ev.ct)}}
+function courtTick(){courtNow();const r=ruler();for(const x of AUD.slice())if(x[2]!=null&&G.day-x[2]>=AUDW){AUD.splice(AUD.indexOf(x),1);courtSlight(x[0],r)}courtShow()}
+// tired of waiting: your own sulk a little (Kept waiting), a pedlar nearly does not come back, a neighbour's envoy cools
+function courtSlight(ev,r){tally1('court-lapse');
+  if(ev.ct===1){ev.cw.forEach(s=>{if(r&&s!==r)bump(s,r,-5);addBuff(s,'Kept waiting',-4,8)});log(`${andW(ev.cw.map(s=>s.name))} gave up waiting in the hall and went home, a little hurt.`,'info');return}
+  if(ev.ped&&G.ped&&G.ped[ev.ped])G.ped[ev.ped].x++;if(ev.rv)moveAtt(ev.rv,-5);log(`${cap1(ev.ct)} gave up waiting in the hall and went on down the road.`,'info')}
+const courtWaitName=()=>{const x=courtList()[0];return x?(x[0].ct===1?x[0].cw[0].name:cap1(x[0].ct)):''};
+// a tap on a face in the strip (10-hall.js): its card, as if it had just come
+function courtOpen(i){if(!G||G.over||G.modal)return;const x=courtList()[i];if(!x)return;AUD.splice(AUD.indexOf(x),1);courtShow();
+  G.modal=x[0];freshModal();if(G.modal){cardShown();tally1('court-open')}renderModal();refresh()}
 // cards on one day: past two, a gentle one (no threat, nothing that can go out of date unchecked) waits two or three days in LATER (memory only, like G.queue)
 let LATER=[],CDN=[0,-1];
 const cardShown=()=>{if(CDN[1]!==G.day)CDN=[0,G.day];CDN[0]++;if(G.modal&&G.modal.kind==='Valley')valShown(G.modal)},cardsToday=()=>CDN[1]===G.day?CDN[0]:0;
@@ -7696,14 +7747,14 @@ function evMerchant(){
       {t:'Sell stone',d:`15 stone for ${sw} gold.`,get dis(){return G.stone<15},why:'Not enough stone',fn(){G.stone-=15;G.gold+=sw;r.x=0;return wt?'They test each block with a knuckle and pay as if it hurt.':'They test each block with a knuckle, nod, and pay a good price.'}}];
   if(cu)ch.push({t:cu.t,d:cu.d,get dis(){return G.gold<cu.g},why:'Not enough gold',fn(){G.gold-=cu.g;r.x=0;return cu.fn()}});
   ch.push({t:'Send them away',d:'No deal today.',fn(){r.x++;return p.go}});
-  return {kind:'Trade',ped:k,title:r.n>1?`${p.s} is back`:`${p.n} offers a bargain`,text,choices:ch};
+  return {kind:'Trade',ped:k,ct:p.s,title:r.n>1?`${p.s} is back`:`${p.n} offers a bargain`,text,choices:ch};
 }
 function evFeud(){
   const ad=homeAd().filter(s=>!s.ruler);if(ad.length<2)return null;
   let a,b,bv=999;
   for(const x of ad)for(const y of ad){if(x.id<y.id){const v=getOp(x,y)+getOp(y,x);if(v<bv){bv=v;a=x;b=y}}}
   const r=ruler(),fd=feudOf(a,b),why=fd?fd.w:pick(QUARWHY);
-  return {who:[a,b],kind:'Quarrel',title:`${a.name} and ${b.name} come to you`,text:`They are shouting over ${why}. Neither will back down, and the whole yard is listening.`,
+  return {who:[a,b],kind:'Quarrel',ct:1,title:`${a.name} and ${b.name} come to you`,text:`They are shouting over ${why}. Neither will back down, and the whole yard is listening.`,
     choices:[
       {t:`Side with ${a.name}`,d:`${a.name} will remember it fondly. ${b.name} will not.`+REM,fn(){remember('overruled',b,{wid:a.id,won:a.name,why});bump(a,r,10);bump(b,r,-10);bump(b,a,-8);addBuff(b,'Overruled',-6,5);addBuff(a,'Vindicated',4,5);return `${a.name} gloats a little. ${b.name} stalks off.`}},
       {t:`Side with ${b.name}`,d:`${b.name} will remember it fondly. ${a.name} will not.`+REM,fn(){remember('overruled',a,{wid:b.id,won:b.name,why});bump(b,r,10);bump(a,r,-10);bump(a,b,-8);addBuff(a,'Overruled',-6,5);addBuff(b,'Vindicated',4,5);return `${b.name} gloats a little. ${a.name} stalks off.`}},
@@ -7732,7 +7783,7 @@ const COURT=[
 ];
 function evCourt(){
   const p=findCourt();if(!p)return null;const [a,b]=p;
-  return {who:[a,b],kind:'Courtship',title:`${a.name} and ${b.name}`,text:pickLine(COURT,'court',a.name,b.name)+' The hold is watching to see what you will say.',
+  return {who:[a,b],kind:'Courtship',ct:1,stale:()=>!!a.spouse||!!b.spouse,title:`${a.name} and ${b.name}`,text:pickLine(COURT,'court',a.name,b.name)+' The hold is watching to see what you will say.',
     choices:[
       {t:'Bless the match',d:'A wedding lifts everyone. Children may follow.',fn(){marry(a,b);G.renown+=1;allBuff('Wedding cheer',3,4);return `${a.name} and ${b.name} are wed in the yard, with more ale than ceremony.`}},
       {t:'Forbid it',d:'They will resent you for a while.',fn(){oldFlame(a,b,'forbid');addBuff(a,'Forbidden love',-10,8);addBuff(b,'Forbidden love',-10,8);bump(a,ruler(),-8);bump(b,ruler(),-8);bump2(a,b,-10);return 'You say no. They say nothing, which is worse.'}},
@@ -7807,7 +7858,7 @@ function evBoar(){
 function evEnvoy(){
   const lv=(G.rivals||[]).filter(x=>!x.burnt),rv=lv.length?pick(lv):null,n=rv?`${lordOf(rv)} of House ${rv.house}`:pick(['Lord Varric of Highmere','Lady Ysolde of the Fens','Thane Corbin of Redmarch']);
   const r=ruler();
-  return {kind:'Court',title:`An envoy from ${n}`,text:'Riders in clean cloaks arrive. They have come to see whether your hold is worth knowing.',
+  return {kind:'Court',ct:'the envoy from '+n,rv,title:`An envoy from ${n}`,text:'Riders in clean cloaks arrive. They have come to see whether your hold is worth knowing.',
     choices:[
       {t:'Offer tribute',d:`${15+5*G.rank} gold. +5 renown, and warmer relations.`,get dis(){return G.gold<15+5*G.rank},why:'Not enough gold',fn(){G.gold-=15+5*G.rank;G.renown+=5;if(rv)moveAtt(rv,15);return 'The envoy leaves pleased, and word of your generosity travels.'}},
       {t:'Ask for a gift',d:`Speech roll: about ${Math.round(clamp(.35+r.skills.charm*.05,.3,.85)*100)}% to win +20 gold, otherwise -4 renown and cooler relations.`,fn(){if(chance(clamp(.35+r.skills.charm*.05,.3,.85))){G.gold+=20;return 'Your charm wins a purse of gold, grudgingly given.'}G.renown-=4;if(rv)moveAtt(rv,-10);return 'The envoy takes offence. You hear about it for weeks.'}},
@@ -7816,7 +7867,7 @@ function evEnvoy(){
 }
 function evFriar(){
   const n=pick(['Brother Anselm','Sister Wenna','Father Odo']);
-  return {kind:'Faith',title:`${n} stops to preach`,text:`${n} sets up at the well and begins to talk about sin, mostly other people's.`,
+  return {kind:'Faith',ct:n,title:`${n} stops to preach`,text:`${n} sets up at the well and begins to talk about sin, mostly other people's.`,
     choices:[
       {t:'Let the friar preach',d:'The pious will love it. Others will yawn.',fn(){G.settlers.forEach(s=>{if(s.traits.includes('pious'))addBuff(s,'Heard a sermon',8,8);else if(s.traits.includes('drunkard'))addBuff(s,'Scolded',-5,6)});G.renown+=1;return 'The sermon goes on long enough to be remembered.'}},
       {t:'Give alms',d:'3 gold. A small blessing for everyone.',get dis(){return G.gold<3},why:'Not enough gold',fn(){G.gold-=3;allBuff('Blessed',5,8);return 'The friar blesses the hold and its well, then borrows a blanket.'}},
@@ -8146,7 +8197,7 @@ function evRats(){
 }
 function evTinker(){
   const r=ruler(),p=clamp(.35+r.skills.charm*.06,.3,.85);
-  return {kind:'Craft',title:'A tinker with good tools',text:'A tinker sets out axes, sickles and hammers on a blanket, all freshly ground. The edges are very good and the prices are very bad.',
+  return {kind:'Craft',ct:'a tinker',title:'A tinker with good tools',text:'A tinker sets out axes, sickles and hammers on a blanket, all freshly ground. The edges are very good and the prices are very bad.',
     choices:[
       {t:'Buy a full set',d:'8 gold. +20% farming and wood for 40 days.',get dis(){return G.gold<8},why:'Not enough gold',fn(){G.gold-=8;G.tools=G.day+40;return 'Sharp tools make for happy workers, for a while.'}},
       {t:'Haggle',d:`About ${Math.round(p*100)}% for a cheap set (4 gold), otherwise he leaves.`,get dis(){return G.gold<4},why:'Not enough gold',fn(){if(chance(p)){G.gold-=4;G.tools=G.day+30;return 'You wear him down. Four gold for decent tools and a story about his mother.'}return 'He packs up with a pained smile. Nothing is bought.'}},
@@ -8183,7 +8234,7 @@ function evCousin(){
 function evElder(){
   const e=G.settlers.find(s=>age(s)>=55&&!s.ruler&&!sick(s));if(!e)return null;
   const k=bestSkill(e),yng=homeAd().filter(s=>s!==e&&age(s)<35).sort((a,b)=>a.skills[k]-b.skills[k])[0];
-  return {who:[e],kind:'Elder',title:`${e.name} has something to say`,text:`${e.name}, one of the hold's elders, has watched the place grow for years and asks to speak to the hall.`,
+  return {who:[e],kind:'Elder',ct:1,title:`${e.name} has something to say`,text:`${e.name}, one of the hold's elders, has watched the place grow for years and asks to speak to the hall.`,
     choices:[
       {t:gx('Hear them out',e),d:'Wisdom, and a lot of it. XP for everyone.',fn(){adults().forEach(s=>addXp(s,4));addBuff(e,'Listened to',6,10);return `${e.name} talks until the candles gutter. Everyone learns a surprising amount.`}},
       {t:yng?`Have ${himW(e)} teach ${yng.name}`:`Have ${himW(e)} teach the young`,d:yng?`${yng.name} learns ${SKN[k]}.`:'Nobody young to teach.',dis:!yng,why:'No young apprentice',fn(){if(yng.skills[k]<10)yng.skills[k]=Math.min(10,yng.skills[k]+2);addBuff(e,'Needed',5,10);addXp(yng,8);return `${yng.name} gets two seasons of lessons in a week and a headache.`}},
@@ -8193,7 +8244,7 @@ function evElder(){
 function evHeirQuest(){
   const r=ruler(),h=heirOf(r);if(!h||age(h)<14||age(h)>30||away(h)||sick(h))return null;
   const p=clamp(.5+(h.skills.fight+h.skills.charm)*.04,.4,.9);
-  return {who:[h],kind:'Court',title:gx(`${h.name} wants to prove themself`,h),text:`Your heir ${h.name} has been pacing the hall. "I want to do something worth singing about," ${heW(h)} says. "Before I am handed a tired hold and a ledger."`,
+  return {who:[h],kind:'Court',ct:1,stale:()=>heirOf(ruler())!==h,title:gx(`${h.name} wants to prove themself`,h),text:`Your heir ${h.name} has been pacing the hall. "I want to do something worth singing about," ${heW(h)} says. "Before I am handed a tired hold and a ledger."`,
     choices:[
       {t:gx('Send them on a quest',h),d:gx(`About ${Math.round(p*100)}% to return with glory. Away 8 days, and some risk they come home hurt.`,h),fn(){h.away=G.day+8;if(chance(p)){const g=4+R(5);G.renown+=g;addXp(h,12);annal(`${h.name} returns from a quest with a stolen banner.`,'good');return `${h.name} returns with a scarred shield, a stolen banner and a better reputation (+${g} renown).`}if(chance(.5)){injure(h,7,'quest');return `${h.name} comes home empty-handed and limping.`}return `${h.name} comes back with nothing but mud and a lesson.`}},
       {t:gx('Give them command of the guard',h),d:gx('Safe. +1 fighting and experience, close to home. They feel trusted.',h),fn(){h.job='guard';if(h.skills.fight<10)h.skills.fight++;addXp(h,8);addBuff(h,'Trusted',6,12);bump(h,r,8);return `${h.name} drills the guards with great energy and slightly too many speeches.`}},
@@ -8211,7 +8262,7 @@ function evExpedition(){
     ]};
 }
 function evAid(){
-  return {kind:'Neighbour',title:'A neighbour asks for help',text:'Riders from the hold across the river ask for grain. Their granary burned. They are polite about it, in the way of people who have run out of pride.',
+  return {kind:'Neighbour',ct:'riders from across the river',title:'A neighbour asks for help',text:'Riders from the hold across the river ask for grain. Their granary burned. They are polite about it, in the way of people who have run out of pride.',
     choices:[
       {t:'Give 20 food',d:'+4 renown.'+REM,get dis(){return G.food<20},why:'Not enough food',fn(){G.food-=20;G.renown+=4;memPush({k:'aid',d:G.day});return 'They thank you with real feeling. Your name is said kindly across the river.'}},
       {t:'Sell them 20 food',d:'+12 gold.',get dis(){return G.food<20},why:'Not enough food',fn(){G.food-=20;G.gold+=12;return 'Business is business. They pay and do not smile.'}},
@@ -8251,7 +8302,7 @@ function evPoacher(){
 }
 function evArtisan(){
   const p=G.proj;
-  return {kind:'Craft',title:'A master craftsman',text:p?`A master mason with forearms like hams offers his services. He looks at your half-built ${BUILD[p.type].n.toLowerCase()} and winces politely.`:'A master carpenter offers his services for a season. Your sheds make him wince.',
+  return {kind:'Craft',ct:'a master craftsman',title:'A master craftsman',text:p?`A master mason with forearms like hams offers his services. He looks at your half-built ${BUILD[p.type].n.toLowerCase()} and winces politely.`:'A master carpenter offers his services for a season. Your sheds make him wince.',
     choices:[
       {t:'Hire him',d:p?'10 gold. Jump a big chunk of the current build.':'10 gold. +15 wood, +8 stone worth of improvements.',get dis(){return G.gold<10},why:'Not enough gold',fn(){G.gold-=10;if(G.proj){G.proj.done+=Math.max(10,G.proj.need*.5);return 'He fixes everything, then fixes it again. The build leaps forward.'}G.wood+=15;G.stone+=8;return 'He tidies, reinforces and scrounges. The yard looks better. So does the wood pile.'}},
       {t:'Offer a bed and a meal',d:'10 food. A smaller help.',get dis(){return G.food<10},why:'Not enough food',fn(){G.food-=10;if(G.proj){G.proj.done+=Math.max(5,G.proj.need*.2);return 'He gives you a few good days of work and a long list of complaints.'}G.wood+=8;G.stone+=5;return 'He gives you a few good days of work and a long list of complaints.'}},
@@ -8291,7 +8342,8 @@ const dropGrudge=g=>{G.grudges=grudges().filter(x=>x!==g)};
 function grudgeFace(g){const f=mkSettler({name:g.name,sex:g.sex,traits:g.traits,age:32});f.skills=Object.assign({},g.skills);f.id=g.sid;if(g.lk!=null)f.lk=g.lk;return f}
 function unrest(){const ad=adults().filter(s=>!s.ruler);return ad.filter(s=>s.mood<35)}
 function exile(s,type){
-  addGrudge(s,type);removeSettler(s,false,{why:'left'});
+  // banished: a promise to them is broken (kmGone, 09-moves.js)
+  kmGone(s,type);addGrudge(s,type);removeSettler(s,false,{why:'left'});
 }
 function evExile(){
   const g=pickGrudge(20);if(!g)return null;
@@ -8699,7 +8751,7 @@ function captive(g,why){
   else{const f=mkSettler({age:30});lockUp({sid:f.id,name:f.name,sex:f.sex,traits:f.traits,skills:f.skills,type:'rival'},why)}
 }
 function jailSettler(s,why,cl){
-  endBond(s,'jailed');
+  kmGone(s,'jailed');endBond(s,'jailed');
   life(s,`Thrown in the cellar. ${why}.`);lockUp({sid:s.id,lk:s.lk,name:s.name,sex:s.sex,traits:s.traits.slice(),skills:Object.assign({},s.skills),type:'left',life:s.life,born:s.born,parents:s.parents.slice(),children:(s.children||[]).slice(),cl:cl?1:0},why);removeSettler(s);
 }
 const ransomOf=p=>Math.round((8+(p.skills.fight+p.skills.charm)*1.5)*(p.type==='rival'?1.6:1));
@@ -8748,7 +8800,7 @@ function evShearing(){
     ]};
 }
 function evCaravan(){
-  return {kind:'Trade',title:'A caravan at the market',text:'Wagons roll in under a banner you do not know. Their master spreads his hands and names prices that are almost fair.',
+  return {kind:'Trade',ct:'a caravan master',title:'A caravan at the market',text:'Wagons roll in under a banner you do not know. Their master spreads his hands and names prices that are almost fair.',
     choices:[
       {t:'Buy iron',d:'12 gold for 8 iron.',get dis(){return G.gold<12},why:'Not enough gold',fn(){G.gold-=12;G.iron+=8;return 'Eight bars of good grey iron, wrapped in sacking.'}},
       {t:'Buy wool',d:'6 gold for 12 wool.',get dis(){return G.gold<6},why:'Not enough gold',fn(){G.gold-=6;G.wool+=12;return 'Bales of soft wool, smelling of sheep and road.'}},
@@ -8936,7 +8988,7 @@ function evRivalPact(){
   const sp=mine?mkSettler({sex:mine.sex==='m'?'f':'m',age:clamp(age(mine)+R(7)-3,16,45)}):null;
   if(sp){const k=bestSkill(sp);sp.skills[k]=Math.min(10,sp.skills[k]+2)}
   const gift=10+R(8);
-  return {who:sp?[mine,sp]:[],kind:'Court',title:`An offer from House ${rv.house}`,text:`${lordOf(rv)} sends warm words and a heavier purse than usual. ${sp?`They propose a match: their ${sp.sex==='m'?'nephew':'niece'} ${sp.name} to wed ${mine.name}, binding the two houses.`:'They propose a pact of friendship between the two houses.'}`,
+  return {who:sp?[mine,sp]:[],kind:'Court',ct:`the riders of House ${rv.house}`,rv,stale:()=>!G.rivals.includes(rv)||!!rv.burnt||!!(mine&&mine.spouse),title:`An offer from House ${rv.house}`,text:`${lordOf(rv)} sends warm words and a heavier purse than usual. ${sp?`They propose a match: their ${sp.sex==='m'?'nephew':'niece'} ${sp.name} to wed ${mine.name}, binding the two houses.`:'They propose a pact of friendship between the two houses.'}`,
     choices:[
       {t:'Seal it with a wedding',d:sp?`${sp.name} joins the hold and weds ${mine.name}. +3 renown.`:'No one unwed to offer.',dis:!sp,why:'No one unwed of age',fn(){sp.job=jobFor(bestSkill(sp));addSettler(sp,true,`Arrives from House ${rv.house} to seal a pact by marriage.`);marry(mine,sp);myMatch(rv,sp,mine);rc('gn',2);rc('mw');rpDeed('wed',{rv});moveAtt(rv,30);if(rv.ov==='p')rv.loy=clamp((rv.loy||0)+12,0,100);rvc(rv,'pw');gainAch('pact');G.renown+=3;annal(`House ${G.house} and House ${rv.house} are bound by marriage.`,'good');return `${mine.name} and ${sp.name} are wed under two banners. The feast runs three days.`}},
       {t:'Sign a pact of friendship',d:`+${gift} gold now. Warmer relations.`,fn(){G.gold+=gift;moveAtt(rv,15);rvc(rv,'pc');rpDeed('pact',{rv});rc('gn',2);return `Seals are pressed, cups are raised and ${gift} gold changes hands.`}},
@@ -10596,7 +10648,7 @@ folk:'data:image/webp;base64,UklGRso9AQBXRUJQVlA4WAoAAAAgAAAAzwIAlAEASUNDUMgBAAA
 /* ---------- choices that come back: G.mem is a hidden book of big choices; a year or more later one may echo, for good or ill.
    The odds start at 50/50 and lean with the person's traits, how they feel about the ruler now, their mood, or a rival's attitude. */
 const REM=" They'll remember this.";
-const ECHOHOLD=['spared','flogged','orphan','cousin','cheated','executed','welcomed','banished','drudged','overruled','nursed','barn'];// banished, like executed, only through kin// executed and welcomed are only ever carried on by kin or friends// the person still lives in the hold
+const ECHOHOLD=['spared','flogged','orphan','cousin','cheated','executed','welcomed','banished','drudged','overruled','nursed','barn','kept','oath','stripped'];// banished, like executed, only through kin// executed and welcomed are only ever carried on by kin or friends// the person still lives in the hold
 const mems=()=>G.mem||(G.mem=[]);
 // waiting memories: three per kind (one stranger), 16 in all. Played and quiet ones (used) stay with their person, up to 30, so kin can take them up later
 function memPush(r){const m=mems(),drop=x=>m.splice(m.indexOf(x),1);const same=m.filter(x=>x.k===r.k&&!x.used);if(same.length>=(r.k==='snub'?1:3))drop(same[0]);m.push(r);let w=m.filter(x=>!x.used&&!x.long);if(w.length>16)drop(w[0]);const u=m.filter(x=>x.used);if(u.length>30)drop(u[0])}
@@ -10617,7 +10669,8 @@ const LIFEMEM={
   cheated:['Finds a pot of old coins. The ruler keeps it.','Digs up a fortune and hands it over, under protest.'],
   overruled:['Loses a quarrel before the ruler. Has not stopped explaining why it was never a fair fight.','Ruled against in a quarrel. Practises, in the mirror, the speech that should have been given.'],
   nursed:['Nursed through a fever by a healer the house paid for. The herbs smelt awful.'],
-  barn:['Sweats out a fever in the barn, with a blanket, a bucket and a cow for company.']};
+  barn:['Sweats out a fever in the barn, with a blanket, a bucket and a cow for company.'],
+  kept:['Was promised something by the ruler, and got it. Tells everyone, often.'],stripped:['Has an office taken back by the ruler. Keeps the chain, all the same.']};
 const LIFEDIE={age:['Dies of old age, mid-complaint.','Dies peacefully of old age, still owed money by half the hold.','Dies in bed, of the years.'],
   fever:['Taken by the fever. Refused the leeches to the last.','Dies of the fever, having blamed the cat.','Taken by the fever, still insisting it was only a sniffle.'],
   starvation:['Dies of hunger, dreaming of pie.','Starves. The stores are very sorry.'],
@@ -10975,6 +11028,47 @@ const ECHO={
         {t:'Refuse',d:`They sulk${w?', and blame '+w.name:''}.`,fn(){bump(s,r,-12);addBuff(s,'Never heard',-8,12);if(w)bump(s,w,-10);return `${s.name} storms off${w?' and starts a rumour about '+w.name+' that is mostly untrue':''}.`}}
       ]};
   },
+  // the kind moves (09-moves.js): a promise kept or broken, an office taken back
+  kept(m,s,good,r,yr){
+    const He=HeW(s),he=heW(s),was=`Remember the promise to ${s.name} in ${yr}${m.w?`, ${m.w}`:''}? You kept it.`;
+    if(good)return {who:[s],kind:'Old debts',title:`${s.name} remembers your word`,text:`${was} ${s.name} has told the story at every supper since, and today ${he} came to the hall to return the favour.`,
+      choices:[
+        {t:'Accept gladly',d:'They are loyal to the house.',fn(){bump(s,r,15);addBuff(s,'Keeping faith',6,10);return `${s.name} swears to the house in front of everyone, and gets the words right on the second try.`}},
+        {t:'Say it was nothing',d:'+2 renown. The hold admires it.',fn(){G.renown+=2;bump(s,r,8);return `You say a promise is a promise. Several people write that down.`}}
+      ]};
+    return {who:[s],kind:'Old debts',title:`${s.name} has a list`,text:`${was} ${s.name} has decided that a ruler who keeps one promise can keep several, and has brought a list. It is a long list.`,
+      choices:[
+        {t:'Grant the smallest thing on it',d:'6 gold. They are pleased.',get dis(){return G.gold<6},why:'Not enough gold',fn(){G.gold-=6;bump(s,r,8);return `The smallest thing on the list is a new pair of boots. ${He} wears them to the hall every day after.`}},
+        {t:'Laugh it off',d:'They are hurt.',fn(){bump(s,r,-6);addBuff(s,'Laughed at',-4,6);return `You laugh. ${He} folds the list very small and puts it away, for later.`}}
+      ]};
+  },
+  oath(m,s,good,r,yr){
+    const He=HeW(s),he=heW(s),was=`Remember the promise to ${s.name} in ${yr}${m.w?`, ${m.w}`:''}? It was never kept.`;
+    if(good)return {who:[s],kind:'Old debts',title:`${s.name} lets it go`,text:`${was} ${s.name} came to the hall today to say that ${he} has stopped waiting, and stopped minding.`,
+      choices:[
+        {t:'Thank them',d:'An old wound heals.',fn(){bump(s,r,15);addBuff(s,'Old wounds healed',6,10);return `${He} nods, and the matter is closed. Mostly.`}},
+        {t:'Make amends',d:'8 gold. +1 renown. Warmer still.',get dis(){return G.gold<8},why:'Not enough gold',fn(){G.gold-=8;G.renown+=1;bump(s,r,30);addBuff(s,'Amends made',8,10);return `You pay the debt, late. ${s.name} says late is better than never, and means it.`}}
+      ]};
+    return {who:[s],kind:'Old debts',title:`${s.name} reminds you`,text:`${was} ${s.name} stands up in the hall at supper and repeats your promise, word for word, in front of everyone. ${He} has a good memory and a loud voice.`,
+      choices:[
+        {t:'Say sorry, in front of everyone',d:'-1 renown. They soften.',fn(){G.renown=Math.max(0,G.renown-1);bump(s,r,12);return `You say you were wrong. The hall goes very quiet, then very kind.`}},
+        {t:'Pay them to sit down',d:'8 gold. They sit.',get dis(){return G.gold<8},why:'Not enough gold',fn(){G.gold-=8;bump(s,r,6);return `${He} takes the purse and sits down. ${He} goes on muttering, but quietly.`}},
+        {t:'Deny it',d:'They will not forget.',fn(){bump(s,r,-15);addBuff(s,'Called a liar',-8,10);return `You say you never promised any such thing. Three people at the table remember that you did.`}}
+      ]};
+  },
+  stripped(m,s,good,r,yr){
+    const He=HeW(s),o=(typeof KMOFF!=='undefined'&&KMOFF[m.off])||'an office',was=`Remember when you took the office of ${o} back from ${s.name}, in ${yr}?`;
+    if(good)return {who:[s],kind:'Old debts',title:`${s.name} serves anyway`,text:`${was} ${He} has served the house just the same ever since, without the title, and the hold has noticed.`,
+      choices:[
+        {t:'Praise them in the hall',d:'They warm to you.',fn(){bump(s,r,20);addBuff(s,'Praised in the hall',6,10);return `${s.name} goes red to the ears and says it was nothing. It was not nothing.`}},
+        {t:'Say nothing',d:'They are used to it.',fn(){bump(s,r,3);return `${He} goes on as before. So do you.`}}
+      ]};
+    return {who:[s],kind:'Old debts',title:`${s.name} still wants it back`,text:`${was} ${He} still wears the old chain of office on feast days, and tells anyone who asks how it was taken.`,
+      choices:[
+        {t:'Make amends',d:'8 gold. They let it rest.',get dis(){return G.gold<8},why:'Not enough gold',fn(){G.gold-=8;bump(s,r,20);addBuff(s,'Amends made',6,10);return `${He} takes the purse and, at last, takes off the chain.`}},
+        {t:'Tell them to stop',d:'They sulk.',fn(){bump(s,r,-10);addBuff(s,'Told off',-6,8);return `${He} stops wearing the chain. ${He} starts wearing a very sad face instead.`}}
+      ]};
+  },
   // a fever, and the healer the house paid for
   nursed(m,s,good,r,yr){
     const was=`Remember ${yr}, when ${s.name} burned with fever and you paid for a healer?`;
@@ -11007,8 +11101,8 @@ const ECHO={
   // a debt or grudge carried on by family or a friend (m.gen hand-offs; m.oname did the deed, m.was carried it last)
   passed(m,s,good,r,yr){
     if(m.was&&m.was.split(' ')[0]===m.oname)m=Object.assign({},m,{was:m.oname});// one form of the name through the card (a trade name may have come later)
-    const deed={spared:`${m.oname}, whom you pardoned`,flogged:`${m.oname}, whom you had flogged`,orphan:`${m.oname}, the child you took in at the gate`,cousin:`your cousin ${m.oname}, welcomed`,cheated:`${m.oname}, whose pot of coin you claimed`,executed:`${m.oname}, whom you had executed`,banished:`${m.oname}, whom you banished`,drudged:`${m.oname}, whom you worked to the bone`,welcomed:`${m.oname}, taken in at your gate`,overruled:`${m.oname}, whom you ruled against in a quarrel`,nursed:`${m.oname}, whose healer you paid for`,barn:`${m.oname}, whom you left in the barn with a fever`}[m.k]||m.oname;
-    const warm=['spared','orphan','cousin','welcomed','nursed'].includes(m.k),pr=s.sex==='m'?'his':'her',Pr=s.sex==='m'?'He':'She';
+    const deed={spared:`${m.oname}, whom you pardoned`,flogged:`${m.oname}, whom you had flogged`,orphan:`${m.oname}, the child you took in at the gate`,cousin:`your cousin ${m.oname}, welcomed`,cheated:`${m.oname}, whose pot of coin you claimed`,executed:`${m.oname}, whom you had executed`,banished:`${m.oname}, whom you banished`,drudged:`${m.oname}, whom you worked to the bone`,welcomed:`${m.oname}, taken in at your gate`,kept:`${m.oname}, to whom you kept your word`,oath:`${m.oname}, to whom you broke your word`,stripped:`${m.oname}, whose office you took back`,overruled:`${m.oname}, whom you ruled against in a quarrel`,nursed:`${m.oname}, whose healer you paid for`,barn:`${m.oname}, whom you left in the barn with a fever`}[m.k]||m.oname;
+    const warm=['spared','orphan','cousin','welcomed','nursed','kept'].includes(m.k),pr=s.sex==='m'?'his':'her',Pr=s.sex==='m'?'He':'She';
     const chain=m.gen>1?`The tale passed down to ${m.was}, and now to ${m.was.split(' ')[0]}'s ${m.rel}, ${s.name}.`:`${s.name}, ${m.was}'s ${m.rel}, has not forgotten.`;
     const intro=`Remember ${deed} in ${yr}? ${chain}`,old=m.gen>1?' It is an old debt now, and all the heavier for it.':'';
     if(warm&&good){
@@ -11029,9 +11123,9 @@ const ECHO={
         {t:'Clasp hands',d:'+1 renown. An old wound heals.',fn(){G.renown+=1;bump(s,r,25);addBuff(s,'Old wounds healed',8,12);annal(`${s.name} ends the old quarrel over what was done to ${m.oname} in ${yr}.`);return `You clasp hands in front of the hold. Someone starts clapping, then stops, unsure if it is that sort of moment.`}},
         {t:'Make amends',d:'6 gold. Warmer still, and the hold cheers.',get dis(){return G.gold<6},why:'Not enough gold',fn(){G.gold-=6;bump(s,r,40);addBuff(s,'Amends made',10,12);allBuff('An old wound healed',2,5);return `You pay what you think ${m.oname} was owed. ${s.name} thinks it is a little short, and says so, smiling.`}}
       ]};
-    const kw=kinWord(m),vow=`"My name is ${s.name}. You ${{executed:'killed',flogged:'flogged',cheated:'cheated',banished:'banished',drudged:'worked',overruled:'ruled against',barn:'left'}[m.k]||'wronged'} my ${kw}, ${m.oname}${{drudged:', to the bone',barn:', in a barn'}[m.k]||''}. Prepare to die!"`;
+    const kw=kinWord(m),vow=`"My name is ${s.name}. You ${{executed:'killed',flogged:'flogged',cheated:'cheated',banished:'banished',drudged:'worked',overruled:'ruled against',barn:'left',oath:'lied to',stripped:'shamed'}[m.k]||'wronged'} my ${kw}, ${m.oname}${{drudged:', to the bone',barn:', in a barn'}[m.k]||''}. Prepare to die!"`;
     if(m.k==='executed')return evVendetta(m,s,r,intro,vow);
-    return {who:[s],kind:'Old debts',title:`${s.name} has not forgotten`,text:`${intro} ${Pr} strides into the hall, points at ${r.name} and declares: ${vow} ${s.name} has clearly practised this for years. It was only ${{flogged:'a flogging',banished:'a banishing',drudged:'a sore back',overruled:'a quarrel',barn:'a night in a barn'}[m.k]||'a pot of coin'}, so the hold mostly expects a strongly worded grudge.${old}`,
+    return {who:[s],kind:'Old debts',title:`${s.name} has not forgotten`,text:`${intro} ${Pr} strides into the hall, points at ${r.name} and declares: ${vow} ${s.name} has clearly practised this for years. It was only ${{flogged:'a flogging',banished:'a banishing',drudged:'a sore back',overruled:'a quarrel',barn:'a night in a barn',oath:'a broken promise',stripped:'an office taken back'}[m.k]||'a pot of coin'}, so the hold mostly expects a strongly worded grudge.${old}`,
       choices:[
         {t:'Pay the old debt',d:'10 gold. That ends it.',get dis(){return G.gold<10},why:'Not enough gold',fn(){G.gold-=10;bump(s,r,30);addBuff(s,'Debt paid',6,10);return `${s.name} counts the coin twice, nods once, and goes back to work.`}},
         {t:'Let them seethe',d:'About 50% they walk out with a grudge.',fn(){if(chance(.5)){exile(s,'left');return `${s.name} is gone by morning. The grudge went with ${himW(s)}.`}bump(s,r,-25);addBuff(s,'Seething',-10,12);return `${s.name} stays, and glares at you across the yard every day.`}},
@@ -11999,7 +12093,8 @@ const famNm=L=>{const n=famName(L);return n[0].toUpperCase()+n.slice(1)};
 const famRow=L=>!!L&&!L.gone&&!famBlood(L.id);// a line the hold sees as a family of its own (not the ruling blood's)
 // what a memory is worth to the person's line, and the note it leaves ({n} their first name)
 const FAMK={spared:[6,'You spared {n}'],nursed:[5,'You paid a healer for {n}'],welcomed:[4,'You took {n} in'],orphan:[6,'You took {n} in off the road'],cousin:[3,'You welcomed {n} as kin'],
-  barn:[-3,'You put {n} in the barn with the fever'],cheated:[-8,"You kept {n}'s find"],flogged:[-10,'You had {n} flogged'],drudged:[-6,'You worked {n} dawn to dusk'],overruled:[-5,'You ruled against {n}']};
+  barn:[-3,'You put {n} in the barn with the fever'],cheated:[-8,"You kept {n}'s find"],flogged:[-10,'You had {n} flogged'],drudged:[-6,'You worked {n} dawn to dusk'],overruled:[-5,'You ruled against {n}'],
+  kept:[6,'You kept your word to {n}'],oath:[-12,'You broke your word to {n}'],stripped:[-10,"You took {n}'s office back"]};// kind moves (09-moves.js)
 function famMem(k,s){const K=FAMK[k];if(!K||!s||s.fm==null||!G.settlers.includes(s)||bloodOf(s))return;const L=famL(s.fm);if(L)famNote(L.id,k,K[1].replace('{n}',firstName(s)),K[0])}
 // add favour (df) and, with a text (x), a note; a note with no text is only a nudge
 function famNote(id,k,x,df){const L=famL(id);if(!L||L.gone)return;L.f=clamp(Math.round((L.f||0)+df),-100,100);if(!Array.isArray(L.t))L.t=[];
@@ -12282,6 +12377,148 @@ function famKnifeNamed(L){const h=famHeadAt(L)||famHead(L),nm=famName(L);L.kn=G.
 // the claim at a ruler's death: the claimant's spouse's line, if it is strong and sour and has other grown folk at home
 function famClaim(h,c){if(!famOn()||G.diff===0||!c)return null;const sp=byId(c.spouse);if(!sp||sp.fm==null||bloodOf(sp))return null;const L=famL(sp.fm);
   return famDark(L)&&famLive(L.id).some(x=>x!==sp&&x!==h&&!isChild(x)&&!away(x)&&!x.ruler)?L:null}
+/* Contents of 09-moves.js: Folk moves part A3, the kind moves (2026-12-12; plan .work/folk-moves/PLAN.md A3, his picks .work/folk-moves/decisions.md).
+   Talk, A gift, Honour (up the table, a court office; the council seat is 09-rule.js), Promise, made from a person's page (personHTML in 10-hall.js).
+   - the store and the limits: KMY (each move once a year a person), KMS (2 moves a season, the whole hold), kmS (G.km), kmLeft, kmWait, kmWhy, kmUse
+   - the caps (his pick: Talk and gifts lift liking only so far; the top is for honours, kept promises and good rule): KMCAP, kmLift
+   - Talk: kmClash, kmTalkP, KMTALK, kmTalk (sometimes learns a want: s.km.w)
+   - A gift: KMTOK, KMFINE, kmGiftCost, kmProud, kmGift
+   - Honour, up the table: kmHonN (seats by rank, his pick), kmHon (the bench, G.km.h), kmOnBench, kmBumps, kmSeat
+   - Honour, court offices (for life; a councillor may hold one too, his pick): KMOFF, kmOffN, kmOffOf, kmOffFree, kmExpect, kmOffice, kmStrip
+   - Promise (one open at a time, only what you can keep now): KMBUILD, KMPR, kmPrGold, kmPrBuild, kmPrOpts, kmPrW, kmPromise, kmPrDone, kmPay, kmKept, kmBreak, kmGone (from exile and jailSettler, 07), kmPrDay (each day)
+   - Forsworn (his pick: three broken promises stain the whole house, fading over ten years): KMFSY, kmFsOp (getOp and opReason, 02)
+   - mood and the season: kmMood (moodMods, 02), kmSeason (each season: the bench pruned)
+   - the Folk pennant: kmPen (penData, 10)
+   - echoes of kept and broken promises and a stripped office: ECHO.kept, ECHO.oath, ECHO.stripped (08-story.js), FAMK and LIFEMEM entries there too
+   - Uses luck for Talk only (kmTalk). The bots' habit lives in tests/balance.js. More: docs/rule.md The kind moves. Names: docs/where.md. */
+
+/* ---------- the store and the limits ----------
+   G.km = {sn: the season the count is for, n: moves made this season, h: ids on the bench of honour (first seated first), fs: {n: promises broken since the last stain, d: day the house was named Forsworn}}
+   on a person: s.km = {talk|gift|honour|promise: the day of their last such move, gn: gifts had, w: a want learned by talking}, s.off: their court office, s.pr: an open promise {k, x, x0, d, u: due day, by: the ruler who made it} */
+const KMY=DPY,KMS=2;
+function kmS(){const k=G.km||(G.km={sn:-1,n:0,h:[],fs:null});if(!Array.isArray(k.h))k.h=[];const sn=Math.floor(G.day/DPS);if(k.sn!==sn){k.sn=sn;k.n=0}return k}
+const kmLeft=()=>Math.max(0,KMS-kmS().n);
+const kmWait=(s,k)=>{const d=s.km&&s.km[k];return d==null?0:Math.max(0,d+KMY-G.day)};
+function kmWhy(s,k){const r=ruler();if(!r||!s||s===r||s.ruler)return 'Not you';if(G.over)return 'The game is over';if(G.modal)return 'Answer the card first';
+  if(isChild(s))return 'Too young';if(!G.settlers.includes(s)||away(s))return 'Not in the hold';
+  if(k==='promise'&&s.pr)return 'A promise is open';const w=kmWait(s,k);if(w)return 'Again in '+nDays(w);if(!kmLeft())return 'Next season';return ''}
+function kmUse(s,k){(s.km||(s.km={}))[k]=G.day;kmS().n++;tally1('km-'+k)}
+
+/* ---------- the caps ---------- */
+// liking kept in s.op: a talk lifts it to 25 at most, a gift or a promise to 40; honours and kept promises go higher
+const KMCAP={talk:25,gift:40,promise:40};
+function kmLift(s,r,v,cap){const o=s.op[r.id]||0,d=Math.max(0,Math.min(v,cap-o));if(d)bump(s,r,d);return d}
+
+/* ---------- Talk: free, the ruler's charm; a fumble with the hostile or the ill-matched ---------- */
+const kmClash=(s,r)=>s.traits.some(x=>r.traits.some(y=>OPP.some(p=>(p[0]===x&&p[1]===y)||(p[0]===y&&p[1]===x))));
+function kmTalkP(s){const r=ruler();if(!r)return 0;const o=getOp(s,r);
+  return clamp(.6+r.skills.charm*.04+(hasTr(r,'charming')?.1:0)-(o<=-40?.3:o<=-10?.1:0)-(kmClash(s,r)?.2:0)-(hasTr(s,'gloomy')?.1:0),.15,.95)}
+const KMTALK={
+  pious:'{N} talks of saints for an hour, and you nod in the right places. {He} decides you are a godly sort.',
+  greedy:'{N} talks about prices. You agree that everything costs too much. A friendship is born.',
+  drunkard:'You share a cup with {n}, then another. You both agree it was a fine talk, though neither remembers it.',
+  gloomy:'{N} tells you all that is wrong with the world. You listen to every word. {He} very nearly smiles.',
+  kind:'{N} asks after your health before you can ask after {his}. You come away warmer than you went.',
+  ambitious:'{N} tells you {his} plans. They are large plans. You do not laugh, and {he} will not forget it.',
+  sad:'{N} has a list of troubles. You hear every one. It helps more than either of you expected.',
+  any:['You walk the yard with {n} and ask about {his} work. {He} talks for an hour and walks off taller.','You sit with {n} at supper and ask about {his} family. {He} tells you, with names, and you remember two of them.',
+    'You stop to watch {n} at work and say it is well done. {He} pretends not to hear, and works twice as hard all day.'],
+  bad:'{N} answers in single words, all of them short. It goes worse than silence.',
+  clash:'You and {n} find you disagree about everything, including the weather.',
+  fumble:'You talk to {n} about the harvest. {He} hears it as a complaint about {his} work. It goes downhill from there.'};
+const kmW=(t,s)=>t.replace(/\{N\}/g,firstName(s)).replace(/\{n\}/g,firstName(s)).replace(/\{He\}/g,HeW(s)).replace(/\{he\}/g,heW(s)).replace(/\{his\}/g,hisW(s)).replace(/\{him\}/g,himW(s));
+function kmTalk(s){if(kmWhy(s,'talk'))return '';const r=ruler();kmUse(s,'talk');
+  if(chance(kmTalkP(s))){const v=4+Math.floor(rnd()*5);kmLift(s,r,v,KMCAP.talk);bump(r,s,3);
+    const tr=['pious','greedy','drunkard','gloomy','kind','ambitious'].find(t=>hasTr(s,t)),t=s.mood<35?KMTALK.sad:tr?KMTALK[tr]:pick(KMTALK.any);
+    let x='';if(!s.km.w&&chance(.5)){const o=kmPrOpts(s,1)[0];if(o){s.km.w=o.k;x=` By the end you know what ${heW(s)} wants most: ${kmPrW(o)}.`}}
+    const tx=kmW(t,s)+x;log(tx,'story');return tx}
+  bump(s,r,-4);addBuff(s,'A sour word',-3,6);const o=getOp(s,r),tx=kmW(o<=-40?KMTALK.bad:kmClash(s,r)?KMTALK.clash:KMTALK.fumble,s);log(tx,'bad');return tx}
+
+/* ---------- A gift: gold by rank; the greedy love it and want more next time, the pious care less, the proud scorn a token ---------- */
+const KMTOK=['a good knife','a pair of gloves','a jug of honey','a warm hood'],KMFINE=['a silver cup','a fur-lined cloak','a tooled belt','a ring with a real stone'];
+const kmGiftCost=(s,big)=>Math.round((8+8*Math.min(4,G.rank||0))*(big?2:1)*(hasTr(s,'greedy')?1+.5*Math.min(3,(s.km&&s.km.gn)||0):1));
+// the proud: the ambitious, family heads and masters of their trade (hallProm 10 or more: 10-hall.js)
+const kmProud=s=>hasTr(s,'ambitious')||hallProm(s)>=10;
+function kmGift(s,big){if(kmWhy(s,'gift'))return '';const c=kmGiftCost(s,big);if(G.gold<c)return '';const r=ruler(),th=pick(big?KMFINE:KMTOK);
+  G.gold-=c;kmUse(s,'gift');s.km.gn=(s.km.gn||0)+1;
+  if(!big&&kmProud(s)){bump(s,r,-4);addBuff(s,'A cheap gift',-3,8);const tx=`${firstName(s)} looks at ${th}, then at you. "How thoughtful," ${heW(s)} says, in the voice folk keep for wet dogs.`;log(tx,'bad');return tx}
+  const v=(big?14:8)+(hasTr(s,'greedy')?5:0)-(hasTr(s,'pious')?4:0);kmLift(s,r,v,KMCAP.gift);addBuff(s,'A gift from the ruler',big?4:2,big?10:6);
+  const tx=(big?`You give ${firstName(s)} ${th}. ${HeW(s)} shows it to everyone in the hold, some of them twice.`:`You give ${firstName(s)} ${th}. ${HeW(s)} turns it over twice and says thank you, twice.`)
+    +(hasTr(s,'greedy')?` ${HeW(s)} asks, kindly, whether there is another.`:hasTr(s,'pious')?` ${HeW(s)} gives half of it to the chapel, which is very like ${himW(s)}.`:'');log(tx,'story');return tx}
+
+/* ---------- Honour, up the table: the bench of honour, 1 seat as a hamlet to 5 as a kingdom; the longest seated is bumped down when it is full ---------- */
+const kmHonN=()=>Math.min(5,(G.rank||0)+1);
+const kmHon=()=>kmS().h.map(byId).filter(s=>s&&G.settlers.includes(s)&&!s.ruler&&!isChild(s));
+const kmOnBench=s=>kmS().h.includes(s.id);
+const kmBumps=()=>{const h=kmHon();return h.length>=kmHonN()?h[0]:null};
+function kmSeat(s){if(kmWhy(s,'honour')||kmOnBench(s))return '';const r=ruler(),o=kmBumps(),K=kmS();kmUse(s,'honour');
+  K.h=kmHon().map(x=>x.id).filter(id=>!o||id!==o.id);K.h.push(s.id);HSEAT=null;
+  bump(s,r,8);let tx=`${s.name} is seated in honour, near the high table, and does not stop smiling all through supper.`;
+  if(o){bump(o,r,-12);addBuff(o,'Bumped from honour',-5,2*DPY);tx+=` ${o.name} moves down the table to make room, and minds it a great deal.`}
+  // the favourite's rivals notice
+  G.settlers.filter(x=>x!==s&&x!==o&&!x.ruler&&!isChild(x)&&getOp(x,s)<=-20).slice(0,3).forEach(x=>bump(x,r,-3));
+  log(tx,'story');return tx}
+
+/* ---------- Honour, court offices: pride, not power; for life; the prominent expect them ---------- */
+const KMOFF={cup:'Cupbearer',horse:'Keeper of the Horses',falc:'Falconer',keys:'Keeper of the Keys',herald:'Herald',hunt:'Master of the Hunt'};
+const kmOffN=()=>[2,3,4,5,6][Math.min(4,G.rank||0)];
+const kmOffOf=k=>G.settlers.find(s=>s.off===k)||null;
+const kmOffFree=()=>Object.keys(KMOFF).filter(k=>!kmOffOf(k)).slice(0,Math.max(0,kmOffN()-Object.keys(KMOFF).filter(kmOffOf).length));
+// who expects an office: the most prominent grown folk without one, up to three (they sulk when it goes to someone else)
+const kmExpect=not=>G.settlers.filter(s=>s!==not&&!s.ruler&&!isChild(s)&&!away(s)&&!s.off&&hallProm(s)>=10).sort((a,b)=>hallProm(b)-hallProm(a)||a.id-b.id).slice(0,3);
+function kmOffice(s,k){if(kmWhy(s,'honour')||s.off||!kmOffFree().includes(k))return '';const r=ruler(),E=kmExpect(s),low=hallProm(s)<10;kmUse(s,'honour');
+  s.off=k;bump(s,r,10);life(s,`Made ${KMOFF[k]} to ${r.name}.`);HSEAT=null;
+  E.forEach(x=>{bump(x,r,low?-8:-5);addBuff(x,'Passed over',low?-4:-3,8)});
+  const tx=`${s.name} is made ${KMOFF[k]}.`+(E.length?low?` ${E.map(firstName).join(' and ').replace(/ and (?=.* and )/g,', ')} expected it, and cannot believe it went to ${himW(s)}.`:` ${firstName(E[0])} had hoped for it, and says so to anyone near.`:'');
+  log(tx,'story');return tx}
+// taking an office back: a big drop, the family's grudge and a memory that comes back (FAMK.stripped, ECHO.stripped)
+function kmStrip(s){if(!s||!s.off||G.modal||G.over)return '';const r=ruler(),k=s.off;delete s.off;bump(s,r,-25);remember('stripped',s,{off:k});HSEAT=null;
+  const tx=`You take the office of ${KMOFF[k]} back from ${s.name}. ${HeW(s)} hands it over in silence, which is worse than shouting.`;log(tx,'bad');return tx}
+
+/* ---------- Promise: 2-3 that fit, only what you can keep now; about two years to keep it ---------- */
+// a building they care about, by what they do and who they are: the first one you could build now
+const KMBUILD={pious:['chapel','cathedral'],drunkard:['tavern','brewery'],gluttonous:['bakery','tavern'],greedy:['market','guildhall'],
+  farm:['granary','mill','bakery'],wood:['sawmill'],stone:['market'],guard:['barracks','tower'],build:['sawmill','guildhall'],any:['tavern','infirmary','chapel','granary']};
+const KMPR={seat:'a seat of honour at the table',office:'a court office',build:'',gold:''};
+const kmPrGold=()=>10+10*Math.min(4,G.rank||0);
+function kmPrBuild(s){const L=[...s.traits.flatMap(t=>KMBUILD[t]||[]),...(KMBUILD[s.job]||[]),...KMBUILD.any];return L.find(t=>BUILD[t]&&!G.built[t]&&bState(t)==='open')||null}
+function kmPrOpts(s,n){const O=[],ad=t=>O.push(t),am=hasTr(s,'ambitious'),gr=hasTr(s,'greedy');
+  const seat=!kmOnBench(s)?{k:'seat'}:null,off=!s.off&&kmOffFree().length?{k:'office'}:null,b=kmPrBuild(s),bd=b?{k:'build',x:b}:null,gd={k:'gold',x:kmPrGold()};
+  const ord=gr?[gd,bd,seat,off]:am?[off,seat,gd,bd]:hasTr(s,'pious')||hasTr(s,'drunkard')?[bd,seat,gd,off]:[seat,bd,off,gd];
+  ord.filter(Boolean).forEach(ad);const w=s.km&&s.km.w,i=O.findIndex(o=>o.k===w);if(i>0)O.unshift(O.splice(i,1)[0]);return O.slice(0,n||3)}
+const kmPrW=o=>o.k==='build'?`a ${(BUILD[o.x]||{}).n||o.x} for the hold`.toLowerCase().replace(/^a ([aeiou])/,'an $1'):o.k==='gold'?`a purse of ${o.x} gold`:KMPR[o.k];
+function kmPromise(s,k){if(kmWhy(s,'promise'))return '';const o=kmPrOpts(s,3).find(x=>x.k===k);if(!o)return '';const r=ruler(),want=s.km&&s.km.w===k,fs=kmFsOp()<0;kmUse(s,'promise');
+  s.pr={k,x:o.x,x0:o.k==='build'?G.built[o.x]||0:0,d:G.day,u:G.day+2*DPY,by:r.id};delete s.km.w;
+  kmLift(s,r,(fs?4:8)+(want?4:0),KMCAP.promise);
+  const tx=`You promise ${s.name} ${kmPrW(o)}, within two years.`+(want?` It is what ${heW(s)} wanted most, and ${heW(s)} knows you listened.`:fs?` ${HeW(s)} has heard about the house's promises, and nods politely.`:` ${HeW(s)} will hold you to it.`);log(tx,'story');return tx}
+// is it done? a seat on the bench, an office, the building raised (paid gold is kmPay)
+const kmPrDone=(s,p)=>p.k==='seat'?kmOnBench(s):p.k==='office'?!!s.off:p.k==='build'?(G.built[p.x]||0)>p.x0:false;
+function kmPay(s){const p=s&&s.pr;if(!p||p.k!=='gold'||G.gold<p.x||G.modal||G.over)return '';G.gold-=p.x;return kmKept(s)}
+function kmKept(s){const p=s.pr,r=ruler();delete s.pr;if(!r)return '';bump(s,r,10);addBuff(s,'A promise kept',5,DPY);remember('kept',s,{w:kmPrW(p)});
+  const tx=`You kept your word to ${s.name}: ${kmPrW(p)}. ${HeW(s)} tells the whole hold, and the whole hold remembers.`;log(tx,'good');return tx}
+// broken: late, or by your own hand (banished or jailed); three broken and the house is Forsworn
+function kmBreak(s,how){const p=s.pr,r=ruler();delete s.pr;if(!p||!r)return '';bump(s,r,-25);remember('oath',s,{w:kmPrW(p)});
+  if(G.reign&&G.reign.n)G.reign.n.fs=(G.reign.n.fs||0)+1;
+  const K=kmS(),f=K.fs||(K.fs={n:0,d:null});f.n++;let x='';if(f.n>=3&&!(f.d!=null&&G.day-f.d<KMFSY*DPY)){f.d=G.day;f.n=0;x=` That is three broken promises. The valley has a word for House ${G.house} now: Forsworn.`;annal(`House ${G.house} is called Forsworn, for promises not kept.`,'bad')}
+  const tx=(how==='late'?`The promise to ${s.name}, ${kmPrW(p)}, came due and was not kept. ${HeW(s)} has stopped mentioning it, which is a bad sign.`:`${s.name} was promised ${kmPrW(p)}, and got ${how==='jailed'?'the cellar door':'the road out of the hold'} instead.`)+x;
+  log(tx,'bad');life(s,`Was promised ${kmPrW(p)} by ${r.name}, and did not get it.`);return tx}
+// gone from the hold: dying or leaving of their own accord ends a promise with no blame; banished or jailed breaks it
+function kmGone(s,how){if(s&&s.pr&&(how==='banished'||how==='jailed'))kmBreak(s,how)}
+// each day: kept ones are kept, due ones are broken; an heir who inherits one with under a year left gets a year's grace
+function kmPrDay(){const r=ruler();if(!r||G.over)return;for(const s of G.settlers){const p=s.pr;if(!p)continue;
+  if(p.by!==r.id){p.by=r.id;if(p.u-G.day<DPY)p.u=G.day+DPY}
+  if(kmPrDone(s,p))kmKept(s);else if(G.day>=p.u)kmBreak(s,'late')}}
+
+/* ---------- Forsworn: -10 with everyone, fading to nothing over ten years; it stays with the house, not one ruler ---------- */
+const KMFSY=10;
+const kmFsOp=()=>{const f=G&&G.km&&G.km.fs;if(!f||f.d==null)return 0;const t=(G.day-f.d)/(KMFSY*DPY);return t>=1?0:-Math.round(10*(1-t))};
+
+/* ---------- mood and the season ---------- */
+function kmMood(s,m){if(isChild(s))return;if(s.off)m.push(['Pride of office',3]);if(G.km&&kmOnBench(s))m.push(['A seat of honour',3])}
+function kmSeason(){if(!G.km)return;const K=kmS();K.h=kmHon().map(s=>s.id)}
+/* ---------- the Folk pennant: a promise that falls due within a season ---------- */
+function kmPen(){const r=ruler();if(!r)return null;const s=G.settlers.filter(s=>s.pr&&s.pr.u-G.day<=DPS).sort((a,b)=>a.pr.u-b.pr.u)[0];
+  return s?[s.pr.k==='gold'&&G.gold>=s.pr.x?'w':'r',`Your promise to ${s.name} falls due within the season.`,'s:'+s.id]:null}
 /* Contents of 09-repute.js: House repute, what the valley says of your house (a lock exception, his OK 2026-11-20; all three parts).
    - the model: RPS scales, RPW words, RPN names, RPU deed size, RPD difficulty, rp (G.rp, made whole when missing), rpBand, rpWord, rpWords
    - deeds: RPK the deed table, rpDeed (one deed, with the early half, the cool-down and both guards), rpGuard, rpChoice (marked event choices),
@@ -12648,7 +12885,7 @@ function rpLgGift(rv){try{const rs=rivals();for(const y of rs)if(y.lgw&&(y===rv|
 function rpLgEnd(w){try{if(!w||!w.lg)return;const y=rivals().find(x=>x.id===w.lg.id);if(y&&!y.burnt){y.peace=Math.max(y.peace||0,G.day+2*DPY);delete y.lgw;log(`House ${y.house} puts its name to the same peace, and goes home.`,'story')}}catch(e){RPERR=RPERR||e}}
 /* Contents of 09-rule.js: Ruling: the heir, the family, crown safety, laws, council and acts; saving and new games.
    - decrees: heir lessons (TUTOR), nameHeir, the cradle card (evChildless, seekHeir), matches (seekMatch, evSuitors), pregnancies, regency
-   - crown safety: crownThreats, crownLevel, Here's the fix (goFix, jumpTo); laws (LAWS, setLaw, lawDay); council (COUNCIL, councilPool, councilFill, evCouncil, councilHTML with Replace: COUNSK, councilRepHTML); acts (ACTS, decree; their varied lines TOOLSL, CLOTHL, HUNTW/HUNTL/HUNTH, VIGILL/VIGILW)
+   - crown safety: crownThreats, crownLevel, Here's the fix (goFix, jumpTo); laws (LAWS, setLaw, lawDay); council (COUNCIL, councilPool, councilFill, empty seats (Folk moves A2: seatEmpty, seatFor, seatLong, seatClaim, seatFits, seatWhy, seatFill, seatSeason, seatPerk, SEATG, seatGrumble), evCouncil, councilHTML with Replace and Choose: COUNSK, seatLoss, seatPickHTML, councilRepHTML); acts (ACTS, decree; their varied lines TOOLSL, CLOTHL, HUNTW/HUNTL/HUNTH, VIGILL/VIGILW)
    - your lands: farmsteads from Settle new land (settleFams, settleWho, evSettle, settleHead, kinGone, settleGo: shared with Raise them up and Found a farmstead; lands, landAdd),
      Found a farmstead, its late form (colonies part 2: fdCost, fdNote, fdFams, fdDef, fdName, fdCrew, fdWhy, foundGo), their letters (LANDGIFT, LANDNEWS, LANDPLEA, LANDOLD, landLetter) and the season's post card (postAdd, postSeason, evPost);
      daughter holds (part 4: LANDH, landOn, landTithe, titheW, landAim, landGrow, landSeason, landStr, landCard, evLandBreak, landFree, landMarch); land kinds (LANDKIND, landKind);
@@ -12933,6 +13170,8 @@ function goFix(k){
   if(w==='match')return house('heir',()=>cardOf('#v-house [data-act="match"]'));
   if(w==='heir'){HO.les=1;return house('heir',()=>cardOf('#v-house [data-act="tutor"]')||(headAt('The Heir')||{}).nextElementSibling)}
   if(w==='council')return house('council',()=>headAt('The council'));
+  if(w==='seat'){HO.crep=v;return house('council',()=>document.querySelector(`#v-house [data-act="crep"][data-k="${v}"]`)||headAt('The council'))}// an empty seat (A2): its pick-from list open
+  if(w==='court'){uiSet('f','all');FV='hall';setView('folk');return jumpTo(()=>document.querySelector('#v-folk .gp.wait'))}// those who want a word (A2)
   if(w==='cellar')return house('cellar',()=>document.querySelectorAll('#v-house .pris'));
   if(w==='rivals')return house('nb',()=>headAt('Neighbours'));
   if(w==='rp'){HO.rp=1;return house('crown',()=>document.querySelector('#v-house .rp'))}
@@ -13021,7 +13260,7 @@ function lawDay(){
   OPTAG='just'+j;if(r&&j!==1)for(const s of G.settlers)if(s!==r&&!isChild(s)&&chance(.2))bump(s,r,j===0?1:-1);
   if(r)for(const s of G.settlers)if(s!==r&&!isChild(s))for(const k in LAWS){const t=LAWTR[k+law(k)];if(t){OPTAG=k+law(k);for(const x of s.traits)if(t[x]&&chance(.15))bump(s,r,t[x][0]>0?1:-1)}}
   OPTAG=null;opFade();rpLaw(j);
-  if(r&&G.day%DPS===0)councilFill();
+  if(r&&G.day%DPS===0)seatSeason();
   const g=reign();if(g){g.lw=g.lw||{};for(const k in LAWS){const v=law(k);if(v!==1)g.lw[k+v]=(g.lw[k+v]||0)+1}}
 }
 const lawWait=k=>Math.max(0,((G.lawCd||{})[k]||0)-G.day);
@@ -13066,13 +13305,37 @@ const councillor=k=>{const id=cncl()[k],s=id!=null&&byId(id);return s&&!s.ruler&
 // fill empty seats with the best fit not already seated (a hold needs four grown-ups besides the ruler for a council)
 // who may sit: grown, not the ruler, not abroad as an agent or a neighbour's agent (the Spymaster's agent check), not barred after a dismissal
 const councilPool=()=>{const c=cncl();return adults().filter(s=>!s.ruler&&age(s)>=18&&s.agt==null&&s.ta==null&&!((c.out[s.id]||0)>G.day))};
+// A2 (2026-12-12): the first council fills itself; once all four have sat (c.on), a seat that empties waits for your pick (c.e: seat -> the day it emptied)
 function councilFill(){
   const c=cncl(),pool=councilPool();
-  for(const k in COUNCIL){if(!councillor(k))delete c[k]}
-  if(pool.length<4)return;
+  for(const k in COUNCIL){if(!councillor(k)){delete c[k];if(c.on){const e=c.e||(c.e={});if(e[k]==null)e[k]=G.day}}}
+  if(c.on||pool.length<4)return;
   for(const k in COUNCIL){if(councillor(k))continue;const used=Object.keys(COUNCIL).map(x=>c[x]),s=famFillPick(k,pool.filter(x=>!used.includes(x.id)));// a grudging line refuses; a close pick goes to the stronger line (09-family.js)
     if(s){c[k]=s.id;famSeat(k,s.id);famSeated(s);if(G.day>=DPY)log(`${s.name} takes a seat on the council as ${COUNCIL[k].n.toLowerCase()}.`);if(k==='spymaster'&&!G.smT&&G.day>0){G.smT=1;if(G.day>=DPY)try{toast(`${s.name} is your spymaster now: see the Council on the House tab.`)}catch(e){}}}}
+  if(Object.keys(COUNCIL).every(councillor))c.on=1;
 }
+/* empty seats (Folk moves A2, 2026-12-12, his idea 8b and his OK on the numbers): a seat emptied after the first council waits for your pick (Choose, on the
+   Council page, the empty chair in the hall, the Folk pennant). The pick-from list (seatFits) is the 3 best fits and the one who expects it (seatClaim: the best of
+   the strongest line); seating anyone else passes the claimant over (as Replace does). Left empty: after a season the one who expected it sulks (-5, their line -3),
+   each season (seatSeason); after two seasons everyone grumbles (-2 mood, moodMods). Each seat's small perk stops while it is empty (seatPerk). */
+const seatEmpty=()=>{const c=cncl();return c.on?Object.keys(COUNCIL).filter(k=>!councillor(k)):[]};
+const seatFor=k=>{const c=cncl(),d=c.on&&c.e&&!councillor(k)?c.e[k]:null;return d==null?-1:G.day-d};// days empty, -1 when it is not
+const seatLong=k=>seatFor(k)>=DPS;
+function seatClaim(k){if(!famOn())return null;const used=Object.keys(COUNCIL).map(x=>cncl()[x]),sc=COUNCIL[k].sc;
+  return councilPool().filter(s=>!used.includes(s.id)&&famKin(s)&&famPower(s.fm)>=1&&!famRefuse(s)).sort((a,b)=>famPower(b.fm)-famPower(a.fm)||sc(b)-sc(a))[0]||null}
+function seatFits(k){const F=famRepFits(k),cl=seatClaim(k);if(cl&&!F.some(x=>x.s===cl))F.push({s:cl,why:''});return F.map(x=>Object.assign(x,{cl:x.s===cl}))}
+const seatWhy=k=>!ruler()?'No ruler':G.over?'The game is over':G.modal?'Answer the card first':seatFor(k)<0?'Someone sits there':seatFits(k).some(x=>!x.why)?'':'No one will sit';
+function seatFill(k,id){if(seatWhy(k))return '';const F=seatFits(k).find(x=>x.s.id===id&&!x.why);if(!F)return '';
+  const n=F.s,r=ruler(),c=cncl(),t=COUNCIL[k].n.toLowerCase(),cl=seatClaim(k);
+  c[k]=n.id;delete c.e[k];famSeat(k,n.id);famSeated(n);c.n.f=(c.n.f||0)+1;bump(n,r,6);addBuff(n,'Raised to the council',4,10);
+  let x='';if(cl&&cl!==n){bump(cl,r,-6);addBuff(cl,'Passed over',-4,10);famNote(cl.fm,'passed',`${firstName(cl)} expected the ${t}'s seat`,-4);x=` ${cl.name} expected it, and ${famName(famOf(cl))} will remember.`}
+  const tx=`${n.name} takes the empty seat as ${t}${famOn()&&famKin(n)?`, and ${famName(famOf(n))} are telling everyone`:', and stands up a little straighter'}.${x}`;log(tx,'story');return tx}
+// the season's turn: the claimant (or the best fit) sulks for every season the seat stays empty
+function seatSeason(){councilFill();const r=ruler();if(!r)return;for(const k of seatEmpty()){if(seatFor(k)<DPS)continue;const w=seatClaim(k)||(famRepFits(k).find(x=>!x.why)||{}).s;
+  if(!w)continue;bump(w,r,-5);if(famKin(w))famNote(w.fm,'seatw',`The ${COUNCIL[k].n.toLowerCase()}'s seat still stands empty`,-3)}}
+// the perks while a seat is held (his OK): Steward +0.5% food and gold a point of farming, Marshal +1% fighting strength a point of fighting, Chaplain +0.2 mood a point of speech
+const seatPerk=k=>{const s=councillor(k);return !s?0:k==='steward'?.005*s.skills.farm:k==='marshal'?.01*s.skills.fight:k==='chaplain'?Math.round(2*s.skills.charm)/10:0};
+let SEATG=[-1,0];const seatGrumble=()=>{if(SEATG[0]!==G.day)SEATG=[G.day,seatEmpty().some(k=>seatFor(k)>=2*DPS)?-2:0];return SEATG[1]};
 // what an adviser wants changed, and why ([law, setting, reason]); only laws that can change now
 function councilWish(k,s){
   const t=x=>s.traits.includes(x),ad=Math.max(1,adults().length),avg=G.settlers.reduce((a,x)=>a+x.mood,0)/Math.max(1,G.settlers.length),W=[];
@@ -13113,27 +13376,30 @@ function heed(s,l,v){
 const heedD=(s,l,v)=>{const o=LAWS[l].o[v];return `${o.s}${o.x?', '+o.x:''}. ${s.name} is pleased.${heedOf(s,l,v).fav?' The rest of the council mutters about favourites.':''}`};
 function evCouncil(){
   if(!ruler())return null;const A=councilAsks();if(!A.length)return null;const [k,s,[l,v,why]]=pick(A),C=COUNCIL[k],r=ruler(),L=LAWS[l],o=L.o[v],c=cncl();
-  return {who:[s],kind:'Council',title:`The ${C.n.toLowerCase()} asks to ${LAWASK[l+v]}`,text:`${s.name}, your ${C.n.toLowerCase()}, keeper of ${C.d}, comes to the hall with a list. "${why}" ${HeW(s)} would like you to ${LAWASK[l+v]}, and has brought a quill in case you agree.`,
+  return {who:[s],kind:'Council',ct:1,stale:()=>councillor(k)!==s||law(l)===v||!!lawWait(l),title:`The ${C.n.toLowerCase()} asks to ${LAWASK[l+v]}`,text:`${s.name}, your ${C.n.toLowerCase()}, keeper of ${C.d}, comes to the hall with a list. "${why}" ${HeW(s)} would like you to ${LAWASK[l+v]}, and has brought a quill in case you agree.`,
     choices:[
       {t:`Agree: ${L.n}, ${o.n.toLowerCase()}`,d:heedD(s,l,v),fn:()=>heed(s,l,v)},
       {t:'Not now',d:`${s.name} will sulk a while.`,fn(){c.n.i=(c.n.i||0)+1;bump(s,r,s.traits.includes('ambitious')?-12:-8);addBuff(s,'Ignored at council',-6,12);
         return `${s.name} rolls up the list, slowly, to show you just how long it was. The answer is no, and the list goes back in the sleeve.`}},
-      {t:'Dismiss them',d:'They leave the council, bitter. Someone else takes the seat.'+famSackW(s),fn(){
+      {t:'Dismiss them',d:'They leave the council, bitter. The seat stands empty until you choose.'+famSackW(s),fn(){
         c.n.x=(c.n.x||0)+1;delete c[k];c.out[s.id]=G.day+2*DPY;bump(s,r,-20);addBuff(s,'Dismissed from council',-12,16);famSack(s);councilFill();const n=councillor(k);
-        return `${s.name} hands back the chain of office and does not say thank you.${n?` ${n.name} is the new ${C.n.toLowerCase()}, and looks nervous.`:' The seat stays empty for now.'}`}}
+        return `${s.name} hands back the chain of office and does not say thank you.${n?` ${n.name} is the new ${C.n.toLowerCase()}, and looks nervous.`:' The seat stands empty until you choose who sits.'}`}}
     ]};
 }
 function evSitting(){
   const A=councilAsks();if(!A.length)return null;
-  return {who:A.map(x=>x[1]),kind:'Council',title:'You hold court',text:'The council files into the hall and everyone talks at once. One at a time, then:<br>'+A.map(([k,s,[l,v,why]])=>`<br><b>${s.name}</b>, your ${COUNCIL[k].n.toLowerCase()}, would like you to ${LAWASK[l+v]}. "${why}"`).join('<br>'),
+  return {who:A.map(x=>x[1]),kind:'Council',title:'The council sits',text:'The council files into the hall and everyone talks at once. One at a time, then:<br>'+A.map(([k,s,[l,v,why]])=>`<br><b>${s.name}</b>, your ${COUNCIL[k].n.toLowerCase()}, would like you to ${LAWASK[l+v]}. "${why}"`).join('<br>'),
     choices:[...A.map(([k,s,[l,v]])=>({t:`Heed the ${COUNCIL[k].n.toLowerCase()}: ${LAWS[l].n}, ${LAWS[l].o[v].n.toLowerCase()}`,d:heedD(s,l,v),fn:()=>heed(s,l,v)})),
       {t:'Change nothing',d:'You called them to listen, and you listened. No one sulks.',fn:()=>'You thank them all warmly and change nothing. They file out, each sure you were nodding at them.'}]};
 }
 const councilSeated=()=>Object.keys(COUNCIL).some(councillor);
 function councilHTML(){
-  const r=ruler();if(!r)return '';councilFill();const S=Object.keys(COUNCIL).map(k=>[k,councillor(k)]).filter(x=>x[1]);
+  const r=ruler();if(!r)return '';councilFill();const S=Object.keys(COUNCIL).map(k=>[k,councillor(k)]).filter(x=>x[1]),E=seatEmpty();
   let h='<h2 class="hh">The council</h2><div class="parch card bcard council">';
-  if(!S.length)return '';// nothing to show until advisers sit (the Later line on Rule says when)
+  if(!S.length&&!E.length)return '';
+  // an empty seat (A2): Choose opens the pick-from list (seatPickHTML)
+  for(const k of E){const d=seatFor(k),why=seatWhy(k),op=HO.crep===k&&!why;h+=`<div class="prow cnrow cnempty"><span class="cnchair">${ic(COUNCIL[k].ic,26)}</span><div><b class="cnnm">The ${COUNCIL[k].n.toLowerCase()}'s seat is empty</b><small class="cnjob">${d<1?'Since today':'For '+nDays(d)}${d>=DPS?' · folk notice':''}</small><div class="sub">${seatLoss(k)}</div></div><button class="btn sm crepb${op?'':' wax'}" data-act="crep" data-k="${k}"${why?' disabled':''}>${op?'Close':'Choose'}</button></div>`;
+    if(op)h+=seatPickHTML(k)}// nothing to show until advisers sit (the Later line on Rule says when)
   const once=famS().rp===famSn();// one Replace a season for the whole council (09-family.js)
   for(const [k,s] of S){const w=councilWish(k,s),o=getOp(s,r),feel=s.buffs.some(b=>b.l==='Ignored at council'&&b.until>G.day)?'Sulking':o>=50?'Loyal':o>=15?'Content':o>-20?'Cool':'Wary',why=famRepWhy(k),op=HO.crep===k&&!why;
     h+=`<div class="prow cnrow">${portrait(s,44)}<div><b class="cnnm">${s.name}</b><small class="cnjob">${cap1(COUNCIL[k].n.toLowerCase())} · ${feel}</small><div class="sub">${w?`Would like to ${LAWASK[w[0]+w[1]]}.`:k==='spymaster'?'Listening at doors. The whispers are just below.':'Happy with the laws, for now.'}</div></div>`
@@ -13142,6 +13408,11 @@ function councilHTML(){
   if(once)h+='<div class="sub crepw">You have changed the council this season. The next change waits for a new season.</div>';
   return h+'<div style="margin-top:6px">'+actBtn('court')+'</div></div>';
 }
+// what an empty seat costs, in a line; the pick-from list for it: fit, the skill that counts, their family, and who expects it
+const seatLoss=k=>({steward:'No steward: the stores and the tax lose their small boost.',marshal:'No marshal: the guards fight without their small edge.',chaplain:'No chaplain: no sermons to lift the mood.',spymaster:'No spymaster: no agents, no schemes, and fewer whispers heard.'})[k];
+function seatPickHTML(k){const sk=COUNSK[k];
+  return `<div class="crep"><div class="sub">Who should be ${COUNCIL[k].n.toLowerCase()}? Fit is their skill for the seat. Whoever expects it will mind if you pass them over.</div>`
+    +seatFits(k).map(({s,why,cl})=>`<div class="prow cfit">${portrait(s,38)}<div><b>${s.name}</b><small>${SKL[sk]} ${s.skills[sk]}${famOn()&&famKin(s)?` · ${famName(famOf(s))}`:''}${cl?' · <span class="cncl">expects the seat</span>':''}</small>${why?`<small class="dn">${why}</small>`:''}</div>${famOn()&&famKin(s)?famChip(s.fm):''}<button class="btn sm${why?'':' wax'}" data-act="seatgo" data-k="${k}" data-id="${s.id}"${why?' disabled':''}>Seat</button></div>`).join('')+'</div>'}
 // the 3 best fits for a seat, each with a word on the fit, the skill that counts most, the family's chip, and Seat (or why they will not)
 const COUNSK={steward:'farm',marshal:'fight',chaplain:'charm',spymaster:'charm'};
 function councilRepHTML(k,o){const F=famRepFits(k),sk=COUNSK[k];
@@ -13635,7 +13906,7 @@ const VIGILW=[
   [ALW,()=>'Before the last candle burns down, the chills pass in the sickroom. Someone credits heaven; the apothecary points quietly at the empty herb bowls.']
 ];
 const ACTS={
-  court:{n:'Hold court',d:'Call the council. Each adviser makes their case; heed one, or none.',cd:DPS,need:()=>{councilFill();return !councilSeated()?'No council yet':!councilAsks().length?'The council is content':''},fn(){queueEvent(evSitting());return 'You call the council to the hall.'}},
+  court:{n:'Call the council',d:'Call the council. Each adviser makes their case; heed one, or none.',cd:DPS,need:()=>{councilFill();return !councilSeated()?'No council yet':!councilAsks().length?'The council is content':''},fn(){queueEvent(evSitting());return 'You call the council to the hall.'}},
   banish:{n:'Banish a troublemaker',d:'Drive out the most disliked adult. Peace returns, mostly.',cd:30,need:()=>troublemaker()?'':'No one deserves it',fn(){
     const t=troublemaker();addGrudge(t,'banished');memPush({k:'banished',sid:t.id,name:t.name,sex:t.sex,traits:t.traits.slice(),d:G.day});removeSettler(t,false,{why:'heartbroken'});// their kin may carry it on (memPass)
     G.settlers.forEach(o=>{if(isKin(o,t))addBuff(o,'Kin banished',-8,10);else addBuff(o,'Peace restored',3,8)});
@@ -14125,8 +14396,8 @@ function evSmAsk(){const sm=smOf(),r=ruler();if(!sm||!r||away(sm)||sick(sm))retu
     text:`${sm.name}, your spymaster, keeper of whispers and keyholes, comes to the hall with ink on ${hisW(sm)} fingers. "${agName(agOf(i))} is in place at House ${rv.house}, and the moment is good. Let me ${SMASK(g,rv)}. I have it all worked out." ${HeW(sm)} has a map, and has already drawn on it.`,
     choices:[{t:`Agree: ${SCG[g].n.toLowerCase()}`,d:`${c} gold. ${SCG[g].d} Odds: ${oddsW(o)}, better for ${sm.name}'s planning. ${sm.name} is pleased.`,get dis(){return G.gold<c},why:'Not enough gold',fn(){const j=rvIx(rv.id);if(j<0||scWhy(j))return 'The moment has passed.';bump(sm,r,8);addBuff(sm,'Heeded at council',6,12);c0.n.a=(c0.n.a||0)+1;return scStart(j,g,.1)}},
       {t:'Not now',d:`${sm.name} will sulk a while.`,fn(){c0.n.i=(c0.n.i||0)+1;bump(sm,r,sm.traits.includes('ambitious')?-12:-8);addBuff(sm,'Ignored at council',-6,12);return `${sm.name} rolls up the map, slowly, so you can see how much work went into it.`}},
-      {t:'Dismiss them',d:'They leave the council, bitter. Someone else takes the seat.'+famSackW(sm),fn(){c0.n.x=(c0.n.x||0)+1;delete c0[k];c0.out[sm.id]=G.day+2*DPY;bump(sm,r,-20);addBuff(sm,'Dismissed from council',-12,16);famSack(sm);councilFill();const n=councillor(k);
-        return `${sm.name} hands back the keys to every door in the hold, and keeps one, you suspect.${n?` ${n.name} is the new spymaster, and already listening.`:' The seat stays empty for now.'}`}}]}}
+      {t:'Dismiss them',d:'They leave the council, bitter. The seat stands empty until you choose.'+famSackW(sm),fn(){c0.n.x=(c0.n.x||0)+1;delete c0[k];c0.out[sm.id]=G.day+2*DPY;bump(sm,r,-20);addBuff(sm,'Dismissed from council',-12,16);famSack(sm);councilFill();const n=councillor(k);
+        return `${sm.name} hands back the keys to every door in the hold, and keeps one, you suspect.${n?` ${n.name} is the new spymaster, and already listening.`:' The seat stands empty until you choose who sits.'}`}}]}}
 EVENTS.push({id:'smask',w:.6,cd:DPY*.6,ok:()=>G.day>=DPY&&G.tut<0&&!!smOf()&&!scOpen()&&!!smAskPick(),make:evSmAsk});
 // the daily work for schemes and secrets (from igDay): ghosts end with a line, the card on the way, the landing; dead lords' secrets fade
 function scDay(){const S=ig().sc,rs=rivals();
@@ -14305,23 +14576,27 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
   {const t=Object.values(ig().their).find(t=>t.hint&&byId(t.sid));if(t)h+=`<div class="warnline">${t.ht||THHINT[0]} ${sm?`${sm.name} is watching the newer faces.`:'Nobody is keeping watch.'}</div>`}
   if(X.length)h+='<h3 class="mh">Secrets you hold</h3>'+X.map(([x,j])=>`<div class="secr"><span class="sseal"></span><div><b>${secName(x)}</b><small>${SECN[x.k]} · found ${yearOf(x.d)}</small></div><button class="btn sm" data-act="secret" data-j="${j}" ${G.modal||G.over?'disabled':''}>Use</button></div>`).join('');
   return h+'</div>'}
-/* Contents of 10-hall.js: the great hall and the person page (Folk moves part A1, 2026-12-12; looks only, no rule changes).
+/* Contents of 10-hall.js: the great hall and the person page (Folk moves part A1, 2026-12-12; looks only, no rule changes; A3 added the kind moves' seals).
    - the room: hallSVG (Gemini's pass-3 art, a room for each rank, in the house's colours), hallLay (where the tables and benches go)
    - who sits where: HSEAT (memory only: fixed at the turn of a season, never while you look), HBENCH, hallTrouble, hallProm, hallSeats, hallNames (same first names get an initial)
-   - the Hall view (the Folk tab): FEELW, feelOf, hallFeel, hallFace, hallMaud, hallHTML; the yard (everyone else, today's portrait wall with its filters): yardHTML
+   - the Hall view (the Folk tab): FEELW, feelOf, hallFeel, hallFace, COURTT, courtNm, courtFaceHTML (the audience floor, HAUD: those who want a word, A2), hallMaud, hallHTML; the yard (everyone else, today's portrait wall with its filters): yardHTML
    - the Hall / Work switch (two banners on a rod in the house colour): fvSwitch
+   - the ruler's spouse's ribbon: consortW
    - the person page, in the pennant list's frame (#penl, PENO 'person'): PERS, openPerson, persRib, persSign, persSeat, persMaud, personHTML (the portrait in oils), its story view (folkDetail, 10-screen.js)
+   - the kind moves on the page (A3; the rules are 09-moves.js): KMSEAL, kmShort, kmRow, persGift, persHon, persProm, persPr, persMoves (the bench of honour in the hall: hallHTML)
    - the hall's picture as a prepared image (A1b): HPLATE, HPFLK, HPTXT, hpKey, hallPic, hallFx, hallPlate
    - the zoom from the map into the hall (Folk moves part A1b, 2026-12-12): hallDoorW, hallDoorBtn, HZ, HZS, HZB, HZAN, HZT, HZX, hzA, hzRM, hzNow, hzDoor, hzOnSeat, hzOk, hzOrig, hzStep, hzFrames, hzDim, hzEnd, hzStart, hzHall, hzIn, hzOut, hzBand, hzBandEnd, hzSpring, the hall's own pinch
    More: docs/screens.md The great hall. Names: docs/where.md. */
 
 /* ---------- the room ---------- */
-// where things stand in the hall's picture (viewBox 400 wide): the council table (cY, none before a council sits), the bench of honour (hY), the benches (bY), the hearth (fY) and the height (H)
-function hallLay(rk,council,nb){
-  const cY=council?254:null,next=council?300:236,hY=next+40,b0=hY+92,bY=[];
+// where things stand in the hall's picture (viewBox 400 wide): the audience floor under the dais (aY, A2: only while someone waits), the council table (cY, none before a council sits),
+// the bench of honour (hY), the benches (bY), the hearth (fY) and the height (H)
+const HAUD=92;
+function hallLay(rk,council,nb,aud){const A=aud?HAUD:0;
+  const aY=aud?224:null,cY=council?254+A:null,next=(council?300:236)+A,hY=next+40,b0=hY+92,bY=[];
   for(let i=0;i<nb;i++)bY.push(b0+i*94);
   const fY=(nb?bY[nb-1]+44:hY+44)+58;
-  return {rk,cY,hY,bY,fY,H:fY+116}}// 40 more under the hearth (A1b): the yard button stands on the floor, the doorway below it leads out to the map
+  return {rk,aY,cY,hY,bY,fY,H:fY+116}}// 40 more under the hearth (A1b): the yard button stands on the floor, the doorway below it leads out to the map
 // the room by rank: hamlet longhouse, village hall, stone barony, earldom with stained glass, kingdom with throne (art: Gemini, mockups-folk-moves/hall-ranks.js); banners in the house's colours
 function hallSVG(L,hc,sh){
   const rk=L.rk,W=400,Hh=L.H,FB=Hh-38,p='gh';
@@ -14384,10 +14659,13 @@ function hallSVG(L,hc,sh){
   const plank=(y,h,i,cl)=>`<rect x="20" y="${y+h+2}" width="360" height="10" rx="4" fill="#1a0d05" opacity=".26"/><rect x="18" y="${y}" width="364" height="${h}" rx="3" fill="url(#${p}gwood)" stroke="#2d1c10" stroke-width="1.5"/><path d="M20 ${y+2}H380" stroke="${rk===4?'#f0cc6a':'#b57d47'}" opacity="${rk===4?.62:.4}"/><rect x="26" y="${y+h}" width="10" height="16" fill="#462a13"/><rect x="364" y="${y+h}" width="10" height="16" fill="#462a13"/>${cl||''}`
     +(rk>=2&&i!=null?`<circle cx="${i%2?26:374}" cy="${y+8}" r="22" fill="url(#${p}gtorch)"/><rect x="${(i%2?26:374)-2}" y="${y+4}" width="4" height="11" fill="#f6ead0" stroke="#2d1c10" stroke-width=".8"/><path class="flk" d="M${i%2?26:374} ${y-3}q3 4 0 7q-3-3 0-7z" fill="#ffb838"/>`:'');
   const council=L.cY?plank(L.cY,24,null,`<rect x="34" y="${L.cY+5}" width="12" height="6" rx="2" fill="#f4e6c2" stroke="#2d1c10" stroke-width=".9"/><circle cx="360" cy="${L.cY+8}" r="3.5" fill="#2d1c10"/>`):'';
-  // the bench of honour: cushioned in the house's colour, kept empty until you raise someone to it (part A3)
-  const honour=plank(L.hY,24,null,[60,130,200,270,340].map(x=>`<rect x="${x-24}" y="${L.hY-7}" width="48" height="10" rx="5" fill="${hc}" stroke="#2d1c10" stroke-width="1.1"/><path d="M${x-20} ${L.hY-4}h40" stroke="#f0cc6a" stroke-width=".9" opacity=".7"/>`).join(''))
-    +`<rect x="150" y="${L.hY+7}" width="100" height="13" rx="2" fill="#e8d6a2" stroke="#8a6420" stroke-width="1"/><text x="200" y="${L.hY+17}" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="8.5" font-weight="700" fill="#5a1910" letter-spacing=".5">SEATS OF HONOUR</text>`;
+  // the bench of honour: cushioned in the house's colour, a cushion a seat (1 as a hamlet to 5 as a kingdom, A3: kmHonN), empty until you raise someone to it
+  const hn=L.hn||5,honour=plank(L.hY,24,null,Array.from({length:hn},(_,i)=>200+(i-(hn-1)/2)*70).map(x=>`<rect x="${x-24}" y="${L.hY-7}" width="48" height="10" rx="5" fill="${hc}" stroke="#2d1c10" stroke-width="1.1"/><path d="M${x-20} ${L.hY-4}h40" stroke="#f0cc6a" stroke-width=".9" opacity=".7"/>`).join(''))
+    +(L.hf?'':`<rect x="150" y="${L.hY+7}" width="100" height="13" rx="2" fill="#e8d6a2" stroke="#8a6420" stroke-width="1"/><text x="200" y="${L.hY+17}" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="8.5" font-weight="700" fill="#5a1910" letter-spacing=".5">SEATS OF HONOUR</text>`);// once anyone sits there, their ribbons say it instead
   const benches=L.bY.map((y,i)=>plank(y,26,i)).join('');
+  // the audience floor (A2): a runner before the dais where those who want a word stand, and its plaque
+  const aud=L.aY==null?'':`<rect x="60" y="${L.aY}" width="280" height="${HAUD-8}" rx="3" fill="#8e2b1d" opacity=".5"/><rect x="66" y="${L.aY+4}" width="268" height="${HAUD-16}" rx="2" fill="none" stroke="#f0cc6a" stroke-width="1.1" stroke-dasharray="5 3" opacity=".7"/>`
+    +`<rect x="150" y="${L.aY+HAUD-17}" width="100" height="13" rx="2" fill="#e8d6a2" stroke="#8a6420" stroke-width="1"/><text x="200" y="${L.aY+HAUD-7}" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="8.5" font-weight="700" fill="#5a1910" letter-spacing=".5">WANTS A WORD</text>`;
   // the sunken hearth, the hound asleep on its rug, the doorway out to the yard
   const f=L.fY;
   const hearth=rk===0?`<g transform="translate(62 ${f-12})"><ellipse cx="0" cy="14" rx="56" ry="26" fill="url(#${p}gtorch)" opacity=".72"/><ellipse cx="0" cy="14" rx="40" ry="20" fill="#6b5c49" stroke="#2d1c10" stroke-width="1.6"/><ellipse cx="0" cy="13" rx="31" ry="14" fill="#231208"/><path d="M-18 16l34-6M-16 10l32 8" stroke="#4a2810" stroke-width="5" stroke-linecap="round"/><path class="flk" d="M-14 14c-1-12 5-18 9-25c3 8 6 5 8-3c3 8 8 6 10 0c2 10 6 14 4 28z" fill="#e05818"/><path d="M-8 15c0-8 4-13 6-18c2 6 5 4 7-2c2 7 5 9 4 20z" fill="#f7a828"/><path d="M-3 15c0-5 2-8 4-11c2 4 3 6 2 11z" fill="#fff2a6"/></g>`
@@ -14416,7 +14694,7 @@ function hallSVG(L,hc,sh){
     +`<pattern id="${p}gst" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 18H36M18 0V9M0 9H36M36 9V18" stroke="#7c6240" stroke-opacity=".22"/></pattern>`
     +`<pattern id="${p}gflag" width="44" height="24" patternUnits="userSpaceOnUse"><path d="M0 24H44M22 0V12M0 12H44M44 12V24" stroke="#45311c" stroke-opacity=".35"/></pattern>`
     +`<pattern id="${p}gmarb" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#eee0c2" fill-opacity=".24"/><rect x="24" y="24" width="24" height="24" fill="#eee0c2" fill-opacity=".24"/><path d="M0 24H48M24 0V48M0 48H48M48 0V48" stroke="#7c6648" stroke-opacity=".26"/></pattern>`
-    +`</defs>${wall}${roof}${win}${ban}${torch}${throne}${floor}${dais}${council}${honour}${benches}${hearth}${hound}${door}<rect width="${W}" height="${Hh}" fill="url(#${p}gfire)"/><rect width="${W}" height="${Hh}" fill="url(#${p}gvig)" pointer-events="none"/></svg>`;
+    +`</defs>${wall}${roof}${win}${ban}${torch}${throne}${floor}${dais}${aud}${council}${honour}${benches}${hearth}${hound}${door}<rect width="${W}" height="${Hh}" fill="url(#${p}gfire)"/><rect width="${W}" height="${Hh}" fill="url(#${p}gvig)" pointer-events="none"/></svg>`;
 }
 
 /* ---------- who sits where ---------- */
@@ -14433,7 +14711,7 @@ function hallTop(){const r=ruler();if(!r)return {dais:[],cn:[]};const sp=byId(r.
   const cn=Object.keys(COUNCIL).map(k=>[k,councillor(k)]);return {dais,cn:cn.some(x=>x[1])?cn.map(([k,s])=>[k,s&&!away(s)?s:null]):[]}}
 function hallSeats(){const sn=Math.floor(G.day/DPS);
   if(HSEAT&&HSEAT.g===G&&HSEAT.n===sn&&HSEAT.rk===G.rank)return HSEAT;
-  const r=ruler(),T=hallTop(),up=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id)),cap=HBENCH[Math.min(4,G.rank||0)]*HPER;
+  const r=ruler(),T=hallTop(),up=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id).concat(kmS().h)),cap=HBENCH[Math.min(4,G.rank||0)]*HPER;
   const c=G.settlers.filter(s=>!isChild(s)&&!s.ruler&&!away(s)&&!up.has(s.id)),bad=r?c.filter(s=>hallTrouble(s,r)).sort((a,b)=>getOp(a,r)-getOp(b,r)):[];
   const good=c.filter(s=>!bad.includes(s)).sort((a,b)=>hallProm(b)-hallProm(a)||a.id-b.id),pick=[...bad,...good].slice(0,cap);
   // the prominent sit nearest the high table; the troublemakers glare from the back
@@ -14451,7 +14729,7 @@ function hallNames(list){const fn=s=>firstName(s),n={},out=new Map();list.forEac
 /* ---------- the Hall view ---------- */
 // how they feel about you, in a word and in hearts (0-5); the hall's marks: a heart when fond, a frown when cool, a storm when they hate you
 const FEELW=[[60,'Devoted to you'],[30,'Fond of you'],[10,'Warm to you'],[-10,'Civil to you'],[-40,'Cold to you'],[-999,'Hates you']];
-const feelOf=(s,r)=>{const o=r&&s!==r?getOp(s,r):0;return {o,w:FEELW.find(x=>o>=x[0])[1],h:Math.max(0,Math.min(5,Math.round((o+100)/40)))}};
+const feelOf=(s,r)=>{const o=r&&s!==r?getOp(s,r):0;return {o,w:FEELW.find(x=>o>=x[0])[1],h:o<=-40?0:Math.max(0,Math.min(5,Math.round((o+100)/40))),c:o>=20?'warm':o>-20?'civil':o>-40?'cold':'hate'}};
 const HHEART='M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z';
 const HFEEL={fond:`<svg viewBox="0 0 24 24"><path d="${HHEART}" fill="#c0301c"/></svg>`,cool:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e8c766" stroke="#6b4a12" stroke-width="1.6"/><circle cx="9" cy="10" r="1.3" fill="#3b2410"/><circle cx="15" cy="10" r="1.3" fill="#3b2410"/><path d="M8.5 16.5q3.5-3 7 0" fill="none" stroke="#3b2410" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   storm:`<svg viewBox="0 0 24 24"><path d="M6 15a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 17 6.5 4 4 0 0 1 18 15z" fill="#5a5a66"/><path d="M12 15l-2 4h3l-2 4" stroke="#e0b020" stroke-width="1.8" fill="none"/></svg>`};
@@ -14459,34 +14737,45 @@ const hallFeel=(s,r)=>{if(!r||s===r)return '';const o=getOp(s,r);return o>=30?'f
 // a face in the hall: x, y in the picture's units, size in px; o.tt a ribbon (their seat), o.k the ruler's face
 function hallFace(s,x,y,sz,L,N,r,o){o=o||{};const f=hallFeel(s,r),pk=!isChild(s)&&s.perkPts>0;
   return `<button class="gp${o.k?' king':''}${o.kid?' kid':''}${sick(s)?' sick':''}" style="left:${(x/4).toFixed(2)}%;top:${(y/L.H*100).toFixed(2)}%" data-act="open" data-id="${s.id}" aria-label="${s.name}${o.tt?', '+o.tt:''}"><span class="fc">${portrait(s,sz)}${f?`<span class="fe ${f}">${HFEEL[f]}</span>`:''}${pk?'<span class="pbadge">Perk</span>':''}</span><span class="nm">${N.get(s.id)||firstName(s)}</span>${o.tt?`<span class="tt">${o.tt}</span>`:''}</button>`}
-function hallMaud(T,bench,r){const bad=bench.filter(s=>hallTrouble(s,r)),cold=bad.sort((a,b)=>getOp(a,r)-getOp(b,r))[0];
+// a face on the audience floor (A2): your own with their first name, a visitor with theirs; the ribbon says what they come for
+// a visitor's name on the floor: short ones whole (Madge, Old Wat), a pedlar by first name (Orrin the tinker: Orrin), a stranger by what they are (an envoy: Envoy)
+const courtNm=ev=>{const c=String(ev.ct);return c.length<=14&&/^[A-Z]/.test(c)?c:/^[A-Z]/.test(c)?c.split(/ the | of /)[0]:({Trade:'Merchant',Craft:'Craftsman',Court:'Envoy',Neighbour:'Riders',Faith:'Friar'})[ev.kind]||'A visitor'};
+const COURTT={Quarrel:'A quarrel',Courtship:'A match',Elder:'Advice',Court:'An offer',Council:'A law',Trade:'Wares',Craft:'Wares',Faith:'A sermon',Neighbour:'A plea'};
+function courtFaceHTML(ev,i,x,y,L,N){const s=courtFace(ev),own=ev.ct===1,tt=own&&ev.kind==='Court'?'A quest':COURTT[ev.kind]||'A word',nm=own?(N.get(s.id)||firstName(s)):courtNm(ev);
+  return `<button class="gp wait" style="left:${(x/4).toFixed(2)}%;top:${(y/L.H*100).toFixed(2)}%" data-act="court" data-i="${i}" aria-label="${own?s.name:s.name} wants a word: ${tt.toLowerCase()}"><span class="fc">${portrait(s,40)}<i class="cdot"></i></span><span class="nm">${nm}</span><span class="tt">${tt}</span></button>`}
+function hallMaud(T,bench,r){const bad=bench.filter(s=>hallTrouble(s,r)),cold=bad.sort((a,b)=>getOp(a,r)-getOp(b,r))[0],C=courtList();
+  if(C.length){const ev=C[0][0],n=ev.ct===1?ev.cw[0].name:courtFace(ev).name,more=AUD.length-1;return `${n} waits to have a word with you${more?`, and ${more>1?numW(more)+' more':'one more'} after`:''}. Folk will wait a year, but not gladly.`}
   if(cold)return gx(`${firstName(cold)} sits at the back and glowers at the high table. I would keep an eye on ${himW(cold)}.`,cold);
   const fond=bench.filter(s=>getOp(s,r)>=30).length;
   if(T.cn.length&&T.cn.some(x=>!x[1]))return 'A seat at the council table stands empty. People notice an empty chair.';
   if(bench.length&&fond>=bench.length/2)return 'A warm hall tonight. Most of these faces are glad to see you.';
   return bench.length?'Supper in the hall. The great and the grumbling sit nearest; the rest eat in the yard.':'A quiet hall. The benches will fill as the hold grows.'}
 function hallHTML(){const r=ruler(),rk=Math.min(4,G.rank||0),T=hallTop(),S=hallSeats();
-  const here=s=>s&&!away(s)&&G.settlers.includes(s),up=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id));
+  const here=s=>s&&!away(s)&&G.settlers.includes(s),hon=kmHon().filter(s=>here(s)&&!T.dais.includes(s)&&!T.cn.some(x=>x[1]===s)),up=new Set([...T.dais,...T.cn.map(x=>x[1]),...hon].filter(Boolean).map(s=>s.id));
   const bench=S.ids.map(byId).filter(s=>here(s)&&!isChild(s)&&!s.ruler&&!up.has(s.id)),kids=S.kids.map(byId).filter(s=>here(s)&&isChild(s)&&!up.has(s.id));
-  const nb=Math.ceil(bench.length/HPER),L=hallLay(rk,T.cn.length>0,nb),shown=[...T.dais.filter(Boolean),...T.cn.map(x=>x[1]).filter(Boolean),...bench,...kids],N=hallNames(shown);
+  const C=courtList(),nb=Math.ceil(bench.length/HPER),L=hallLay(rk,T.cn.length>0,nb,C.length>0),shown=[...T.dais.filter(Boolean),...T.cn.map(x=>x[1]).filter(Boolean),...hon,...bench,...kids],N=hallNames(shown);
   let f='';
   // the dais: spouse, ruler, heir
   const [sp,ru,he]=T.dais;
   if(ru)f+=hallFace(ru,200,124,54,L,N,r,{k:1,tt:titleOf(ru)});
-  if(sp)f+=hallFace(sp,108,132,44,L,N,r,{tt:sp.sex==='f'?'Lady':'Lord'});
+  if(sp)f+=hallFace(sp,108,132,44,L,N,r,{tt:consortW(sp)});
   if(he)f+=hallFace(he,292,132,44,L,N,r,{tt:'Heir'});
-  // the council row: each seat with its ribbon, an empty chair where no one sits
-  T.cn.forEach(([k,s],i)=>{const x=56+i*96;f+=s?hallFace(s,x,L.cY-12,40,L,N,r,{tt:COUNCIL[k].n}):`<span class="gp empty" style="left:${x/4}%;top:${((L.cY-12)/L.H*100).toFixed(2)}%"><span class="fc"></span><span class="tt">${COUNCIL[k].n}</span></span>`});
+  // those who want a word (A2), on the audience floor: a gold dot each; a tap opens their card
+  C.forEach((x,i)=>{f+=courtFaceHTML(x[0],i,200+(i-(C.length-1)/2)*104,L.aY+6,L,N)});
+  // the council row: each seat with its ribbon, an empty chair where no one sits (a tap: choose who sits, A2)
+  T.cn.forEach(([k,s],i)=>{const x=56+i*96;f+=s?hallFace(s,x,L.cY-12,40,L,N,r,{tt:COUNCIL[k].n}):`<button class="gp empty" data-act="seatpick" data-k="${k}" style="left:${x/4}%;top:${((L.cY-12)/L.H*100).toFixed(2)}%" aria-label="The ${COUNCIL[k].n.toLowerCase()}'s seat is empty: choose who sits"><span class="fc"><i class="cdot${seatLong(k)?' red':''}"></i></span><span class="tt">${COUNCIL[k].n}</span></button>`});
+  // the bench of honour (A3): those you raised, in the order seated
+  L.hn=kmHonN();L.hf=hon.length;hon.forEach((s,i)=>{f+=hallFace(s,200+(i-(L.hn-1)/2)*70,L.hY-4,38,L,N,r,{tt:'Honoured'})});
   // the benches, five a bench, filled from the front
   bench.forEach((s,i)=>{const b=Math.floor(i/HPER),c=i%HPER,n=Math.min(HPER,bench.length-b*HPER),x=200+(c-(n-1)/2)*72;f+=hallFace(s,x,L.bY[b]-8,36,L,N,r)});
   // the children by the hearth
-  kids.forEach((s,i)=>{f+=hallFace(s,206+i*56,L.fY-14,32,L,N,r,{kid:1})});
+  kids.forEach((s,i)=>{f+=hallFace(s,200+i*50,L.fY-34+(i%2)*14,32,L,N,r,{kid:1})});// tight by the hound, staggered so names clear each other and the yard button (hunt-A1 #2)
   const yard=G.settlers.filter(s=>!shown.includes(s)).length;
   const key=`<div class="ghk"><span>${HFEEL.fond}fond of you</span><span>${HFEEL.cool}cool</span><span>${HFEEL.storm}hates you</span></div>`;
   return `<div class="gh r${rk}">${hallPic(L,hallSVG(L,houseCol(G.house),shield(G.house,30)))}${f}<button class="gyard" data-act="yard" style="bottom:${(46/L.H*100).toFixed(2)}%">${yard?`${yard} more in the yard`:'The yard'} ›</button>${hallDoorBtn(L)}</div>`
     +`<div class="plmaud ghm">${penMaud(bench.some(s=>hallTrouble(s,r))?'sigh':'smile')}<span><b>${MAUD}:</b> <i>${hallMaud(T,bench,r)}</i></span></div>`+key}
 // the yard: everyone not seated in the hall, as today's portrait wall (the Unhappy and Muttering filters land here)
-function yardHTML(common){const T=hallTop(),S=hallSeats(),inHall=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id).concat(S.ids,S.kids)),ord=(a,b)=>FSNAP.o.get(a.id)-FSNAP.o.get(b.id);
+function yardHTML(common){const T=hallTop(),S=hallSeats(),inHall=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id).concat(S.ids,S.kids,kmS().h)),ord=(a,b)=>FSNAP.o.get(a.id)-FSNAP.o.get(b.id);
   const grown=G.settlers.filter(s=>!isChild(s)&&!inHall.has(s.id)).sort(ord),kids=G.settlers.filter(isChild).sort((a,b)=>age(b)-age(a));
   return `<button class="gback" data-act="hallbk">‹ Back to the hall</button>`+(grown.length?wallSec('folk',`In the yard (${grown.length})`,grown,common,famOn()&&!G.over?' <button class="cgo" data-act="fams">Families ›</button>':''):'<div class="sub">Everyone grown has a seat in the hall.</div>')+wallSec('kids','The children',kids,common)}
 
@@ -14496,8 +14785,8 @@ function openPerson(id,o){const s=byId(id);if(!s||!G||G.over)return;const was=PE
   if(!was&&UI.mp!==false&&speed>0){penSpeed=speed;setSpeed(0)}
   if(document.body)document.body.classList.add('penon');const L=$('#penl');L.hidden=false;L.className='penl k-person';setH(L,'');renderPenList();renderPens();const i=L.querySelector&&L.querySelector('.plin');if(i)i.scrollTop=0}
 // the ribbon under the name: their title, their seat, or what makes them prominent
-function persRib(s){const r=ruler();if(s.ruler)return titleOf(s);if(r&&r.spouse===s.id)return s.sex==='f'?'Lady':'Lord';if(r&&heirOf(r)===s)return 'Heir';
-  const k=Object.keys(COUNCIL).find(k=>councillor(k)===s);if(k)return COUNCIL[k].n;if(isChild(s))return '';
+function persRib(s){const r=ruler();if(s.ruler)return titleOf(s);if(r&&r.spouse===s.id)return consortW(s);if(r&&heirOf(r)===s)return 'Heir';
+  const k=Object.keys(COUNCIL).find(k=>councillor(k)===s);if(k)return COUNCIL[k].n+(s.off?' · '+KMOFF[s.off]:'');if(isChild(s))return '';if(s.off)return KMOFF[s.off];
   const L=famOn()&&s.fm!=null&&famKin(s)?famOf(s):null;if(L&&famHead(L)===s)return 'Head of '+famName(L).replace(/^the /,'the ');
   const j=JOBSKILL[s.job];if(j&&s.skills[j]>=9)return 'Master '+({farm:'farmer',wood:'woodcutter',stone:'mason',build:'builder',guard:'of arms'}[s.job]||'hand');
   return age(s)>=60?'Elder':''}
@@ -14514,8 +14803,32 @@ function persSeat(s){const S=Object.keys(COUNCIL),mine=S.find(k=>councillor(k)==
   if(!fits.length)return `<div class="pseatf"><div class="sub">${firstName(s)} is not among the best three for any seat just now. The council asks for skill: the land and the purse, the spears, souls, and whispers.</div></div>`;
   return `<div class="pseatf"><div class="sub">${once?'You have changed the council this season. The next change waits for a new season.':'One change a season, for the whole council. Whoever gives up the seat will feel passed over.'}</div>`
     +fits.map(([k,f])=>{const o=councillor(k),why=f.why||famRepWhy(k);return `<div class="prow cfit">${portrait(o,34)}<div><b>${COUNCIL[k].n}</b><small>in place of ${o.name} · ${famFitW(k,s,o)}</small>${why?`<small class="dn">${why}</small>`:''}</div><button class="btn sm${why?'':' wax'}" data-act="crepgo" data-k="${k}" data-id="${s.id}"${why?' disabled':''}>Seat</button></div>`}).join('')+'</div>'}
+// the kind moves (A3, rules in 09-moves.js): four wax seals in one row; a used one greys and says when it returns; Gift, Honour and Promise open a fold under the row
+const KMSEAL=[['talk','Talk','Court'],['gift','A gift','gold'],['honour','Honour','renown'],['promise','Promise','heart']];
+const kmShort=w=>w==='A promise is open'?'promised':w.replace(/^Again /,'').toLowerCase();
+const kmRow=(b,sm,act,k,lbl,no)=>`<div class="prow kmr"><div><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><button class="btn sm${no?'':' wax'}" data-act="${act}"${k!=null?` data-k="${k}"`:''}${no?` disabled aria-label="${lbl}: ${no}"`:''}>${lbl}</button></div>`;
+function persGift(s){const w=kmWhy(s,'gift'),n=firstName(s);
+  return `<div class="pseatf">${[0,1].map(b=>{const c=kmGiftCost(s,b);return kmRow(b?'A fine gift':'A token',`${c} gold · ${!b&&kmProud(s)?`${n} may think a token beneath ${himW(s)}`:b?'lifts liking a good deal':'lifts liking a little'}`,'kmgift',b,'Give',w||(G.gold<c?'Not enough gold':''))}).join('')}`
+    +(hasTr(s,'greedy')?`<div class="sub">${n} is greedy: loves a gift, and expects a bigger one each time.</div>`:hasTr(s,'pious')?`<div class="sub">${n} is pious, and thinks less of fine things than most.</div>`:'')+(w?`<div class="sub">${w}.</div>`:'')+'</div>'}
+function persHon(s){const w=kmWhy(s,'honour'),n=firstName(s),o=kmBumps(),H=kmHon(),N=kmHonN();let h='';
+  h+=kmOnBench(s)?`<div class="sub">${n} sits in honour, near the high table.</div>`:kmRow('Up the table',o?`bumps ${o.name} down, who will mind`:`${H.length} of ${N} seats of honour taken`,'kmseat',null,'Seat',w);
+  if(s.off)h+=`<div class="prow kmr"><div><b>${KMOFF[s.off]}</b><small>for life · taking it back means a big grudge, and the family's</small></div><button class="btn sm" data-act="kmstrip">${PERS.strip?'Sure? Take it':'Take it back'}</button></div>`;
+  else{const F=kmOffFree(),E=kmExpect(s),low=hallProm(s)<10;
+    h+=F.length?F.slice(0,3).map(k=>kmRow(KMOFF[k],E.length?low?`${E.map(firstName).join(', ')} expected it, and will be angry`:`${firstName(E[0])} hoped for one, and will sulk`:'a court office, for life','kmoff',k,'Grant',w)).join('')
+      :`<div class="sub">Every court office is taken (${numW(kmOffN())} at your rank).</div>`}
+  if(Object.keys(COUNCIL).some(councillor))h+=`<button class="pmore" data-act="pseat" aria-expanded="${!!PERS.seat}">Council seat ${PERS.seat?'‹':'›'}</button>${PERS.seat?persSeat(s):''}`;
+  return `<div class="pseatf">${h}${w&&w!=='Answer the card first'?`<div class="sub">${w==='Next season'?'Two moves a season, across the hold: the next waits for a new season.':`Honoured this year: again in ${w.replace(/^Again in /,'')}.`}</div>`:''}</div>`}
+function persProm(s){const w=kmWhy(s,'promise');if(s.pr)return `<div class="pseatf"><div class="sub">One promise at a time. Keep this one first.</div></div>`;
+  const O=kmPrOpts(s,3),want=s.km&&s.km.w,how={seat:'keep it by seating them in honour',office:'keep it by granting an office',build:'keep it by building it',gold:'keep it by paying it, here'};
+  return `<div class="pseatf">${O.map(o=>kmRow(kmPrW(o).replace(/^./,c=>c.toUpperCase()),o.k===want?'what they want most':how[o.k],'kmprom',o.k,'Promise',w)).join('')}<div class="sub">About two years to keep it.${kmFsOp()<0?' Since the house was called Forsworn, promises count for less.':''}${w?` ${w}.`:''}</div></div>`}
+function persPr(s){const p=s.pr;if(!p)return '';const n=Math.max(1,Math.ceil((p.u-G.day)/DPS));
+  return `<div class="pprom">${ic('pin',14)}<span>Promised ${kmPrW(p)} · ${numW(n)} season${n>1?'s':''} left</span>${p.k==='gold'?`<button class="btn sm wax" data-act="kmpay"${G.gold<p.x?' disabled':''}>Pay</button>`:''}</div>`}
+function persMoves(s){if(s.ruler||isChild(s)||!G.settlers.includes(s)||away(s))return '';const P=PERS;
+  const row=KMSEAL.map(([k,l,i])=>{const w=kmWhy(s,k),on=P.f===k;return `<button class="pseal${on?' on':''}${w?' used':''}" data-act="km" data-k="${k}"${k==='talk'&&w?' disabled':''}${k==='talk'?'':` aria-expanded="${on}"`}><span class="pws">${waxSeal(i)}</span><span class="pl">${l}</span>${w?`<small>${kmShort(w)}</small>`:''}</button>`}).join('');
+  return `${illumH('Your moves')}<div class="pseals">${row}</div>${persPr(s)}${P.msg?`<div class="pkmsg">${P.msg}</div>`:''}${P.f==='gift'?persGift(s):P.f==='honour'?persHon(s):P.f==='promise'?persProm(s):''}`}
 // Maud's word on them: their trouble first, then what is worth knowing
 function persMaud(s){const r=ruler(),f=feelOf(s,r),n=firstName(s),he=heW(s),He=HeW(s),his=hisW(s);
+  if(s.pr&&s.pr.u-G.day<=DPS&&!s.ruler)return gx(`You promised ${n} ${kmPrW(s.pr)}. ${He} has not forgotten, and the season is nearly out.`,s);
   if(s.ruler)return s.mood<35?`You look tired. The hold can spare you for an afternoon, whatever you think.`:`The hold is yours to keep. I only write it down.`;
   if(isChild(s))return age(s)<3?`${n} mostly sleeps and wails. A fine voice for a herald, one day.`:`${n} is underfoot everywhere. I am told that is what children are for.`;
   const fd=feudsOf(s).find(([,x])=>x.st>=2);if(fd)return gx(`${n} and ${fd[0].name} are at each other's throats over ${fd[1].w}. Work them apart, or judge it.`,s);
@@ -14532,14 +14845,13 @@ function persMaud(s){const r=ruler(),f=feelOf(s,r),n=firstName(s),he=heW(s),He=H
 function personHTML(){const s=PERS&&byId(PERS.id);if(!s)return '<div class="plin"></div>';const r=ruler(),f=feelOf(s,r),nm=s.name,rib=persRib(s),he=s.sex==='m';
   const x=`<button class="ix" data-act="penx" aria-label="Close">&times;</button>`;
   if(PERS.v==='story')return `<div class="plin pers story">${x}<div class="pstop"><button class="gback" data-act="pstory">‹ ${firstName(s)}</button></div><div class="plttl"><span class="pmini">${portrait(s,40)}</span><h3><span><span class="dl">${nm[0]}</span>${nm.slice(1)}</span></h3></div><div class="plbody">${illumH('Friends, rivals and story')}${folkDetail(s,new Set())}</div></div>`;
-  const hearts=s.ruler?'':`<div class="phearts" aria-label="${f.w}">${[0,1,2,3,4].map(i=>`<svg viewBox="0 0 24 24"><path d="${HHEART}" fill="${i<f.h?'#c0301c':'none'}" stroke="#a8331f" stroke-width="1.8"/></svg>`).join('')}</div><div class="pfeel">${f.w}</div>`;
+  const hearts=s.ruler?'':`<div class="phearts" aria-label="${f.w}">${[0,1,2,3,4].map(i=>`<svg viewBox="0 0 24 24"><path d="${HHEART}" fill="${i<f.h?'#c0301c':'none'}" stroke="#a8331f" stroke-width="1.8"/></svg>`).join('')}</div><div class="pfeel f-${f.c}">${f.w}</div>`;
   const tags=`<div class="ptags"><span class="tag mood" style="--mc:${moodCol(s.mood)}">${moodFace(s.mood,13)}${moodW(s.mood)}</span><span class="tag">${ageW(age(s))}</span>${s.traits.map(tagHTML).join('')}${(s.perks||[]).map(p=>perkTag(s,p)).join('')}</div>`;
-  const canSeat=!s.ruler&&!isChild(s)&&Object.keys(COUNCIL).some(councillor);
-  const seal=canSeat?`${illumH('Your moves')}<div class="pseals"><button class="pseal${PERS.seat?' on':''}" data-act="pseat" aria-expanded="${!!PERS.seat}"><span class="pws">${waxSeal('renown')}</span>Council seat</button></div>${PERS.seat?persSeat(s):''}`:'';
+  const seal=persMoves(s);
   const jp=PERS.jp&&!isChild(s)&&!sick(s)&&!away(s)?jobPick(s):'';
   return `<div class="plin pers"><span class="pcandle"></span>${x}<div class="poil"><span class="pframe" style="--mc:${moodCol(s.mood)}"><span class="pin2">${portrait(s,100)}</span>${!isChild(s)&&s.perkPts>0?'<span class="pbadge">Perk</span>':''}</span>`
-    +`<div class="pr"><h3><span class="pnm"><span class="dl">${nm[0]}</span>${nm.slice(1)}</span><button class="pquill" data-act="rename" data-id="${s.id}" aria-label="Rename ${nm}">${ic('quill',15)}</button></h3>${rib?`<span class="prib">${rib}</span>`:''}${hearts}</div></div>${tags}`
-    +`<div class="plbody">${s.perkPts>0?perkBtn(s):''}${seal}${persSign(s)}${jp}<button class="pmore" data-act="pstory">Friends, rivals and ${s.ruler||isChild(s)?'':he?'his ':'her '}story ›</button></div>`
+    +`<div class="pr"><h3${Math.max(...nm.split(' ').map(w=>w.length))>7?' class="lng"':''}><span class="pnm"><span class="dl">${nm[0]}</span>${nm.slice(1)}</span><button class="pquill" data-act="rename" data-id="${s.id}" aria-label="Rename ${nm}">${ic('quill',15)}</button></h3>${rib?`<span class="prib">${rib}</span>`:''}${hearts}</div></div>${tags}`
+    +`<div class="plbody">${s.perkPts>0?perkBtn(s):''}${seal}${persSign(s)}${jp}<button class="pmore" data-act="pstory">Friends, rivals and ${s.ruler?'your ':he?'his ':'her '}story ›</button></div>`
     +`<div class="plmaud">${penMaud(s.mood<35||f.o<=-40?'sigh':'smile')}<span><b>${MAUD}:</b> <i>${persMaud(s)}</i></span></div></div>`}
 
 // the Hall / Work switch: two banners in the house colour on an oak rod; the open one hangs low with a gold stud, the other is pulled up and greyed
@@ -14644,6 +14956,9 @@ function hzSpring(el){if(!el||!el.style)return;const t=el.style.transform;el.sty
   const up=e=>{if(P&&e.touches.length<2){hzSpring(P.el);P=null}};v.addEventListener('touchend',up,{passive:true});v.addEventListener('touchcancel',up,{passive:true});
   v.addEventListener('gesturestart',e=>{if(gh(e))e.preventDefault()});// an iPhone's own page zoom, on the hall picture
   v.addEventListener('wheel',e=>{if(!e.ctrlKey||!gh(e))return;e.preventDefault();if(HZ)return;const t=hzNow();if(t-WT>250)WZ=0;WT=t;if(e.deltaY>0){WZ+=e.deltaY;if(WZ>40){WZ=0;hzOut()}}},{passive:false})}}
+
+// the ruler's spouse's ribbon: a wife takes the rank's title from a barony up (Baroness, Countess, Queen), a husband is Lord, or Prince in a kingdom (hunt-A1 #8)
+function consortW(s){return s.sex==='f'?(G.rank>=2?RANKS[G.rank].tf:'Lady'):(G.rank>=4?'Prince':'Lord')}
 /* Contents of 10-screen.js: What is on screen: icons, portraits, the tabs, cards, input and the guide.
    - icons & portraits: ICONS, ic, waxSeal (WAXEMB, WAXN), gBody, pNeck (necklaces), pScarf, pScar (scars and eyepatches), portrait
    - rendering: renderTop (with the ruler medallion, medal), alerts, the rank badge and its Next card (myL, rankF, rankBadge, inhWhereL, rankSheetHTML), projCard (the Build tab's), the Hold tab (jobTiles; under the map: EMORD, isEmerg, emSay, MWO, WKO, mwMaud, emList, mWarn, afoot, wdl, wkTab, bMed, afMed, workRow; renderHold), the pennants and the house banner (PENS, PENH, penOf, ALHOME, ALKEY, alertHome, PENBT, ACTBT, penBt, penR, alR, rvOk, houseMoves, PENC, PENDS, penDisKey, penDisOk, penData, PENI, PENSAY, PENO, renderPens, penSide, penListHTML, renderPenList, penFit, openPen, closePen), the Folk tab (the yard behind the Hall: folkTile, wallSec; folkCard and folkDetail, also the person page's story; the Hall and the person page are in 10-hall.js; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild (the calling card: callOpen, callCard), renderHouse (rulerCard with the callings title), renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war, ev.cls (the opening card: inhc); love cards: loveHearts), refresh, setView, begin, showStart
@@ -15127,8 +15442,8 @@ const ALKEY={s:'folk',sj:'folk',perks:'folk',build:'folk',r:'war',plot:'plot',ma
 function alertHome(a){const k=a[2]||'',[w,v]=k.split(':'),m=ALHOME[w];if(m&&m[v])return m[v];if(ALKEY[w])return ALKEY[w];if(m)return w==='b'||w==='u'?'folk':'store';
   const t=a[1]||'';return /spying/.test(t)?'plot':/exile/.test(t)?'house':/raid|guard|hostile/i.test(t)?'war':/food|granar|winter|wood|wool|drought|stone|gold|farm/i.test(t)?'store':/folk|people|mood|unhappy|bed|crowd/i.test(t)?'folk':'house'}
 // the button's word for a jump
-const PENBT={j:'Folk',f:'Folk',s:'See',sj:'Move',r:'See',a:'Go',b:'Build',u:'Build',build:'Build',law:'Taxes',match:'Match',heir:'Heir',card:'Why',rp:'Choose',cellar:'Judge',perks:'Perks',plot:'See',hp:'See',council:'Council'};
-const ACTBT={court:'Court',feast:'Feast',tools:'Tools',clothes:'Clothes',hunt:'Hunt',pray:'Vigil',settle:'Settle',banish:'Banish',sell:'Sell'};
+const PENBT={court:'See',seat:'Choose',j:'Folk',f:'Folk',s:'See',sj:'Move',r:'See',a:'Go',b:'Build',u:'Build',build:'Build',law:'Taxes',match:'Match',heir:'Heir',card:'Why',rp:'Choose',cellar:'Judge',perks:'Perks',plot:'See',hp:'See',council:'Council'};
+const ACTBT={court:'Council',feast:'Feast',tools:'Tools',clothes:'Clothes',hunt:'Hunt',pray:'Vigil',settle:'Settle',banish:'Banish',sell:'Sell'};
 const penBt=k=>{const [w,v]=k.split(':');if(w==='j')return {farm:'Farms',wood:'Wood',stone:'Stone',guard:'Guards',build:'Builders'}[v]||'Folk';if(w==='a')return ACTBT[v]||'Go';return PENBT[w]||'Go'};
 // one row: g the gem (r bad, w warn, i quiet, m a move), t the words, k the jump (goFix), mv the move's kind for its play count, fix permanent status (not dismissible)
 const penR=(g,t,k,mv,fix)=>({g,t,k,mv,fix});
@@ -15161,6 +15476,10 @@ function penData(){if(PENC)return PENC.p;
   // plot: the spy trip (an alert), agents and their schemes, whispers at home (quiet info clue, not a stuck gold dot)
   if(G.ig)R.forEach((rv,i)=>{const a=agOf(i);if(!a||rv.burnt)return;const sc=scOf(i);P.plot.rows.push(penR('i',sc?`${agName(a)} at House ${rv.house}: ${SCG[sc.g].n.toLowerCase()}, under way.`:`${agName(a)} is your agent at House ${rv.house}.`,'r:'+i))});
   {const hs=G.settlers.filter(hinted);if(hs.length)P.plot.rows.push(penR('i',(hs.length>1?`${hs.length} of your folk have been heard whispering.`:`${hs[0].name} has been heard whispering.`)+' Guards on the gate make a coup harder.','plot'))}
+  // folk (A2): one line for those who wait in the hall, one for each empty council seat (red once it has stood empty a season)
+  if(ruler()&&!G.over){courtList();const n=AUD.length;if(n)P.folk.rows.unshift(penR('w',n>1?`${capW(n)} folk wait in the hall to have a word.`:`${courtWaitName()} waits in the hall to have a word.`,'court'));
+    for(const k of seatEmpty())P.folk.rows.unshift(penR(seatLong(k)?'r':'w',`The ${COUNCIL[k].n.toLowerCase()}'s seat is empty.`,'seat:'+k));
+    const pr=kmPen();if(pr)P.folk.rows.unshift(penR(...pr))}// a promise falling due (A3, 09-moves.js)
   // the house: moves first, then the heir and the seat when no warning says it already (permanent status, quiet pearl unless critical)
   const keep=(k,r)=>!(penDisOk(k,r)&&(PENDS[penDisKey(k,r)]||0)>G.day);
   const mv=houseMoves().filter(r=>keep('house',r));P.house.mv=mv;
@@ -15424,6 +15743,7 @@ function workHTML(common,goTo){
   {const list=inG('kids');if(list.length){const open=isOpen('kids',list);h+='<div class="fgrp" data-g="kids">'+groupHead('kids','Children',list.length,`${list.filter(s=>age(s)>=7&&s.ap&&!s.ap.r).length} learning a trade`,list,open,'')+(open?tileGrid(list,common):'')+'</div>'}}
   return h;
 }
+let HAUDS=0;// scroll the waiting into view on the next Folk tab draw (A2)
 function renderFolk(){
   if(!FFIL.some(f=>f[0]===UI.f))UI.f='all';
   // reasons every grown-up shares (the tavern, crowding) stay off the rows; the Hold tab warns about those
@@ -15444,6 +15764,8 @@ function renderFolk(){
     h+=`<div class="parch card asked"><button class="x" data-act="ffil" data-k="all" aria-label="Close">×</button><h3 class="sh">${UI.f==='unhappy'?'Unhappy':'Muttering about the seat'} (${l.length})</h3>${l.length?l.map(s=>`<button class="cgo" data-act="whoat" data-id="${s.id}">${s.name} ›</button>`).join(''):'<div class="sub">No one, for now.</div>'}${UI.f==='unhappy'?`<div class="moodacts">${ACTMOOD.map(actBtn).join('')}<button class="btn" data-act="gofix" data-k="law:work">Or ease the laws</button></div>`:''}</div>`}
   h+=FV==='hall'?hallHTML():FV==='yard'?yardHTML(common):workHTML(common);
   $('#v-folk').innerHTML=h;
+  // holding court (A2): opening the tab with folk waiting, a short screen (the itch.io box) scrolls just far enough to show them, once per visit
+  if(HAUDS){HAUDS=0;const w=FV==='hall'&&document.querySelector('#v-folk .gp.wait'),m=$('#main');if(w&&m&&w.getBoundingClientRect&&m.getBoundingClientRect){const d=w.getBoundingClientRect().bottom+34-m.getBoundingClientRect().bottom;if(d>0)m.scrollTop+=d}}
   if(goTo)jumpTo(()=>goTo==='kids'?document.querySelector('#v-folk .pwhead[data-s="kids"]')||document.querySelector('#v-folk .pwhead[data-s="house"]'):document.querySelector(`#v-folk .fgrp[data-g="${goTo}"] .ghead`));
 }
 function upgHTML(t){
@@ -15487,9 +15809,11 @@ function bSeen(look){const nw=!G.bsn;if(nw){G.bsn=[];look=1}const s=new Set(G.bs
   if(look){G.bsn.push(...n);return []}return n}
 // a red dot on the tab where a Hold warning is fixed (bad, warn, or a flagged info), in years 1-2 while no guide runs: on a phone browser the
 // warnings sit below the map, off screen, and a playtest that skipped the guide never saw them or built a cottage (2026-11-30). From year 3 the Hold row shows needs.
-const FIXTAB=k=>/^(j|f|s|sj|plot)(:|$)/.test(k)?'folk':/^(b|u|build)(:|$)/.test(k)?'build':k?'house':'';
+const FIXTAB=k=>/^(j|f|s|sj|plot|court|seat)(:|$)/.test(k)?'folk':/^(b|u|build)(:|$)/.test(k)?'build':k?'house':'';
+// Holding court (A2): the Folk tab's dot is gold while folk wait in the hall or a council seat is newly empty, red once a seat has stood empty a season.
 function tabWarn(){if(!G)return;const t=new Set();if(!G.over&&G.day<2*DPY&&!(G.tut>=0))for(const a of alerts())if(a[2]&&(a[0]!=='info'||a[3]))t.add(FIXTAB(a[2]));
-  document.querySelectorAll('#tabs button').forEach(b=>{const w=t.has(b.dataset.tab)&&view!==b.dataset.tab;let e=b.querySelector('.twarn');if(!w){if(e&&e.remove)e.remove();return}if(!e){e=document.createElement('i');e.className='twarn';b.appendChild(e)}})}
+  const se=G.over?[]:seatEmpty();if(se.some(seatLong))t.add('folk');const gold=!G.over&&!t.has('folk')&&(AUD.some(x=>x[1]===G)||se.length>0);
+  document.querySelectorAll('#tabs button').forEach(b=>{const g=gold&&b.dataset.tab==='folk',w=(t.has(b.dataset.tab)||g)&&view!==b.dataset.tab;let e=b.querySelector('.twarn');if(!w){if(e&&e.remove)e.remove();return}if(!e){e=document.createElement('i');b.appendChild(e)}e.className='twarn'+(g?' gold':'')})}
 function buildBadge(){const b=document.querySelector('#tabs [data-tab="build"]');if(!b||!G)return;const n=G.over?0:bSeen(0).length;let e=b.querySelector('.tbadge');
   if(!n){if(e&&e.remove)e.remove();return}if(!e){e=document.createElement('b');e.className='tbadge';b.appendChild(e)}e.textContent=n}
 // an upgrade worth listing: built, a level left, and its rank or smithy is there (short goods still list it)
@@ -15500,10 +15824,11 @@ function upLater(){const ts=Object.keys(UPG).filter(t=>G.built[t]&&lv(t)<UPG[t].
 const lvTag=t=>UPG[t]&&G.built[t]&&lv(t)?`<i class="lvtag l${lv(t)}">${ULV[lv(t)]}</i>`:'';
 // the building's own map art on a patch of this season's ground, kept as a picture so the daily redraw is cheap
 const BPIC={};
+// willReadFrequently: painted on the processor, so saving the picture never waits for the graphics card to finish the map (that wait was up to a second on a big hold, full screen)
 // dy: move the building down by that share of the height (the House tab's seat tile: the hall, keep and palace draw above their footprint); bare: no ground patch (landPic)
 function bPic(t,L,w,h,dy,bare){
   const si=seasonIdx(),k=[t,L,si,w,h,G.built.cathedral?1:0,houseCol(),dy||0,bare?1:0].join('|');if(k in BPIC)return BPIC[k];
-  let u='';try{const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;const c=cv.getContext('2d');c.scale(2,2);
+  let u='';try{const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;const c=cv.getContext('2d',{willReadFrequently:true});c.scale(2,2);
     const g=c.createRadialGradient(w/2,h*.72,4,w/2,h*.72,w*.5);g.addColorStop(0,PAL.light[si]);g.addColorStop(.55,PAL.base[si]);g.addColorStop(1,'rgba(0,0,0,0)');if(!bare){c.fillStyle=g;c.fillRect(0,0,w,h)}
     const big=PICBIG[t]||1,s=h/TS*.92/big;c.translate(w/2-TS*s*(PICX[t]||.5),h-TS*s*big-2+(dy||0)*h);c.scale(s,s);
     const old=G.lv[t];if(L!=null)G.lv[t]=L;const l=L!=null?L:(UPG[t]?lv(t):0);
@@ -15622,7 +15947,7 @@ function shareSVG(fonts){
 async function shareBlob(){
   const svg=shareSVG(await shareFonts()),img=new Image();
   await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
-  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;cv.getContext('2d').drawImage(img,0,0,1080,1350);
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;cv.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,1080,1350);
   return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('no picture')),'image/png'));
 }
 // the words that go with the picture
@@ -16265,7 +16590,7 @@ function setView(v){
   if(v!=='hold')tally1('tab-'+v);
   closePen();const from=view;view=v;confirmStop=false;if(v!=='folk')FIXJOB=null;if(from==='folk'&&v!=='folk'&&!HZ)HZS=null;// left the hall by a tab: no way back by the door (A1b)
   // leaving the Folk tab folds it all back up: the open card, the job picker, the groups and the card's own folds
-  if(from==='folk'&&v!=='folk'){expanded=null;JP=null;for(const k in FO)delete FO[k]}if(v==='folk'&&from!=='folk'){FSNAP=null;FV='hall';JP=null}if(from==='folk'&&v!=='folk'&&(UI.f==='unhappy'||UI.f==='hint'))uiSet('f','all');
+  if(from==='folk'&&v!=='folk'){expanded=null;JP=null;for(const k in FO)delete FO[k]}if(v==='folk'&&from!=='folk'){FSNAP=null;FV='hall';JP=null;HAUDS=1}if(from==='folk'&&v!=='folk'&&(UI.f==='unhappy'||UI.f==='hint'))uiSet('f','all');
   if(G&&!G.over&&UI.mp!==false){
     if(from==='hold'&&v!=='hold'&&speed>0&&!wide()){menuSpeed=speed;setSpeed(0)}// on a computer the map stays in view, so time keeps moving
     else if(v==='hold'&&menuSpeed){if(speed===0&&!BI&&!nameCur)setSpeed(menuSpeed);menuSpeed=0}
@@ -16471,6 +16796,12 @@ document.addEventListener('click',e=>{
   else if(a==='open'){const id=+t.dataset.id;JP=null;auPlay('scroll');openPerson(id)}
   else if(a==='pjob'){if(PERS){PERS.jp=!PERS.jp;renderPenList()}}
   else if(a==='pseat'){auPlay('tap');if(PERS){PERS.seat=!PERS.seat;renderPenList()}}
+  // the kind moves on a person's page (A3, 09-moves.js): Talk at once; Gift, Honour, Promise open a fold; the result stays on the page as a line
+  else if(/^km/.test(a)){const s=PERS&&byId(PERS.id);if(s){const k=t.dataset.k;let r=null;
+    if(a==='km'){if(k==='talk')r=kmTalk(s);else{auPlay('tap');PERS.f=PERS.f===k?null:k;PERS.seat=false;PERS.strip=0}}
+    else if(a==='kmgift')r=kmGift(s,+k);else if(a==='kmseat')r=kmSeat(s);else if(a==='kmoff')r=kmOffice(s,k);else if(a==='kmprom')r=kmPromise(s,k);else if(a==='kmpay')r=kmPay(s);
+    else if(a==='kmstrip'){if(PERS.strip)r=kmStrip(s);else{auPlay('tap');PERS.strip=1}}
+    if(r){PERS.msg=r;PERS.f=null;PERS.strip=0;auPlay('decree')}refresh()}}
   else if(a==='pstory'){auPlay('tap');if(PERS){PERS.v=PERS.v==='story'?'':'story';PERS.jp=false;renderPenList();const i=$('#penl .plin');if(i)i.scrollTop=0}}
   else if(a==='yard'){auPlay('tap');FV='yard';renderFolk();$('#main').scrollTop=0}
   else if(a==='hzout'){auPlay('tap');hzOut()}// the hall's doorway: out to the map (A1b, 10-hall.js)
@@ -16572,6 +16903,9 @@ document.addEventListener('click',e=>{
   else if(a==='fampg'){auPlay('tap');FAMPG=+t.dataset.id;if(BI&&BI.fams){$('#binfo').innerHTML=binfoHTML();$('#binfo').scrollTop=0}else openBinfo({fams:1})}
   else if(a==='famall'){FAMALL=!FAMALL;$('#binfo').innerHTML=binfoHTML()}
   else if(a==='crep'){auPlay('tap');HO.crep=HO.crep===t.dataset.k?null:t.dataset.k;renderHouse()}
+  else if(a==='court'){auPlay('scroll');courtOpen(+t.dataset.i)}
+  else if(a==='seatpick'){auPlay('tap');goFix('seat:'+t.dataset.k)}
+  else if(a==='seatgo'){const r=seatFill(t.dataset.k,+t.dataset.id);HO.crep=null;if(r){auPlay('decree');toast(r)}refresh()}
   else if(a==='crepgo'){const r=famReplace(t.dataset.k,+t.dataset.id);HO.crep=null;if(r){auPlay('decree');toast(r)}refresh()}
   else if(a==='famact'){const r=famAct(+t.dataset.id,t.dataset.k);if(r){auPlay('tap');toast(r)}refresh();if(BI&&BI.fams)$('#binfo').innerHTML=binfoHTML()}
   else if(a==='perks'){auPlay('tap');openBinfo({perks:1})}
@@ -17040,7 +17374,7 @@ function famHomePic(Ls){
   const si=seasonIdx(),k=[si,lv('hut'),hstyI(),G.built.keep,G.built.palace,G.built.hall,homeKey()].concat(hs.map(o=>o.p.hall?'H'+o.c:o.p.x+','+o.p.y+o.c)).join('|');
   if(FHPIC[k])return FHPIC[k];
   const W=360,H=150;let u='';
-  try{const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const c=cv.getContext('2d');c.scale(2,2);
+  try{const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const c=cv.getContext('2d',{willReadFrequently:true});c.scale(2,2);
     const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#bcd4e0');g.addColorStop(1,'#efe3c2');c.fillStyle=g;c.fillRect(0,0,W,H);
     c.fillStyle='#f4d66a';c.beginPath();c.arc(326,26,12,0,7);c.fill();
     c.fillStyle=PAL.dark[si];c.beginPath();c.moveTo(0,104);c.quadraticCurveTo(90,74,180,96);c.quadraticCurveTo(270,118,360,90);c.lineTo(360,H);c.lineTo(0,H);c.fill();
