@@ -1442,7 +1442,7 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 /* the Cruel list (his note 2026-12-13, "make it match"): the same rows as Kind (kmLine) on a lapis night page hanging from the Cruel panel; a row asking Sure? turns madder red */
 .pseatf.dark{display:block;margin:-2px 0 4px;padding:2px 10px 8px;border:1px solid #2d1b0e;border-top:0;border-radius:0 0 5px 5px;background:radial-gradient(ellipse 90% 50% at 80% 0,rgba(240,207,116,.12),transparent 70%),linear-gradient(#24385f,#1b2a48)}
 .pseatf.dark .kml{border-bottom-color:rgba(240,207,116,.22)}.pseatf.dark .kml b{color:#f4e9d1}.pseatf.dark .kml small{color:#c3b89e}.pseatf.dark .kml em:after{color:#e0ac3a}
-.pseatf.dark .kml:active:not(:disabled){background:rgba(240,207,116,.12)}.pseatf.dark .kml:disabled b{color:#8f8a80}.pseatf.dark .kml:disabled small{color:#7f7a70}
+.pseatf.dark .kml:active:not(:disabled){background:rgba(240,207,116,.12)}.pseatf.dark .kml:disabled b{color:#a39e92}.pseatf.dark .kml:disabled small{color:#b3ab94}
 .pseatf.dark .kml.sure{width:calc(100% + 20px);margin:0 -10px;padding-inline:23px 12px;background:rgba(158,43,37,.55)}.pseatf.dark .kml.sure b{color:#ffe2c8}
 .kmnote{margin:6px 2px 0;font:italic 400 12.5px/1.3 var(--f-body);text-align:center;color:#7a5a38}.pseatf.dark .kmnote,.pseatf.dark>.sub{color:#c3b89e}
 /* the Kind and Cruel banner, his pick I (2026-12-13): two flat painted panels in walnut ink (KMART), a vellum label on each; the side not chosen greys */
@@ -1462,12 +1462,12 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 .kml b{display:block;font:400 15.5px/1.1 var(--f-display);color:#4a2410}.kml small{display:block;margin-top:1px;font:italic 400 12.5px/1.25 var(--f-body);color:#7a5a36}
 .kml em{font:400 13px/1 var(--f-body);font-style:normal;color:#8a5a0a;white-space:nowrap}.kml em:after{content:" ›";color:#b07a1a;font-size:16px}.kml.open em:after{content:""}
 .kml:disabled{cursor:default}.kml:disabled b{color:#8a7a62}.kml:disabled em{display:none}
-.kml>span{min-width:0;text-align:left}.kml.sub{min-height:32px;padding-block:4px;padding-left:28px;border-bottom-style:dotted}.kml.sub b{font-size:14.5px}
+.kml>span{min-width:0;text-align:left}.kml.sub{min-height:40px;padding-block:4px;padding-left:28px;border-bottom-style:dotted}.kml.sub b{font-size:14.5px}
 .kml.fold{cursor:default;min-height:0;padding-block:5px}.kml.fold b{display:inline;color:#8a7a62}.kml.fold small{display:inline;margin-left:6px}
 .pseatf.kind .kmfold{margin-top:6px}.pseatf.kind>.pseatf{margin:4px 0 4px 13px}
 .kmfold{padding:3px 8px;border-radius:3px;background:rgba(120,100,70,.1);font:italic 13px/1.25 var(--f-body);color:#7a6a52}
 .pseatf.kind>.sub,.pseatf.dark>.sub{margin:1px 2px;font-size:12.5px;font-style:italic;text-align:center;color:#7a5a38}
-.pprom{display:flex;align-items:center;gap:6px;margin:3px 0;padding:3px 8px;border-radius:4px;background:rgba(185,138,44,.14);font-size:13px;line-height:1.2;color:#4a2410}.pprom span{flex:1}.pprom .btn{flex:none}
+.pprom{display:flex;align-items:center;gap:6px;margin:3px 0;padding:3px 8px;border-radius:4px;background:rgba(185,138,44,.14);font-size:13px;line-height:1.2;color:#4a2410}.pprom span{flex:1}.pprom .btn{flex:none;min-height:40px}
 .pkmsg{margin:3px 0;padding:4px 8px;border-left:3px solid #b98a2c;font-style:italic;font-size:13.5px;line-height:1.3;color:#4a2410}
 .pseatf{margin:4px 0;padding:6px 8px;border:1px solid rgba(185,138,44,.6);border-radius:4px;background:rgba(255,248,225,.5)}
 .pseatf .crep{margin-top:4px}
@@ -8417,7 +8417,7 @@ EVENTS.push(
 /* Contents of 07-threats.js: More events, and everything that threatens the hold or the seat.
    - food bad luck (Specialising part 2): evNoBite ("The fish won't bite", NOBITEO), evFrost ("A late frost", FROSTO)
    - more events: evMinstrel ... evArtisan (yearly-card openings FLOODO, DROUGHTO, MIDWO, SHEARO via pickLine)
-   - grudges, exiles, assassins, revolts: unrest, evExile, evAssassin, evRevolt
+   - grudges, exiles, assassins, revolts: unrest, evExile, evAssassin, evRevolt (evRevolt(name): the filicide revolt, crOut in 09-moves.js)
    - the pretender: pretenderStr, evPretender, reclaim, exileBack
    - feuds: feudSeason, evSabotage, evFeudKill
    - affairs: affairSeason, afOut, afFeud, evIdle (Idle Tongues, IDLE openings via idleLine), evTempt, evWronged, oldFlame, stepKin
@@ -8702,16 +8702,19 @@ function evAssassin(){
         G.gold=Math.max(0,G.gold-3);allBuff('Frightened',-3,6);return isR?'You are out through the back before the knife arrives. It finds an empty bed and the killer vanishes at dawn.':`${tgt.name} is bundled out through the back before the knife arrives. It finds an empty bed and the killer vanishes at dawn.`}}
     ]};
 }
-function evRevolt(){
-  const r=ruler(),mad=unrest();if(!r||mad.length<3||mad.length<adults().length*.3)return null;
+// fil: the name of an heir the ruler was found to have had killed (crOut, 09-moves.js): the yard rises below the usual mark, the unhappiest folk make up the crowd, and nothing will buy it off
+function evRevolt(fil){
+  const r=ruler();let mad=unrest();if(!r)return null;
+  if(typeof fil==='string'){const ad=adults().filter(s=>!s.ruler&&!away(s));if(ad.length<3)return null;if(mad.length<3)mad=mad.concat(ad.filter(s=>!mad.includes(s)).sort((a,b)=>a.mood-b.mood).slice(0,3-mad.length))}
+  else{fil=null;if(mad.length<3||mad.length<adults().length*.3)return null}
   const ld=mad.slice().sort((a,b)=>(b.skills.charm+(b.traits.includes('ambitious')?3:0))-(a.skills.charm+(a.traits.includes('ambitious')?3:0)))[0];
   const rest=mad.filter(x=>x!==ld),str=mad.length*1.6+2+ld.skills.fight*.3,fp=fightPower();
   const pb=clamp(.4+r.skills.charm*.05,.3,.85);
   const leave=n=>{const out=rest.slice(0,n).filter(x=>G.settlers.includes(x)&&G.settlers.length>3);out.forEach(x=>{exile(x,'left');log(`${x.name} walks out with the rebels.`,'bad')});return out.length};
   return {who:[ld,...rest.slice(0,2)],kind:'Revolt',title:'The hold is boiling over',
-    text:`${ld.name} has been speaking in the yard after dark and ${mad.length-1} others are nodding along. They want bread, rest and a say. They are carrying tools that could easily be weapons. Their strength is about ${Math.round(str)}.`,
+    text:fil?`"Anyone who would kill ${hisW(r)} own child," ${ld.name} tells the yard, "would kill any of us." ${capW(mad.length-1)} others are nodding along, and nobody is talking about bread. They are carrying tools that could easily be weapons. Their strength is about ${Math.round(str)}.`:`${ld.name} has been speaking in the yard after dark and ${mad.length-1} others are nodding along. They want bread, rest and a say. They are carrying tools that could easily be weapons. Their strength is about ${Math.round(str)}.`,
     choices:[
-      {t:'Concede their demands',d:'12 food, 8 gold. -1 renown. Everyone feels heard.',get dis(){return G.food<12||G.gold<8},why:'Not enough food or gold',fn(){G.food-=12;G.gold-=8;G.renown-=1;allBuff('Concessions made',6,10);mad.forEach(s=>bump(s,r,8));return 'You open the stores and promise changes. The crowd disperses, cheering and suspicious.'}},
+      fil?null:{t:'Concede their demands',d:'12 food, 8 gold. -1 renown. Everyone feels heard.',get dis(){return G.food<12||G.gold<8},why:'Not enough food or gold',fn(){G.food-=12;G.gold-=8;G.renown-=1;allBuff('Concessions made',6,10);mad.forEach(s=>bump(s,r,8));return 'You open the stores and promise changes. The crowd disperses, cheering and suspicious.'}},
       {t:'Bargain with them',d:`4 gold. About ${Math.round(pb*100)}% to calm it. Failure and some walk out.`,get dis(){return G.gold<4},why:'Not enough gold',fn(){
         G.gold-=4;if(chance(pb)){allBuff('Promises made',3,8);mad.forEach(s=>addBuff(s,'Heard',4,8));return `${ld.name} takes your terms, with conditions. A long, tense night, but the yard clears.`}
         const n=leave(2);allBuff('Bitter',-2,6);return `The talks collapse. ${n?n+' leave the hold in fury.':'They go home sullen.'}`}},
@@ -8720,7 +8723,7 @@ function evRevolt(){
         if(chance(Math.min(.9,.45*dif().coup)))return 'The guards falter. '+usurp(ld);
         const lf=Math.round(G.food*.25),lw=Math.round(G.wood*.15);G.food-=lf;G.wood-=lw;const n=leave(2);allBuff('Terrorised',-6,8);
         return `The fight goes badly. The crowd sacks the stores (-${lf} food, -${lw} wood)${n?` and ${n} leave for the hills`:''}.`+mauled(.2,'',1)}}
-    ]};
+    ].filter(Boolean)};
 }
 /* ---------- the pretender: a deposed ruler comes back for the seat ---------- */
 // who the exile was: a deposed ruler, or a claimant who lost (ex.cl)
@@ -11660,7 +11663,7 @@ function crusScene(){const R0=rng(((G.seed||1)*97+7)>>>0),W=360,H=130;let s='';
   // the host: smaller as the road goes on, a cross banner at the front, spears, white tabards with red crosses
   const pts=[[34,121,1],[56,116,.92],[78,111,.84],[100,106,.76],[122,101,.68],[144,97,.6],[164,93,.53],[184,89,.47],[203,85,.41]];
   for(let i=pts.length-1;i>=0;i--){const [x,y,k]=pts[i],sk=['#e6b48a','#c98d5f','#a96e44','#f1c8a0'][Math.floor(R0()*4)],h=22*k;
-    s+=`<g transform="translate(${x},${y}) scale(${k})"><path d="M-6 0h12l-2 -13h-8z" fill="#f3ead6" stroke="#5e4520" stroke-width="1"/><path d="M0 -12v10M-4 -8h8" stroke="#b0281c" stroke-width="2"/><circle cx="0" cy="-17" r="4.2" fill="${sk}" stroke="#5e4520" stroke-width=".8"/><path d="M-4.2 -18a4.2 4.2 0 0 1 8.4 0" fill="#8a8f96"/><path d="M7 3v-30" stroke="#5e4520" stroke-width="1.4"/><path d="M7 -30l-2 4h4z" fill="#8a8f96"/></g>`;
+    s+=`<g transform="translate(${x},${y}) scale(${k})"><path d="M-6 0h12l-2 -13h-8z" fill="#f3ead6" stroke="#5e4520" stroke-width="1"/><path d="M0 -12v10M-4 -8h8" stroke="#b0281c" stroke-width="2"/><circle cx="0" cy="-17" r="4.2" fill="${sk}" stroke="#5e4520" stroke-width=".8"/><path d="M-4.2 -18a4.2 4.2 0 0 1 8.4 0" fill="#8a8f96"/><path d="M-1.5 -16.6h.01M1.5 -16.6h.01" stroke="#2a1b10" stroke-width="1.2" stroke-linecap="round"/><path d="M7 3v-30" stroke="#5e4520" stroke-width="1.4"/><path d="M7 -30l-2 4h4z" fill="#8a8f96"/></g>`;
     if(i===8||i===4)s+=`<g transform="translate(${x-8*k},${y}) scale(${k})"><path d="M0 2v-40" stroke="#5e4520" stroke-width="1.6"/><path d="M0 -40h18v13l-4 -3-4 3-4 -3-6 3z" fill="#f3ead6" stroke="#8a6a36" stroke-width=".8"/><path d="M9 -40v13M1 -34h16" stroke="#b0281c" stroke-width="2.6"/></g>`}
   // crows over the city, as ever
   s+=`<path d="M222 30q4-4 8 0q4-4 8 0M246 22q3-3 6 0q3-3 6 0" stroke="#3a2a1a" stroke-width="1.4" fill="none"/>`;
@@ -12743,10 +12746,10 @@ function famClaim(h,c){if(!famOn()||G.diff===0||!c)return null;const sp=byId(c.s
    - mood and the season: kmMood (moodMods, 02), kmSeason (each season: the bench pruned)
    - the Folk pennant: kmPen (penData, 10)
    - echoes of kept and broken promises and a stripped office: ECHO.kept, ECHO.oath, ECHO.stripped (08-story.js), FAMK and LIFEMEM entries there too
-   - part B, the cruel moves (2026-12-12, at the end): who and when CRK, crCellN, crReach, crWhy; the stain KMCRW, crStain, kmCrOp (getOp and opReason, 02); crPrice, crHit;
+   - part B, the cruel moves (2026-12-12, at the end): who and when CRK, crCellN, crReach, crWhy; the stain KMCRW, crStain, kmCrOp (getOp and opReason, 02); your own spouse or heir for no reason (2026-12-13): crFam, crNoWhy, crNoMark; crPrice, crHit;
    - Mock them: CRMOCK, crMock; Seize their goods: crSeizeGold, crSeize
    - Imprison: crJail (marked prisoners, cr, in jail, 07); Banish: crBanish; Seduce: crSdWhy, crSdP, crSeduce
-   - Plot a death: crPlotCost, crPlotP, crTraceP, crPlot, crPlotDay (each day), crPlotLand, crRec, crOut, crHang; CRFN, crDo. The fold on the page: persDark (10-hall.js)
+   - Plot a death: crPlotCost, crPlotP, crTraceP, crPlot, crPlotDay (each day), crPlotLand, crRec (hr, nr), crOut (filicide: evRevolt with a name, 07), crHang; CRFN, crDo. The fold on the page: persDark (10-hall.js)
    - part C1, folk move back (2026-12-13, at the end): the Do bodies kmSeatDo (its who: a named soul moved down), kmOffOk, kmOfficeDo, kmStripDo, kmPayDo (beside their gates above); KMCAP.back; FOLKC (BIGEV.folk), FOLKNX, folkLk, folkWaiting, folkCan, folkCruel, folkWarm, FOLKSL, folkColdW, folkPick, folkWarmMove (an ambitious soul may whisper, C2), folkDone, folkStale, folkUp, folkHurt;
    - its cards: 1. a gift FOLKG, folkGift; 2. a word folkWordOf, folkWordOk, folkWord; 3. a favour folkKinOf, folkAskOf, folkAsk (jailPardonDo, 07); 4. a promise pressed folkBuy, folkPress; the event folk in EVENTS
    - part C2, the rivals and the cold side (2026-12-13, at the end): hasBuffL, folkRivals, folkWhispers, folkCold (the cold move); 6. a whisper FOLKSLUR, folkWhisper (kmSeatDo, kmStripDo + kmOfficeDo, famReplaceDo in 09-family.js);
@@ -12907,12 +12910,21 @@ function crWhy(s,k){const w=kmWhy(s,k);if(w)return w;if(!crReach(s))return 'Not 
   return ''}
 /* ---------- the stain (his pick: the whole house, fading over ten years, like Forsworn): each deed adds weight; liking of the ruler falls by it, up to 20 ---------- */
 const KMCRW={mock:1,seize:2,jail:3,banish:3,murder:6};
-function crStain(k){const K=kmS(),c=Array.isArray(K.cr)?K.cr:(K.cr=[]);c.push([G.day,KMCRW[k]||1]);if(c.length>16)c.shift()}
+function crStain(k,m){const K=kmS(),c=Array.isArray(K.cr)?K.cr:(K.cr=[]);c.push([G.day,(KMCRW[k]||1)*(m||1)]);if(c.length>16)c.shift()}
 const kmCrOp=()=>{const c=G&&G.km&&G.km.cr;if(!Array.isArray(c)||!c.length)return 0;let v=0;for(const [d,w] of c){const t=(G.day-d)/(KMFSY*DPY);if(t<1)v+=w*(1-t)}return -Math.min(20,Math.round(v))};
+/* ---------- your own spouse or heir, for no reason (his words 2026-12-13: "if you're cruel to your heir or spouse it's more severe of a penalty if it's without reason"; picks .work/family-cruelty/devils-advocate.md) ----------
+   A reason: a plot hint shown in their diary in the last 2 years, a lover of their own, or Cold to you or worse (as the page says it), not counting the house's stain;
+   your own cruelty is never a reason: once wronged for nothing, they stay "for nothing" for a year (s.crN). A child heir cannot be reached at all (Too young). */
+function crFam(s){const r=ruler();if(!r||!s)return '';return s.id===r.spouse?'spouse':heirOf(r)===s?'heir':''}
+function crNoWhy(s){const w=crFam(s),r=ruler();if(!w)return '';if(s.crN!=null&&G.day-s.crN<DPY)return w;
+  if((s.life||[]).some(l=>HINTS.has(l[1])&&G.day-l[0]<2*DPY)||s.af!=null||getOp(s,r)-kmCrOp()<-10)return '';return w}
+// the extra: double stain, the whole hold minds (o.nr, in crPrice), the mark for a year
+const crNoMark=s=>{s.crN=G.day};
 // the price around a deed: their kin (never a child), the rest of the hold a little; a grudge tagged 'cruel' (opWhy, 02)
 function crPrice(s,o){const r=ruler(),K=kinOf(s);OPTAG='cruel';
   for(const x of K)if(x!==r&&!isChild(x)){bump(x,r,-(o.kin||0));if(o.kb)addBuff(x,o.kb,-5,8)}
-  if(o.all)for(const x of adults())if(x!==r&&x!==s&&!K.includes(x))bump(x,r,-o.all);OPTAG=null}
+  if(o.all)for(const x of adults())if(x!==r&&x!==s&&!K.includes(x))bump(x,r,-o.all);
+  if(o.nr)for(const x of adults())if(x!==r&&x!==s)bump(x,r,-o.nr);OPTAG=null}
 // a hit on the target that still lands when their liking is at the floor: what is left over falls on their family line
 function crHit(s,v){const r=ruler(),o=s.op[r.id]||0,room=o+60;OPTAG='cruel';bump(s,r,-v);OPTAG=null;
   if(room<v&&s.fm!=null&&!bloodOf(s)&&famL(s.fm))famNote(s.fm,'',null,-Math.ceil((v-room)/2))}
@@ -12920,24 +12932,24 @@ function crHit(s,v){const r=ruler(),o=s.op[r.id]||0,room=o+60;OPTAG='cruel';bump
 const CRMOCK=['At supper you tell the hall what {n} looks like when {he} runs. The hall laughs. {N} does not, and never will.',
   'You do {n}\'s voice at supper, down to the sniff. The likeness is so good that {n}\'s own cousins laugh.',
   'You ask {n}, in front of everyone, whether {he} was raised in a barn, and then ask the barn\'s pardon. Someone laughs into the soup.'];
-function crMock(s){if(crWhy(s,'mock'))return '';const r=ruler();kmUse(s,'mock');crHit(s,20);addBuff(s,'Mocked',-6,DPS);addBuff(r,'A good laugh',3,6);remember('mocked',s);
+function crMock(s){if(crWhy(s,'mock'))return '';const r=ruler(),nr=crNoWhy(s);kmUse(s,'mock');crHit(s,20);addBuff(s,'Mocked',-6,DPS);addBuff(r,'A good laugh',3,6);remember('mocked',s);
   const fans=G.settlers.filter(x=>x!==s&&!x.ruler&&!isChild(x)&&!away(x)&&getOp(x,s)<=-20).slice(0,3);fans.forEach(x=>bump(x,r,4));
-  crPrice(s,{kin:4});crStain('mock');rc('rd');
+  crPrice(s,{kin:4,nr:nr?2:0});crStain('mock',nr?2:1);if(nr)crNoMark(s);rc('rd');
   const tx=kmW(pick(CRMOCK),s)+(fans.length?` ${andW(fans.map(firstName))} laugh${fans.length>1?'':'s'} loudest.`:'');log(tx,'bad');return tx}
 /* ---------- Seize their goods: gold now, a grudge in the family ---------- */
 const crSeizeGold=()=>30+30*Math.min(4,G.rank||0);
-function crSeize(s){if(crWhy(s,'seize'))return '';const r=ruler(),g=crSeizeGold();kmUse(s,'seize');G.gold+=g;crHit(s,30);addBuff(s,'Robbed by the ruler',-6,DPY);remember('seized',s);
-  crPrice(s,{kin:8,kb:'Kin robbed',all:2});crStain('seize');rc('sz');rc('h');rpDeed('harsh');
+function crSeize(s){if(crWhy(s,'seize'))return '';const r=ruler(),g=crSeizeGold(),nr=crNoWhy(s);kmUse(s,'seize');G.gold+=g;crHit(s,30);addBuff(s,'Robbed by the ruler',-6,DPY);remember('seized',s);
+  crPrice(s,{kin:8,kb:'Kin robbed',all:2,nr:nr?4:0});crStain('seize',nr?2:1);if(nr)crNoMark(s);rc('sz');rc('h');rpDeed('harsh');
   const tx=`Your men empty ${firstName(s)}'s chest in front of ${hisW(s)} neighbours (+${g} gold). ${HeW(s)} watches every coin go, and counts them.`;log(tx,'bad');return tx}
 /* ---------- Imprison: the cellar, for no crime; the prisoner is marked (cr): no ransom, and hanging them is murder (jail, 07) ---------- */
-function crJail(s){if(crWhy(s,'jail'))return '';const r=ruler();kmUse(s,'jail');remember('jailed',s);
-  crPrice(s,{kin:15,kb:'Kin imprisoned',all:4});allBuff('Unjust times',-2,DPS);crStain('jail');rc('uj');rc('h');rpDeed('unjust');
+function crJail(s){if(crWhy(s,'jail'))return '';const r=ruler(),nr=crNoWhy(s),hr=heirOf(r)===s;kmUse(s,'jail');remember('jailed',s);
+  crPrice(s,{kin:15,kb:'Kin imprisoned',all:4,nr:nr?4:0});allBuff('Unjust times',-2,DPS);crStain('jail',nr?2:1);if(nr)crNoMark(s);rc('uj');rc('h');rpDeed('unjust');
   {const p=ig().plot;if(p&&p.lead===s.id)plotEnd()}
-  const km=s.km,fm=s.fm,sp=s.spouse;jailSettler(s,'Thrown in on the ruler\'s word, for nothing anyone can name');const P=prisoners(),p=P.find(x=>x.sid===s.id);if(p){p.cr=1;p.km=km;p.fm=fm;p.sp=sp}
+  const km=s.km,fm=s.fm,sp=s.spouse;jailSettler(s,'Thrown in on the ruler\'s word, for nothing anyone can name');const P=prisoners(),p=P.find(x=>x.sid===s.id);if(p){p.cr=1;p.km=km;p.fm=fm;p.sp=sp;p.by=r.id;if(hr)p.hr=1;if(nr==='spouse')p.nr=1}// hr: the heir when jailed; nr: your spouse, for nothing (crHang)
   const tx=`${s.name} is dragged to the cellar. Nobody can say what for, which is what frightens them.`;log(tx,'bad');return tx}
 /* ---------- Banish: out of the hold, with a grudge that can ride back (evExile, evAssassin) ---------- */
-function crBanish(s){if(crWhy(s,'banish'))return '';kmUse(s,'banish');remember('banished',s);
-  crPrice(s,{kin:15,kb:'Kin banished',all:4});crStain('banish');rc('uj');rc('h');rpDeed('unjust');
+function crBanish(s){if(crWhy(s,'banish'))return '';const nr=crNoWhy(s);kmUse(s,'banish');remember('banished',s);
+  crPrice(s,{kin:15,kb:'Kin banished',all:4,nr:nr?4:0});crStain('banish',nr?2:1);rc('uj');rc('h');rpDeed('unjust');
   {const p=ig().plot;if(p&&p.lead===s.id)plotEnd()}
   life(s,'Banished from the hold on the ruler\'s word.');exile(s,'banished');
   const tx=`${s.name} is walked to the edge of the fields and told to keep walking. ${HeW(s)} looks back once, for a long time.`;log(tx,'bad');return tx}
@@ -12973,18 +12985,24 @@ function crPlotLand(s,sm){const r=ruler(),ok=chance(crPlotP(s)),t=crTraceP(s),ou
   if(!out){log(`${s.name} slips on the well steps and very nearly falls. ${HeW(s)} has been jumpy ever since, without knowing why.`,'story',true);return}
   log(`${s.name} survives a cut rope at the well, and the trail leads straight to the hall. The whole hold knows you tried.`,'bad',true);crOut(v,1)}
 // a person as a record, for a price paid after they are gone
-const crRec=s=>({id:s.id,name:s.name,sex:s.sex,born:s.born,lk:s.lk,traits:(s.traits||[]).slice(),skills:Object.assign({},s.skills),parents:(s.parents||[]).slice(),spouse:s.spouse,fm:s.fm,blood:bloodOf(s)});
+const crRec=s=>({id:s.id,name:s.name,sex:s.sex,born:s.born,lk:s.lk,traits:(s.traits||[]).slice(),skills:Object.assign({},s.skills),parents:(s.parents||[]).slice(),spouse:s.spouse,fm:s.fm,blood:bloodOf(s),hr:heirOf(ruler())===s?1:0,nr:crNoWhy(s)==='spouse'?1:0});
 // a murder found out (a plot traced, or hanging someone you jailed for nothing, his pick): the family turns for good, the hold cools hard, the valley says Faithless, kin may storm out to come back with a knife
-function crOut(v,tried){const r=ruler();if(!r)return;const K=kinOf(v),h=heirOf(r);
+// your own heir (v.hr, taken before the death moves the heir on): filicide (his words: "you're basically guaranteeing a revolt"): the hold -30 (tried: -15), a year of Filicide on every grown soul, and the yard rises (tried: half the time);
+// your own spouse for no reason (v.nr): a double stain and the hold minds a little more
+function crOut(v,tried){const r=ruler();if(!r)return;const K=kinOf(v),h=heirOf(r),fil=!!v.hr,ns=!fil&&!!v.nr;
   if(v.fm!=null&&!v.blood&&famL(v.fm))famNote(v.fm,'murdered',`You had ${v.name.split(' ')[0]} ${tried?'set upon':'killed'}`,tried?-30:-60);
-  OPTAG='cruel';for(const x of adults())if(x!==r)bump(x,r,tried?-8:-15);OPTAG=null;
-  crStain('murder');rc('h');if(!tried){rc('mu');if(v.blood)rc('ks');rpDeed('murder',{nm:v.name});
+  OPTAG='cruel';for(const x of adults())if(x!==r)bump(x,r,(fil?(tried?-15:-30):tried?-8:-15)-(ns?4:0));OPTAG=null;
+  if(fil&&!tried)for(const x of adults())if(x!==r)addBuff(x,'Filicide',-6,DPY);
+  crStain('murder',fil||ns?2:1);rc('h');if(!tried){rc('mu');if(v.blood)rc('ks');rpDeed('murder',{nm:v.name});
     memPush({k:'murdered',sid:v.id,name:v.name,sex:v.sex,traits:v.traits,d:G.day});memPass({id:v.id,name:v.name,sex:v.sex,traits:v.traits,parents:v.parents,spouse:v.spouse})}
-  annal(tried?`${r.name} is found to have tried to have ${v.name} killed.`:`${r.name} is found to have had ${v.name} killed.`,'bad');
+  const own=fil?`${v.name}, ${hisW(r)} own ${v.sex==='m'?'son':'daughter'} and heir,`:ns?`${v.name}, ${hisW(r)} own ${v.sex==='m'?'husband':'wife'},`:v.name;
+  annal(tried?`${r.name} is found to have tried to have ${own} killed.`:`${r.name} is found to have had ${own} killed.`,'bad');
+  if(fil&&(!tried||chance(.5))&&!G.over){const ev=evRevolt(v.name);if(ev){G.lastEv.revolt=G.day;queueEvent(ev)}}
   // kin may storm out (his pick: your own kin too, but never the ruler, the ruler's spouse or the heir)
   for(const x of K)if(x!==r&&x.id!==r.spouse&&x!==h&&!isChild(x)&&!away(x)&&G.settlers.length>3&&chance(tried?.25:.5)){life(x,`Will not stay under the roof of the one who had ${v.name} killed.`);log(`${x.name} leaves the hold, and swears ${x.sex==='m'?'he':'she'} will be back.`,'bad');exile(x,'left')}}
 // the cellar: a prisoner jailed on your word (cr) is hanged: a murder everyone saw (jail, 07)
-function crHang(p){crOut({id:p.sid,name:p.name,sex:p.sex,traits:p.traits||[],parents:p.parents||[],spouse:p.sp,fm:p.fm,blood:bloodOf({id:p.sid})},0)}
+// the heir or a spouse jailed for nothing counts as such only while the ruler who jailed them still sits (p.by)
+function crHang(p){const same=ruler()&&p.by===ruler().id;crOut({id:p.sid,name:p.name,sex:p.sex,traits:p.traits||[],parents:p.parents||[],spouse:p.sp,fm:p.fm,blood:bloodOf({id:p.sid}),hr:same&&p.hr?1:0,nr:same&&p.nr?1:0},0)}
 // the cruel move by key, from the page (10-hall.js) and the bots
 const CRFN={mock:crMock,seize:crSeize,jail:crJail,banish:crBanish,seduce:crSeduce,plot:crPlot};
 const crDo=(s,k)=>CRFN[k]?CRFN[k](s):'';
@@ -13040,7 +13058,7 @@ const FOLKG={farm:['food','a sack of beans and a side of bacon','Serve it at sup
 function folkGift(s){const r=ruler(),rid=G.rulerId,[k,th,sb,st]=FOLKG[s.job]||FOLKG.gold,n=(6+4*Math.min(4,G.rank||0))*(k==='food'?2:1),gr=hasTr(s,'greedy');
   const op=G.day<DPY?`For weeks ${s.name} has been saving something, and now comes up to the high table with it held out in both arms.`:pick([`At the hall door stands ${s.name} with ${th}, and ${heW(s)} will not be told it is too much.`,`After a good season, ${s.name} wants you to have a share of it: ${th}.`]);
   return {who:[s],kind:'Gift',ct:1,nsl:1,title:`A gift from ${s.name}`,stale:folkStale(s,rid),
-    text:`${op} "For the house," ${heW(s)} says, and goes pink about the ears.`,
+    text:`${op} ${pick([`"For the house," ${heW(s)} says, and goes pink about the ears.`,`"It is nothing," ${heW(s)} says, in the voice of someone who would like it known that it is not nothing.`,`"For the house," ${heW(s)} says, and then stands there, not sure what to do with ${hisW(s)} hands.`,`${HeW(s)} sets it down, bows too low, and nearly takes the salt with ${himW(s)}.`])}`,
     choices:[
       {t:'Take it, with thanks',d:`+${n} ${k}. ${firstName(s)} likes you a little more.`,rp:0,fn(){G[k]=(G[k]||0)+n;folkUp(s,4,KMCAP.gift);folkDone(s,'gift');
         return `You take ${th} and thank ${firstName(s)} before the hall. ${HeW(s)} tells the story of it at supper, and it gets better each time.`}},
@@ -13075,7 +13093,7 @@ function folkAskOf(s){const P=prisoners().filter(p=>p.sid!=null&&folkKinOf(s,p))
   const o=kmOffFree()[0];if(o&&!s.off&&hallProm(s)>=10)return {k:'office',o};return {k:'purse',n:8+6*Math.min(4,G.rank||0)}}
 function folkAsk(s){const a=folkAskOf(s),rid=G.rulerId,b=kmBumps(),E=a.k==='office'?kmExpect(s):[];
   const ask=a.k==='mercy'?`${a.p.name} is in your cellar${a.p.why?` (${a.p.why.replace(/\.$/,'').toLowerCase()})`:''}. ${HeW(s)} asks you to let ${firstName(a.p)} go.`
-    :a.k==='seat'?`${HeW(s)} would like a seat of honour near the high table, where ${hisW(s)} family can see it.`
+    :a.k==='seat'?pick([`${HeW(s)} would like a seat of honour near the high table, where ${hisW(s)} family can see it.`,`${HeW(s)} has sat by the draughty door for years, and wonders whether a seat of honour might come free.`,`${HeW(s)} would like a seat of honour, and has already told ${hisW(s)} mother it is as good as settled.`,`${HeW(s)} asks for a seat of honour. Not for ${himW(s)}self, you understand: for ${hisW(s)} family. Mostly for ${himW(s)}self.`])
     :a.k==='office'?`${HeW(s)} would like to be ${KMOFF[a.o]}, and has already been practising the bow.`
     :`${HeW(s)} needs ${a.n} gold for a roof that leaks onto ${hisW(s)} bed, and asks it as a favour.`;
   const yd=a.k==='mercy'?`${a.p.name} walks free${a.p.cr?`, and remembers who put ${a.p.sex==='m'?'him':'her'} there`:'. A freed troublemaker may make trouble again'}.`
@@ -13083,7 +13101,7 @@ function folkAsk(s){const a=folkAskOf(s),rid=G.rulerId,b=kmBumps(),E=a.k==='offi
     :a.k==='office'?`${KMOFF[a.o]}.${E.length?` ${andW(E.map(firstName))} hoped for it, and resent it.`:''}`:`${a.n} gold.`;
   const ok=()=>a.k==='mercy'?prisoners().some(p=>p.sid===a.p.sid):a.k==='seat'?!kmOnBench(s):a.k==='office'?!s.off&&kmOffFree().includes(a.o):true;
   return {who:[s],kind:'Favour',ct:1,title:`A favour for ${s.name}`,stale:()=>folkStale(s,rid)()||!ok(),
-    text:`Cap in hand, ${s.name} comes up to the high table. ${ask}`,
+    text:`${pick([`Cap in hand, ${s.name} comes up to the high table.`,`${s.name} waits until you have eaten, which is wise, and comes up to the high table.`,`${s.name} has been working up to this all week, and at last comes up to the high table.`])} ${ask}`,
     choices:[
       {t:'Grant it',d:`${yd} ${firstName(s)} likes you much more.`,get dis(){return a.k==='purse'&&G.gold<a.n},why:'Not enough gold',rp:a.k==='mercy'?'k':0,fn(){if(!ok())return `It is too late for that now, and ${firstName(s)} knows it.`;
         let t='';if(a.k==='mercy'){t=jailPardonDo(a.p.sid);folkUp(s,10,KMCAP.back)}else if(a.k==='seat'){t=kmSeatDo(s);(s.km||(s.km={})).honour=G.day}else if(a.k==='office'){t=kmOfficeDo(s,a.o);(s.km||(s.km={})).honour=G.day}
@@ -13134,7 +13152,7 @@ function folkCold(s){const r=ruler();if(!r||isChild(r))return null;
 /* ---------- 6. A whisper against a rival (waits in the hall): back them (the holder pays in full), stand by the holder, or tell them both to drop it ---------- */
 const FOLKSLUR=['snores through the blessing and wakes for the pudding','waters the ale and calls it thrift','once sold the same mule to two brothers in one week','cannot tell a hawk from a hen in a good light','keeps the best cuts for {his} own table'];
 function folkWhisper(s){const r=ruler(),rid=G.rulerId,L=folkRivals(s);if(!L.length)return null;
-  const a=L.sort((x,y)=>getOp(s,x.h)-getOp(s,y.h)||hallProm(y.h)-hallProm(x.h))[0],h=a.h,hn=firstName(h),sn=firstName(s);
+  const a=L.sort((x,y)=>getOp(s,x.h)-getOp(s,y.h)||hallProm(y.h)-hallProm(x.h))[0],h=a.h,N=hallNames([s,h]),hn=N.get(h.id),sn=N.get(s.id);
   const t=a.k==='council'?COUNCIL[a.c].n.toLowerCase():'',what=a.k==='seat'?'a seat of honour':a.k==='office'?`the office of ${KMOFF[a.o]}`:`the ${t}'s chain`;
   const holds=()=>a.k==='seat'?kmOnBench(h)&&!kmOnBench(s):a.k==='office'?h.off===a.o&&!s.off:councillor(a.c)===h&&famRepFits(a.c).some(f=>f.s===s&&!f.why);
   const why=()=>a.k==='council'&&famS().rp===famSn()?'One council change a season':'';
@@ -13142,7 +13160,7 @@ function folkWhisper(s){const r=ruler(),rid=G.rulerId,L=folkRivals(s);if(!L.leng
     :a.k==='office'?`${sn} is made ${KMOFF[a.o]}. ${hn} loses it, and resents it bitterly.`
     :`${sn} becomes your ${t}. ${hn} is put off the council, and resents it.`;
   return {who:[s,h],kind:'Whisper',ct:1,title:`${s.name} on ${h.name}`,stale:()=>folkStale(s,rid)()||!G.settlers.includes(h)||!holds(),
-    text:`${s.name} finds you alone by the hall fire with a great deal to say about ${h.name}, who holds ${what}. ${hn}, it seems, ${kmW(pick(FOLKSLUR),h)}. ${sn} would do far better, and is too modest to say so more than once an hour.`,
+    text:`${s.name} finds you alone by the hall fire with a great deal to say about ${h.name}, who holds ${what}. ${hn}, it seems, ${kmW(pick(FOLKSLUR),h)}. ${pick([`${sn} would do far better, and is too modest to say so more than once an hour.`,`${sn} would never say ${heW(s)} could do better. ${HeW(s)} says it four times anyway.`,`${sn} mentions it, ${heW(s)} says, only for the good of the house.`,`${sn} does not like to speak ill of anyone, and then does, at some length.`])}`,
     choices:[
       {t:`Give it to ${sn}`,get dis(){return !!why()},get why(){return why()},d:price,rp:0,fn(){if(!holds()||why())return `By the time you make up your mind, the moment has passed. ${sn} sulks.`;
         let x='';if(a.k==='seat')x=kmSeatDo(s,h);else if(a.k==='office'){kmStripDo(h);x=kmOfficeDo(s,a.o,h)}else x=famReplaceDo(a.c,s.id);
@@ -13153,14 +13171,18 @@ function folkWhisper(s){const r=ruler(),rid=G.rulerId,L=folkRivals(s);if(!L.leng
         return `You send for ${hn} and tell the two of them, in one breath, to stop it. They bow together, which is the first thing they have done together in a year.`}}]}}
 
 /* ---------- 7. A snub at supper (pops): laugh it off (the hall saw it), put them in their place (a harsh deed), or buy the peace ---------- */
-const FOLKSNUB=['When the cup comes round to drink to your health, {n} passes it on untouched and tells the table {he} drinks only with friends.',
-  '{N} turns {his} stool to face the wall when you sit down to supper, and eats the whole meal that way, even the soup.',
-  'At the toast to the high table, {n} stands with the rest, looks you in the eye, and pours {his} cup out on the rushes. The hall goes quiet enough to hear the dogs chewing.'];
+// each: [title, what happens, what you say if you laugh it off]
+const FOLKSNUB=[['{N} will not drink','When the cup comes round to drink to your health, {n} passes it on untouched and tells the table {he} drinks only with friends.','You laugh, and send {n} a cup of water, for the friendless.'],
+  ['{N} turns {his} back','{N} turns {his} stool to face the wall when you sit down to supper, and eats the whole meal that way, even the soup.','You laugh, and have {his} pudding served to the wall as well, since it is such good company.'],
+  ['{N} spills the toast','At the toast to the high table, {n} stands with the rest, looks you in the eye, and pours {his} cup out on the rushes. The hall goes quiet enough to hear the dogs chewing.','You laugh, and tell the hall more ale for {n}, since {he} spilled {his} share.'],
+  ['{N} keeps {his} hat on','When you come into the hall, everyone stands and uncovers but {n}, who keeps {his} hat on and goes on picking {his} teeth.','You laugh, and say that hat must be very cold, to need so much looking after.'],
+  ['{N} is in your chair','{N} is sitting in your chair at the high table when you come in to supper, and gets up so slowly that the whole hall has time to notice.','You laugh, and thank {n} for keeping it warm.']];
 function folkSnub(s){const r=ruler(),rid=G.rulerId,g=8+8*Math.min(4,G.rank||0),K=kinOf(s).filter(x=>x!==r&&!isChild(x)),sn=firstName(s);
-  return {who:[s],kind:'Snub',title:`${s.name} will not drink`,stale:folkStale(s,rid),text:kmW(pick(FOLKSNUB),s),
+  const S=pick(FOLKSNUB);
+  return {who:[s],kind:'Snub',title:s.name+kmW(S[0],s).slice(firstName(s).length),stale:folkStale(s,rid),text:kmW(S[1],s),
     choices:[
       {t:'Laugh it off',d:`-1 renown: the hall saw it. ${sn} is disarmed, a little.`,rp:'k',fn(){G.renown=Math.max(0,G.renown-1);folkUp(s,3,KMCAP.back);folkDone(s,'laugh');
-        return `You laugh, and tell the hall more ale for ${sn}, since ${heW(s)} spilled ${hisW(s)} share. A few laugh with you. ${sn} does not know where to look.`}},
+        return `${kmW(S[2],s)} A few laugh with you. ${sn} does not know where to look.`}},
       {t:`Put ${himW(s)} in ${hisW(s)} place`,d:`${sn} resents it bitterly${K.length?`, and so does ${hisW(s)} kin`:''}. The hall laughs with you.`,rp:'h',fn(){const r=ruler();if(!r)return '';
         OPTAG='cruel';bump(s,r,-12);for(const x of kinOf(s))if(x!==r&&!isChild(x))bump(x,r,-4);OPTAG=null;addBuff(r,'Had the last word',2,6);rc('h');folkDone(s,'put');
         return `You ask ${sn}, kindly, whether ${heW(s)} would like a bowl on the floor with the other hounds. The hall roars. ${sn} goes out into the dark, and does not forget it.`}},
@@ -13174,7 +13196,8 @@ function folkTurnable(s){const r=ruler(),h=heirOf(r);
   return G.settlers.filter(x=>x!==s&&!x.ruler&&x.id!==r.spouse&&x!==h&&!isChild(x)&&!away(x)&&crReach(x)&&(isKin(x,s)||x.spouse===s.id||getOp(x,s)>=30))
     .sort((a,b)=>(isKin(b,s)?50:0)+getOp(b,s)-(isKin(a,s)?50:0)-getOp(a,s)).slice(0,2+R(3))}
 const folkTurn=T=>{const r=ruler();if(r)for(const x of T)if(G.settlers.includes(x))bump(x,r,-6)};
-function folkStir(s,T){const r=ruler(),rid=G.rulerId,g=10+8*Math.min(4,G.rank||0),sn=firstName(s),sm=smOf(),nm=andW(T.map(firstName));
+// names: first names, with an initial where two share one (hallNames), so it never reads "Edith, Hamon and Edith"
+function folkStir(s,T){const r=ruler(),rid=G.rulerId,g=10+8*Math.min(4,G.rank||0),N=hallNames([s,...T]),sn=N.get(s.id),sm=smOf(),nm=andW(T.map(x=>N.get(x.id)));
   return {who:[s,...T.slice(0,2)],kind:'Unrest',title:`${s.name} stirs the yard`,stale:folkStale(s,rid),
     text:`${s.name} has been busy. At the well, in the brewhouse and over ${hisW(s)} own fence, ${heW(s)} has been telling ${nm} what ${heW(s)} thinks of you, and they have begun to agree.`,
     choices:[
@@ -14053,7 +14076,7 @@ function evCouncil(){
   return {who:[s],kind:'Council',ct:1,stale:()=>councillor(k)!==s||law(l)===v||!!lawWait(l),title:`The ${C.n.toLowerCase()} asks to ${LAWASK[l+v]}`,text:`${s.name}, your ${C.n.toLowerCase()}, keeper of ${C.d}, comes to the hall with a list. "${why}" ${HeW(s)} would like you to ${LAWASK[l+v]}, and has brought a quill in case you agree.`,
     choices:[
       {t:`Agree: ${L.n}, ${o.n.toLowerCase()}`,d:heedD(s,l,v),fn:()=>heed(s,l,v)},
-      {t:'Not now',d:`${s.name} loses mood and liking for you for a season.`,fn(){c.n.i=(c.n.i||0)+1;bump(s,r,s.traits.includes('ambitious')?-12:-8);addBuff(s,'Ignored at council',-6,12);
+      {t:'Not now',d:`${s.name} likes you less, and is out of sorts for a season.`,fn(){c.n.i=(c.n.i||0)+1;bump(s,r,s.traits.includes('ambitious')?-12:-8);addBuff(s,'Ignored at council',-6,12);
         return `${s.name} rolls up the list, slowly, to show you just how long it was. The answer is no, and the list goes back in the sleeve.`}},
       {t:'Dismiss them',d:'They leave the council, bitter. The seat stands empty until you choose.'+famSackW(s),fn(){
         c.n.x=(c.n.x||0)+1;delete c[k];c.out[s.id]=G.day+2*DPY;bump(s,r,-20);addBuff(s,'Dismissed from council',-12,16);famSack(s);councilFill();const n=councillor(k);
@@ -15284,7 +15307,7 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
    - the Hall / Work switch (two banners on a rod in the house colour): fvSwitch
    - the ruler's spouse's ribbon: consortW
    - the person page, in the pennant list's frame (#penl, PENO 'person'): PERS, openPerson, persRib, persSign, persSeat, persMaud, personHTML (the portrait in oils), its story view (folkDetail, 10-screen.js)
-   - the kind moves on the page (A3; the rules are 09-moves.js): KMSIDE (two seals, Kind and Cruel, his pick 2026-12-13), KMGRP, KMART (the banner's two painted panels, his pick I), kmFold, kmHead, kmLine (one row a move, Kind's sunlit page and Cruel's night page), persTalk, persGift, persHon, persProm, persKind, the cruel moves' fold (part B) CRROW, crPriceW, persDark, persPr, persMoves (the bench of honour in the hall: hallHTML)
+   - the kind moves on the page (A3; the rules are 09-moves.js): KMSIDE (two seals, Kind and Cruel, his pick 2026-12-13), KMGRP, KMART (the banner's two painted panels, his pick I), kmFold, kmHead, kmLine (one row a move, Kind's sunlit page and Cruel's night page), persTalk, persGift, persHon, persProm, persKind, the cruel moves' fold (part B) CRROW, crPriceW (crPriceB, the price; crFamW, the spouse-or-heir warning), persDark, persPr, persMoves (the bench of honour in the hall: hallHTML)
    - the hall's picture as a prepared image (A1b): HPLATE, HPFLK, HPTXT, hpKey, hallPic, hallFx, hallPlate
    - the zoom from the map into the hall (Folk moves part A1b, 2026-12-12): hallDoorW, hallDoorBtn, HZ, HZS, HZB, HZAN, HZT, HZX, hzA, hzRM, hzNow, hzDoor, hzOnSeat, hzOk, hzOrig, hzStep, hzFrames, hzDim, hzEnd, hzStart, hzHall, hzIn, hzOut, hzBand, hzBandEnd, hzSpring, the hall's own pinch
    More: docs/screens.md The great hall. Names: docs/where.md. */
@@ -15550,7 +15573,12 @@ function persKind(s){if(!kmLeft()){const hn=persHon(s,kmWhy(s,'honour'));return 
     const h=k==='talk'?persTalk(s,w):k==='gift'?persGift(s,w):k==='honour'?persHon(s,w):persProm(s,w);return h?kmHead(t)+h:''}).join('')}</div>`}
 // part B, the cruel moves (rules in 09-moves.js): six rows under the Cruel panel, the same rows as Kind's (kmLine) on a night page (his note 2026-12-13: "make it match"), each with its price in plain words; Jail, Banish and Plot ask twice (the row turns red: Sure?)
 const CRROW={mock:'Mock them',seize:'Seize their goods',jail:'Imprison',banish:'Banish',seduce:'Seduce',plot:'Plot a death'};
-function crPriceW(s,k){const n=firstName(s),his=hisW(s),he=heW(s),pr=s.pr?' Breaks your promise.':'',pc=v=>Math.round(v*100)+'%';
+function crPriceW(s,k){return crPriceB(s,k)+crFamW(s,k)}
+// your own spouse or heir (09-moves.js crNoWhy): the warning on the line
+function crFamW(s,k){const nr=crNoWhy(s),fw=crFam(s),own=w=>` Your own ${w==='heir'?'heir':s.sex==='m'?'husband':'wife'}`;
+  if(k==='plot')return fw==='heir'?own(fw)+': if it comes out, the hold will rise.':nr?own(nr)+', for no reason: the whole hold will remember.':'';
+  return nr&&k!=='seduce'?own(nr)+', for no reason: the whole hold will remember.':''}
+function crPriceB(s,k){const n=firstName(s),his=hisW(s),he=heW(s),pr=s.pr?' Breaks your promise.':'',pc=v=>Math.round(v*100)+'%';
   return {mock:`The hall laughs. ${n} never will, and ${his} kin will mind.`,
     seize:`+${crSeizeGold()} gold. ${n} and ${his} family will hate you; the valley calls it harsh.`,
     jail:`No crime needed. Kin and family furious, the whole hold uneasy, for years.${pr}`,
@@ -15572,7 +15600,8 @@ function persMaud(s){const r=ruler(),f=feelOf(s,r),n=firstName(s),he=heW(s),He=H
   if(s.ruler)return s.mood<35?`You look tired. The hold can spare you for an afternoon, whatever you think.`:`The hold is yours to keep. I only write it down.`;
   if(isChild(s))return age(s)<3?`${n} mostly sleeps and wails. A fine voice for a herald, one day.`:`${n} is underfoot everywhere. I am told that is what children are for.`;
   const fd=feudsOf(s).find(([,x])=>x.st>=2);if(fd)return gx(`${n} and ${fd[0].name} are at each other's throats over ${fd[1].w}. Work them apart, or judge it.`,s);
-  if(hinted(s))return gx(`${n} has been heard muttering about the seat. I write down what I hear. So, it seems, does ${he}.`,s);
+  // the muttering only while they are no more than warm to you (under Fond), so Maud never calls a devoted soul a plotter (hunt 22, his call)
+  if(hinted(s)&&f.o<30)return gx(`${n} has been heard muttering about the seat. I write down what I hear. So, it seems, does ${he}.`,s);
   if(f.o<=-40)return gx(`${n} has no love for you. I would not turn my back on ${himW(s)} at supper.`,s);
   if(s.mood<35)return gx(`${n} is unhappy: ${topWhy(s,new Set()).replace(/<[^>]+>/g,'').toLowerCase()||'a long list of small things'}.`,s);
   if(s.perkPts>0)return gx(`${n} has learned something new and wants to show you. Choose ${his} perk.`,s);
@@ -15819,6 +15848,16 @@ const PBROW={flat:['M23 B h5','M37 B h-5'],scowl:['M23 B-1.2 L28 B+.6','M37 B-1.
 const PBEARD=[null,['M19.5 31 C19 42 24 52 30 58.5 C36 52 41 42 40.5 31','M25.5 40 q1.2 8 3.6 14 M34.5 40 q-1.2 8 -3.6 14 M30 43 v12'],
   ['M19.5 31 C15 40 15 50 20 54 q2.5 2.2 5 .5 q2.5 2.2 5 0 q2.5 2.2 5 0 q2.5 1.7 5 -.5 C45 50 45 40 40.5 31','M22 42 q1 5 2 9 M38 42 q-1 5 -2 9 M27 44 q.5 5 1 9 M33 44 q-.5 5 -1 9'],
   ['M19.5 31 C19 42 22 50 25 57.5 C26.8 53.5 28.4 51.5 30 50.5 C31.6 51.5 33.2 53.5 35 57.5 C38 50 41 42 40.5 31','M24.5 40 q.8 8 1.5 14 M35.5 40 q-.8 8 -1.5 14 M30 42 v7']];
+// the beard itself, in the portrait's own measures (head centre 30,hy, radius hrad; lb a long style or 0): the top edge runs flat under the
+// nose as a moustache, with a small gap for the mouth (a curved edge from cheek to cheek read as a huge grin)
+function pBeard(hy,hrad,sk,hr,lb){const bq=` Q${30+hrad-2} ${hy+5.4} 35.5 ${hy+5.4} q-3 -1.5 -5.5 -.4 q-2.5 -1.1 -5.5 .4 Q${30-hrad+2} ${hy+5.4} ${30-hrad+1} ${hy+3}Z`,
+  lip=`<ellipse cx="30" cy="${hy+8.7}" rx="3.9" ry="2.1" fill="${mixHex(sk,'#7a3a2a',.25)}"/>`;
+  return (lb?`<path d="${PBEARD[lb][0]}${bq}" fill="${hr}"/><path d="${PBEARD[lb][1]}" stroke="rgba(0,0,0,.18)" stroke-width=".8" fill="none" stroke-linecap="round"/>`
+    :`<path d="M${30-hrad+1} ${hy+3} C${30-hrad+1} ${hy+hrad+6} ${30+hrad-1} ${hy+hrad+6} ${30+hrad-1} ${hy+3}${bq}" fill="${hr}"/>`)+lip}
+// the same beard on a small picture head at x,y of radius r; smile: the portrait's little mouth, for heads that have eyes
+const picBeard=(x,y,r,sk,hr,lb,smile)=>`<g transform="translate(${x} ${y}) scale(${(r/11.5).toFixed(3)}) translate(-30 -28)">${pBeard(28,11.5,sk,hr,lb)}${smile?`<path d="M24.5 35.5q5.5 4.5 11 0" transform="translate(30 36.7) scale(.55) translate(-30 -36.5)" stroke="#2a1b10" stroke-width="1.4" fill="none" stroke-linecap="round"/>`:''}</g>`;
+// a long beard's style in a picture's flags: 32 long, and 32768 or 65536 for the bushy and the forked
+const lbBits=n=>n?32|(n>1?1<<(13+n):0):0,lbOf=fl=>fl&32?(fl&65536?3:fl&32768?2:1):0;
 // clothes on the portrait's body (from garb): patches with stitched edges, a gold trim at the neck, the ruler's ermine or plain fur collar
 const PPATCH=[[36,47,-8],[20,46,10],[13,50,-6],[39,52,7],[26,53,-4],[44,46,12]]; // inside the frame's circle
 function gBody(gb){
@@ -15902,12 +15941,8 @@ function portrait(s,sz,dead,bg){
     g+=`<path d="M${30-hrad-1} ${hy-1} C${30-hrad-1} ${hy-hrad-6} ${30+hrad+1} ${hy-hrad-6} ${30+hrad+1} ${hy-1} C${30+hrad-2} ${hy-6} ${30-hrad+2} ${hy-6} ${30-hrad-1} ${hy-1}Z" fill="${hr}"/>`;
     if(!f&&vb(11)%3===0)g+=[-.7,-.35,0,.35,.7].map(k=>`<circle cx="${30+k*hrad*1.15}" cy="${hy-hrad*(.95-Math.abs(k)*.45)}" r="2.6" fill="${hr}"/>`).join(''); // curls
   }
-  // a beard's top edge runs flat under the nose as a moustache, with a small gap for the mouth:
-  // a curved edge from cheek to cheek read as a huge grin
   const bd=!f&&!ch&&beardOf(s);
-  const lb=bd&&longBeard(s,a),bq=` Q${30+hrad-2} ${hy+5.4} 35.5 ${hy+5.4} q-3 -1.5 -5.5 -.4 q-2.5 -1.1 -5.5 .4 Q${30-hrad+2} ${hy+5.4} ${30-hrad+1} ${hy+3}Z`;
-  if(lb)g+=`<path d="${PBEARD[lb][0]}${bq}" fill="${hr}"/><path d="${PBEARD[lb][1]}" stroke="rgba(0,0,0,.18)" stroke-width=".8" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="${hy+8.7}" rx="3.9" ry="2.1" fill="${mixHex(sk,'#7a3a2a',.25)}"/>`;
-  else if(bd)g+=`<path d="M${30-hrad+1} ${hy+3} C${30-hrad+1} ${hy+hrad+6} ${30+hrad-1} ${hy+hrad+6} ${30+hrad-1} ${hy+3} Q${30+hrad-2} ${hy+5.4} 35.5 ${hy+5.4} q-3 -1.5 -5.5 -.4 q-2.5 -1.1 -5.5 .4 Q${30-hrad+2} ${hy+5.4} ${30-hrad+1} ${hy+3}Z" fill="${hr}"/><ellipse cx="30" cy="${hy+8.7}" rx="3.9" ry="2.1" fill="${mixHex(sk,'#7a3a2a',.25)}"/>`;
+  if(bd)g+=pBeard(hy,hrad,sk,hr,longBeard(s,a));
   // cheeks and freckles
   // a light blush on children, drunkards and one grown-up in three (stronger cheeks, with a red nose, looked like clown paint)
   {const ra=ch?.26:.17;if(ch||tr.includes('drunkard')||vb(13)%3===0)g+=`<ellipse cx="23.6" cy="${hy+4.6}" rx="2.1" ry="1.5" fill="rgba(215,105,95,${ra})"/><ellipse cx="36.4" cy="${hy+4.6}" rx="2.1" ry="1.5" fill="rgba(215,105,95,${ra})"/>`}
@@ -17053,14 +17088,14 @@ function moreCue(fresh){const w=$('#modal'),sh=w.querySelector('.sheet'),u=w.que
 // the ruler's look for the hold pictures, by portrait's and garb's own rules (his pick D, 2026-11-21): 16384 matched, 32 long beard, 64 bald, 128 curls,
 // 256 long hair, 512 braids, 1024 moustache, then what a ruler wears by rank: 2048 a white collar (Village), 4096 a gold chain (Barony), 8192 a cloak (Earldom)
 function rulerBits(s,a,rank){const f=s.sex==='f',ch=a<14,v=((s.id|0)*2654435761+(s.born|0)*40503)>>>0,vb=k=>(v>>>k)&15,fs=vb(3)%3===2?0:vb(3)%3,bald=!f&&!ch&&a>=58&&vb(7)%2,bd=!f&&!ch&&beardOf(s);
-  return 16384|(f&&fs===0?256:0)|(f&&fs===1?512:0)|(bald?64:0)|(!f&&!bald&&vb(11)%3===0?128:0)|(bd&&longBeard(s,a)?32:0)|(!f&&!ch&&!bd&&vb(21)%4===0?1024:0)|(a>=2&&rank>=1?2048:0)|(a>=2&&rank>=2?4096:0)|(a>=2&&rank>=3?8192:0)}
+  return 16384|(f&&fs===0?256:0)|(f&&fs===1?512:0)|(bald?64:0)|(!f&&!bald&&vb(11)%3===0?128:0)|(bd?lbBits(longBeard(s,a)):0)|(!f&&!ch&&!bd&&vb(21)%4===0?1024:0)|(a>=2&&rank>=1?2048:0)|(a>=2&&rank>=2?4096:0)|(a>=2&&rank>=3?8192:0)}
 function snapFolk(){
   const rl=ruler(),out=rl?[rl]:[],sp=rl&&byId(rl.spouse);
   for(const s of [sp,rl&&heirOf(rl)])if(s&&!out.includes(s)&&!away(s))out.push(s);
   const rest=G.settlers.filter(s=>!out.includes(s)&&!away(s)&&age(s)>=2).sort((a,b)=>((a.id*2654435761+G.day)>>>0)%101-((b.id*2654435761+G.day)>>>0)%101);
   while(out.length<5&&rest.length)out.push(rest.shift());
   return out.map((s,i)=>{const a=age(s),ch=isChild(s),hr=a>=42?mixHex(hairOf(s),'#d2cfc6',clamp((a-42)/18,0,1)):hairOf(s);
-    return [skinOf(s),hr,s.ruler?houseCol():ch?'#8a6a36':(CLOAK[s.job]||'#7a6a52'),(s.sex==='f'?1:0)|(s.sex!=='f'&&!ch&&beardOf(s)?2:0)|(ch?4:0)|(s.ruler?8|rulerBits(s,a,G.rank|0):0)|(i===2||i===4?16:0)]});
+    return [skinOf(s),hr,s.ruler?houseCol():ch?'#8a6a36':(CLOAK[s.job]||'#7a6a52'),(s.sex==='f'?1:0)|(s.sex!=='f'&&!ch&&beardOf(s)?2|lbBits(longBeard(s,a)):0)|(ch?4:0)|(s.ruler?8|rulerBits(s,a,G.rank|0):0)|(i===2||i===4?16:0)]});
 }
 function holdSnap(){
   const b=G.built,l=k=>(G.lv&&G.lv[k])|0;
@@ -17208,9 +17243,8 @@ function holdPic(p){
     if(M&&(fl&64))s+=`<path d="M-3.6 ${hy+.4} q0 -2.4 1 -3 v3z M3.6 ${hy+.4} q0 -2.4 -1 -3 v3z" fill="${hr}"/>`;
     else{s+=`<path d="M-3.6 ${hy+.3} Q-3.6 ${hy-4.4} 0 ${hy-4.2} Q3.6 ${hy-4.4} 3.6 ${hy+.3} Q1.8 ${hy-2.4} -3.6 ${hy+.3}Z" fill="${hr}"/>`;
       if(M&&(fl&128))s+=[-2.4,-1.2,0,1.2,2.4].map(c=>`<circle cx="${c}" cy="${(hy-3.3+Math.abs(c)*.35).toFixed(2)}" r=".95" fill="${hr}"/>`).join('')}
-    // a beard: sideburns down to the jaw, flat under the nose (a curved top edge read as a big grin), a rounded chin; a long one (60 and over) to the chest
-    if(M&&(fl&32))s+=`<path d="M-3.5 ${hy+.6} L-3.3 ${hy+2.8} Q-2 ${hy+10} 0 ${hy+11} Q2 ${hy+10} 3.3 ${hy+2.8} L3.5 ${hy+.6} L2.2 ${hy+2.5} H-2.2 Z" fill="${hr}"/>`;
-    else if(fl&2)s+=`<path d="M-3.5 ${hy+.6} L-3.3 ${hy+2.8} Q-2 ${hy+6.6} 0 ${hy+6.8} Q2 ${hy+6.6} 3.3 ${hy+2.8} L3.5 ${hy+.6} L2.2 ${hy+2.5} H-2.2 Z" fill="${hr}"/>`;
+    // a beard: the portrait's own shape, shrunk to this head (his ask 2026-12-14: the pictures should match the folk portraits)
+    if(fl&2)s+=picBeard(0,hy,3.4,sk,hr,lbOf(fl),1);
     else if(M&&(fl&1024))s+=`<path d="M-2.2 ${hy+2.4} q1.1 -.9 2.2 -.3 q1.1 -.6 2.2 .3 q-1.1 .4 -2.2 0 q-1.1 .4 -2.2 0z" fill="${hr}"/>`;
     if(M)s+=`<path d="M-2 ${hy-1.1} h1.5M.5 ${hy-1.1} h1.5" stroke="${mixHex(hr,'#2a1b10',.45)}" stroke-width=".5" stroke-linecap="round"/>`;
     s+=`<circle cx="-1.2" cy="${hy}" r=".5" fill="#2a1b10"/><circle cx="1.2" cy="${hy}" r=".5" fill="#2a1b10"/>`;
@@ -17552,9 +17586,9 @@ document.addEventListener('click',e=>{
     else if(a==='kmgift')r=kmGift(s,+k);else if(a==='kmseat')r=kmSeat(s);else if(a==='kmoff')r=kmOffice(s,k);else if(a==='kmprom')r=kmPromise(s,k);else if(a==='kmpay')r=kmPay(s);
     else if(a==='kmstrip'){if(PERS.strip)r=kmStrip(s);else{auPlay('tap');PERS.strip=1}}
     if(r){PERS.msg=r;PERS.f=null;PERS.strip=0;auPlay('decree')}refresh()}}
-  // the cruel moves (part B, 09-moves.js): Jail, Banish and Plot a death ask twice; when the person is gone from the hold, the page closes and the line shows as a toast
+  // the cruel moves (part B, 09-moves.js): Jail, Banish and Plot a death ask twice, and any move on your own spouse or heir for no reason (crNoWhy); when the person is gone from the hold, the page closes and the line shows as a toast
   else if(a==='crdo'){const s=PERS&&byId(PERS.id),k=t.dataset.k;if(s){let r=null;
-    if(['jail','banish','plot'].includes(k)&&PERS.sure!==k){auPlay('tap');PERS.sure=k}else{PERS.sure=null;r=crDo(s,k)}
+    if((['jail','banish','plot'].includes(k)||crNoWhy(s))&&PERS.sure!==k){auPlay('tap');PERS.sure=k}else{PERS.sure=null;r=crDo(s,k)}
     if(r){auPlay('toll');if(!G.settlers.includes(s)){closePen();toast(r,'bad')}else{PERS.msg=r;PERS.f=null}}refresh()}}
   else if(a==='pstory'){auPlay('tap');if(PERS){PERS.v=PERS.v==='story'?'':'story';PERS.jp=false;renderPenList();const i=$('#penl .plin');if(i)i.scrollTop=0}}
   else if(a==='yard'){auPlay('tap');FV='yard';renderFolk();$('#main').scrollTop=0}
@@ -17890,16 +17924,16 @@ function landPic(l,bare){const si=seasonIdx(),g=[PAL.base[si],PAL.dark[si],PAL.l
 // who stands in the pictures (his ask 2026-11-25: "use real folk"): hpLook reads a person's skin, hair (greying from 42, as snapFolk), beard, sex, child and
 // tunic (their job's cloak; the ruler the house colour); hpCast(i) the i-th of the hold's folk, the same ones all year (not the ruler, not away), null when
 // the hold is too small
-const hpLook=p=>{const a=p.born!=null?age(p):30,ch=p.born!=null&&isChild(p),q=p.id!=null||p.lk!=null?p:{lk:p.lk,id:(p.name||'x').length*7},h=hairOf(q)||HAIR[1];return {sk:skinOf(q)||SKIN[1],bd0:beardOf(q),hr:a>=42?mixHex(h,'#d2cfc6',clamp((a-42)/18,0,1)):h,f:p.sex==='f',bd:p.sex!=='f'&&!ch&&beardOf(q),ch,c:p.ruler?houseCol():ch?'#8a6a36':(CLOAK[p.job]||'#7a6a52')}};
+const hpLook=p=>{const a=p.born!=null?age(p):30,ch=p.born!=null&&isChild(p),q=p.id!=null||p.lk!=null?p:{lk:p.lk,id:(p.name||'x').length*7},h=hairOf(q)||HAIR[1];return {sk:skinOf(q)||SKIN[1],bd0:beardOf(q),hr:a>=42?mixHex(h,'#d2cfc6',clamp((a-42)/18,0,1)):h,f:p.sex==='f',bd:p.sex!=='f'&&!ch&&beardOf(q),lb:p.sex!=='f'&&!ch?longBeard({sex:'m',id:q.id,lk:q.lk},a):0,ch,c:p.ruler?houseCol():ch?'#8a6a36':(CLOAK[p.job]||'#7a6a52')}};
 const hpCast=i=>{const y=Math.floor(G.day/DPY),L=G.settlers.filter(s=>!s.ruler&&!away(s)&&age(s)>=2).sort((a,b)=>((a.id*2654435761+y*97)>>>0)%1009-((b.id*2654435761+y*97)>>>0)%1009);return L.length>i?L[i]:null};
 // a small person: x,y the feet; c the tunic (null: the person's own); up: arms raised (cheering); i a stranger's look, or which of the cast; s the size;
 // p who (a settler, or null for a stranger; left out: hpCast(i))
-const hpFolk=(x,y,c,up,i,s,p)=>{const au=p===undefined;if(au)p=hpCast(i);const L=p?hpLook(p):null,k=(s||1)*(L&&L.ch?.78:1),sk=L?L.sk:SKIN[i%5],hr=L?L.hr:HAIR[(i*3+1)%6],lh=L?L.f:i%3===1;c=L&&(au||c==null)?L.c:(c||HPC[i%7]);const ln='rgba(50,30,15,.55)',arm=up?['M-3.6 -9.4 Q-6 -13 -6.8 -17.5','M3.6 -9.4 Q6 -13 6.8 -17.5']:['M-3.8 -9.2 Q-5.2 -6 -4.8 -3.6','M3.8 -9.2 Q5.2 -6 4.8 -3.6'],hd=up?[[-6.8,-17.8],[6.8,-17.8]]:[[-4.8,-3.3],[4.8,-3.3]];
+const hpFolk=(x,y,c,up,i,s,p,nap)=>{const au=p===undefined;if(au)p=hpCast(i);const L=p?hpLook(p):null,k=(s||1)*(L&&L.ch?.78:1),sk=L?L.sk:SKIN[i%5],hr=L?L.hr:HAIR[(i*3+1)%6],lh=L?L.f:i%3===1;c=L&&(au||c==null)?L.c:(c||HPC[i%7]);const ln='rgba(50,30,15,.55)',arm=up?['M-3.6 -9.4 Q-6 -13 -6.8 -17.5','M3.6 -9.4 Q6 -13 6.8 -17.5']:['M-3.8 -9.2 Q-5.2 -6 -4.8 -3.6','M3.8 -9.2 Q5.2 -6 4.8 -3.6'],hd=up?[[-6.8,-17.8],[6.8,-17.8]]:[[-4.8,-3.3],[4.8,-3.3]];
   return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="5.5" ry="1.6" fill="rgba(18,28,10,.3)"/><path d="M-2.4 -.4 V-3 M2.4 -.4 V-3" stroke="#3b2a1e" stroke-width="1.9" stroke-linecap="round"/>`
     +arm.map(p=>`<path d="${p}" stroke="${c}" stroke-width="2.3" stroke-linecap="round" fill="none"/>`).join('')+hd.map(([hx,hy])=>`<circle cx="${hx}" cy="${hy}" r="1.1" fill="${sk}"/>`).join('')
     +`<path d="M-4.6 -2 Q-5 -7 -4.2 -9.5 Q-2.5 -11.2 0 -11.2 Q2.5 -11.2 4.2 -9.5 Q5 -7 4.6 -2 Q0 -.6 -4.6 -2Z" fill="${c}" stroke="${ln}" stroke-width=".45"/><path d="M0 -11.2 Q2.5 -11.2 4.2 -9.5 Q5 -7 4.6 -2 Q2 -1.2 0 -1.3Z" fill="rgba(0,0,0,.16)"/><path d="M-4.7 -5.2 Q0 -4.4 4.7 -5.2" stroke="rgba(40,25,10,.55)" stroke-width=".9" fill="none"/>`
     +(lh?`<path d="M-3.5 -13.5 Q-4.4 -9.5 -2.4 -8.8 L-2.2 -12Z M3.5 -13.5 Q4.4 -9.5 2.4 -8.8 L2.2 -12Z" fill="${hr}"/>`:'')
-    +`<circle cx="0" cy="-13.6" r="3.2" fill="${sk}" stroke="${ln}" stroke-width=".4"/><path d="M1 -11 A3.2 3.2 0 0 0 3.1 -14.4 Q2.2 -12 1 -11Z" fill="rgba(0,0,0,.1)"/><path d="M-3.4 -14 Q-3 -17.6 0 -17.4 Q3 -17.6 3.4 -14 Q1.6 -15.8 -3.4 -14Z" fill="${hr}"/>`+(L&&L.bd?`<path d="M-2.8 -12.6 Q0 -8.2 2.8 -12.6 Q0 -11 -2.8 -12.6Z" fill="${hr}"/>`:'')+'</g>'};
+    +`<circle cx="0" cy="-13.6" r="3.2" fill="${sk}" stroke="${ln}" stroke-width=".4"/><path d="M1 -11 A3.2 3.2 0 0 0 3.1 -14.4 Q2.2 -12 1 -11Z" fill="rgba(0,0,0,.1)"/><path d="M-3.4 -14 Q-3 -17.6 0 -17.4 Q3 -17.6 3.4 -14 Q1.6 -15.8 -3.4 -14Z" fill="${hr}"/>`+(nap?'<path d="M-1.8 -13.6q.65 .7 1.3 0M.5 -13.6q.65 .7 1.3 0" stroke="#2a1b10" stroke-width=".45" fill="none" stroke-linecap="round"/>':'<path d="M-1.15 -13.5h.01M1.15 -13.5h.01" stroke="#2a1b10" stroke-width=".95" stroke-linecap="round"/>')+(L&&L.bd?picBeard(0,-13.6,3.2,sk,hr,L.lb,1):'')+'</g>'};
 const HPC=['#5f7f3a','#8a5a2a','#2b4a8a','#8e2b1d','#c9a24a','#6c7a80','#7a4a8a'];
 const hpFlag=(x,y,h,c)=>`<path d="M${x} ${y} V${y-h}" stroke="#5a3a20" stroke-width="2"/><circle cx="${x}" cy="${y-h-1}" r="2" fill="#d9b24a"/><path d="M${x+1} ${y-h+2} H${x+22} L${x+16} ${y-h+9} L${x+22} ${y-h+16} H${x+1}Z" fill="${c}" stroke="${CLS}"/>`;
 const hpTree=(x,y,s)=>{const L=PAL.leaf[seasonIdx()],c=[[0,-24,10,1],[-8,-18,8,0],[8,-19,8,1],[-4,-30,7,2],[5,-29,7,0],[0,-16,8,1]];return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="3" cy="0" rx="14" ry="3.2" fill="rgba(18,28,10,.28)"/><path d="M-2.4 0 Q-1.6 -8 -2 -16 H2 Q1.6 -8 2.6 0Z" fill="#5a3a20"/><path d="M.6 0 Q1 -8 .6 -16 H2 Q1.6 -8 2.6 0Z" fill="rgba(0,0,0,.2)"/>`+c.map(([cx,cy,rr,i])=>`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${L[i]}"/>`).join('')+`<path d="M2 -14 Q12 -16 11 -24 Q8 -14 2 -14Z" fill="rgba(0,0,0,.14)"/><circle cx="-5" cy="-30" r="3" fill="#fff" opacity=".18"/></g>`};
@@ -18008,7 +18042,7 @@ function hpThrone(hc,fd){const R=fd?0:rp(),n=fd?2:RPS.reduce((a,k)=>a+rpBand(k,R
     // the dais and the throne
     +`<path d="M132 96 H228 V88 H132Z" fill="#7a6e5e" stroke="#4a4238"/><path d="M144 88 H216 V80 H144Z" fill="#8a7e6c" stroke="#4a4238"/>`
     +`<path d="M164 80 V34 Q180 22 196 34 V80Z" fill="#6a3418" stroke="#3b2614"/><path d="M168 76 V38 Q180 30 192 38 V76Z" fill="${hc}"/><circle cx="180" cy="30" r="3" fill="#d9b24a"/><rect x="160" y="64" width="40" height="8" fill="#5a3a20"/><rect x="158" y="56" width="6" height="18" fill="#6a3418"/><rect x="196" y="56" width="6" height="18" fill="#6a3418"/>`
-    +`<g transform="translate(180 78)"><path d="M-9 0 L-7 -22 H7 L9 0Z" fill="${rc}" stroke="${CLS}" stroke-width=".6"/><path d="M-7 -22 H7 L5 -14 H-5Z" fill="#f2ecdc"/>${(()=>{const L=fd||(r?hpLook(r):{sk:SKIN[1],hr:HAIR[1],f:0,bd:0});return `${L.f?`<path d="M-5.6 -29 Q-7 -20 -4 -19 L-3 -27Z M5.6 -29 Q7 -20 4 -19 L3 -27Z" fill="${L.hr}"/>`:''}<circle cx="0" cy="-27" r="5" fill="${L.sk}" stroke="${CLS}" stroke-width=".5"/><path d="M-5 -28 Q-5 -33 0 -33 Q5 -33 5 -28 Q2 -30.5 -5 -28Z" fill="${L.hr}"/>${L.bd?`<path d="M-4.2 -25.6 Q0 -18.6 4.2 -25.6 Q0 -23 -4.2 -25.6Z" fill="${L.hr}"/>`:''}`})()}<path d="M-5 -31 L-5 -37 L-2.5 -33 L0 -38 L2.5 -33 L5 -37 L5 -31Z" fill="#e8c24a" stroke="#8a6a1a" stroke-width=".6"/><rect x="5" y="-20" width="2" height="18" fill="#d9b24a"/><circle cx="6" cy="-21" r="2.5" fill="#d9b24a"/></g>`
+    +`<g transform="translate(180 78)"><path d="M-9 0 L-7 -22 H7 L9 0Z" fill="${rc}" stroke="${CLS}" stroke-width=".6"/><path d="M-7 -22 H7 L5 -14 H-5Z" fill="#f2ecdc"/>${(()=>{const L=fd||(r?hpLook(r):{sk:SKIN[1],hr:HAIR[1],f:0,bd:0});return `${L.f?`<path d="M-5.6 -29 Q-7 -20 -4 -19 L-3 -27Z M5.6 -29 Q7 -20 4 -19 L3 -27Z" fill="${L.hr}"/>`:''}<circle cx="0" cy="-27" r="5" fill="${L.sk}" stroke="${CLS}" stroke-width=".5"/><path d="M-5 -28 Q-5 -33 0 -33 Q5 -33 5 -28 Q2 -30.5 -5 -28Z" fill="${L.hr}"/><path d="M-1.8 -26.7h.01M1.8 -26.7h.01" stroke="#2a1b10" stroke-width="1.45" stroke-linecap="round"/>${L.bd?picBeard(0,-27,5,L.sk,L.hr,L.lb|0,1):''}`})()}<path d="M-5 -31 L-5 -37 L-2.5 -33 L0 -38 L2.5 -33 L5 -37 L5 -31Z" fill="#e8c24a" stroke="#8a6a1a" stroke-width=".6"/><rect x="5" y="-20" width="2" height="18" fill="#d9b24a"/><circle cx="6" cy="-21" r="2.5" fill="#d9b24a"/></g>`
     +[[142,100],[218,100],[112,96],[248,96]].slice(0,fd?0:Math.min(4,G.relics||0)).map(([x,y],i)=>hpRelic(x,y,i)).join('')
     +[[118,124],[96,138],[136,140],[242,124],[264,138],[224,140],[74,146],[286,146]].map(([x,y],i)=>hpFolk(x,y,HPC[i%7],i<n+1&&n>1,i,1.35,fd?null:undefined)).join('')
   return v}
@@ -18076,7 +18110,7 @@ function hpDungeon(){const n=Math.min(3,prisoners().length);
     +(n?[[248,0],[280,1],[312,0]].slice(0,n).map(([x,up],i)=>hpFolk(x,111,['#7a7266','#6a6258','#8a8070'][i],up,i+2,2.2,prisoners()[i]||null)).join(''):hpRat(262,112)+hpRat(300,113,-1))
     +`<g stroke="#2a2a2a" stroke-width="2.6">${[...Array(8)].map((_,i)=>`<path d="M${224+i*16} 38 V116"/>`).join('')}<path d="M216 52 H344 M216 104 H344" stroke-width="3"/></g><rect x="214" y="36" width="132" height="5" fill="#3a3a3a"/><rect x="332" y="72" width="8" height="10" fill="#8a7a3a" stroke="#2a2a2a"/>`
     // the jailer asleep on his stool, keys on his belt, a bowl of gruel; z's
-    +`<g transform="translate(110 142)"><rect x="-10" y="-12" width="20" height="4" fill="#7a5632"/><path d="M-8 -8 V0 M8 -8 V0" stroke="#5a3a20" stroke-width="2.5"/></g>`+hpFolk(110,131,'#5a4a3a',0,5,1.9,councillor('marshal')||hpCast(5))
+    +`<g transform="translate(110 142)"><rect x="-10" y="-12" width="20" height="4" fill="#7a5632"/><path d="M-8 -8 V0 M8 -8 V0" stroke="#5a3a20" stroke-width="2.5"/></g>`+hpFolk(110,131,'#5a4a3a',0,5,1.9,councillor('marshal')||hpCast(5),1)
     +`<circle cx="122" cy="124" r="4" fill="none" stroke="#d9b24a" stroke-width="1.5"/><path d="M122 128 l2 5 M120 128 l-1 5" stroke="#d9b24a" stroke-width="1.2"/><ellipse cx="80" cy="142" rx="8" ry="3" fill="#8a6a42"/><ellipse cx="80" cy="140" rx="6" ry="1.8" fill="#c8b890"/>`
     +`<g fill="#e8e0d0" font-family="serif" font-style="italic"><text x="124" y="102" font-size="9">z</text><text x="131" y="94" font-size="11">z</text><text x="140" y="84" font-size="13">Z</text></g>`
     +hpRat(176,146);
