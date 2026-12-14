@@ -1437,15 +1437,38 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 .ptags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:4px 0 2px}
 .ptags .tag.mood{display:inline-flex;align-items:center;gap:3px;border-style:solid;border-color:var(--mc);color:var(--mc)}
 /* the kind moves (A3): four seals in one row; a used one greys and says when it returns */
-.pseals{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:4px 0 2px}
-.pseatf.dark{background:rgba(70,30,20,.08);border-color:rgba(122,30,20,.45)}
-.pseal{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:2px 0;border:0;background:none;font:600 14px/1.1 var(--f-body);color:#4a2410}
-.pseal .pws{display:block;width:44px;height:44px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}.pseal .pws .waxseal{width:44px!important;height:44px!important;position:static!important;margin:0!important}
-.pseal.on .pws{transform:scale(.92)}.pseal.on .pl{text-decoration:underline;text-decoration-color:#b98a2c;text-underline-offset:3px}
-.pseal.used .pws{filter:grayscale(.85) opacity(.55)}.pseal small{font:400 11px/1.1 var(--f-body);color:#7a5a38;white-space:nowrap}.pseal:disabled{opacity:1}
+/* Your moves (his pick, mock D, .work/seal-menus/): two seals on a sun-and-night banner; Kind on the sunny side with a halo, Cruel at night with little horns */
+/* the lists: slim cards, cream and gold for Kind, dark with red rims for Cruel; wax-dab buttons to match */
+/* the Cruel list (his note 2026-12-13, "make it match"): the same rows as Kind (kmLine) on a lapis night page hanging from the Cruel panel; a row asking Sure? turns madder red */
+.pseatf.dark{display:block;margin:-2px 0 4px;padding:2px 10px 8px;border:1px solid #2d1b0e;border-top:0;border-radius:0 0 5px 5px;background:radial-gradient(ellipse 90% 50% at 80% 0,rgba(240,207,116,.12),transparent 70%),linear-gradient(#24385f,#1b2a48)}
+.pseatf.dark .kml{border-bottom-color:rgba(240,207,116,.22)}.pseatf.dark .kml b{color:#f4e9d1}.pseatf.dark .kml small{color:#c3b89e}.pseatf.dark .kml em:after{color:#e0ac3a}
+.pseatf.dark .kml:active:not(:disabled){background:rgba(240,207,116,.12)}.pseatf.dark .kml:disabled b{color:#8f8a80}.pseatf.dark .kml:disabled small{color:#7f7a70}
+.pseatf.dark .kml.sure{width:calc(100% + 20px);margin:0 -10px;padding-inline:23px 12px;background:rgba(158,43,37,.55)}.pseatf.dark .kml.sure b{color:#ffe2c8}
+.kmnote{margin:6px 2px 0;font:italic 400 12.5px/1.3 var(--f-body);text-align:center;color:#7a5a38}.pseatf.dark .kmnote,.pseatf.dark>.sub{color:#c3b89e}
+/* the Kind and Cruel banner, his pick I (2026-12-13): two flat painted panels in walnut ink (KMART), a vellum label on each; the side not chosen greys */
+.psides{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 6px;border:1.5px solid #2d1b0e;border-radius:3px;overflow:hidden;box-shadow:0 1px 3px rgba(60,30,10,.35)}
+.pside{position:relative;display:block;height:112px;min-width:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer}.pside+.pside{border-left:1.5px solid #2d1b0e}
+.pside .kmart{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pside .pl{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);min-width:84px;padding:2px 8px 3px;white-space:nowrap;text-align:center;background:#f4e9d1;border:1.3px solid #2d1b0e;border-radius:2px;line-height:1}
+.pside .pl b{display:block;font:400 15px/1 var(--f-display);color:#2d1b0e}.pside .pl small{display:block;margin-top:2px;font:italic 400 11.5px/1 var(--f-body);color:#6a4a2a}
+.pside.on .pl b{text-decoration:underline;text-decoration-color:#9e2b25;text-underline-offset:3px;text-decoration-thickness:2px}
+.pside.off .kmart{filter:saturate(.35) brightness(.92)}.pside.off .pl{opacity:.8}
+/* the Kind list, his pick G (2026-12-13): a sunlit page hanging from the Kind seal, red-gem headings, one tidy row a move, no icons */
+.pseatf.kind{display:block;margin:-2px 0 4px;padding:2px 10px 8px;border:1px solid #d9b35a;border-top:0;border-radius:0 0 5px 5px;background:radial-gradient(ellipse 90% 60% at 25% 0,rgba(255,236,170,.75),transparent 70%),linear-gradient(#fbf0cf,#f4e1b2)}
+.kmh{display:flex;align-items:center;gap:7px;margin:9px 0 1px;font:400 12.5px/1 var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:#8a2a1a}
+.kmh:before{content:"";flex:none;width:6px;height:6px;transform:rotate(45deg);background:#b3261e;box-shadow:0 0 0 1.5px #e7c25a}.kmh:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#c9a14e,transparent)}
+.kml{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;width:100%;min-height:40px;margin:0;padding:6px 2px 6px 13px;border:0;border-bottom:1px solid rgba(185,140,50,.3);border-radius:0;background:none;text-align:left;cursor:pointer;color:#2a1b10;font:inherit}
+.kml:last-child,.kml:has(+.kmh){border-bottom:0}.kml:active:not(:disabled){background:rgba(255,226,140,.45)}
+.kml b{display:block;font:400 15.5px/1.1 var(--f-display);color:#4a2410}.kml small{display:block;margin-top:1px;font:italic 400 12.5px/1.25 var(--f-body);color:#7a5a36}
+.kml em{font:400 13px/1 var(--f-body);font-style:normal;color:#8a5a0a;white-space:nowrap}.kml em:after{content:" ›";color:#b07a1a;font-size:16px}.kml.open em:after{content:""}
+.kml:disabled{cursor:default}.kml:disabled b{color:#8a7a62}.kml:disabled em{display:none}
+.kml>span{min-width:0;text-align:left}.kml.sub{min-height:32px;padding-block:4px;padding-left:28px;border-bottom-style:dotted}.kml.sub b{font-size:14.5px}
+.kml.fold{cursor:default;min-height:0;padding-block:5px}.kml.fold b{display:inline;color:#8a7a62}.kml.fold small{display:inline;margin-left:6px}
+.pseatf.kind .kmfold{margin-top:6px}.pseatf.kind>.pseatf{margin:4px 0 4px 13px}
+.kmfold{padding:3px 8px;border-radius:3px;background:rgba(120,100,70,.1);font:italic 13px/1.25 var(--f-body);color:#7a6a52}
+.pseatf.kind>.sub,.pseatf.dark>.sub{margin:1px 2px;font-size:12.5px;font-style:italic;text-align:center;color:#7a5a38}
 .pprom{display:flex;align-items:center;gap:6px;margin:3px 0;padding:3px 8px;border-radius:4px;background:rgba(185,138,44,.14);font-size:13px;line-height:1.2;color:#4a2410}.pprom span{flex:1}.pprom .btn{flex:none}
 .pkmsg{margin:3px 0;padding:4px 8px;border-left:3px solid #b98a2c;font-style:italic;font-size:13.5px;line-height:1.3;color:#4a2410}
-.prow.kmr{display:flex;align-items:center;gap:8px;padding:3px 0}.prow.kmr>div{flex:1;min-width:0}.prow.kmr b{display:block;font-size:14px}.prow.kmr small{display:block;font-size:12px;color:#6a4e30;line-height:1.2}.pseatf .pmore{margin-top:4px}
 .pseatf{margin:4px 0;padding:6px 8px;border:1px solid rgba(185,138,44,.6);border-radius:4px;background:rgba(255,248,225,.5)}
 .pseatf .crep{margin-top:4px}
 .psign{display:flex;width:100%;align-items:center;gap:8px;min-height:42px;margin:8px 0 0;padding:6px 12px;border:0;border-radius:3px;background:linear-gradient(#8a5a2c,#6b4422);color:#f6e7c1;font:600 15px var(--f-body);text-align:left;box-shadow:inset 0 1px 0 rgba(255,230,180,.35),0 2px 4px rgba(0,0,0,.35)}
@@ -1456,7 +1479,7 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 .pers.story .pstop{margin:0 -4px}.pers.story .gback{margin:0}
 .pers .pmini{line-height:0;border-radius:50%;box-shadow:0 0 0 2px #d9b25a}
 .pers .detail{padding:0}
-@media (max-height:700px){.poil .pframe .pin2>svg{width:84px;height:84px}.pers .pr h3{font-size:22px}.pseal .pws{width:42px;height:42px}.pseal .pws .waxseal{width:42px!important;height:42px!important}}
+@media (max-height:700px){.poil .pframe .pin2>svg{width:84px;height:84px}.pers .pr h3{font-size:22px}.pside{height:100px}}
 .gp.kid .nm{max-width:54px;font-size:10.5px}
 /* holding court (A2): those who want a word stand on the audience floor with a gold dot; an empty council chair has one too (red after a season) */
 .cdot{position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#e0b954;box-shadow:0 0 0 2px #2a1a0c,0 0 7px 1px rgba(224,185,84,.8);animation:twarn 1.8s ease-in-out infinite}.cdot.red{background:#c43d2a;box-shadow:0 0 0 2px #2a1a0c,0 0 7px 1px rgba(214,70,48,.85)}
@@ -1475,6 +1498,9 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 @media (max-height:700px){.pers .btn.wax{min-height:40px;padding-block:3px}.pers .btn.wax small{display:none}}
 .plin.pers{background:linear-gradient(rgba(220,189,128,0),#dcbd80 70%) 0 100%/100% 22px no-repeat local,radial-gradient(farthest-side at 50% 100%,rgba(70,34,14,.35),rgba(70,34,14,0)) 0 100%/100% 12px no-repeat scroll}/* a soft shade at the foot while more of the page waits below (hunt-A1 #7) */
 .pers .pr h3{flex-wrap:wrap}.pers .pr h3 .pnm{min-width:auto}@media (max-width:380px){.pers .pr h3.lng{font-size:19px}.pers .pr h3.lng .dl{font-size:25px}}/* a long name wraps whole words only; the quill drops beside the last line */
+
+/* the Kind cards: one a group, choices side by side; a group that must wait greys to one line */
+/* Cruel slimmer: tighter cards and smaller buttons */
 </style>
 
 <div id="app">
@@ -2760,14 +2786,15 @@ function retarget(){
 }
 /* Contents of 03-sound.js: Everything you hear, and the map clock.
    - sound: AU, SND, SNDMOOD, auPlay
-   - music: MOODS, INST, buildTune, musEvent, musAfter, musMood, musTick (with its quiet spells), the title theme (TSEC, buildTitle)
+   - music: MOODS (flags), INST, the event cues (EVNEW: birthTune, mournTune, crownTune, danceTune with DANCE, dangerTune; horn, trem, keys voices), musHold and musNext (a cut-off tune carries on), the blend (pastBus, CHAM, chamTune: the everyday moods), the bright blend (BRI, brightTune, brightPlay), the house theme (HTHEME, houseTune, sunnyTheme, houseTheme), buildTune, musEvent, musAfter, musMood, musTick (with its quiet spells), the title theme (TSEC, buildTitle)
    - day and night: CLK, drawNight
    - More: docs/map.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
 /* ---------- sound ---------- */
-const AU={ctx:null,out:null,sfx:null,amb:null,mus:null,noise:null,wind:null,on:true,music:true,mt:null};
-try{const sv=JSON.parse(localStorage.getItem('emberholt.audio.v1')||'null');if(sv){AU.on=sv.on!==false;AU.music=sv.music!==false}}catch(e){}
-function auSave(){try{localStorage.setItem('emberholt.audio.v1',JSON.stringify({on:AU.on,music:AU.music}))}catch(e){}}
+// thAt: when the house theme last played (Date.now), kept with the sound settings so a quick reload does not open with it again
+const AU={ctx:null,out:null,sfx:null,amb:null,mus:null,noise:null,wind:null,on:true,music:true,mt:null,thAt:0};
+try{const sv=JSON.parse(localStorage.getItem('emberholt.audio.v1')||'null');if(sv){AU.on=sv.on!==false;AU.music=sv.music!==false;AU.thAt=+sv.thAt||0}}catch(e){}
+function auSave(){try{localStorage.setItem('emberholt.audio.v1',JSON.stringify({on:AU.on,music:AU.music,thAt:AU.thAt}))}catch(e){}}
 function auInit(){
   if(AU.ctx)return;
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
@@ -2870,47 +2897,14 @@ function auAmbient(){
   if(si===3&&DARK>.6&&chance(.008)){tone(280,1.6,{vol:.04,to:520,bus:AU.amb,a:.5});tone(520,1.8,{vol:.04,to:330,at:1.5,bus:AU.amb,a:.2})}
 }
 /* ---------- music: short generated tunes that follow the mood of the hold ---------- */
-const MODES={ion:[0,2,4,5,7,9,11],dor:[0,2,3,5,7,9,10],phr:[0,1,3,5,7,8,10],mix:[0,2,4,5,7,9,10],aeo:[0,2,3,5,7,8,10]};
-const RHY={
-  jig:[[3,3],[2,1,3],[3,2,1],[2,1,2,1],[1,1,1,3],[3,1,1,1],[2,1,1,2],[3,3]],
-  reel:[[1,1,1,1,1,1],[2,1,2,1],[1,1,1,3],[2,1,1,1,1],[3,1,1,1]],
-  waltz:[[2,2,2],[4,2],[2,4],[3,1,2],[6],[2,1,1,2]],
-  march:[[2,2,2,2],[3,1,2,2],[1,1,2,1,1,2],[4,2,2],[2,1,1,4],[2,2,4]]
-};
-const ENDRHY={6:[[3,3],[2,4],[6],[1,1,4]],8:[[2,2,4],[4,4],[2,6]]};
-const DRUMS={jig:{0:'B',3:'b',5:'t'},reel:{0:'B',2:'t',3:'b',5:'t'},march:{0:'B',2:'t',3:'B',4:'t',6:'b',7:'t'}};
-// lead/second: instruments; bass: pluck (lute on the beat), drone (held pad), ost (driving low ostinato)
-const MOODS={
-  spring:{mode:'dor',roots:[62,60,64],bar:6,step:.21,rhy:'jig',lead:'lute',second:'flute',bass:'pluck',drum:'jig',lo:-1,hi:9,
-    progA:[[0,0,6,0],[0,3,0,6],[0,6,3,0],[0,3,6,0]],progB:[[3,0,3,4],[6,3,6,4],[3,6,0,4]]},
-  summer:{mode:'mix',roots:[67,62,65],bar:6,step:.19,rhy:'jig',lead:'flute',second:'lute',bass:'pluck',drum:'jig',lo:-3,hi:7,
-    progA:[[0,6,0,4],[0,3,0,0],[0,6,3,0]],progB:[[3,3,0,4],[6,6,3,4],[3,0,6,4]]},
-  autumn:{mode:'aeo',roots:[64,62],bar:6,step:.24,rhy:'jig',lead:'lute',second:'flute',bass:'pluck',drum:'jig',drumP:.5,lo:-1,hi:8,
-    progA:[[0,5,6,0],[0,3,6,0],[0,6,5,4]],progB:[[5,6,0,4],[3,4,0,4],[5,3,6,4]]},
-  // the first days of autumn, when the harvest comes in: a quick, bright jig
-  harvest:{mode:'dor',roots:[62,64],bar:6,step:.18,rhy:'jig',lead:'flute',second:'lute',bass:'pluck',drum:'jig',drumP:.9,lo:-1,hi:8,
-    progA:[[0,6,0,4],[0,3,6,0],[0,0,6,4]],progB:[[3,6,3,4],[6,3,0,4]]},
-  winter:{mode:'aeo',roots:[62,57],bar:6,step:.38,rhy:'waltz',lead:'bell',second:'flute',bass:'drone',lo:0,hi:8,rest:.18,
-    progA:[[0,0,5,0],[0,3,0,0],[0,5,3,0]],progB:[[5,3,5,4],[3,3,6,4]]},
-  night:{mode:'dor',roots:[62,60],bar:6,step:.34,rhy:'waltz',lead:'harp',second:'flute',bass:'drone',lo:-2,hi:7,rest:.12,
-    progA:[[0,6,0,0],[0,3,0,6],[0,0,3,0]],progB:[[3,0,6,4],[6,3,6,4]]},
-  danger:{mode:'phr',roots:[50,52],bar:8,step:.18,rhy:'march',lead:'lute',second:'flute',bass:'ost',drum:'march',drumP:1,lo:0,hi:9,urgent:1,
-    progA:[[0,1,0,1],[0,0,6,1],[0,5,6,0]],progB:[[5,6,5,1],[3,1,3,4]]},
-  feast:{mode:'ion',roots:[67,62],bar:6,step:.16,rhy:'reel',lead:'flute',second:'lute',bass:'pluck',drum:'reel',drumP:1,lo:-2,hi:8,urgent:1,
-    progA:[[0,4,0,4],[0,3,4,0],[0,5,3,4]],progB:[[3,0,4,0],[5,3,4,4]]},
-  mourn:{mode:'aeo',roots:[62],bar:6,step:.42,rhy:'waltz',lead:'flute',second:'harp',bass:'drone',lo:-2,hi:6,rest:.1,urgent:1,short:1,
-    progA:[[0,5,3,0],[0,3,4,0]],progB:[[5,3,5,4]]},
-  tourney:{mode:'ion',roots:[62,65],bar:8,step:.17,rhy:'march',lead:'brass',second:'flute',bass:'ost',drum:'march',drumP:1,lo:-1,hi:8,urgent:1,
-    progA:[[0,4,0,4],[0,3,4,0],[0,5,4,0]],progB:[[3,4,0,4],[5,3,4,4]]},
-  crown:{mode:'ion',roots:[62,60],bar:8,step:.27,rhy:'march',lead:'brass',second:'bell',bass:'drone',drum:'march',drumP:.8,lo:-1,hi:8,urgent:1,short:1,
-    progA:[[0,3,4,0],[0,5,3,4],[0,4,5,0]],progB:[[3,0,4,0],[5,3,4,4]]},
-  birth:{mode:'ion',roots:[65,67],bar:6,step:.3,rhy:'waltz',lead:'harp',second:'flute',bass:'drone',lo:0,hi:7,rest:.08,urgent:1,short:1,
-    progA:[[0,3,0,4],[0,4,3,0]],progB:[[3,0,4,0]]}
-};
-MOODS.title={};
+const MODES={ion:[0,2,4,5,7,9,11],dor:[0,2,3,5,7,9,10],phr:[0,1,3,5,7,8,10],mix:[0,2,4,5,7,9,10],aeo:[0,2,3,5,7,8,10],lyd:[0,2,4,6,7,9,11]};
+// the everyday moods (spring, summer, autumn, winter, night) play the blend (CHAM, chamTune); the event moods play
+// their own cues (EVNEW). urgent: an event mood that cuts in at once
+const MOODS={harvest:{},danger:{urgent:1},feast:{urgent:1},mourn:{urgent:1},tourney:{urgent:1},crown:{urgent:1},birth:{urgent:1},title:{}};
 const MOODPRI={birth:0,feast:1,tourney:1,crown:2,mourn:2,danger:3},MOODSECS={danger:50,feast:30,mourn:24,tourney:45,crown:40,birth:22};
-// n/quiet: tunes since the last quiet spell, and how many until the next; after: a mood waiting for this one to end
-const MU={tune:null,gapUntil:0,ev:null,evUntil:0,after:null,n:0,quiet:3};
+// n/quiet: tunes since the last quiet spell, and how many until the next; after: a mood waiting for this one to end;
+// thG/thLast: the game the house theme last opened, and whether the last everyday tune was the theme; held: a tune cut short (musHold)
+const MU={tune:null,gapUntil:0,ev:null,evUntil:0,after:null,n:0,quiet:3,thG:null,thLast:0,held:null};
 const mf=m=>440*Math.pow(2,(m-69)/12);
 const md7=d=>((d%7)+7)%7;
 function dmidi(M,root,d){return root+12*Math.floor(d/7)+MODES[M.mode][md7(d)]}
@@ -2965,32 +2959,6 @@ function musMood(){if(!$('#start').hidden)return 'title';const now=AU.ctx.curren
   if(MU.after&&!(MU.ev&&now<MU.evUntil)){const m=MU.after;MU.after=null;musEvent(m)}
   if(MU.ev&&now<MU.evUntil)return MU.ev;const si=seasonIdx();if(si===3)return 'winter';if(DARK>.5)return 'night';
   return si===2&&doy()%DPS<4?'harvest':['spring','summer','autumn'][si]}
-// nearest note to d that belongs to the chord built on degree ch
-function nearChord(d,ch){let best=d,bd=99;for(let x=d-4;x<=d+4;x++)if([0,2,4].includes(md7(x-ch))&&Math.abs(x-d)<bd){bd=Math.abs(x-d);best=x}return best}
-// one phrase: a bar per chord; notes are {s:step,len,deg} with deg null for a rest. cad=true ends on the home note.
-function mkPhrase(M,prog,start,shift,cad){
-  const out=[],lo=M.lo+shift,hi=M.hi+shift;let d=start+shift,pos=0;
-  prog.forEach((ch,bi)=>{
-    const last=bi===prog.length-1,rh=pick(last?ENDRHY[M.bar]:RHY[M.rhy]);let s=0;
-    rh.forEach((len,ni)=>{
-      let deg;
-      if(last&&ni===rh.length-1)deg=cad?Math.round(d/7)*7:nearChord(d,ch);
-      else if(ni===0)deg=nearChord(d,ch);
-      else deg=d+pick([-1,-1,1,1,-2,2,0,-3,3,-1,1]);
-      if(deg<lo)deg+=deg+7<=hi?7:lo-deg;if(deg>hi)deg-=deg-7>=lo?7:deg-hi;
-      if(ni>0&&!last&&chance(M.rest||.06))out.push({s:pos+s,len,deg:null});
-      else{out.push({s:pos+s,len,deg});d=deg}
-      s+=len;
-    });
-    pos+=M.bar;
-  });
-  return out;
-}
-// same phrase with a new last bar (so a repeat answers the first time instead of copying it)
-function varyEnd(M,ph,prog,cad){
-  const cut=(prog.length-1)*M.bar,head=ph.filter(n=>n.s<cut),prev=head.filter(n=>n.deg!==null).pop();
-  return head.concat(mkPhrase(M,[prog[prog.length-1]],prev?prev.deg:4,0,cad).map(n=>({s:n.s+cut,len:n.len,deg:n.deg})));
-}
 // the title theme is written out rather than generated, so it is the same every time
 // (notes are semitones above D4; chords are their three notes above D4)
 const TCH={I:[0,4,7],bVII:[-2,2,5],IV:[-7,-3,0],V:[-5,-1,2],vi:[-3,0,4],bVI:[-4,-2,1]};
@@ -3045,70 +3013,397 @@ function buildTitle(){
   ev.sort((a,b)=>a[0]-b[0]);
   return {mood:'title',ev,i:0,end:t,start:0};
 }
+/* ---------- the blend: everyday music (spring, summer, autumn, winter, night) ----------
+   Pastoral strings under intimate medieval chamber music (his pick 2026-12-13, .work/music-pastoral/).
+   In 3/4 at about 68 beats a minute, no drums and no brass: a nylon guitar fingerpicks six even notes
+   a bar, the strings hold open fifths and ninths for two bars a chord, and oboe and cello (flute at
+   night and in winter) trade 4-bar tunes with 2 bars of guitar and strings between. Notes are nudged
+   off the grid a little (+-18 ms, +-6% loudness) and ring in a long hall (pastBus). The band grows
+   with the house: a hamlet has guitar, strings, cello and the tune (the strings are the heart of it,
+   so new players hear them); a village adds the harp, a barony a high string line, an earldom up a
+   double bass. chamTune returns the same event
+   list as buildTune, so musTick plays it unchanged. */
+function pastBus(){
+  if(AU.pmus)return AU.pmus;
+  const c=AU.ctx,b=c.createGain(),cv=c.createConvolver(),rl=Math.floor(c.sampleRate*4.6),ir=c.createBuffer(2,rl,c.sampleRate),wet=c.createGain();
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<rl;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/rl,2.6)*(i<c.sampleRate*.02?i/(c.sampleRate*.02):1)}
+  cv.buffer=ir;wet.gain.value=.5;b.connect(AU.mus);b.connect(cv);cv.connect(wet);wet.connect(AU.mus);
+  return AU.pmus=b;
+}
+function pVib(c,t,f,depth,rate,delay,e,oscs){const l=c.createOscillator(),g=c.createGain();l.frequency.value=rate;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(f*depth,t+delay);l.connect(g);oscs.forEach(o=>g.connect(o.frequency));l.start(t);l.stop(e)}
+Object.assign(INST,{
+  // a section of strings: three bowed saws a hair apart, a slow swell in and a long fade
+  strings(f,t,d,v){const c=AU.ctx,g=c.createGain(),fl=c.createBiquadFilter(),e=t+d+2.8;fl.type='lowpass';fl.frequency.value=Math.min(f*3.5,2200);fl.Q.value=.4;
+    const os=[-10,0,9].map(dt=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt+(rnd()-.5)*5;o.connect(fl);o.start(t);o.stop(e);return o});
+    pVib(c,t,f,.0025,4.6+rnd()*.8,1.2,e,os);const a=Math.min(2,d*.45);env(g,t,v,a,Math.max(d-a,.1),2.4);fl.connect(g);g.connect(pastBus())},
+  // cello: warm and low, the vibrato comes in once the note has settled
+  cello(f,t,d,v){const c=AU.ctx,g=c.createGain(),fl=c.createBiquadFilter(),e=t+d+1.6;fl.type='lowpass';fl.frequency.value=Math.min(f*3.2,1300);fl.Q.value=.8;
+    const os=[-4,4].map(dt=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;o.connect(fl);o.start(t);o.stop(e);return o});
+    const s=c.createOscillator(),sg=c.createGain();s.frequency.value=f;sg.gain.value=.5;s.connect(sg);sg.connect(fl);s.start(t);s.stop(e);os.push(s);
+    pVib(c,t,f,.0045,5,Math.min(.7,d*.5),e,os);const a=Math.min(.5,d*.3);env(g,t,v,a,Math.max(d-a,.05),1.2);fl.connect(g);g.connect(pastBus())},
+  // oboe: a reedy voice, gently nasal, with a little vibrato
+  oboe(f,t,d,v){const c=AU.ctx,g=c.createGain(),fl=c.createBiquadFilter(),pk=c.createBiquadFilter(),e=t+d+.6;
+    if(!AU.oboeW){const h=[0,1,.95,.8,.62,.5,.36,.26,.18,.12,.08,.05];AU.oboeW=c.createPeriodicWave(new Float32Array(h),new Float32Array(h.length))}
+    const o=c.createOscillator();o.setPeriodicWave(AU.oboeW);o.frequency.value=f;fl.type='lowpass';fl.frequency.value=2600;pk.type='peaking';pk.frequency.value=1300;pk.Q.value=1.2;pk.gain.value=5;
+    o.connect(pk);pk.connect(fl);o.start(t);o.stop(e);pVib(c,t,f,.005,5.4,Math.min(.4,d*.5),e,[o]);
+    env(g,t,v,.07,Math.max(d-.07,.04),.3);fl.connect(g);g.connect(pastBus())},
+  // the flute, breathier and softer, in the long hall
+  pflute(f,t,d,v){const c=AU.ctx,g=c.createGain(),a=c.createOscillator(),b=c.createOscillator(),g2=c.createGain(),e=t+d+.6;
+    a.type='sine';b.type='triangle';a.frequency.value=b.frequency.value=f;g2.gain.value=.15;
+    pVib(c,t,f,.006,5,Math.min(d,.6),e,[a,b]);env(g,t,v,.1,Math.max(d-.1,.04),.35);a.connect(g);b.connect(g2);g2.connect(g);g.connect(pastBus());
+    a.start(t);b.start(t);a.stop(e);b.stop(e);
+    if(AU.noise){const s=c.createBufferSource(),nf=c.createBiquadFilter(),ng=c.createGain();s.buffer=AU.noise;nf.type='bandpass';nf.frequency.value=Math.min(f*2,5000);nf.Q.value=1;
+      env(ng,t,v*.18,.05,Math.max(d-.1,.04),.2);s.connect(nf);nf.connect(ng);ng.connect(pastBus());s.start(t,rnd()*1.4,d+.3)}},
+  // harp with a longer ring
+  pharp(f,t,d,v){const c=AU.ctx,g=c.createGain(),a=c.createOscillator(),b=c.createOscillator(),g2=c.createGain(),fl=c.createBiquadFilter();
+    a.type='triangle';a.frequency.value=f;b.frequency.value=f*2;g2.gain.value=.2;fl.type='lowpass';fl.frequency.setValueAtTime(Math.min(f*8,6000),t);fl.frequency.exponentialRampToValueAtTime(Math.max(f*2.5,400),t+.6);
+    env(g,t,v,.003,0,3.4);a.connect(fl);b.connect(g2);g2.connect(fl);fl.connect(g);g.connect(pastBus());a.start(t);b.start(t);a.stop(t+3.5);b.stop(t+3.5)},
+  // nylon guitar: a soft pluck that darkens as it fades
+  gtr(f,t,d,v){const c=AU.ctx,g=c.createGain(),fl=c.createBiquadFilter(),a=c.createOscillator(),b=c.createOscillator(),g2=c.createGain(),rel=Math.min(.9+d,2.2);
+    a.type='triangle';b.type='sawtooth';a.frequency.value=b.frequency.value=f;g2.gain.value=.25;fl.type='lowpass';fl.Q.value=1;
+    fl.frequency.setValueAtTime(Math.min(f*7,4500),t);fl.frequency.exponentialRampToValueAtTime(Math.max(f*1.8,300),t+.3);
+    env(g,t,v,.003,0,rel);a.connect(fl);b.connect(g2);g2.connect(fl);fl.connect(g);g.connect(pastBus());a.start(t);b.start(t);a.stop(t+rel+.05);b.stop(t+rel+.05)}
+});
+// chords are mode degrees, 2 bars each, only degrees with a true fifth in their mode; leads: [first voice, the one that answers]
+const CHAM={
+  spring:{bpm:68,mode:'dor',roots:[62],leads:['oboe','cello'],lo:-1,hi:9,progs:[[0,6,3,0],[0,3,6,4],[0,4,6,3],[0,6,4,0],[0,2,6,0]]},
+  summer:{bpm:70,mode:'mix',roots:[62,60],leads:['oboe','cello'],lo:-1,hi:9,progs:[[0,6,3,0],[0,3,0,4],[0,6,4,0],[0,5,3,4]]},
+  autumn:{bpm:66,mode:'aeo',roots:[64,62],leads:['oboe','cello'],lo:-1,hi:8,progs:[[0,5,6,0],[0,3,5,4],[0,6,5,4],[0,5,3,6]]},
+  night:{bpm:62,mode:'dor',roots:[62,60],leads:['pflute','cello'],lo:-1,hi:8,soft:1,progs:[[0,6,3,0],[0,3,0,6],[0,4,6,0],[0,6,4,0]]},
+  winter:{bpm:60,mode:'aeo',roots:[62,57],leads:['cello','pflute'],nharp:1,lo:0,hi:8,soft:1,progs:[[0,5,3,0],[0,3,5,4],[0,6,5,0],[0,5,6,4]]}
+};
+const CRH=[[2,1],[1,1,1],[3],[1.5,.5,1],[1,2],[.5,.5,1,1],[2,.5,.5]],CRHE=[[3],[2,1],[1,2]],CLD={oboe:[0,.058],pflute:[0,.072],cello:[-12,.08]};
+function chamTune(mood){
+  const M=CHAM[mood],root=pick(M.roots),beat=60/(M.bpm*(.97+rnd()*.06)),bar=3*beat,ev=[],D=d=>dmidi(M,root,d),soft=M.soft?.8:1;
+  const BL=typeof G!=='undefined'&&G?Math.min(4,G.rank||0):2;
+  const add=(t,i,m,d,v)=>ev.push([Math.max(0,t+(rnd()-.5)*.036),i,mf(m),d,v*(1+(rnd()-.5)*.12)]);
+  const ps=M.progs.slice(),take=()=>ps.splice(R(ps.length),1)[0],P1=take(),P2=take(),P3=take();
+  // 16 chords: A, B, C, then A again coming home
+  const plan=P1.concat(P2,P3,P1.slice(0,3),[0]),chAt=b=>plan[Math.min(15,Math.floor(b/2))];
+  // the bed: cello on the low root, strings on the open fifth and ninth above
+  plan.forEach((ch,ci)=>{const t0=ci*2*bar,len=2*bar;
+    add(t0,'cello',D(ch-14),len+.4,.042*soft);if(BL>=3){let m=D(ch-21);while(m<33)m+=12;add(t0,'cello',m,len+.4,.026*soft)}
+    [ch-7,ch-3,ch+1].forEach(dg=>add(t0+rnd()*.15,'strings',D(dg),len+.8,.019*soft));
+    if(BL>=2&&ci>=4&&ci<12)add(t0+.3,'strings',D(ch+4),len+.6,.01*soft);
+  });
+  // the fingerpicking: thumb on the low root, then up and back down the chord
+  const PICK=[[0,-7],[1,-3],[2,1],[3,0],[4,2],[5,-3]],PICK2=[[0,-7],[1,-3],[2,0],[3,2],[4,1],[5,0]],harp=BL>=1&&!M.nharp;
+  for(let b=0;b<31;b++){const ch=chAt(b),pat=b%4===3?PICK2:PICK;
+    pat.forEach(([k,dg],i)=>add(b*bar+k*beat/2,'gtr',D(ch+dg)-(i===0?12:0),beat*.9,(i===0?.075:.05)*soft));
+    if(harp&&b%4===0)add(b*bar+beat,'pharp',D(ch+1)+12,1.5,.045*soft);
+  }
+  // the tune: a 2-bar motif comes back in the 1st, 2nd and last phrases; the 3rd and 4th wander
+  const step=()=>pick([-1,-1,-1,1,1,-2,2,0]);
+  const mot={r:[pick(CRH),pick(CRH)],s:[pick([2,3,4,2,3])].concat(Array.from({length:8},step))};
+  const near=(d,ch)=>{let best=d,bd=99;for(let x=d-4;x<=d+4;x++)if([0,2,4].includes(md7(x-ch))&&Math.abs(x-d)<bd){bd=Math.abs(x-d);best=x}return best};
+  const fit=d=>{while(d<M.lo)d+=7;while(d>M.hi)d-=7;return d<M.lo?M.lo:d};
+  const phrase=(b0,start,useMot,cad)=>{
+    const rhs=[useMot?mot.r[0]:pick(CRH),useMot?mot.r[1]:pick(CRH),pick(CRH),pick(CRHE)],out=[];let d=start,k=0;
+    rhs.forEach((rh,bi)=>{let s=0;const ch=chAt(b0+bi);
+      rh.forEach((len,ni)=>{const last=bi===3&&ni===rh.length-1;
+        if(out.length)d+=useMot&&bi<2&&k<mot.s.length?mot.s[k++]:step();
+        d=fit(d);if(s===0)d=fit(near(d,ch));if(last)d=cad?Math.round(d/7)*7:fit(near(d,ch));
+        out.push({b:b0+bi,s,len,deg:d});s+=len});
+    });
+    return out;
+  };
+  // bar, which voice, motif?, ends home?
+  [[2,0,1,0],[8,1,1,0],[14,0,0,0],[20,1,0,0],[26,0,1,1]].forEach(([b0,who,um,cad],si)=>{
+    const ins=M.leads[who],[oct,lv]=CLD[ins],ph=phrase(b0,si===2?4:si===1?2:pick([0,2,4]),um,cad);
+    ph.forEach((n,i)=>{const last=i===ph.length-1,arc=.85+.3*Math.sin(Math.PI*(n.b-b0+n.s/3)/4);
+      add(n.b*bar+n.s*beat,ins,D(n.deg)+oct,n.len*beat*.97+(last?beat*.8:0),lv*arc*(n.s===0?1:.88)*soft)});
+  });
+  // the end: the guitar slows onto the home chord, the harp rings it
+  [D(-14),D(-10),D(-7),D(-5),D(-3)].forEach((m,i)=>add(31*bar+i*beat*.6,'gtr',m,2,.06*soft));
+  if(harp)add(31*bar+1.8*beat,'pharp',D(7),2.5,.05*soft);
+  ev.sort((a,b)=>a[0]-b[0]);
+  return {mood,ev,i:0,end:32.5*bar,start:0};
+}
+/* ---------- the bright blend: sunny days, woven in among the reflective tunes (his pick 2026-12-13) ----------
+   Same chamber band, brighter: a major-sounding mode (D Mixolydian, F Lydian in spring), a lilting 6/8
+   (long-short, long-short) on guitar and harp a step higher, the cello plucking short notes on the two
+   beats instead of holding, a light string chord with its third in it, and the flute leading. The harp
+   answers the flute's first phrases, the oboe sings a third under it in the middle part, and the harp
+   doubles it an octave up on the way home. Daytime only (night and winter have none): p is the share of
+   a season's tunes that are bright (buildTune rolls it). */
+INST.pizz=function(f,t,d,v){const c=AU.ctx,g=c.createGain(),fl=c.createBiquadFilter(),a=c.createOscillator(),b=c.createOscillator(),g2=c.createGain();
+  a.type='triangle';b.type='sawtooth';a.frequency.value=b.frequency.value=f;g2.gain.value=.2;fl.type='lowpass';fl.Q.value=1.2;
+  fl.frequency.setValueAtTime(Math.min(f*5,2500),t);fl.frequency.exponentialRampToValueAtTime(Math.max(f*1.5,200),t+.18);
+  env(g,t,v,.004,0,.55);a.connect(fl);b.connect(g2);g2.connect(fl);fl.connect(g);g.connect(pastBus());a.start(t);b.start(t);a.stop(t+.6);b.stop(t+.6)};
+// e: seconds an eighth note lasts; p: how often; chords are mode degrees, 2 bars each
+const BRI={
+  spring:{p:.5,e:.33,mode:'lyd',roots:[65],lo:0,hi:10,progs:[[0,1,0,4],[0,1,5,4],[0,5,1,0],[0,4,1,0]]},
+  summer:{p:.5,e:.31,mode:'mix',roots:[62],lo:1,hi:11,progs:[[0,6,3,0],[0,3,6,0],[0,6,4,0],[0,5,3,0],[0,3,4,0]]},
+  autumn:{p:.33,e:.345,mode:'mix',roots:[62],lo:0,hi:10,progs:[[0,6,3,0],[0,3,6,4],[0,5,3,0],[0,6,3,4]]}
+};
+// the band for any bright piece: chords per bar; phrases as [bar, voice, [[degree, eighths]...] flat, doubled?]
+function brightPlay(M,root,E,chords,phrases,harpAns){
+  const bar=6*E,ev=[],D=d=>dmidi(M,root,d),nb=chords.length,chAt=b=>chords[Math.min(nb-1,b)];
+  const BL=typeof G!=='undefined'&&G?Math.min(4,G.rank||0):2;
+  const add=(t,i,m,d,v)=>ev.push([Math.max(0,t+(rnd()-.5)*.03),i,mf(m),d,v*(1+(rnd()-.5)*.12)]),hi=m=>m>88?m-12:m;
+  // a light string chord with the third in it, one swell per run of the same chord
+  for(let b=0;b<nb;){let e=b;while(e<nb&&chords[e]===chords[b])e++;const ch=chords[b];
+    [ch,ch+4,ch+9].forEach(dg=>add(b*bar+rnd()*.1,'strings',D(dg),(e-b)*bar+.5,.013));b=e}
+  // guitar and plucked cello: long-short, long-short
+  for(let b=0;b<nb-1;b++){const ch=chAt(b),t0=b*bar;
+    add(t0,'pizz',D(ch-7)-12,.3,.075);add(t0+3*E,'pizz',D(ch-3)-12,.3,.06);
+    [[0,ch],[2,ch+4],[3,ch+2],[5,ch+4]].forEach(([k,dg],i)=>add(t0+k*E,'gtr',D(dg),k%3?E*.9:E*1.8,(k%3?.042:.055)));
+    if(BL>=1&&b%2===1)[[3,ch+7],[5,ch+9]].forEach(([k,dg])=>add(t0+k*E,'pharp',D(dg),1,.035));
+  }
+  const LV={pflute:.08,oboe:.05,pharp:.06};
+  phrases.forEach(([b0,ins,notes,dbl])=>{let s=0;const tot=notes.reduce((a,n)=>a+n[1],0);
+    notes.forEach(([dg,len],i)=>{const last=i===notes.length-1,t=b0*bar+s*E,d=len*E*.95+(last?E*2:0),arc=.85+.3*Math.sin(Math.PI*s/tot),acc=s%3===0?1:.85;
+      add(t,ins,D(dg),d,LV[ins]*arc*acc);
+      if(dbl==='third'){let x=dg-2;add(t+.01,'oboe',D(x),d,LV.oboe*.8*arc*acc)}
+      if(dbl==='harp'&&BL>=1&&s%3===0)add(t+.015,'pharp',hi(D(dg)+12),1,.04*arc);
+      s+=len});
+    // the harp answers: the phrase's last three notes, an octave up, in the bars after it
+    if(harpAns&&!dbl&&!phrases.some(p=>p[0]*6===b0*6+tot)){notes.slice(-3).forEach(([dg],i)=>add(b0*bar+tot*E+(1+i*2)*E,'pharp',hi(D(dg)+12),1.2,.055))}
+  });
+  // the end: a bright strum up the home chord
+  [D(-7),D(-3),D(0),D(2),D(4),D(7)].forEach((m,i)=>add((nb-1)*bar+i*E*.5,'gtr',m,2,.05));
+  add((nb-1)*bar+3*E,'pharp',D(9),2,.045);
+  ev.sort((a,b)=>a[0]-b[0]);
+  return {ev,end:(nb+.4)*bar};
+}
+const BRH=[[3,3],[2,1,3],[3,2,1],[2,1,2,1],[1,1,1,3],[3,1,1,1],[2,1,3]],BRHE=[[6],[3,3],[4,2],[2,1,3]];
+function brightTune(mood){
+  const M=BRI[mood],root=pick(M.roots),E=M.e*(.97+rnd()*.06);
+  const ps=M.progs.slice(),take=()=>ps.splice(R(ps.length),1)[0],P1=take(),P2=take();
+  // 32 bars: A (flute, harp answers), B (flute with the oboe a third under), A again (harp on top), home
+  const pair=P1.concat(P2,P1.slice(0,3),[0]),chords=[0,0];pair.concat([0,0,0,0]).slice(0,15).forEach(c=>chords.push(c,c));
+  const chAt=b=>chords[Math.min(chords.length-1,b)];
+  const step=()=>pick([1,1,-1,-1,2,-2,0,3,-1]);
+  const mot={r:[pick(BRH),pick(BRH)],s:[pick([2,3,4,4])].concat(Array.from({length:10},step))};
+  const near=(d,ch)=>{let best=d,bd=99;for(let x=d-4;x<=d+4;x++)if([0,2,4].includes(md7(x-ch))&&Math.abs(x-d)<bd){bd=Math.abs(x-d);best=x}return best};
+  const fit=d=>{while(d<M.lo)d+=7;while(d>M.hi)d-=7;return d<M.lo?M.lo:d};
+  const phrase=(b0,start,useMot,cad)=>{const rhs=[useMot?mot.r[0]:pick(BRH),useMot?mot.r[1]:pick(BRH),pick(BRH),pick(BRHE)],out=[];let d=start,k=0;
+    rhs.forEach((rh,bi)=>{let s=0;const ch=chAt(b0+bi);rh.forEach((len,ni)=>{const last=bi===3&&ni===rh.length-1;
+      if(out.length)d+=useMot&&bi<2&&k<mot.s.length?mot.s[k++]:step();d=fit(d);if(s===0||s===3)d=fit(near(d,ch));
+      if(last)d=cad?fit(Math.round(d/7)*7):fit(near(d,ch));out.push([d,len]);s+=len})});return out};
+  const phr=[[2,'pflute',phrase(2,pick([2,4]),1,0),0],[8,'pflute',phrase(8,4,1,0),0],[14,'pflute',phrase(14,7,0,0),'third'],[18,'pflute',phrase(18,6,0,0),'third'],
+    [22,'pflute',phrase(22,pick([2,4]),1,0),'harp'],[26,'pflute',phrase(26,4,1,1),'harp']];
+  const r=brightPlay(M,root,E,chords.slice(0,32),phr,1);
+  return {mood,ev:r.ev,i:0,end:r.end,start:0};
+}
+/* ---------- the house theme (his pick of two, 2026-12-13: theme A) ----------
+   One written-out tune, the same every time, so the hold has a tune you know: the oboe opens on a
+   rising fifth, the cello answers, a higher middle part, then both together with the harp on top.
+   It plays as the first everyday tune of each game (and each load), then about one tune in four,
+   never twice running (houseTheme, from buildTune). Each season dresses it in its own voices and
+   mode (houseTune); on a sunny day it may come in the bright dress instead (sunnyTheme: flute over
+   the bright band, D Mixolydian). Notes are [mode degree, beats], one array per 3/4 bar; chords one
+   mode degree per bar; phr: [first bar, voice (0 or 1 of the season's leads), bars, doubled?]. */
+const HTHEME={modes:{spring:'dor',summer:'dor',autumn:'aeo',night:'dor',winter:'aeo'},
+  chords:[0,0,0,0,6,6,6,6,3,3,4,4,0,0,2,2,6,6,3,3,4,4,4,4,0,0,6,6,3,3,0,0,0,0],
+  phr:[[2,0,[[[0,1],[4,2]],[[3,1],[2,1],[1,1]],[[1,2],[-1,1]],[[1,3]]],0],
+       [8,1,[[[0,1],[3,2]],[[2,1],[1,1],[0,1]],[[1,1.5],[2,.5],[1,1]],[[-3,3]]],0],
+       [14,0,[[[4,1],[7,2]],[[6,1],[4,1],[2,1]],[[4,2],[6,1]],[[3,3]]],0],
+       [18,1,[[[2,1],[3,2]],[[4,1],[3,1],[2,1]],[[1,2],[4,1]],[[1,3]]],0],
+       [24,0,[[[0,1],[4,2]],[[3,1],[2,1],[1,1]],[[1,2],[-1,1]],[[1,3]]],1],
+       [28,1,[[[0,1],[3,2]],[[2,1],[1,1],[0,1]],[[1,1.5],[2,.5],[1,1]],[[0,3]]],1]]};
+function houseTune(mood){
+  const T=HTHEME,C=CHAM[mood],M={mode:T.modes[mood]},root=62,beat=60/(C.bpm*.97),bar=3*beat,ev=[],D=d=>dmidi(M,root,d),soft=C.soft?.8:1;
+  const BL=typeof G!=='undefined'&&G?Math.min(4,G.rank||0):2,nb=T.chords.length,chAt=b=>T.chords[Math.min(nb-1,b)];
+  const add=(t,i,m,d,v)=>ev.push([Math.max(0,t+(rnd()-.5)*.036),i,mf(m),d,v*(1+(rnd()-.5)*.12)]);
+  // the bed: each run of the same chord held as one swell
+  for(let b=0;b<nb;){let e=b;while(e<nb&&T.chords[e]===T.chords[b])e++;const ch=T.chords[b],t0=b*bar,len=(e-b)*bar;
+    add(t0,'cello',D(ch-14),len+.4,.042*soft);if(BL>=3){let m=D(ch-21);while(m<33)m+=12;add(t0,'cello',m,len+.4,.026*soft)}
+    [ch-7,ch-3,ch+1].forEach(dg=>add(t0+rnd()*.15,'strings',D(dg),len+.8,.019*soft));b=e}
+  // the fingerpicking, as in the blend
+  const PICK=[[0,-7],[1,-3],[2,1],[3,0],[4,2],[5,-3]],PICK2=[[0,-7],[1,-3],[2,0],[3,2],[4,1],[5,0]],harp=BL>=1&&!C.nharp;
+  for(let b=0;b<nb-1;b++){const ch=chAt(b),pat=b%4===3?PICK2:PICK;
+    pat.forEach(([k,dg],i)=>add(b*bar+k*beat/2,'gtr',D(ch+dg)-(i===0?12:0),beat*.9,(i===0?.075:.05)*soft))}
+  // the tune; a doubled phrase has the other voice an octave apart and the harp on top
+  T.phr.forEach(([b0,who,bars,dbl])=>{const ins=C.leads[who],o2=C.leads[1-who],[oct,lv]=CLD[ins],[oct2,lv2]=CLD[o2];
+    bars.forEach((notes,bi)=>{let s=0;notes.forEach(([dg,len],ni)=>{const last=bi===bars.length-1&&ni===notes.length-1,t=(b0+bi)*bar+s*beat,d=len*beat*.97+(last?beat*.8:0),arc=.85+.3*Math.sin(Math.PI*(bi+s/3)/4),acc=s===0?1:.88;
+      add(t,ins,D(dg)+oct,d,lv*arc*acc*soft);
+      if(dbl){add(t+.012,o2,D(dg)+oct2+(oct2===oct?-12:0),d,lv2*.55*arc*soft);if(harp)add(t+.02,'pharp',D(dg)+12,1.2,.035*soft)}
+      s+=len})});
+    // the harp answers in the quiet after a lone phrase: its last two notes, an octave up
+    if(!dbl&&harp&&!T.phr.some(p=>p[0]===b0+bars.length)){const ln=bars[bars.length-1],pv=bars[bars.length-2],tail=[pv[pv.length-1][0],ln[ln.length-1][0]];
+      tail.forEach((dg,i)=>add((b0+bars.length)*bar+(1.5+i*1.5)*beat,'pharp',D(dg)+12,1.5,.05*soft))}
+  });
+  // the end: the guitar slows onto the home chord, the harp rings it
+  [D(-14),D(-10),D(-7),D(-5),D(-3)].forEach((m,i)=>add((nb-1)*bar+i*beat*.6,'gtr',m,2,.06*soft));
+  if(harp)add((nb-1)*bar+1.8*beat,'pharp',D(7),2.5,.05*soft);
+  ev.sort((a,b)=>a[0]-b[0]);
+  return {mood,ev,i:0,end:(nb+.5)*bar,start:0,theme:1};
+}
+// the theme in the bright dress: flute over the bright band, an octave up, chord F (2) played as G (3)
+function sunnyTheme(mood){
+  const phr=HTHEME.phr.map(([b0,who,bars,dbl])=>[b0,'pflute',[].concat(...bars).map(([dg,len])=>[dg+7,len*2]),dbl?'harp':(who?'third':0)]);
+  const r=brightPlay({mode:'mix'},62,.32,HTHEME.chords.map(c=>c===2?3:c),phr,1);
+  return {mood,ev:r.ev,i:0,end:r.end,start:0,theme:1};
+}
+// which everyday tune comes next: the theme first each new game (and on a load after 20 minutes or more without it),
+// then about one in four (never twice running);
+// otherwise bright on a share of sunny days (BRI p), else the blend
+function houseTheme(mood){
+  const g=typeof G!=='undefined'?G:null,first=g&&MU.thG!==g&&(g.day<2||Date.now()-AU.thAt>12e5),th=first||(!MU.thLast&&chance(.25));
+  MU.thG=g;MU.thLast=th;if(th){AU.thAt=Date.now();auSave()}const sunny=BRI[mood]&&chance(BRI[mood].p);
+  return th?(sunny?sunnyTheme(mood):houseTune(mood)):sunny?brightTune(mood):chamTune(mood);
+}
+for(const m in CHAM)MOODS[m]={};
+/* ---------- event music in the new band's sound ----------
+   Births, mourning and crownings borrow the house theme (HTHEME); feasts, the harvest and the tourney are
+   quick dances on the bright band (brightPlay) with a hand drum; danger is a slow, looming drone with clashing
+   strings, a heartbeat, war drums and low horn swells. All the pitched voices ring in the long hall (pastBus); horns and drums
+   are kept moderate so they stay clean on a phone speaker. Each returns the same event list as buildTune. */
+INST.horn=function(f,t,d,v){const c=AU.ctx,g=c.createGain(),fl=c.createBiquadFilter(),e=t+d+1;fl.type='lowpass';fl.Q.value=.6;
+  fl.frequency.setValueAtTime(Math.min(f*1.5,900),t);fl.frequency.linearRampToValueAtTime(Math.min(f*2.6,1500),t+.35);
+  const a=c.createOscillator(),b=c.createOscillator(),s=c.createOscillator(),sg=c.createGain();a.type='sawtooth';b.type='triangle';a.frequency.value=b.frequency.value=s.frequency.value=f;a.detune.value=-3;b.detune.value=3;sg.gain.value=.6;
+  a.connect(fl);b.connect(fl);s.connect(sg);sg.connect(fl);[a,b,s].forEach(o=>{o.start(t);o.stop(e)});
+  pVib(c,t,f,.002,4.8,Math.min(.8,d*.6),e,[a,b,s]);env(g,t,v,.12,Math.max(d-.12,.05),.7);fl.connect(g);g.connect(pastBus())};
+// the theme's tune as [bar, beat, degree, beats] for the phrases asked for (HTHEME.phr indexes), laid end to end from bar b0
+function themeNotes(idx,b0){const out=[];let b=b0;idx.forEach(k=>{HTHEME.phr[k][2].forEach(notes=>{let s=0;notes.forEach(([dg,len])=>{out.push([b,s,dg,len]);s+=len});b++})});return out}
+function evAdd(ev){return (t,i,m,d,v)=>ev.push([Math.max(0,t+(rnd()-.5)*.03),i,mf(m),d,v*(1+(rnd()-.5)*.1)])}
+// birth: the theme's first call and answer as a harp lullaby, rocked by a low harp, with flute in the answer
+function birthTune(){
+  const M={mode:'mix'},D=d=>dmidi(M,62,d),beat=60/58,bar=3*beat,ev=[],add=evAdd(ev);
+  const ch=[0,0,6,6,3,3,4,0,0],mel=themeNotes([0,5],0);
+  ch.forEach((c,b)=>{if(b===0||c!==ch[b-1]){let e=b;while(e<ch.length&&ch[e]===c)e++;add(b*bar,'strings',D(c-7),(e-b)*bar+.5,.012)}
+    if(b<8)[[0,c-7],[1,c-3],[2,c]].forEach(([k,dg])=>add(b*bar+k*beat,'pharp',D(dg),1.5,k?.03:.045))});
+  mel.forEach(([b,s,dg,len],i)=>{const t=b*bar+s*beat,last=i===mel.length-1;add(t,'pharp',D(dg)+12,len*beat+(last?2:0),.07);if(b>=4)add(t+.01,'pflute',D(dg)+12,len*beat*.95+(last?1:0),.04)});
+  ev.forEach(e=>e[4]*=1.45);ev.sort((a,b)=>a[0]-b[0]);return {mood:'birth',ev,i:0,end:9*bar+1,start:0};
+}
+// mourning: the theme slow and alone on cello over a low drone; the harp marks the phrase ends
+function mournTune(){
+  const M={mode:'aeo'},D=d=>dmidi(M,62,d),beat=60/46,bar=3*beat,ev=[],add=evAdd(ev);
+  const mel=themeNotes([0,5],1),ch=[0,0,0,6,6,3,3,4,0,0];
+  add(0,'cello',D(-14),bar*10.5,.04);add(0,'strings',D(-7),bar*10.5,.014);add(0,'strings',D(-3),bar*10.5,.01);
+  ch.forEach((c,b)=>{if(c&&c!==ch[b-1])add(b*bar,'strings',D(c-7),bar*2+.5,.012)});
+  mel.forEach(([b,s,dg,len],i)=>{const last=i===mel.length-1;add(b*bar+s*beat,'cello',D(dg)-12,len*beat*.98+(last?3:0),.085*(s===0?1:.88))});
+  [5,9].forEach(b=>add(b*bar+beat,'pharp',D(b===9?0:1)-12,3,.04));
+  ev.sort((a,b)=>a[0]-b[0]);return {mood:'mourn',ev,i:0,end:10.5*bar,start:0};
+}
+// crowning (his note: "could be more grand"): a 2-bar timpani roll swelling into a horn fanfare, the theme on horns
+// in octaves over full strings (open fifths, a sus4 that resolves each chord), the answer on strings and oboe in
+// octaves, then everyone together, and a long last chord with a harp sweep and a ringing cymbal
+function crownTune(){
+  const M={mode:'mix'},D=d=>dmidi(M,62,d),beat=60/74,bar=3*beat,ev=[],add=evAdd(ev);
+  // the roll: 2 bars, faster and louder, a cymbal swelling under its end
+  for(let k=0;k<24;k++)add(k*bar*2/24,'timp',D(-14)+12,0,.02+k*.0045);add(bar*1.2,'cym',0,bar*.8,.02);
+  // the fanfare: horns in fifths, then the octave
+  const F=2*bar;[[0,0,1],[1,4,.5],[1.5,4,.5],[2,7,3]].forEach(([s,dg,len])=>{const t=F+s*beat;add(t,'horn',D(dg),len*beat*.95,.06);add(t+.01,'horn',D(dg-3),len*beat*.95,.045);add(t+.02,'horn',D(dg)-12,len*beat*.95,.04)});
+  add(F,'timp',D(-14)+12,0,.15);add(F+2*beat,'timp',D(-10)+12,0,.12);
+  const ch=[0,0,0,0,0,0,6,6,3,3,4,4,0,0,6,6,3,3,0,0,0,0],nb=ch.length,mel=themeNotes([0,1],4),mel2=themeNotes([4,5],12);
+  for(let b=4;b<nb;b++){const c=ch[b],t0=b*bar,first=c!==ch[b-1],big=b>=12;
+    add(t0,'cello',D(c-14),bar+.3,.045);if(big)add(t0,'cello',D(c-21)<33?D(c-21)+12:D(c-21),bar+.3,.03);
+    // open fifths, the sus4 on a chord's first bar resolving to the third on its second
+    [c-7,c-3,c,first?c+3:c+2,c+4].forEach(dg=>add(t0+rnd()*.06,'strings',D(dg),bar+.7,big?.016:.013));
+    // horns hold the harmony from the middle on; the timpani mark the downbeats
+    if(b>=8)[[c-7,.03],[c-3,.025]].forEach(([dg,v])=>add(t0,'horn',D(dg),bar*.95,v));
+    add(t0,'timp',D(c-14)<38?D(c-14)+12:D(c-14),0,big?.12:.08);if(big&&b%2)add(t0+2*beat,'timp',D(c-14)<38?D(c-14)+12:D(c-14),0,.07);
+    if(big)[1,2].forEach(k=>add(t0+k*beat,'pharp',D(c+k*2),1,.035))}
+  // the theme on horns in octaves, the answer on strings and oboe in octaves
+  mel.forEach(([b,s,dg,len])=>{const t=b*bar+s*beat,d=len*beat*.97;
+    if(b<8){add(t,'horn',D(dg),d,.06);add(t+.01,'horn',D(dg)-12,d,.045)}else{add(t,'oboe',D(dg)+12,d,.045);add(t+.01,'strings',D(dg),d+.3,.02);add(t+.012,'strings',D(dg)+12,d+.3,.014)}});
+  // everyone: horns and cellos in octaves, oboe and strings on top, the harp on each bar's first note
+  mel2.forEach(([b,s,dg,len],i)=>{const t=b*bar+s*beat,last=i===mel2.length-1,d=len*beat*.97+(last?bar*2:0);
+    add(t,'horn',D(dg),d,.055);add(t+.01,'horn',D(dg)-12,d,.045);add(t+.012,'oboe',D(dg)+12,d,.04);add(t+.015,'strings',D(dg)+12,d+.4,.016);add(t+.02,'cello',D(dg)-12,d,.045);
+    if(s===0)add(t+.02,'pharp',D(dg)+12,1.2,.04)});
+  // the last chord: held long, a harp sweep up two octaves, a cymbal left to ring
+  const E=(nb-2)*bar;[-7,-3,0,2,4,7].forEach(dg=>add(E,'strings',D(dg),bar*2.5,.016));add(E,'horn',D(0)-12,bar*2,.05);add(E,'horn',D(4)-12,bar*2,.04);
+  for(let k=0;k<15;k++)add(E+k*.07,'pharp',D(k-1),1.6,.03+k*.002);add(E,'cym',0,.01,.04);add(E,'timp',D(-14)+12,0,.16);
+  ev.sort((a,b)=>a[0]-b[0]);return {mood:'crown',ev,i:0,end:nb*bar+1.5,start:0};
+}
+// a quick dance on the bright band: feast, harvest, tourney. A hand drum keeps the jig (long-short);
+// the tourney opens and closes with a horn call and rides at a gallop; gain evens loudness with the rest
+const DANCE={
+  feast:{e:.2,mode:'mix',root:62,bars:24,drum:1,lo:1,hi:11,progs:[[0,6,3,0],[0,3,4,0],[0,6,4,0],[0,5,3,4]]},
+  harvest:{e:.23,mode:'dor',root:62,bars:32,drum:.7,lo:0,hi:10,progs:[[0,6,3,0],[0,3,6,4],[0,6,4,0],[0,2,6,0]]},
+  tourney:{gain:.82,e:.19,mode:'mix',root:62,bars:24,drum:1,gallop:1,horn:1,lo:1,hi:10,progs:[[0,4,0,4],[0,3,4,0],[0,6,3,4],[0,3,6,4]]}
+};
+function danceTune(mood){
+  const M=DANCE[mood],E=M.e*(.97+rnd()*.06),nb=M.bars,ps=M.progs.slice(),take=()=>ps.splice(R(ps.length),1)[0],P1=take(),P2=take();
+  const pair=(nb===32?P1.concat(P2,P1,P2.slice(0,3),[0]):P1.concat(P2,P1.slice(0,3),[0])),chords=[];pair.forEach(c=>chords.push(c,c));chords.length=nb;chords.push(0);
+  const step=()=>pick([1,1,-1,-1,2,-2,0,-1]),RH=[[2,1,2,1],[3,2,1],[2,1,3],[1,1,1,2,1],[3,3],[2,1,1,1,1]],RHE=[[3,3],[6],[2,1,3]];
+  const near=(d,ch)=>{let best=d,bd=99;for(let x=d-4;x<=d+4;x++)if([0,2,4].includes(md7(x-ch))&&Math.abs(x-d)<bd){bd=Math.abs(x-d);best=x}return best};
+  const fit=d=>{while(d<M.lo)d+=7;while(d>M.hi)d-=7;return d<M.lo?M.lo:d};
+  const mot=[pick(RH),pick(RH)],ms=Array.from({length:12},step);
+  // 4-bar phrases back to back: the motif comes round again and again, as in a dance
+  const phr=[];const np=nb/4;for(let b0=0,k=0;b0<nb;b0+=4,k++){const out=[];let d=pick([2,4]),j=0;const cad=b0+4>=nb;
+    [mot[0],k%2?pick(RH):mot[1],pick(RH),pick(RHE)].forEach((rh,bi)=>{let s=0;const ch=chords[Math.min(nb-1,b0+bi)];rh.forEach((len,ni)=>{
+      if(out.length)d+=bi<2&&j<ms.length?ms[j++]:step();d=fit(d);if(s===0||s===3)d=fit(near(d,ch));if(bi===3&&ni===rh.length-1)d=cad?fit(Math.round(d/7)*7):fit(near(d,ch));out.push([d,len]);s+=len})});
+    phr.push([b0,'pflute',out,k>=np/3&&k<2*np/3?'third':k>=2*np/3?'harp':0])}
+  const r=brightPlay(M,M.root,E,chords,phr,0),add=evAdd(r.ev),bar=6*E,D=d=>dmidi(M,M.root,d);
+  for(let b=0;b<nb;b++){const pat=M.gallop?[[0,'drum',.1],[2,'tap',.04],[3,'drum',.08],[5,'tap',.04]]:[[0,'drum',.09],[3,'drum',.06],[5,'tap',.035]];
+    pat.forEach(([k,ins,v])=>{if(ins==='tap'&&chance(1-M.drum))return;add(b*bar+k*E,ins,0,0,v*M.drum)})}
+  if(M.horn)[0,nb].forEach(b0=>[[0,4,1],[1,4,.5],[1.5,7,.5],[2,9,1],[3,7,2]].forEach(([s,dg,len])=>{add(b0*bar+s*E*1.5,'horn',D(dg)-12,len*E*1.5,.06);add(b0*bar+s*E*1.5+.01,'horn',D(dg-2)-12,len*E*1.5,.04)}));
+  if(M.gain)r.ev.forEach(e=>e[4]*=M.gain);r.ev.sort((a,b)=>a[0]-b[0]);return {mood,ev:r.ev,i:0,end:r.end,start:0};
+}
+// creepy voices for danger. trem: thin high strings trembling fast, played near the bridge (a glassy edge), that sag a
+// little flat as they fade. keys: a soft struck note, a little out of tune with itself, ringing long, like an old piano in an empty hall
+INST.trem=function(f,t,d,v){const c=AU.ctx,g=c.createGain(),tg=c.createGain(),hp=c.createBiquadFilter(),fl=c.createBiquadFilter(),e=t+d+1.5;
+  hp.type='highpass';hp.frequency.value=f*1.2;fl.type='lowpass';fl.frequency.value=Math.min(f*5,4000);const a=c.createOscillator(),b=c.createOscillator();a.type=b.type='sawtooth';
+  [a,b].forEach((o,k)=>{o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*.985,t+d+1);o.detune.value=k?7:-7;o.connect(hp);o.start(t);o.stop(e)});
+  const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=11+Math.random()*2;lg.gain.value=.5;tg.gain.value=.5;lfo.connect(lg);lg.connect(tg.gain);lfo.start(t);lfo.stop(e);
+  hp.connect(fl);fl.connect(tg);tg.connect(g);env(g,t,v,Math.min(1.2,d*.4),Math.max(d-1.2,.1),1.2);g.connect(pastBus())};
+INST.keys=function(f,t,d,v){const c=AU.ctx,e=t+Math.max(d,3)+.2;[[1,1,-4],[2,.35,5],[3,.12,0],[4.02,.06,0]].forEach(([h,a,dt])=>{const o=c.createOscillator(),g=c.createGain();
+  o.type='sine';o.frequency.value=f*h;o.detune.value=dt;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.004);g.gain.exponentialRampToValueAtTime(v*a*.25,t+.35/h);
+  g.gain.exponentialRampToValueAtTime(.0001,e);o.connect(g);g.connect(pastBus());o.start(t);o.stop(e+.05)})};
+// danger (his note: "isn't as ominous as it probably should be"): slower and looming rather than a chase. A deep drone
+// (a low D with its fifth; the very lowest octave is felt more than heard on a phone, so the octave above carries it),
+// strings swelling on clashing notes (D against E flat, then D against A flat), a slow heartbeat of plucked low notes,
+// war drums with long space between, and low horn swells now and then
+function dangerTune(){
+  const root=pick([50,52]),E=.27*(.97+rnd()*.06),bar=8*E,nb=16,ev=[],add=evAdd(ev);
+  // the drone, swelling again every 4 bars
+  for(let b=0;b<nb;b+=4){add(b*bar,'cello',root-12,4*bar+.5,.05);add(b*bar,'cello',root-24,4*bar+.5,.04);add(b*bar,'strings',root-5,4*bar+.8,.013)}
+  // clashing string swells: a half step, then the tritone, climbing a little tighter in the second half
+  for(let b=0;b<nb;b+=2){const half=b>=8,iv=(b/2)%2?6:1;add(b*bar+.2,'strings',root,2*bar+.6,.015);add(b*bar+.4,'strings',root+iv,2*bar+.6,half?.016:.012);
+    if(half)add(b*bar+.6,'strings',root+12+iv,2*bar+.4,.007)}
+  // the heartbeat
+  for(let b=0;b<nb;b++)[[0,.06],[1.3,.045]].forEach(([k,v])=>add(b*bar+k*E,'pizz',root-12,.4,v));
+  // war drums: a deep stroke every 2 bars, an answering echo now and then
+  for(let b=0;b<nb;b+=2){add(b*bar,'timp',root-12,0,.14);add(b*bar,'drum',0,0,.08);if(b%4===2){add(b*bar+4*E,'timp',root-12,0,.07);add(b*bar+5*E,'drum',0,0,.04)}}
+  // low horn swells: a rise of a half step, held
+  for(let b=3;b<nb;b+=4){add(b*bar,'horn',root-12,3*E,.045);add(b*bar+3*E,'horn',root-11,5*E,.05)}
+  // creepy strings (his ask): high trembling notes, a half step apart, creeping in from bar 4 and sagging flat as they fade
+  for(let b=4;b<nb;b+=4){const iv=b>=8?6:1;add(b*bar+E,'trem',root+24,3*bar,.02);add(b*bar+2*E,'trem',root+24+iv,3*bar,.017);if(b>=12)add(b*bar+3*E,'trem',root+36,2*bar,.009)}
+  // lonely high notes on a detuned piano, falling, with long silence between (his ask: piano notes)
+  const LN=pick([[13,12,6],[12,13,7,6],[19,18,13],[15,13,12]]);
+  for(let b=2;b<nb;b+=4)LN.forEach((dt,k)=>{if(b<6&&k>1)return;add(b*bar+k*E*2.2+E*.5,'keys',root+12+dt,4,.065)});
+  add(nb*bar,'timp',root-12,0,.15);add(nb*bar,'cello',root-12,2,.06);add(nb*bar+1.2,'keys',root+25,5,.04);
+  ev.sort((a,b)=>a[0]-b[0]);return {mood:'danger',ev,i:0,end:nb*bar+1,start:0};
+}
+const EVNEW={birth:birthTune,mourn:mournTune,crown:crownTune,feast:()=>danceTune('feast'),harvest:()=>danceTune('harvest'),tourney:()=>danceTune('tourney'),danger:dangerTune};
 function buildTune(mood){
   if(mood==='title')return buildTitle();
-  const M=MOODS[mood],root=pick(M.roots),step=M.step*(.95+rnd()*.1),bstep=M.bar*step,pl=4*bstep;
-  const pA=pick(M.progA),pA2=pA.slice(0,-1).concat([0]),pB=pick(M.progB),pC=pick(M.progB.length>1?M.progB.filter(x=>x!==pB):M.progA);
-  const A=mkPhrase(M,pA,pick([0,2,4]),0,false),B=mkPhrase(M,pB,2,2,false),C=mkPhrase(M,pC,4,1,false);
-  const P={A:[A,pA],A2:[varyEnd(M,A,pA2,true),pA2],B:[B,pB],B2:[varyEnd(M,B,pB,false),pB],C:[C,pC],C2:[varyEnd(M,C,pC,false),pC]};
-  const form=M.short?pick([['A','A2','B','A2'],['A','B','A2','B2','A2']])
-    :M.urgent?pick([['A','A2','B','B2','A','A2'],['A','A2','B','A2','C','A2']])
-    :pick([['A','A2','B','A2','C','C2','A','A2'],['A','A2','B','B2','A','A2','C','A2'],['A','B','A2','C','B2','A2','A','A2']]);
-  // the band grows with the house (BL = rank): a hamlet has a lone player or two and no drum (but for feasts and danger),
-  // a village a full bass, a barony the harmony and drum, an earldom a drone under it all, a kingdom brass doubling the tune
-  const BL=typeof G!=='undefined'&&G?Math.min(4,G.rank||0):2;
-  const ev=[],seen={},drumOn=M.drum&&(BL>=2||M.urgent)&&chance(BL>=3?Math.max(M.drumP||.75,.9):(M.drumP||.75)),add=(t,i,f,d,v)=>ev.push([t,i,f,d,v]);
-  const low=ch=>root-12+MODES[M.mode][md7(ch)];
-  const bassBar=(ch,t0)=>{const r=low(ch);
-    if(M.bass==='pluck'){add(t0,'lute',mf(r-12),.6,BL?.11:.08);if(BL)add(t0+bstep/2,'lute',mf(r-5),.4,.07)}
-    else if(M.bass==='ost')[0,1,3,4,6].forEach(k=>add(t0+k*step,'lute',mf(r-12),.2,k?.07:.11));
-  };
-  // two bars of intro: a drone fades in under the last tune's ending, then the bass sets the key
-  const arp=M.lead==='lute'||M.lead==='flute'?'lute':'harp';
-  add(0,'pad',mf(root-24),bstep*2+.3,.045);
-  for(let bi=0;bi<2;bi++)[0,4,7,12].forEach((iv,k)=>add(bi*bstep+k*bstep/4,arp,mf(root-12+iv),bstep/4,(arp==='lute'?.07:.06)*(bi?1:.7)));
-  bassBar(pA[0],bstep);
-  let t=2*bstep;
-  form.forEach((k,pi)=>{
-    const [ph,prog]=P[k],n=seen[k[0]]||0;seen[k[0]]=n+1;
-    // the third time a tune comes round, the instruments swap parts
-    const lead=n>=2?M.second:M.lead,sec=n>=2?M.lead:M.second;
-    if(M.bass==='drone'){add(t,'pad',mf(root-24),pl+.3,.05);add(t,'pad',mf(root-17),pl+.3,.03)}
-    else if(BL>=3&&pi>0)add(t,'pad',mf(root-24),pl+.3,.028);
-    prog.forEach((ch,bi)=>{const b0=t+bi*bstep;bassBar(ch,b0);
-      if(drumOn&&pi>0){const pat=DRUMS[M.drum];for(let s=0;s<M.bar;s++){const h=pat[s];if(!h||(h==='t'&&chance(.25)))continue;
-        add(b0+s*step,h==='t'?'tap':'drum',0,0,h==='t'?.05:h==='B'?.22:.13)}}
-      if(M.bass==='drone'&&bi%2===0)add(b0,'harp',mf(low(ch)),1,.05);
-    });
-    ph.forEach(nt=>{if(nt.deg===null)return;const d=nt.len*step,acc=nt.s%M.bar===0?1:.82,j=(rnd()-.5)*.016;
-      add(t+nt.s*step+j,lead,mf(dmidi(M,root,nt.deg)),d,LV[lead]*acc);
-      // from the second time round, another instrument joins a third above
-      if(BL>=4&&n&&k[0]!=='A'&&nt.s%M.bar===0)add(t+nt.s*step+.012,'brass',mf(dmidi(M,root,nt.deg)),d,LV.brass*.45);
-      if(n&&(BL?nt.s%3===0||nt.len>=2:nt.len>=2))add(t+nt.s*step+.01,sec,mf(dmidi(M,root,nt.deg+2)-(sec==='lute'||sec==='harp'?12:0)),d,LV[sec]*.55);
-    });
-    t+=pl;
-  });
-  // a held low ending; the next tune starts underneath it
-  add(t,M.bass==='drone'?'harp':'lute',mf(root-12),1.2,.1);
-  add(t,'pad',mf(root-24),bstep*1.5,.04);
-  ev.sort((a,b)=>a[0]-b[0]);
-  return {mood,ev,i:0,end:t+bstep*.75,start:0};
+  if(CHAM[mood])return houseTheme(mood);
+  return EVNEW[mood]();
 }
+// a tune cut short (event music, the app put away, music off) is kept, so it carries on from a couple of seconds
+// before where it stopped: musHold keeps it, musNext resumes it if the mood and game are the same within 4 minutes,
+// with the strings and cello that were still sounding picked back up, else writes a new tune
+// so the cut is smooth: the everyday voices (all on pastBus; event music is not) fade out over 0.8 s, and fade back in
+// over 1.5 s when the everyday music returns, resumed or new (MU.faded)
+function musHold(now){const tu=MU.tune;if(tu&&CHAM[tu.mood]&&now>tu.start){MU.held={tu,pos:now-tu.start,at:now,g:typeof G!=='undefined'?G:null};
+    if(AU.pmus){const g=AU.pmus.gain;g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(0,now+.8);MU.faded=1}}MU.tune=null}
+function musNext(mood,at){const h=MU.held;
+  // the event music itself leaves it waiting; a new everyday tune replaces it
+  if(CHAM[mood]){MU.held=null;if(MU.faded&&AU.pmus){const g=AU.pmus.gain;g.cancelScheduledValues(0);g.setValueAtTime(0,Math.max(at-.05,0));g.linearRampToValueAtTime(1,at+1.5);MU.faded=0}}
+  if(h&&h.tu.mood===mood&&h.g===(typeof G!=='undefined'?G:null)&&at-h.at<240&&h.pos<h.tu.end-8){const p=Math.max(0,h.pos-2),ev=[];
+    for(const e of h.tu.ev){if(e[0]>=p)ev.push(e);else if(e[0]+e[3]>p+.5&&(e[1]==='strings'||e[1]==='cello'))ev.push([p,e[1],e[2],e[3]-(p-e[0]),e[4]*.9])}
+    ev.sort((a,b)=>a[0]-b[0]);return Object.assign({},h.tu,{ev,i:0,start:at-p,resumed:1})}
+  const t=buildTune(mood);t.start=at;return t}
 function musTick(){
   if(!AU.ctx)return;
   const now=AU.ctx.currentTime;
   try{
     const onTitle=!$('#start').hidden;
-    if(!(AU.on&&AU.music&&(onTitle||G&&!G.over)&&!document.hidden&&AU.ctx.state==='running')){MU.tune=null;MU.gapUntil=Math.max(MU.gapUntil,now+1.5);return}
+    if(!(AU.on&&AU.music&&(onTitle||G&&!G.over)&&!document.hidden&&AU.ctx.state==='running')){musHold(now);MU.gapUntil=Math.max(MU.gapUntil,now+1.5);return}
     const mood=musMood();
-    if(MU.tune&&MU.tune.mood!==mood&&(MOODS[mood].urgent||mood==='title'||MU.tune.mood==='title')){MU.tune=null;MU.gapUntil=now+.5}
-    if(!MU.tune){if(now<MU.gapUntil)return;MU.tune=buildTune(mood);MU.tune.start=now+.15}
+    if(MU.tune&&MU.tune.mood!==mood&&(MOODS[mood].urgent||mood==='title'||MU.tune.mood==='title')){musHold(now);MU.gapUntil=now+.5}
+    if(!MU.tune){if(now<MU.gapUntil)return;MU.tune=musNext(mood,now+.15)}
     let tu=MU.tune;
     // tunes run straight into each other: the next one is written just before this one ends.
     // Every two or three everyday tunes there is a quiet spell instead, with only the birds, the wind and the town
     if(tu.i>=tu.ev.length&&now+.4>tu.start+tu.end){
       if(!MOODS[mood].urgent&&mood!=='title'&&++MU.n>=MU.quiet){MU.n=0;MU.quiet=2+R(2);MU.tune=null;MU.gapUntil=tu.start+tu.end+18+rnd()*22;return}
-      const nx=buildTune(mood);nx.start=Math.max(tu.start+tu.end,now+.05);MU.tune=tu=nx}
+      MU.tune=tu=musNext(mood,Math.max(tu.start+tu.end,now+.05))}
     while(tu.i<tu.ev.length&&tu.start+tu.ev[tu.i][0]<now+.4){
       const [at,ins,f,d,v]=tu.ev[tu.i++];
       try{INST[ins](f,Math.max(tu.start+at,now+.01),d,v)}catch(e){}
@@ -14989,7 +15284,7 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
    - the Hall / Work switch (two banners on a rod in the house colour): fvSwitch
    - the ruler's spouse's ribbon: consortW
    - the person page, in the pennant list's frame (#penl, PENO 'person'): PERS, openPerson, persRib, persSign, persSeat, persMaud, personHTML (the portrait in oils), its story view (folkDetail, 10-screen.js)
-   - the kind moves on the page (A3; the rules are 09-moves.js): KMSEAL (five seals: the fifth, Dark, is part B), kmShort, kmRow, persGift, persHon, persProm, the cruel moves' fold (part B) CRROW, crPriceW, persDark, persPr, persMoves (the bench of honour in the hall: hallHTML)
+   - the kind moves on the page (A3; the rules are 09-moves.js): KMSIDE (two seals, Kind and Cruel, his pick 2026-12-13), KMGRP, KMART (the banner's two painted panels, his pick I), kmFold, kmHead, kmLine (one row a move, Kind's sunlit page and Cruel's night page), persTalk, persGift, persHon, persProm, persKind, the cruel moves' fold (part B) CRROW, crPriceW, persDark, persPr, persMoves (the bench of honour in the hall: hallHTML)
    - the hall's picture as a prepared image (A1b): HPLATE, HPFLK, HPTXT, hpKey, hallPic, hallFx, hallPlate
    - the zoom from the map into the hall (Folk moves part A1b, 2026-12-12): hallDoorW, hallDoorBtn, HZ, HZS, HZB, HZAN, HZT, HZX, hzA, hzRM, hzNow, hzDoor, hzOnSeat, hzOk, hzOrig, hzStep, hzFrames, hzDim, hzEnd, hzStart, hzHall, hzIn, hzOut, hzBand, hzBandEnd, hzSpring, the hall's own pinch
    More: docs/screens.md The great hall. Names: docs/where.md. */
@@ -15215,25 +15510,46 @@ function persSeat(s){const S=Object.keys(COUNCIL),mine=S.find(k=>councillor(k)==
   return `<div class="pseatf"><div class="sub">${once?'You have changed the council this season. The next change waits for a new season.':'One change a season, for the whole council. Whoever gives up the seat will feel passed over.'}</div>`
     +fits.map(([k,f])=>{const o=councillor(k),why=f.why||famRepWhy(k);return `<div class="prow cfit">${portrait(o,34)}<div><b>${COUNCIL[k].n}</b><small>in place of ${o.name} · ${famFitW(k,s,o)}</small>${why?`<small class="dn">${why}</small>`:''}</div><button class="btn sm${why?'':' wax'}" data-act="crepgo" data-k="${k}" data-id="${s.id}"${why?' disabled':''}>Seat</button></div>`}).join('')+'</div>'}
 // the kind moves (A3, rules in 09-moves.js): four wax seals in one row; a used one greys and says when it returns; Gift, Honour and Promise open a fold under the row
-const KMSEAL=[['talk','Talk','talk'],['gift','A gift','gold'],['honour','Honour','renown'],['promise','Promise','heart'],['dark','Dark','dagger']];// the fifth, part B's cruel moves (09-moves.js)
-const kmShort=w=>w==='A promise is open'?'promised':w.replace(/^Again /,'').toLowerCase();
-const kmRow=(b,sm,act,k,lbl,no)=>`<div class="prow kmr"><div><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><button class="btn sm${no?'':' wax'}" data-act="${act}"${k!=null?` data-k="${k}"`:''}${no?` disabled aria-label="${lbl}: ${no}"`:''}>${lbl}</button></div>`;
-function persGift(s){const w=kmWhy(s,'gift'),n=firstName(s);
-  return `<div class="pseatf">${[0,1].map(b=>{const c=kmGiftCost(s,b);return kmRow(b?'A fine gift':'A token',`${c} gold · ${!b&&kmProud(s)?`${n} may think a token beneath ${himW(s)}`:b?'lifts liking a good deal':'lifts liking a little'}`,'kmgift',b,'Give',w||(G.gold<c?'Not enough gold':''))}).join('')}`
-    +(hasTr(s,'greedy')?`<div class="sub">${n} is greedy: loves a gift, and expects a bigger one each time.</div>`:hasTr(s,'pious')?`<div class="sub">${n} is pious, and thinks less of fine things than most.</div>`:'')+(w?`<div class="sub">${w}.</div>`:'')+'</div>'}
-function persHon(s){const w=kmWhy(s,'honour'),n=firstName(s),o=kmBumps(),H=kmHon(),N=kmHonN();let h='';
-  h+=kmOnBench(s)?`<div class="sub">${n} sits in honour, near the high table.</div>`:kmRow('Up the table',o?`bumps ${o.name} down, who will mind`:`${H.length} of ${N} seats of honour taken`,'kmseat',null,'Seat',w);
-  if(s.off)h+=`<div class="prow kmr"><div><b>${KMOFF[s.off]}</b><small>for life · taking it back means a big grudge, and the family's</small></div><button class="btn sm" data-act="kmstrip">${PERS.strip?'Sure? Take it':'Take it back'}</button></div>`;
-  else{const F=kmOffFree(),E=kmExpect(s),low=hallProm(s)<10;
-    h+=F.length?F.slice(0,3).map(k=>kmRow(KMOFF[k],E.length?low?`${E.map(firstName).join(', ')} expected it, and will be angry`:`${firstName(E[0])} hoped for one, and will sulk`:'a court office, for life','kmoff',k,'Grant',w)).join('')
-      :`<div class="sub">Every court office is taken (${numW(kmOffN())} at your rank).</div>`}
-  if(Object.keys(COUNCIL).some(councillor))h+=`<button class="pmore" data-act="pseat" aria-expanded="${!!PERS.seat}">Council seat ${PERS.seat?'‹':'›'}</button>${PERS.seat?persSeat(s):''}`;
-  return `<div class="pseatf">${h}${w&&w!=='Answer the card first'?`<div class="sub">${w==='Next season'?'Two moves a season, across the hold: the next waits for a new season.':`Honoured this year: again in ${w.replace(/^Again in /,'')}.`}</div>`:''}</div>`}
-function persProm(s){const w=kmWhy(s,'promise');if(s.pr)return `<div class="pseatf"><div class="sub">One promise at a time. Keep this one first.</div></div>`;
-  const O=kmPrOpts(s,3),want=s.km&&s.km.w,how={seat:'keep it by seating them in honour',office:'keep it by granting an office',build:'keep it by building it',gold:'keep it by paying it, here'};
-  return `<div class="pseatf">${O.map(o=>kmRow(kmPrW(o).replace(/^./,c=>c.toUpperCase()),o.k===want?'what they want most':how[o.k],'kmprom',o.k,'Promise',w)).join('')}<div class="sub">About two years to keep it.${kmFsOp()<0?' Since the house was called Forsworn, promises count for less.':''}${w?` ${w}.`:''}</div></div>`}
-// part B, the cruel moves (rules in 09-moves.js): six rows under the Dark seal, each with its price in plain words; Jail, Banish and Plot ask twice
-const CRROW={mock:['Mock them','Mock'],seize:['Seize their goods','Seize'],jail:['Imprison','Jail'],banish:['Banish','Banish'],seduce:['Seduce','Woo'],plot:['Plot a death','Plot']};
+// the page's moves (his pick, mock D, 2026-12-13, `.work/seal-menus/`): two seals on a sun-and-night banner, Kind (gold wax, a halo) and Cruel (black wax, little horns); neither is open when the page opens
+const KMSIDE=[['kind','Kind','win them over'],['dark','Cruel','but so much fun']];
+// the Kind list (his pick G, 2026-12-13, `.work/seal-menus/`): a sunlit page under the Kind seal; each group under a small red-gem heading (kmHead), each move one tidy row that is itself the button (kmLine: name, a short note, its price on the right); no icons. The court offices fold into one row that opens to them (PERS.offs); a group that must wait is one grey row (kmLine fold)
+const KMGRP=[['talk','A word'],['gift','A gift'],['honour','Honours'],['promise','A promise']];
+// the banner's two painted panels (his pick I, 2026-12-13, `.work/seal-menus/`; docs/art-style.md: flat paint, walnut ink, the game's colours): Kind a gold-leaf day with inked rays, a halo and a red wax seal with a heart; Cruel a lapis night with gold stars, a moon, and a dark seal with a dagger and red horns
+const KMART=(()=>{const K='#2d1b0e',P=(d,f,w,o)=>`<path d="${d}" fill="${f||'none'}" stroke="${K}" stroke-width="${w||1.4}" stroke-linejoin="round" stroke-linecap="round"${o?` opacity="${o}"`:''}/>`,
+  C=(r,f,i)=>`<circle cx="75" cy="42" r="${r}" fill="${f}" stroke="${i||K}" stroke-width="${i?1.4:1.6}"/>`,
+  star=(x,y,r)=>P(`M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z`,'#f0cf74',.8),
+  rays=[...Array(14)].map((_,i)=>{const a=-Math.PI+i*Math.PI/13,r1=i%2?24:22,r2=i%2?50:62,c=Math.cos(a),s=Math.sin(a);return P(`M${(75+c*r1).toFixed(1)} ${(40+s*r1).toFixed(1)}L${(75+c*r2).toFixed(1)} ${(40+s*r2).toFixed(1)}`,0,1.1,.55)}).join(''),
+  sv=b=>`<svg class="kmart" viewBox="0 0 150 106" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`;
+  return {kind:sv(`<rect width="150" height="106" fill="#d9a93e"/>${rays}${P('M0 72q40-8 75-2t75-3v39H0z','#7b9152',1.2)}<ellipse cx="75" cy="18" rx="15" ry="4" fill="none" stroke="#f0cf74" stroke-width="3"/><ellipse cx="75" cy="18" rx="15" ry="4" fill="none" stroke="${K}" stroke-width="1.1"/>${C(16,'#9e2b25')}${C(11,'none','#6e1a15')}${P('M75 41.4c-6.6-4.2-7.2-8.4-4.2-10.2c2.1-1.2 3.6 0 4.2 1.5c.6-1.5 2.1-2.7 4.2-1.5c3 1.8 2.4 6-4.2 10.2z','#6e1a15',1.1)}`),
+    dark:sv(`<rect width="150" height="106" fill="#2f4f8f"/>${star(22,16,4)+star(128,12,3.5)+star(112,34,2.6)+star(36,40,2.6)+star(60,10,2.2)}${P('M118 58a11 11 0 1 1-4-17a8.5 8.5 0 1 0 4 17z','#f4e9d1',1.2)}${P('M0 74q36-6 75-1t75-2v35H0z','#3e5a3a',1.2)}${P('M65 32q-7-6-3-15q2 7 9 11z','#9e2b25',1.3)+P('M85 32q7-6 3-15q-2 7-9 11z','#9e2b25',1.3)}${C(16,'#3a2416')}${C(11,'none','#1c1008')}${P('M75 34l2 3v7h-4v-7z','#e8e0d0',1)+P('M70 44h10v2h-10z','#d9a93e',1)+P('M73.8 46h2.4v4h-2.4z','#9e2b25',1)}`)}})();
+const kmFold=(k,w)=>w==='A promise is open'?'One promise at a time: keep this one first.':/^Again in /.test(w)?`Again in ${w.slice(9)}.`:`${w}.`;
+const kmHead=t=>`<div class="kmh">${t}</div>`;
+// one Kind row: t its name, note one short line, act/k what it does, pr its price or count on the right, no why it cannot be done now, cl more classes (sub: an office under its row), x more attributes
+const kmLine=(t,note,act,k,pr,no,cl,x)=>act?`<button class="kml${cl?' '+cl:''}" data-act="${act}"${k!=null?` data-k="${k}"`:''}${no?` disabled aria-label="${t}: ${no}"`:''}${x||''}><span><b>${t}</b>${no||note?`<small>${no&&no!=='Answer the card first'?no+'.':note}</small>`:''}</span><em>${pr||''}</em></button>`
+  :`<div class="kml fold"><span><b>${t}</b><small>${note}</small></span></div>`;
+function persTalk(s,w){return kmLine('Talk',`Usually warms ${himW(s)}; ${heW(s)} may say what ${heW(s)} wants`,'km','talk','',w)}
+function persGift(s,w){const n=firstName(s),c=[0,1].map(b=>kmGiftCost(s,b)),gr=hasTr(s,'greedy'),pi=hasTr(s,'pious');
+  const note=[kmProud(s)?`${n} may think it beneath ${himW(s)}`:gr?'Greedy: expects a bigger one each time':'Warms a little',pi?'Pious: thinks less of fine things than most':'Lifts the liking a good deal'];
+  return [0,1].map(b=>kmLine(b?'A fine gift':'A token',note[b],'kmgift',b,`${c[b]} gold`,w||(G.gold<c[b]?'Not enough gold':''))).join('')}
+function persHon(s,w){const n=firstName(s),o=kmBumps(),H=kmHon(),N=kmHonN(),fold=w&&w!=='Answer the card first';let h='';
+  if(fold){if(w!=='Next season')h+=kmLine('Up the table and the offices',kmFold('honour',w))}
+  else if(kmOnBench(s))h+=kmLine('Up the table',`${n} already sits in honour`);
+  else h+=kmLine('Up the table',o?`Bumps ${o.name} down`:`${H.length} of ${N} seats of honour taken`,'kmseat',null,'',w);
+  if(s.off)h+=kmLine(PERS.strip?'Sure? Take it back':'Take back the office',`${KMOFF[s.off]} for life; taking it back means a big grudge`,'kmstrip');
+  else if(!fold){const F=kmOffFree(),E=kmExpect(s),low=hallProm(s)<10;
+    if(F.length){h+=kmLine('A court office',E.length?(low?`${E.map(firstName).join(', ')} expected an office`:`${firstName(E[0])} hoped for one`):'An office for life','kmoffs',null,PERS.offs?'‹':`${F.length} free`,'',PERS.offs?'open':'',` aria-expanded="${!!PERS.offs}"`);
+      if(PERS.offs)h+=F.map(k=>kmLine(KMOFF[k],'','kmoff',k,'',w,'sub')).join('')}
+    else h+=kmLine('A court office','Every court office is taken')}
+  if(Object.keys(COUNCIL).some(councillor))h+=kmLine('A council seat',PERS.seat?'Who could take a seat:':'See who could take a seat','pseat',null,PERS.seat?'‹':'',null,PERS.seat?'open':'',` aria-expanded="${!!PERS.seat}"`)+(PERS.seat?persSeat(s):'');
+  return h}
+function persProm(s,w){const O=kmPrOpts(s,3),want=s.km&&s.km.w,fs=kmFsOp()<0?' Forsworn: promises count for less.':'';
+  return O.map((o,i)=>kmLine(kmPrW(o).replace(/^./,c=>c.toUpperCase())+(o.k===want?' ★':''),o.k===want?`What ${heW(s)} wants most; kept within two years`+fs:i?'':'Kept within two years'+fs,'kmprom',o.k,'',w)).join('')}
+// with no move left this season: one line, and Honours for taking back an office and the council seat
+function persKind(s){if(!kmLeft()){const hn=persHon(s,kmWhy(s,'honour'));return `<div class="pseatf kind"><div class="kmfold">Two moves a season, across the hold: the next waits for a new season.</div>${hn?kmHead('Honours')+hn:''}</div>`}
+  return `<div class="pseatf kind">${KMGRP.map(([k,t])=>{const w=kmWhy(s,k);if(w&&w!=='Answer the card first'&&k!=='honour')return kmLine(t,kmFold(k,w));
+    const h=k==='talk'?persTalk(s,w):k==='gift'?persGift(s,w):k==='honour'?persHon(s,w):persProm(s,w);return h?kmHead(t)+h:''}).join('')}</div>`}
+// part B, the cruel moves (rules in 09-moves.js): six rows under the Cruel panel, the same rows as Kind's (kmLine) on a night page (his note 2026-12-13: "make it match"), each with its price in plain words; Jail, Banish and Plot ask twice (the row turns red: Sure?)
+const CRROW={mock:'Mock them',seize:'Seize their goods',jail:'Imprison',banish:'Banish',seduce:'Seduce',plot:'Plot a death'};
 function crPriceW(s,k){const n=firstName(s),his=hisW(s),he=heW(s),pr=s.pr?' Breaks your promise.':'',pc=v=>Math.round(v*100)+'%';
   return {mock:`The hall laughs. ${n} never will, and ${his} kin will mind.`,
     seize:`+${crSeizeGold()} gold. ${n} and ${his} family will hate you; the valley calls it harsh.`,
@@ -15243,13 +15559,13 @@ function crPriceW(s,k){const n=firstName(s),his=hisW(s),he=heW(s),pr=s.pr?' Brea
     plot:`${crPlotCost()} gold. About ${pc(crPlotP(s))} it works; ${pc(crTraceP(s))} or more it comes out, and the family never forgives.`}[k]}
 function persDark(s){const P=PERS,pd=G.km&&G.km.pd;let h='';
   if(pd&&pd.id===s.id)h+=`<div class="sub">${smOf()?smOf().name:'Your spymaster'} is seeing to it, before the season is out.</div>`;
-  h+=CRK.map(k=>{const w=crWhy(s,k),[b,l]=CRROW[k],sure=P.sure===k;return kmRow(b,crPriceW(s,k),'crdo',k,sure?'Sure?':l,w)}).join('');
-  return `<div class="pseatf dark">${h}<div class="sub">Each stains the house for years. ${kmLeft()?'':'Two moves a season, across the hold: the next waits for a new season.'}</div></div>`}
+  h+=CRK.map(k=>{const w=crWhy(s,k),b=CRROW[k],sure=P.sure===k;return kmLine(sure?`Sure? ${b}`:b,sure?'Tap again to do it.':crPriceW(s,k),'crdo',k,'',w,sure?'sure':'')}).join('');
+  return `<div class="pseatf dark">${h}<div class="kmnote">Each stains the house for years. ${kmLeft()?'':'Two moves a season, across the hold: the next waits for a new season.'}</div></div>`}
 function persPr(s){const p=s.pr;if(!p)return '';const n=Math.max(1,Math.ceil((p.u-G.day)/DPS));
   return `<div class="pprom">${ic('pin',14)}<span>Promised ${kmPrW(p)} · ${numW(n)} season${n>1?'s':''} left</span>${p.k==='gold'?`<button class="btn sm wax" data-act="kmpay"${G.gold<p.x?' disabled':''}>Pay</button>`:''}</div>`}
 function persMoves(s){if(s.ruler||isChild(s)||!G.settlers.includes(s)||away(s))return '';const P=PERS;
-  const row=KMSEAL.map(([k,l,i])=>{const w=kmWhy(s,k),on=P.f===k;return `<button class="pseal${on?' on':''}${w?' used':''}" data-act="km" data-k="${k}"${k==='talk'&&w?' disabled':''}${k==='talk'?'':` aria-expanded="${on}"`}><span class="pws">${waxSeal(i)}</span><span class="pl">${l}</span>${w?`<small>${kmShort(w)}</small>`:''}</button>`}).join('');
-  return `${illumH('Your moves')}<div class="pseals">${row}</div>${persPr(s)}${P.msg?`<div class="pkmsg">${P.msg}</div>`:''}${P.f==='gift'?persGift(s):P.f==='honour'?persHon(s):P.f==='promise'?persProm(s):P.f==='dark'?persDark(s):''}`}
+  const row=KMSIDE.map(([k,l,sm])=>{const on=P.f===k;return `<button class="pside ${k}${on?' on':P.f?' off':''}" data-act="km" data-k="${k}" aria-expanded="${on}">${KMART[k]}<span class="pl"><b>${l}</b><small>${sm}</small></span></button>`}).join('');
+  return `${illumH('Your moves')}<div class="psides">${row}</div>${persPr(s)}${P.msg?`<div class="pkmsg">${P.msg}</div>`:''}${P.f==='kind'?persKind(s):P.f==='dark'?persDark(s):''}`}
 // Maud's word on them: their trouble first, then what is worth knowing
 function persMaud(s){const r=ruler(),f=feelOf(s,r),n=firstName(s),he=heW(s),He=HeW(s),his=hisW(s);
   if(s.pr&&s.pr.u-G.day<=DPS&&!s.ruler)return gx(`You promised ${n} ${kmPrW(s.pr)}. ${He} has not forgotten, and the season is nearly out.`,s);
@@ -15475,17 +15791,18 @@ const WAXEMB={
   barracks:'<path d="M33 33L67 67M67 33L33 67M30 38L38 30M62 30L70 38M32 62L38 68M62 68L68 62" stroke="#63100d" stroke-width="4.5" stroke-linecap="round" fill="none"/>',
   palisade:'<path d="M33 33L67 67M67 33L33 67M30 38L38 30M62 30L70 38M32 62L38 68M62 68L68 62" stroke="#63100d" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
 };
+const WAXRED=['#b8322c','#8c1d18','#590d0a','#9e241f','#781511','#4d0907','#520a08','#c9463e','rgba(255,190,180,.28)','#63100d','#821814'];// the wax's stops, then the emblem's two inks
 function waxSeal(n){
-  const i=++WAXN,emb=WAXEMB[n]||`<g transform="translate(27,27) scale(1.92)" fill="none" stroke="#63100d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</g>`;
+  const W=WAXRED,i=++WAXN,emb0=WAXEMB[n]||`<g transform="translate(27,27) scale(1.92)" fill="none" stroke="#63100d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</g>`,emb=emb0;
   return `<div class="waxseal" aria-hidden="true"><svg class="wax-svg" viewBox="0 0 100 100"><defs>`
-    +`<radialGradient id="wg${i}" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="#b8322c"/><stop offset="65%" stop-color="#8c1d18"/><stop offset="100%" stop-color="#590d0a"/></radialGradient>`
-    +`<radialGradient id="wl${i}" cx="65%" cy="68%" r="65%"><stop offset="0%" stop-color="#9e241f"/><stop offset="75%" stop-color="#781511"/><stop offset="100%" stop-color="#4d0907"/></radialGradient>`
+    +`<radialGradient id="wg${i}" cx="38%" cy="32%" r="68%"><stop offset="0%" stop-color="${W[0]}"/><stop offset="65%" stop-color="${W[1]}"/><stop offset="100%" stop-color="${W[2]}"/></radialGradient>`
+    +`<radialGradient id="wl${i}" cx="65%" cy="68%" r="65%"><stop offset="0%" stop-color="${W[3]}"/><stop offset="75%" stop-color="${W[4]}"/><stop offset="100%" stop-color="${W[5]}"/></radialGradient>`
     +`<filter id="we${i}" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="1.2" stdDeviation="0.6" flood-color="#ff8a80" flood-opacity="0.35"/><feDropShadow dx="0" dy="-1.2" stdDeviation="0.8" flood-color="#2b0302" flood-opacity="0.75"/></filter>`
     +`</defs>`
     +`<path fill="url(#wg${i})" d="M50,4C58,3 65,7 72,10C80,13 88,18 91,26C94,34 97,42 96,51C95,60 93,68 88,76C83,84 76,90 67,93C58,96 49,97 40,95C31,93 22,90 16,83C10,76 5,68 4,59C3,50 4,41 8,32C12,23 18,15 26,10C34,5 42,5 50,4Z"/>`
-    +`<path fill="none" stroke="rgba(255,190,180,.28)" stroke-width="1.5" stroke-linecap="round" d="M26,12C34,7 42,7 50,6C58,5 65,9 72,12C79,15 86,20 89,27"/>`
-    +`<circle cx="50" cy="50" r="33" fill="none" stroke="#520a08" stroke-width="3" opacity=".6"/>`
-    +`<circle cx="50" cy="50" r="31.5" fill="url(#wl${i})" stroke="#c9463e" stroke-width="1.2"/>`
+    +`<path fill="none" stroke="${W[8]}" stroke-width="1.5" stroke-linecap="round" d="M26,12C34,7 42,7 50,6C58,5 65,9 72,12C79,15 86,20 89,27"/>`
+    +`<circle cx="50" cy="50" r="33" fill="none" stroke="${W[6]}" stroke-width="3" opacity=".6"/>`
+    +`<circle cx="50" cy="50" r="31.5" fill="url(#wl${i})" stroke="${W[7]}" stroke-width="1.2"/>`
     +`<g filter="url(#we${i})">${emb}</g>`
     +`</svg></div>`;
 }
@@ -17228,6 +17545,7 @@ document.addEventListener('click',e=>{
   else if(a==='open'){const id=+t.dataset.id;JP=null;auPlay('scroll');openPerson(id)}
   else if(a==='pjob'){if(PERS){PERS.jp=!PERS.jp;renderPenList()}}
   else if(a==='pseat'){auPlay('tap');if(PERS){PERS.seat=!PERS.seat;renderPenList()}}
+  else if(a==='kmoffs'){auPlay('tap');if(PERS){PERS.offs=!PERS.offs;renderPenList()}}// the Kind list's court office row opens to the free offices (10-hall.js persHon)
   // the kind moves on a person's page (A3, 09-moves.js): Talk at once; Gift, Honour, Promise open a fold; the result stays on the page as a line
   else if(/^km/.test(a)){const s=PERS&&byId(PERS.id);if(s){const k=t.dataset.k;let r=null;
     if(a==='km'){if(k==='talk')r=kmTalk(s);else{auPlay('tap');PERS.f=PERS.f===k?null:k;PERS.seat=false;PERS.strip=0;PERS.sure=null}}
