@@ -862,7 +862,28 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 @keyframes hpsmk{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.5}100%{opacity:0;transform:translate(7px,-22px) scale(1.9)}}
 .nbcrop{display:inline-block;flex:none;padding:0;font:inherit;border-radius:50%;overflow:hidden;border:2px solid #6a4a22;box-shadow:0 1px 2px rgba(0,0,0,.3);cursor:pointer;background:#3a2a1a}.nbcrop svg.hp{display:block;width:100%;height:100%}
 .nbbig svg.hp{border:2px solid #6a4a22}
-/* a neighbour's page (nbPageHTML) */
+/* a neighbour's page (nbPageHTML): the hold with its lord speaking, picture tiles, medallions (docs/art-style.md section 11) */
+.nbscene{position:relative;justify-self:stretch}.nbpage .nbscene .ihead{width:100%;margin:0}.nbpage .nbscene .ihead>svg{height:134px}
+.nbwho{position:absolute;left:8px;bottom:6px;z-index:2;width:88px;text-align:center}.nbwho>svg,.nbwho>.portrait{display:block;width:74px;height:74px;margin:0 auto;border-radius:50%;overflow:hidden;border:3px solid #e0b954;box-shadow:0 0 0 2px #2d1c10,0 4px 8px rgba(40,20,5,.5);background:#e8d6a8}
+.nbwho span{position:relative;display:inline-block;margin-top:-10px;padding:0 9px;font:13px/1.5 var(--f-display);white-space:nowrap;color:#f4e9d1;background:#9e2b25;border:1.5px solid #2d1c10;border-radius:10px}.nbwho span.up{background:#3f6a2e}.nbwho span.mid{background:#8a6418}
+.nbsay{position:absolute;left:104px;right:12px;top:10px;z-index:2;padding:6px 10px 4px;font:italic 14px/1.2 var(--f-body);color:#3a2410;background:#fbf2da;border:2px solid #2d1c10;border-radius:16px 14px 18px 12px}
+.nbsay::before{content:"";position:absolute;left:6px;bottom:-9px;width:13px;height:13px;background:#fbf2da;border:solid #2d1c10;border-width:0 0 2px 2px;transform:skewY(-42deg)}
+.nbsay b{display:block;text-align:right;font:400 12px var(--f-display);color:#9e2b25}
+.nbtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;justify-self:stretch}
+.nbpage .nbt{display:flex;flex-direction:column;padding:0;overflow:hidden;cursor:pointer;background:#fbf2da;border:2px solid #2d1c10;border-radius:10px 8px 11px 7px;box-shadow:0 3px 0 rgba(60,35,10,.35);color:#3a2410}
+.nbt svg{display:block;width:100%;height:50px;border-bottom:2px solid #2d1c10}.nbt .t{display:block;padding:2px 3px 3px;font:15px/1.05 var(--f-display)}.nbt small{display:block;font:italic 12.5px/1.1 var(--f-body);color:#7a5a30}
+.nbt:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(60,35,10,.35)}.nbt:disabled{cursor:default}.nbt:disabled svg{filter:grayscale(.85) brightness(.95);opacity:.75}.nbt:disabled .t{color:#6b5a44}
+.nbfacts{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;line-height:1.2;font:italic 13.5px/1.2 var(--f-body);color:#5a4028}
+.nbfoot{display:flex;gap:8px;align-items:stretch;justify-self:stretch}.nbfoot button{cursor:pointer}
+.nbmeds{display:flex;gap:2px;align-items:flex-start;padding:2px 0 0;background:none;border:0;box-shadow:none}.nbmed{display:block;position:relative;width:52px;text-align:center}.nbmed>svg{position:absolute;left:1px;top:0;width:50px;height:58px}
+.nbmed i{display:block;position:relative;width:40px;height:40px;margin:3px auto 17px;border-radius:50%;overflow:hidden;background:#fbf3dc;box-shadow:0 0 0 2px #e0b954,0 0 0 3.5px #2d1c10,0 3px 6px rgba(40,20,5,.35)}.nbmed i svg{display:block;width:40px;height:40px}
+.nbmed.gather i,.nbmed.grudge i{box-shadow:0 0 0 2px #c0392b,0 0 0 3.5px #2d1c10}.nbmed.fav i{box-shadow:0 0 0 2px #7fa35a,0 0 0 3.5px #2d1c10}
+.nbmed b{display:block;font:11px var(--f-display);color:#3a1a0e;white-space:nowrap}.nbmed b.long{font-size:9px}.nbmeds em{align-self:center;font:italic 13px var(--f-body);color:#7a5a30}
+.nbnews{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 8px;text-align:left;background:#fbf2da;border:2px solid #2d1c10;border-radius:8px;color:#3a2410}
+.nbnews .vfrom{display:flex;align-items:center;gap:6px;margin:0}.nbnews b{font:14px/1.1 var(--f-display)}.nbex{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:italic 12.5px/1.2 var(--f-body);color:#5a3a1a}.nbnews u{text-decoration:none;font:13px var(--f-body);color:#9e2b25}
+.nbfold{display:grid;gap:9px;justify-self:stretch}.nbfold[hidden]{display:none}.nbfold>p{margin:0;font-size:15.5px;line-height:1.3}
+.sheet.illum.nbpage{gap:8px}.sheet.illum.nbpage .bhead h3{font-size:21px}.sheet.illum.nbpage .bhead{padding:0 36px 12px 0}
+@media (max-height:700px){.nbpage .nbscene .ihead>svg{height:120px}.nbt svg{height:40px}}
 .nbpage{gap:9px}.nbpage .hpic{margin:0}.nbpage .prow{display:flex;align-items:center;gap:10px}.nbpage .prow>div{flex:1;min-width:0;font-size:16px;line-height:1.25}.nbpage .prow small{display:block;font-size:14px;color:var(--ink2)}
 .nbpage h3{margin:4px 0 -5px;font-size:16px}.nbpage>p{margin:0;font-size:15.5px;line-height:1.3}.nbpage .vlet{margin:0}.nbpage .portrait,.vfrom .chrpic{flex:none}
 .hpwar{opacity:0;animation:hpwar 5s linear infinite;transform-box:fill-box;transform-origin:center}
@@ -14816,7 +14837,7 @@ function makeHold(house,diff,f,sig){
    - the Spymaster at council (part 2): SMASK, smAskPick, evSmAsk (EVENTS smask); scDay (the schemes and secrets daily work, from igDay)
    - neighbours do it back (part 3): thOf, thFolk, thQuiet, thGap, thWant (from evWanderer), thPlant, MYSEC, thGoal, THHINT, thSeason, thStrike, evMySec, evUnmask, evLies, evTheirSpy, lieOf, evBought
    - the dark side (part 4): RMTRY, rmLand, rmTraced, trcCap, assHouse, assNamed; plots at home: plotCands, plotStir, plotStart, PLOTRUM, plotHelp, the hidden plot (Folk moves C2: PLOTF, plotFindW, plotFindP, plotFind), plotEnd, plotFolk, plotCoup, RINGBY, evRing, plotSeize, plotBuy, plotNight (shared with the family showdown, famShowdown in 09-family.js), plotSeason, plotHidden; mySecOut (with part 3)
-   - on screen: agWhere (the Folk tile), agLine, agLetHTML, agPageHTML (a house's page), spyHTML (the Spymaster card on House tab's Council page)
+   - on screen: agWhere (the Folk tile), agLine, agLetHTML, spyHTML (the Spymaster card on House tab's Council page)
    - More: docs/events.md (Intrigue)
    Names: docs/where.md. Keep this list true when a section is added or moved. */
 /* ---------- intrigue state ----------
@@ -15284,11 +15305,6 @@ const agWhere=s=>{const rv=s&&s.agt!=null&&rivals().find(x=>x.id==s.agt);return 
 const agSince=a=>{const n=Math.floor((G.day-a.since)/DPS);return n<1?'since this season':n===1?'1 season':n+' seasons'};// a hard space keeps the number with its word on a narrow page
 const agLine=a=>a.own?`${agName(a)} is there, as ${a.cv} · ${agSince(a)}`:`${agName(a)}, a hired ${a.cv.replace(/^an? /,'')} · ${a.pay} gold a season`;
 const agLetHTML=(a,rv)=>a.lt?`<span class="vlet agl"><span class="vfrom">${portrait(agFace(a,rv),34)}<span><b>${agName(a)}</b>, at House ${rv.house}, ${yearOf(a.lt.d)}</span></span>"${a.lt.t}"</span>`:'';
-// a house's page: who is there for you, their latest letter, and Plant an agent or Call home (costs shown before you tap)
-function agPageHTML(i){const rv=rivals()[i];if(!rv||rv.held||rv.burnt||G.over)return '';const a=agOf(i),md=!!G.modal;
-  if(a){const sc=scOf(i),w=scWhy(i);return `<div class="kv agkv"><div><span>Your agent</span><span>${agLine(a)}</span></div>${sc?`<div><span>Scheme</span><span>${SCG[sc.g].n} ${oddsH(sc.o)} ${scPips(sc)}</span></div>`:''}</div>${agLetHTML(a,rv)}<div class="btnrow2"><button class="btn" data-act="rival" data-i="${i}" data-m="home" ${md?'disabled':''}><span class="t">${a.own?'Call '+agName(a)+' home':'Pay off '+agName(a)}<small>${a.own?'Back in 6 days':'No more gold each season'}</small></span></button>`
-    +`<button class="btn" data-act="rival" data-i="${i}" data-m="scheme" ${md||w?'disabled':''}><span class="t">Scheme<small>${w||'From '+Math.min(...scGoals(i).map(scCost))+' gold'}</small></span></button></div>`}
-  const w=plantWhy(i);return `<div class="kv"><div><span>Your agent</span><span>No one there</span></div></div><button class="btn" data-act="rival" data-i="${i}" data-m="plant" ${md||w?'disabled':''}><span class="t">Plant an agent<small>${w||`One of yours, or a stranger at ${stPay()} gold a season`}</small></span></button>`}
 // House > Court: the Spymaster card (mock-up 1A), under the neighbours: the Spymaster and the season's rumour, then a row per house with an agent and their latest letter (12A).
 // Only rows that have something; nothing at all until a Spymaster sits or an agent is out.
 function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i)]).filter(x=>x[2]),X=ig().sec.map((x,j)=>[x,j]).filter(([x])=>secLive(x)),TH=Object.values(ig().their).some(t=>t.hint);if(!sm&&!A.length&&!X.length&&!TH)return '';
@@ -15733,7 +15749,7 @@ function consortW(s){return s.sex==='f'?(G.rank>=2?RANKS[G.rank].tf:'Lady'):(G.r
    - rendering: renderTop (with the ruler medallion, medal), alerts, the rank badge and its Next card (myL, rankF, rankBadge, inhWhereL, rankSheetHTML), projCard (the Build tab's), the Hold tab (jobTiles; under the map: EMORD, isEmerg, emSay, MWO, WKO, mwMaud, emList, mWarn, afoot, wdl, wkTab, bMed, afMed, workRow; renderHold), the pennants and the house banner (PENS, PENH, penOf, ALHOME, ALKEY, alertHome, PENBT, ACTBT, penBt, penR, alR, rvOk, houseMoves, PENC, PENDS, penDisKey, penDisOk, penData, PENI, PENSAY, PENO, renderPens, penSide, penListHTML, renderPenList, penFit, openPen, closePen), the Folk tab (the yard behind the Hall: folkTile, wallSec; folkCard and folkDetail, also the person page's story; the Hall and the person page are in 10-hall.js; Work: maudStrip (Maud sees to the work, the switch and her line), groupHead, fixStrip, wpPanel (Where they work, from Barony), workHTML; folkCard, jobPick, renderFolk), renderBuild (the calling card: callOpen, callCard), renderHouse (rulerCard with the callings title), renderModal (your own war: the battle scene before its card, BSMS, bsOk, battleHTML; ev.seal, ev.post, ev.war, ev.cls (the opening card: inhc); love cards: loveHearts), refresh, setView, begin, showStart
    - the web of the valley (valley scheming part 4, before HPT): the Neighbours page's picture, VWME, VWP, vwAt, VWIC, VWLS, VWHW, VWLEG, vwWed, valTies, vwPath, vwLine, vwBadge, vwNode, vwLand, valWebHTML, valWebFoot (act vwtip)
    - the House tab (his pick B, 2026-11-25): a picture board, HPT (one entry per tile and its page), hpTile, hpPageHTML (the page in the tab, UI.hp; act hpo; an entry's foot goes under its picture), rulerCard, cellarHTML, bloodHTML, legacyHTML, setHTML, hpArt, hpNoteK, lawsW, renderHouse
-   - the hold from the front: the neighbours' pictures (HPROW, hpCot in the house style, the land: hpCrag, hpWood, hpRiver; hpWorks; life: hpWar, hpSnow; nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap; a burned seat hpAsh), holdPic (dusk with p.dk, style p.st, land p.ld, life p.lf, war p.war), holdSnap; nbPageHTML with Declare war (pwPageHTML) and, from valley scheming part 1, the titles line (nbTitles), allies by wedding (nbAllies) and one card per great family (nbFamsHTML, vFamCard, vFeel, VAGL); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
+   - the hold from the front: the neighbours' pictures (HPROW, hpCot in the house style, the land: hpCrag, hpWood, hpRiver; hpWorks; life: hpWar, hpSnow; nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap; a burned seat hpAsh), holdPic (dusk with p.dk, style p.st, land p.ld, life p.lf, war p.war), holdSnap; nbPageHTML as picture tiles (NBART, nbTile, nbSay, nbMedals) with Declare war among them and, from valley scheming part 1, the titles line (nbTitles), allies by wedding (nbAllies) and one card per great family (nbFamsHTML, vFamCard, vFeel, VAGL); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
    - the share card (after legacy): shareSVG, shareBlob, openShare (the picture with the hold code, for itch.io comments)
    - the start screen, its three pages in the page template (frame in body.html; hpHall and the founder-look hpThrone give the sigil and founder headers): the title page (renderStartPic, stCardHTML, stIconsHTML, stWarnHTML: a browser that will not keep the hold, the houses that were: pastAdd, stPastHTML), the sigil maker, the founder page, startPage, renderDiffs, showStart
    - the House tab pages' header pictures (hpFolk, HPC, hpFlag, hpTorch, hpWin, hpFloor, HPREL, hpRelic, hpLook, hpCast, HPFOC, hpWinS, hpWinT, hpSet, hpChand, hpRug, hpCouncil, hpThrone, hpCourt, hpKnight, hpHost, hpRat, hpDungeon, HPDEF, hpTree, hpBarrel, hpTent, hpImg, HPBG, HPSC, hpScene), after landPic
@@ -17268,7 +17284,7 @@ const NBSEA=['','in high summer','in autumn','snowed in'],NBLD={river:'by the ri
 const ATTL={'Sworn Ally':'They would ride to your gates for you, and have said so in writing.','Friendly':'They speak well of you, and mean most of it.','Wary':'Polite to your face. They count the spoons after you leave.','Unfriendly':'They speak of you the way folk speak of damp.','Hostile':'They want your fields, your gold and, ideally, your head.'};
 const NBHX=[['rd','Raids on you'],['gf','Gifts you sent'],['tp','Tribute they paid you'],['dm','Demands they made of you'],['pw','Weddings between your houses'],['pc','Pacts of friendship'],['bu','Armouries you burned'],['rb','Strongboxes you robbed'],['gt','Rumours you spread'],['sh','Times you shamed them'],['sx','Secrets you dug up'],['ts','Their schemes on you'],['sp','Spies caught, theirs and yours'],['ww','Wars they won'],['wl','Wars they lost'],['kn','Times they bent the knee to you'],['yt','Years you paid them tribute']];
 const NBCI={ag:'Sister Agatha keeps their chronicle. Maud would rather not talk about it.',os:'Brother Oswin keeps their chronicle. Maud mentions this rather often, for someone who does not care.',wa:'Brother Wat keeps their chronicle. His letters have not come yet, or came stuck to something and were thrown out.'};
-function openNb(i){if(!G||!rivals()[i])return;const m=TUTF.map;openBinfo({nb:i});TUTF.map=m}
+function openNb(i){if(!G||!rivals()[i])return;NBF='';const m=TUTF.map;openBinfo({nb:i});TUTF.map=m}
 // their side: the line of theirs Maud last quoted in her Chronicle (CHSIDE, from chronicle()), with her reply; nothing until one exists
 // valley scheming part 1 on a house's page: the lord's titles (own seat plus the seats its kin hold, nhb), its allies by wedding, and its great families
 // (rv.fm, one card each: colour, name, Strong/Rising, feeling chip; the head with age, trait and a line; the kin) on the page template's own chips (.fmchip, .fmpw)
@@ -17291,18 +17307,68 @@ function vFamCard(rv,F,ag){const h=F.hd,fl=vFeel(F,ag),lw=rv.sex==='m'?'lord':'l
 function nbFamsHTML(i){const rv=rivals()[i],fs=vFams(rv);if(!fs.length)return '';const ag=agOf(i),n=fs.length;
   return `<h3>The great families</h3><div class="sub">${capW(n)} families hold the land under ${lordOf(rv)}. How they feel about their ${rv.sex==='m'?'lord':'lady'}, ${ag?'as your agent hears it':'as far as the market knows'}.</div>`+fs.map(F=>vFamCard(rv,F,ag)).join('')}
 function nbSide(rv){chronicle();const q=CHSIDE[vrK(rv)];if(!q)return '';return `<h3>Their side of it</h3><span class="vlet"><span class="vfrom">${chrPic(q.k,40,CHMOOD[q.k][q.k==='os'?0:1])}<span><b>${q.n}</b>, in their book, of ${q.y}:</span></span>"${q.t}"<span class="vmar">${maudPic(26,q.k==='ag'?'brow':q.k==='wa'?'wince':'sigh')}<i>${q.r}</i></span></span>`}
-// the bond on a house's page (mock-up 5): your vassal or kin's seat, its loyalty bar and word and the tribute; your overlord, what you pay; the exiles
+// ---- a neighbour's page as picture tiles (his pick, mock-up F, 2026-12-14; docs/art-style.md section 11) ----
+// the ten small paintings on the tiles: [ground colour, svg body] on a 100x64 field, one stage for all
+const NBART=(()=>{const I='#2d1c10';
+const P=(d,f,w,o)=>'<path d="'+d+'" fill="'+(f||'none')+'" stroke="'+I+'" stroke-width="'+(w==null?1.3:w)+'" stroke-linejoin="round" stroke-linecap="round"'+(o?' opacity="'+o+'"':'')+'/>';
+const C=(x,y,r,f,w)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+I+'" stroke-width="'+(w==null?1.2:w)+'"/>';
+const F=(d,f,o)=>'<path d="'+d+'" fill="'+f+'" opacity="'+(o||1)+'"/>';
+// the same stage for all six: inked rays from behind the thing, and a shadow under it
+const rays=c=>[...Array(12)].map((_,k)=>{const a=Math.PI*(1+k/11),x=n=>(50+Math.cos(a)*n).toFixed(1),y=n=>(34+Math.sin(a)*n).toFixed(1);return '<path d="M'+x(29)+' '+y(29)+'L'+x(k%2?40:47)+' '+y(k%2?40:47)+'" stroke="'+c+'" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>'}).join('');
+const stage=(halo,ray,body)=>rays(ray)+'<circle cx="50" cy="32" r="24" fill="'+halo+'"/><ellipse cx="50" cy="56" rx="30" ry="4" fill="#1a0e06" opacity=".28"/>'+body;
+const coin=(x,y)=>C(x,y,4.2,'#e8c04e')+'<circle cx="'+x+'" cy="'+y+'" r="2" fill="none" stroke="#a8791c" stroke-width=".8"/>';
+const blade=(dx,rot)=>'<g transform="translate('+dx+' 0) rotate('+rot+' 50 34)">'+P('M50 3l4.5 8v31h-9V11z','#e4e1d8')+F('M50 4l4.5 7v31H50z','#b7b3a8')+P('M50 10v29',0,.9,.6)+P('M39 41q11-4 22 0l-1 5q-10-3-20 0z','#d9a93e')+P('M47 46h6v9h-6z','#6e3a1e')+P('M47 49l6 2M47 52l6 2',0,.8)+C(50,57,3.4,'#d9a93e')+'</g>';
+return {
+ gift:['#6f8448',stage('#8ea260','#f4e9d1',P('M30 30h40v25H30z','#f4e9d1')+F('M58 30h12v25H58z','#d9c9a0',.8)+P('M27 22h46v10H27z','#fbf2da')+P('M45.5 22h9v33h-9z','#9e2b25')+F('M52 22h2.5v33H52z','#6e1a15',.7)+P('M49 22C40 6 25 13 38 21q6 2 11 1z','#b23a2e')+P('M51 22C60 6 75 13 62 21q-6 2-11 1z','#b23a2e')+P('M49 22l-7 9M51 22l7 9',0,2.4)+C(50,21,4.2,'#9e2b25'))],
+ arms:['#c8932e',stage('#e0b954','#fbf2da',blade(-12,-9)+blade(12,9)+P('M36 34q14 5 28 0v11q-2 9-14 14-12-5-14-14z','#3f5f94',1.6)+F('M50 36.500q7 1 14-2.500v11q-2 9-14 14z','#2c467a',.9)+P('M50 40l5 7-5 7-5-7z','#e8c04e'))],
+ spy:['#24365c',stage('#2f4a7a','#f0cf74',F('M70 9a8 8 0 1 0 9 11 7 7 0 0 1-9-11z','#f0cf74')+P('M24 56q0-26 11-39 8-10 17-11 13 1 20 17 6 14 5 33-26 6-53 0z','#5a4560')+F('M52 6q13 1 20 17 6 14 5 33-9 2-17 2 6-30-8-52z','#3e2e46',.9)+P('M37 33q0-17 14-19 13 2 13 19 0 13-13.500 17Q37 46 37 33z','#171020')+'<path d="M42 32q3-3 6 0-3 2.400-6 0zM54 32q3-3 6 0-3 2.400-6 0z" fill="#f4e9d1"/>'+P('M50 50v7',0,1))],
+ tribute:['#8a2620',stage('#a8362c','#f0cf74',P('M27 30q0-20 23-20t23 20z','#7a4a20')+F('M58 12q15 4 15 18H62q0-12-4-18z','#5e3414',.8)+P('M34 13q-4 7-4 17M66 13q4 7 4 17',0,2)+F('M29 30h42v5H29z','#2a1408')+coin(37,29)+coin(46,25)+coin(56,27)+coin(64,30)+coin(51,31)+coin(42,32)+P('M27 34h46v22H27z','#9a6a3a')+F('M60 34h13v22H60z','#75481f',.85)+P('M27 34h46v5H27z','#d9a93e')+P('M34 39v17M66 39v17',0,2.4)+P('M45 36h10v11l-5 3-5-3z','#e8c04e')+C(50,42,1.8,I,0)+coin(19,54)+coin(82,53)+coin(77,56))],
+ agent:['#3f4f6e',stage('#56688c','#f4e9d1',P('M31 58V24q0-19 19-19t19 19v34z','#8a5a30')+F('M58 8q11 5 11 17v33H58z','#6a4020',.85)+P('M40 8v50M60 8v50',0,.8,.6)+P('M31 19h9v5h-9zM31 45h9v5h-9z','#4a4a52')+P('M39 31a11 11 0 1 1 22 0 10 10 0 0 1-6 9l4 14H41l4-14a10 10 0 0 1-6-9z','#d9a93e',1.6)+'<path d="M42.500 31a7.500 7.500 0 1 1 15 0 7 7 0 0 1-5 7l3 12h-11l3-12a7 7 0 0 1-5-7z" fill="#140c06"/>'+P('M43.500 31q6.500-6 13 0-6.500 5.500-13 0z','#f4e9d1',1)+C(51,31,2.6,'#6a8a3a',.8)+C(51,31,1.1,I,0))],
+ war:['#4a140e',stage('#7a241a','#d9a93e',P('M52 14C62 -1 86 6 82 24c-3-8-10-9-15-7 4 4 5 9 3 13C66 20 60 16 52 14z','#c0392b')+P('M58 12q12-6 21 6',0,.9,.6)+P('M31 24q0-15 19-15t19 15v27q-19 10-38 0z','#b9b6ac')+F('M56 9.500q13 3 13 14.500v27q-6 3-13 4z','#8a877f',.85)+P('M46 10v46h8V10z','#d9a93e')+P('M31 29h38v7H31z','#d9a93e')+F('M34 30.500h11v4H34zM55 30.500h11v4H55z','#140c06')+P('M38 42v6M43 43v6M57 43v6M62 42v6',0,1.8)+F('M36 15q-3 4-3 10v18h3V25q0-6 3-10z','#f4f2ea',.8))],
+ call:['#7a5a2a',stage('#9a7a3a','#fbf2da',P('M22 40q4 16 26 12 24-6 30-34l-12-4q-4 16-20 20-10 2-16-4z','#e8d6a8')+F('M30 47q22 8 38-12 6-8 10-17-6 30-30 34-12 1-18-5z','#c9ac72',.9)+P('M22 40q-6 1-7 7 4 4 11 1z','#d9a93e')+P('M66 14l12 4q4-5 2-8-6-4-14 4z','#d9a93e')+P('M40 46l4 8M56 40l6 7',0,2.6)+P('M82 24q6 1 9 5M80 33q5 3 6 8',0,1.4))],
+ home:['#4a6a6a',stage('#628a86','#f4e9d1',P('M30 56V32l20-18 20 18v24z','#f4e9d1')+F('M58 22l12 10v24H58z','#d9c9a0',.85)+P('M23 34l27-25 27 25-6 4-21-19-21 19z','#9e2b25')+P('M44 56V40q6-7 12 0v16z','#8a5a30')+C(53,48,1.4,I,0)+P('M33 37h7v8h-7zM60 37h7v8h-7z','#e8c04e'))],
+ scheme:['#4a2f52',stage('#66466e','#f0cf74',P('M24 20h52v34H24z','#f4e9d1')+F('M50 39l26-19v34H50z','#d9c9a0',.6)+P('M24 20l26 20 26-20',0,1.4)+P('M24 54l19-19M76 54l-19-19',0,.9,.7)+C(50,40,7.5,'#9e2b25')+P('M46 37l8 7M54 37l-8 7',0,1.4)+P('M70 6l7 7-22 24-6 2 1-7z','#e4e1d8')+P('M66 8l10 10',0,3.2))],
+ rise:['#6a3a14',stage('#8a5420','#fbf2da',P('M30 8v50',0,3.6)+C(30,7,3,'#d9a93e')+P('M32 12q14-6 24 0t22-1q-6 12 0 24-12 7-22 1t-24 0z','#9e2b25')+F('M56 12q8 5 22-1-6 12 0 24-12 7-22 1z','#6e1a15',.6)+P('M52 18l4 7h8l-6 5 2 8-8-5-8 5 2-8-6-5h8z','#e8c04e')+P('M22 56h16',0,2))]};
+})();
+
+const nbTile=(i,m,k,name,note,off,cl)=>`<button class="nbt${cl?' '+cl:''}" data-act="rival" data-i="${i}" data-m="${m}" ${off?'disabled':''}><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${NBART[k][0]}">${NBART[k][1]}</svg><span class="t">${name}<small>${note}</small></span></button>`;
+// what the lord says over their hold: the state of things first, then how they feel, or their nature while they are only wary
+const NBSAY={held:{Loyal:'The roof holds, the ale is brewed and your chair is by the fire. Come when you like.',Content:'All quiet here. I count the sheep on your behalf, and mostly find them.',Restless:'You write less than you did. The folk have noticed, and so have I.',Defiant:'Your banner is in the wash. It has been in the wash since Lammas.'},
+  vas:{Loyal:'My knee is yours, and it bends without complaint.',Content:'The tribute is counted and the cart is greased.',Restless:'I pay, do I not? Nobody said I had to smile.',Defiant:'I have been counting my spears. Purely for the pleasure of counting.'},
+  war:'Come to the field, then. I have had my boots greased for it.',dww:'My captain has been sharpening things all week, and I have not told him to stop.',
+  ovl:'Your tribute is welcome at any hour. Early hours most of all.',
+  'Sworn Ally':['Name the day and the road, and my riders are on it.','There is a bed aired for you here, and there always will be.'],
+  Friendly:['Sit, sit! The second-best wine is open, and that is high praise.','Your folk and mine traded at the ford, and nobody lost a tooth.'],
+  Wary:{warlike:'Fine walls you have. I have been wondering how high.',greedy:'What a lovely barn you have. I should look so well in front of it.',pious:'I shall pray for you. I have not yet settled what for.',sly:'Dear neighbour! No, do not trouble to count the candlesticks.',proud:'We have a taller tower than yours. I only mention it.'},
+  Unfriendly:['State your business, and state it from there.','I had a pleasant morning until your banner showed over the hill.'],
+  Hostile:['Your fields look ripe. Do keep them warm for me.','One of us is in the wrong valley, and I was here first.']};
+function nbSay(i){const rv=rivals()[i];if(rv.held)return NBSAY.held[loyWord(heldLoy(rv))];if(pwOn(i))return NBSAY.war;if(rv.ov==='p')return NBSAY.vas[loyWord(rv.loy||0)];if(G.ov===i)return NBSAY.ovl;if(rv.dww)return NBSAY.dww;
+  const w=attWord(rv.att);return w==='Wary'?NBSAY.Wary[rv.trait]:NBSAY[w][(rv.id+(rv.gen||0))%2]}
+// the red (or green) word on the portrait
+function nbMood(i){const rv=rivals()[i];if(pwOn(i))return ['dn','At war'];if(rv.held){const w=loyWord(heldLoy(rv));return [w==='Loyal'||w==='Content'?'up':'dn',w]}
+  if(rv.ov==='p'){const w=loyWord(rv.loy||0);return [w==='Loyal'||w==='Content'?'up':'dn',w]}if(G.ov===i)return ['mid','Overlord'];if(rv.dww)return ['dn','Wants war'];return [attCls(rv.att)||'mid',attWord(rv.att)]}
+// which of the two folded pages is open under the medallions ('' none; memory only, shut by openNb)
+let NBF='';
+function nbMore(k){NBF=NBF===k?'':k;document.querySelectorAll('.nbpage .nbfold').forEach(e=>e.hidden=e.dataset.k!==NBF);document.querySelectorAll('.nbpage [data-act="nbmore"]').forEach(e=>e.setAttribute('aria-expanded',e.dataset.k===NBF));
+  const el=NBF&&document.querySelector(`.nbpage .nbfold[data-k="${NBF}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({block:'start',behavior:'smooth'})}
+// the great families' heads as medallions (the first three), ringed red when your agent says one is plotting
+function nbMedals(i){const rv=rivals()[i],fs=vFams(rv);if(!fs.length)return '';const ag=agOf(i);
+  return `<button class="nbmeds" data-act="nbmore" data-k="fam" aria-expanded="${NBF==='fam'}" aria-label="The great families">`+fs.slice(0,3).map(F=>{const fl=vFeel(F,ag);
+    return `<span class="nbmed ${fl[0]}"><svg viewBox="0 0 50 58" aria-hidden="true"><path d="M13 30L9 56l8-5 6 6 3-25zM37 30l4 26-8-5-6 6-3-25z" fill="${F.col}" stroke="#2d1c10" stroke-width="1.3" stroke-linejoin="round"/></svg><i>${vKinPt(F.hd,F.col,40)}</i><b class="${F.nm.length>8?'long':''}">${vCap(vFamPl(F).slice(4))}</b></span>`}).join('')+(fs.length>3?`<em>+${fs.length-3}</em>`:'')+'</button>'}
+// your own bond on a house's page (mock-up 5): your vassal or kin's seat, its loyalty bar and the tribute dial; your overlord, what you pay. Ties among the others are nbTiesHTML, in the folded story
 const loyBar=l=>{const w=Math.max(4,Math.round(clamp(l,0,100)));return `<div class="loy"><div class="ltrack"><span style="width:${w}%;background-size:${Math.round(1e4/w)}% 100%"></span></div><b>${loyWord(l)}</b></div>`};// the fill shows its own slice of the red-to-green scale, a sliver even near 0
 function nbBondHTML(i){const rv=rivals()[i];let h='';
   if(rv.ov==='p'){const k=rv.trb||'f',wait=(rv.trbc||0)>G.day,shut=!!G.modal||G.over||pwOn(i),wd=wardOf(rv);
     h+=`<h3>Loyalty</h3>${loyBar(rv.loy||0)}<p class="fs">${loyWhy(rv)}${pwOn(i)?' And just now, they are fighting you for their freedom.':''}</p>`
     +`<h3>Tribute each year</h3><div class="tdial">${['l','f','h'].map(x=>`<button class="${x===k?'on':''}" data-act="rival" data-i="${i}" data-m="trb" data-v="${x}" ${x===k||wait||shut?'disabled':''}>${TRBN[x]}<small>${trbLv(rv,x)} gold</small></button>`).join('')}</div>`
-    +`<p class="fs">Heavy pays more, but loyalty falls faster.${wait?' You may change it again next season.':''} Bent the knee in ${yearOf(rv.ovd||G.day)}.</p>`
-    +(wd?`<div class="prow">${portrait(wd,38)}<div>Their heir <b>${wd.name}</b>, ${age(wd)}, lives in your hall as your ward.<small>They will not rise while ${wd.sex==='m'?'he':'she'} stays. Home at sixteen, in ${yearOf(wd.born+16*DPY)}.</small></div></div>`:'')}
+    +`<p class="fs">Heavy pays more, but loyalty falls faster.${wait?' You may change it again next season.':''}</p>`}
   else if(rv.held){const l=heldLoy(rv),g=rv.held.g||0;h+=`<h3>Loyalty</h3>${loyBar(l)}<p class="fs">${g?`${g===1?'The new lord':'This lord'} never sat at your table, and it shows.`:rv.held.st?`A steward, ruling in ${rv.held.cn||'your claimant'}'s name by right of blood.`:rv.held.b===false?'A steward, not of the blood, but fond of you.':'Your own blood in their hall.'} ${l>=75?'They write home about the roof.':l>=50?'They write home, now and then.':l>=25?'Their letters have got shorter. A gift would help.':'Their letters have stopped. They may break away.'}</p>`
     +`<div class="kv"><div><span>Sends home</span><span>About ${Math.round(trbAmt(rv)*.5)} gold, each New Year</span></div></div>`}
   else if(G.ov===i)h+=`<h3>Your overlord</h3><p>House ${G.house} bent the knee to them in ${yearOf(G.ovd||G.day)}. You pay about ${ovTrb()} gold each New Year${(G.ovh||0)>G.day?`, heavier until ${yearOf(G.ovh)} for refusing their call`:''}, answer their calls to arms, and may not make war on them, only rise.</p>`;
-  // part 5: bound to another neighbour, or holding others
+  return h}
+// the story's share: a vassal's ward, then part 5 (bound to another neighbour, or holding others) and the exiles
+function nbTiesHTML(i){const rv=rivals()[i];let h='';
+  if(rv.ov==='p'){const wd=wardOf(rv);h+=`<p class="fs">Bent the knee in ${yearOf(rv.ovd||G.day)}.</p>`+(wd?`<div class="prow">${portrait(wd,38)}<div>Their heir <b>${wd.name}</b>, ${age(wd)}, lives in your hall as your ward.<small>They will not rise while ${wd.sex==='m'?'he':'she'} stays. Home at sixteen, in ${yearOf(wd.born+16*DPY)}.</small></div></div>`:'')}
   {const o=nbOv(rv),hd=nbHd(rv);if(o)h+=`<h3>Vassal of House ${o.house}</h3><p>House ${rv.house} bent the knee to House ${o.house} in ${yearOf(rv.novd||G.day)}, and pays it every New Year. ${loyWord(rv.nloy==null?45:rv.nloy)==='Defiant'?'It is counting spears, and not quietly.':loyWord(rv.nloy==null?45:rv.nloy)==='Loyal'?'It seems to mean every bow.':'It grumbles, the way vassals do.'}</p>`;
     else if(hd)h+=`<h3>Held by House ${hd.house}</h3><p>Since ${yearOf(rv.nhb.d)} ${lordOf(rv)}${rv.nhb.t?', set there by a claim through the blood,':`, kin of House ${hd.house},`} sits in this hall and holds it for them.</p>`;
     const mine=rivals().filter(x=>x!==rv&&(x.nov===i||x.nhb&&x.nhb.by===i));if(mine.length)h+=`<h3>What they hold</h3><p>${mine.map(x=>x.nov===i?`House ${x.house} is their vassal.`:x.nhb.t?`They hold the seat of House ${x.house} by claim.`:`Their kin hold the seat of House ${x.house}.`).join(' ')} Beat House ${rv.house}, and that may change hands too.</p>`}
@@ -17325,30 +17391,40 @@ function nbPageHTML(i){if(rivals()[i].burnt)return ashPageHTML(i);const rv=rival
   const vr=G.vr||{},pp=vr.k&&vr.p&&vr.p[vr.k],L0=VLISTS.find(x=>x.k===vr.k);
   const K=vrK(rv),roll=pp&&L0&&pp[K]!=null?`${L0.n}, ${Y0+vr.n*5}: <b>${VPL[pp[K]]}</b>.${pp.me!=null?` You were ${VPL[pp.me]}.`:''}`:'No roll yet. The first comes in year 5, with a great deal of ink.';
   const v=rv.vl,let1=v?`<span class="vlet"><span class="vfrom">${chrPic(ch.k,40,v.mood)}<span>${v.mar?`<b>${ch.n}</b>, their chronicler, wrote in ${yearOf(v.d)}:`:`Their chronicler's latest news, ${yearOf(v.d)}:`}</span></span>${v.mar?`"${v.t}"<span class="vmar">${maudPic(26,v.mm||'sigh')}<i>${v.mar}</i></span>`:v.t}</span>`:`<span class="vlet"><span class="vfrom">${chrPic(ch.k,40)}<span>${NBCI[ch.k]}</span></span></span>`;
-  const nbk=rv.held?(rv.held.st?'Your title':'Held by you'):rv.ov==='p'?'Your vassal':G.ov===i?'Your overlord':nbOv(rv)?'Vassal of House '+nbOv(rv).house:nbHd(rv)?'Held by House '+nbHd(rv).house:'Neighbour';
-  let h=`<div class="sub">${what}${w.length?` Great Works: ${w.join(', ')}.`:''}${atWar(i)?' Smoke on the skyline: they are at war.':''}</div>`
-   +`<div class="prow">${rportrait(rv,54)}<div><b>${lordOf(rv)}</b>, ${rage(rv)}<small>${rv.held?(RPTD[rv.pt]?RPTD[rv.pt]+'.':''):`${RTRAIT[rv.trait].n}, ${RTRAIT[rv.trait].d}.${RPTD[rv.pt]?` ${RPTD[rv.pt]}.`:''}`}${rv.held?` Your ${rv.held.b===false?'steward':rv.sex==='m'?'kinsman':'kinswoman'}, ruling it for House ${G.house}${rv.held.st&&rv.held.cn?` in ${rv.held.cn}'s name`:''} since ${yearOf(rv.held.d)}.`:''}</small></div></div>${nbTitles(i)}${heir}${nbAllies(i)}`+nbBondHTML(i)
-   +(rv.held||rv.ov==='p'?'':`<h3>How they feel</h3><p><b class="${attCls(rv.att)}">${attWord(rv.att)}</b>. ${ATTL[attWord(rv.att)]}${pwOn(i)?' They are at war with you.':rv.dww?' They are spoiling for war with you: a gift might cool them, and more guards or higher walls might make them think again.':''}${foeOf(i)>=0?` They are at war with House ${rivals()[foeOf(i)].house}.`:''}</p><p class="fs">${rpMind(rv)}</p>`)+nbFamsHTML(i)
-   +`<h3>Between your houses</h3>${rows?`<div class="kv">${rows}</div>`:'<p>Nothing yet. Early days.</p>'}${pl.length?`<div class="sub">Before: ${pl.join(', ')}.</div>`:''}`
-   +`<h3>On the Valley Roll</h3><p>${roll}</p><h3>Their chronicler</h3>${let1}${nbSide(rv)}`;
-  if(!end){const s=bestSpy(),gl=Math.max(0,rv.gift-G.day),dl=Math.max(0,rv.dem-G.day),md=!!G.modal||pwOn(i);
-    const ag=agOf(i),sm=smOf(),sp=ag?'Your agent is there':G.spy?(G.spy.ri===i?'On the road':'Spy already out'):!s?'No one to send':`${sm?sm.name+"'s pick: ":''}${s.name}, ${Math.round(spyOdds(s,rv)*100)}%`;
-    h+=`<div class="kv"><div><span>Strength</span><span>${kn?`${Math.round(rivalStr(rv))} (yours ${Math.round(fightPower())})`:'Unknown. Send a spy.'}</span></div></div>`
-     +`<div class="btnrow3${[1,resVis('iron'),rv.ov==='p'||rv.held,!rv.held,rvFree(i)].filter(Boolean).length===4?' b4':''}"><button class="btn" data-act="rival" data-i="${i}" data-m="gift" ${md||G.gold<10||gl?'disabled':''}><span class="t">Gifts<small>${gl?`In ${nDays(gl)}`:'10 gold'}</small></span></button>`
-     +(resVis('iron')?`<button class="btn" data-act="rival" data-i="${i}" data-m="arms" ${md||(G.iron||0)<8||gl?'disabled':''}><span class="t">Arms<small>${gl?`In ${nDays(gl)}`:'8 iron'}</small></span></button>`:'')
-     +(rv.ov==='p'||rv.held?`<button class="btn" data-act="rival" data-i="${i}" data-m="call" ${md||callWhy(i)?'disabled':''}><span class="t">Call to arms<small>${callWhy(i)||'Their spears join you'}</small></span></button>`:'')
-     +(rv.held?'':`<button class="btn" data-act="rival" data-i="${i}" data-m="spy" ${md||G.spy||!s||ag?'disabled':''}><span class="t">Spy<small>${sp}</small></span></button>`)
-     +(rvFree(i)?`<button class="btn" data-act="rival" data-i="${i}" data-m="demand" ${md||dl?'disabled':''}><span class="t">Tribute<small>${dl?`In ${nDays(dl)}`:kn?`About ${Math.round(demandOdds(rv)*100)}%`:'Risky'}</small></span></button>`:'')+'</div>'}
-  if(!end)h+=agPageHTML(i)+pwPageHTML(i);
-  return illumPage({kind:nbk,title:`House ${rv.house}`,seal:shield(rv.house,34),cls:'nbpage',pic:holdPic(p),body:illumHs(h)})}
-// your own war on a house's page: how it stands while it lasts, else Declare war (from year 3) with its cost shown before you tap
-function pwPageHTML(i){const rv=rivals()[i];if(G.day<PWYR)return '';
-  if(pwOn(i))return '<h3>Your war</h3>'+pwCardHTML();
-  if(rv.held||rv.ov==='p'||rv.burnt)return '';
-  if(G.ov===i){const why=pwWhy(i,1);return `<button class="btn warb" data-act="rival" data-i="${i}" data-m="rise" ${G.modal||why?'disabled':''}><span class="t">Declare independence<small>${why||(G.diff===2?'Win and go free. Lose badly, and on Hard your house ends.':'Win and go free. Lose, and you stay their vassal.')}</small></span></button>`}
-  const why=pwWhy(i),gr=pwGriev(rv),pc=pwPeace(rv);
-  return `<div class="kv">${pc?`<div><span>Sworn peace</span><span>Until ${yearOf(rv.peace)}</span></div>`:''}<div><span>Grievance</span><span>${gr?gr+' (a just war)':'None lately'}</span></div></div>`
-   +`<button class="btn warb" data-act="rival" data-i="${i}" data-m="war" ${G.modal||why?'disabled':''}><span class="t">${pc?'Break the peace':'Declare war'}<small>${why||pwCostW(rv)}</small></span></button>`}
+  const nbk=rv.held?(rv.held.st?'Your title':'Held by you'):rv.ov==='p'?'Your vassal':G.ov===i?'Your overlord':nbOv(rv)?'Vassal of House '+nbOv(rv).house:nbHd(rv)?'Held by House '+nbHd(rv).house:'';
+  const md=!!G.modal,ag=agOf(i),[mc,mw]=nbMood(i);
+  // the place first: the hold, the lord standing in front of it, saying something
+  const scene=`<div class="nbscene"><div class="bookb ihead">${holdPic(p).replace('viewBox="0 0 300 120"','viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"')}${VNS}</div><div class="nbwho">${rportrait(rv,74)}<span class="${mc}">${mw}</span></div>`
+    +`<div class="nbsay">"${nbSay(i)}"<b>${lordOf(rv)}, ${rage(rv)}${rv.held?'':' · '+RTRAIT[rv.trait].n}</b></div></div>`;
+  // the moves, as pictures
+  let tiles='',facts=[];
+  if(!end){const s=bestSpy(),gl=Math.max(0,rv.gift-G.day),dl=Math.max(0,rv.dem-G.day),shut=md||pwOn(i),vas=rv.ov==='p'||rv.held;
+    tiles+=nbTile(i,'gift','gift','Send a gift',gl?`In ${nDays(gl)}`:'10 gold',shut||G.gold<10||gl);
+    if(resVis('iron'))tiles+=nbTile(i,'arms','arms','Send arms',gl?`In ${nDays(gl)}`:'8 iron',shut||(G.iron||0)<8||gl);
+    if(vas)tiles+=nbTile(i,'call','call','Call to arms',callWhy(i)||'Their spears join you',shut||callWhy(i));
+    if(!rv.held)tiles+=nbTile(i,'spy','spy','Send a spy',ag?'Your agent is there':G.spy?(G.spy.ri===i?'On the road':'Spy already out'):!s?'No one to send':`${s.name}, ${Math.round(spyOdds(s,rv)*100)}%`,shut||G.spy||!s||ag);
+    if(rvFree(i))tiles+=nbTile(i,'demand','tribute','Ask tribute',dl?`In ${nDays(dl)}`:kn?`About ${Math.round(demandOdds(rv)*100)}%`:'Risky',shut||dl);
+    // your agent, or room for one
+    if(!rv.held){if(ag){const w=scWhy(i);tiles+=nbTile(i,'home','home',ag.own?'Call '+agName(ag)+' home':'Pay off '+agName(ag),ag.own?'Back in 6 days':'Stops the pay',md)+nbTile(i,'scheme','scheme','Scheme',w||'From '+Math.min(...scGoals(i).map(scCost))+' gold',md||w)}
+      else{const w=plantWhy(i);tiles+=nbTile(i,'plant','agent','Plant agent',w||`Yours, or ${stPay()} gold`,md||w)}}
+    facts.push(kn?`Strength ${Math.round(rivalStr(rv))} (yours ${Math.round(fightPower())})`:'Strength unknown');
+    if(G.day>=PWYR&&!pwOn(i)&&!vas){
+      if(G.ov===i){const why=pwWhy(i,1);tiles+=nbTile(i,'rise','rise','Declare independence',why||'Win and go free',md||why,'war');
+        facts.push(G.diff===2?'Lose badly, and on Hard your house ends':'Lose, and you stay their vassal')}
+      else{const why=pwWhy(i),gr=pwGriev(rv),pc=pwPeace(rv);tiles+=nbTile(i,'war','war',pc?'Break the peace':'Declare war',why||(gr?'You have cause':'No cause'),md||why,'war');
+        if(pc)facts.push('Sworn peace until '+yearOf(rv.peace));facts.push(gr?`Grievance: ${gr} (a just war)`:'No grievance');if(!why)facts.push(pwCostW(rv))}}}
+  const agNow=ag&&!end?(()=>{const sc=scOf(i);return `<div class="kv agkv"><div><span>Your agent</span><span>${agLine(ag)}</span></div>${sc?`<div><span>Scheme</span><span>${SCG[sc.g].n} ${oddsH(sc.o)} ${scPips(sc)}</span></div>`:''}</div>`})():'';
+  // everything to read, folded behind the medallions and the chronicler's card
+  const story=`<div class="sub">${what}${w.length?` Great Works: ${w.join(', ')}.`:''}${atWar(i)?' Smoke on the skyline: they are at war.':''}</div>`
+    +`<div class="prow">${rportrait(rv,54)}<div><b>${lordOf(rv)}</b>, ${rage(rv)}<small>${rv.held?(RPTD[rv.pt]?RPTD[rv.pt]+'.':''):`${RTRAIT[rv.trait].n}, ${RTRAIT[rv.trait].d}.${RPTD[rv.pt]?` ${RPTD[rv.pt]}.`:''}`}${rv.held?` Your ${rv.held.b===false?'steward':rv.sex==='m'?'kinsman':'kinswoman'}, ruling it for House ${G.house}${rv.held.st&&rv.held.cn?` in ${rv.held.cn}'s name`:''} since ${yearOf(rv.held.d)}.`:''}</small></div></div>${nbTitles(i)}${heir}${nbAllies(i)}${nbTiesHTML(i)}`
+    +(rv.held||rv.ov==='p'?'':`<h3>How they feel</h3><p><b class="${attCls(rv.att)}">${attWord(rv.att)}</b>. ${ATTL[attWord(rv.att)]}${pwOn(i)?' They are at war with you.':rv.dww?' They are spoiling for war with you: a gift might cool them, and more guards or higher walls might make them think again.':''}${foeOf(i)>=0?` They are at war with House ${rivals()[foeOf(i)].house}.`:''}</p><p class="fs">${rpMind(rv)}</p>`)
+    +(ag&&!end?agLetHTML(ag,rv):'')
+    +`<h3>Between your houses</h3>${rows?`<div class="kv">${rows}</div>`:'<p>Nothing yet. Early days.</p>'}${pl.length?`<div class="sub">Before: ${pl.join(', ')}.</div>`:''}`
+    +`<h3>On the Valley Roll</h3><p>${roll}</p><h3>Their chronicler</h3>${let1}${nbSide(rv)}`;
+  const fams=nbFamsHTML(i),news=`<button class="nbnews" data-act="nbmore" data-k="story" aria-expanded="${NBF==='story'}"><span class="vfrom">${chrPic(ch.k,30,v?v.mood:undefined)}<b>${ch.n}</b></span><span class="nbex">${v?v.t.replace(/^(Brother|Sister) \w+ writes (that )?/,'').replace(/^./,c=>c.toUpperCase()):'Their story and history'}</span><u>their story ›</u></button>`;
+  const h=scene+nbBondHTML(i)+(pwOn(i)?pwCardHTML():'')+agNow+(tiles?`<div class="nbtiles">${tiles}</div>`:'')+(facts.length?`<div class="nbfacts">${facts.map(f=>`<span>${f}</span>`).join('')}</div>`:'')
+    +`<div class="nbfoot">${nbMedals(i)}${news}</div>`+(fams?`<div class="nbfold" data-k="fam" ${NBF==='fam'?'':'hidden'}>${fams}</div>`:'')+`<div class="nbfold" data-k="story" ${NBF==='story'?'':'hidden'}>${story}</div>`;
+  return illumPage({kind:nbk,title:`House ${rv.house}`,seal:shield(rv.house,34),cls:'nbpage',noBtn:1,body:illumHs(h)})}
 // the end screens: one picture per rank reached (and, for a fallen house, how it stood at the end); tap one to see it full width
 function throughHTML(){
   const sn=(G.snaps||[]).slice();if(!sn.length)return '';
@@ -17626,6 +17702,7 @@ document.addEventListener('click',e=>{
   else if(a==='law'){HO.law=null;setLaw(t.dataset.k,+t.dataset.v);renderHouse()}
   else if(a==='lawo'){auPlay('tap');HO.law=HO.law===t.dataset.k?null:t.dataset.k;renderHouse()}
   else if(a==='secret'){if(G&&!G.modal&&!G.over){auPlay('tap');const ev=evSecret(+t.dataset.j);if(ev)queueEvent(ev)}}
+  else if(a==='nbmore'){auPlay('tap');nbMore(t.dataset.k)}
   else if(a==='nbpic'||a==='rvo'){auPlay('tap');openNb(+t.dataset.i)}
   else if(a==='vwtip'){auPlay('tap');const e=$('#v-house .vwtip');if(e){e.textContent=t.dataset.t;e.hidden=false}}
   else if(a==='leso'){auPlay('tap');HO.les=1;renderHouse()}
@@ -17820,7 +17897,7 @@ const illumH=t=>`<h2 class="hh">${t}</h2>`;
 // a corner close too (playtest 2026-11-30: on a short phone the Close button sat below the fold and a tap beside the box did nothing; now both close it)
 function illumPage(o){return `<div class="scroll illumf"><div class="sheet parch illum${o.cls?' '+o.cls:''}">${o.noClose?'':'<button class="ix" data-act="biclose" aria-label="Close">&times;</button>'}${o.kind?`<div class="kind">${o.kind}</div>`:''}<div class="bhead"><h3>${o.title}</h3>${o.seal?`<span class="iseal">${o.seal}</span>`:''}</div>`
   +(o.pic?`<div class="bookb ihead">${o.pic}${VNS}</div>`:'')+(o.body||'')+(o.maud?`<div class="vend">${maudPic(32,o.maud[0])}<i>${o.maud[1]}</i></div>`:'')
-  +(o.noClose?'':'<button class="btn wax" data-act="biclose">Close</button>')+'</div></div>'}
+  +(o.noClose||o.noBtn?'':'<button class="btn wax" data-act="biclose">Close</button>')+'</div></div>'}
 /* ---------- Families of the Hold (Notable families part B, his picks A plus B, 2026-11-22) ----------
    famListHTML: from Village, on the page template; each family a row with the head's face, the name, the power word on its own line
    (Rising, Strong or nothing), a short line and the feeling chip (Favour, Quiet, Grudge); the six biggest shown, the rest behind a fold
