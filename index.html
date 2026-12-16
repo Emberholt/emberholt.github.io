@@ -279,15 +279,17 @@ canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100
 .fam small{font-style:italic;font-size:14px;color:var(--ink2);line-height:1}
 .badge{position:absolute;top:-4px;right:calc(50% - 40px);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#3a2606;background:radial-gradient(circle at 35% 30%,#f6dc86,#b98a2c);border:1px solid #6a4a10}
 
-/* tabs */
+/* tabs: stitched cloth bookmarks hanging from under the bottom scroll rod (his pick E, 2026-12-15) */
 .troller{margin-bottom:-9px;z-index:3}
-#tabs{flex:none;position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:14px 8px 7px;margin-inline:3px;background:var(--grain),linear-gradient(180deg,#5a3a20,#3a2415 55%,#24150a);border-radius:0 0 6px 6px;box-shadow:0 -4px 12px rgba(0,0,0,.5),inset 0 -2px 0 rgba(0,0,0,.4),inset 1px 0 0 rgba(255,220,160,.12),inset -1px 0 0 rgba(255,220,160,.12)}
-#tabs::before{content:"";position:absolute;inset:12px 5px 4px;border:1px solid rgba(224,185,84,.3);border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
-#tabs button+button::before{content:"";position:absolute;left:-1px;top:6px;bottom:6px;width:2px;background:linear-gradient(90deg,rgba(0,0,0,.55) 50%,rgba(255,220,160,.14) 50%)}
-#tabs button{display:grid;justify-items:center;gap:1px;font-family:var(--f-display);font-size:14px;letter-spacing:.05em;color:#b9a27a;padding:0}
-.seal{width:40px;height:38px;display:grid;place-items:center;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;color:#a98f66;background:radial-gradient(circle at 35% 30%,#4d3623,#22150a);border:2px solid #5a3d22;box-shadow:inset 0 1px 0 rgba(255,220,160,.15)}
-#tabs button.on{color:#f0dba5}
-#tabs button.on .seal{color:#f6e6b8;background:radial-gradient(circle at 35% 28%,#dc5a42,#9b2e1e 55%,#5e1710);border-color:#e0b954;box-shadow:0 0 0 2px rgba(224,185,84,.28),0 3px 7px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,200,170,.4)}
+#tabs{flex:none;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;align-items:flex-start;padding:9px 8px 6px;margin-inline:3px;background:#1a0e07;border-radius:0 0 6px 6px}
+#tabs button{position:relative;display:grid;justify-items:center;gap:2px;font-family:var(--f-display);font-size:14px;letter-spacing:.05em;color:#e6d5b2;padding:7px 4px 5px;border-radius:0 0 8px 8px;border:1.5px solid #2d1c10;border-top:0;box-shadow:0 3px 0 rgba(0,0,0,.45);opacity:.76;transition:padding .14s,opacity .14s,background .14s}
+#tabs button::before{content:"";position:absolute;inset:0 3px 3px;border:1px dashed rgba(244,233,209,.28);border-top:0;border-radius:0 0 5px 5px;pointer-events:none}
+#tabs button[data-tab="hold"]{background:#3f542c}#tabs button[data-tab="folk"]{background:#233454}#tabs button[data-tab="build"]{background:#7a581c}#tabs button[data-tab="house"]{background:#6e1f1a}
+.seal{width:26px;height:24px;display:grid;place-items:center;color:#e6d5b2}.seal svg{width:22px;height:22px}
+#tabs button.on{opacity:1;padding:9px 4px 7px;color:#fff3d0;border-color:#e8c04e;box-shadow:0 4px 8px rgba(0,0,0,.55)}
+#tabs button.on::before{border-color:rgba(251,242,218,.48)}
+#tabs button[data-tab="hold"].on{background:#526e38}#tabs button[data-tab="folk"].on{background:#2e4670}#tabs button[data-tab="build"].on{background:#9c7122}#tabs button[data-tab="house"].on{background:#942720}
+#tabs button.on .seal{color:#fde79e}
 
 /* event scroll */
 .overlay{position:fixed;inset:0;background:rgba(12,6,2,.74);display:flex;align-items:center;justify-content:center;z-index:20;padding:18px 16px}
@@ -392,53 +394,70 @@ canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100
 .toast.tap.show{pointer-events:auto}.toast.tap .cgo{min-height:36px;margin-top:8px}
 .toast.bad{border-left-color:var(--rubric2)}.toast.good{border-left-color:var(--moss)}.toast.story{border-left-color:var(--plum)}
 /* family tree */
-.start-in .sheet.tree-sheet{text-align:left;justify-items:stretch}
-.tree-sheet .sub{color:var(--ink2)}
-/* the tree: vines are an SVG (.ftv) drawn by treeVines after layout; rows leave room for their curves */
-.ftbox{overflow-x:auto;overflow-y:hidden;margin:0 -16px;padding:8px 8px 12px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+/* Forest Tapestry Family Tree (his pick 2026-12-15, v3; docs/art-style.md §12) */
+.tapwrap{padding:6px 4px;max-width:520px}
+.tprod{height:8px;margin:0 4px -3px;position:relative;z-index:4;background:linear-gradient(180deg,#e8c468,#a67722 65%,#5e3f0e);border:1.5px solid #1e1208;border-radius:4px;display:flex;justify-content:space-around;align-items:center}
+.tprod i{width:8px;height:12px;border:1.8px solid #d9b256;border-radius:4px;box-shadow:0 0 0 1px #1e1208;margin-top:3px}
+.start-in .sheet.tree-sheet.tap{position:relative;display:flex;flex-direction:column;gap:0;padding:0;text-align:left;border:2.5px solid #c99e40;border-radius:3px 3px 8px 8px;overflow:hidden;box-shadow:inset 0 0 0 2.5px #152419,0 10px 28px rgba(0,0,0,.85);background:radial-gradient(ellipse at 50% 22%,rgba(74,118,68,.28),transparent 58%),radial-gradient(ellipse at 50% 85%,rgba(10,20,13,.65),transparent 60%),repeating-linear-gradient(45deg,rgba(217,178,86,.038) 0 1px,transparent 1px 18px),repeating-linear-gradient(-45deg,rgba(217,178,86,.038) 0 1px,transparent 1px 18px),linear-gradient(180deg,#1b3222 0%,#15281c 55%,#0f1d14 100%)}
+.tree-sheet.tap::before{content:"";position:absolute;inset:8px;border:1px solid rgba(201,158,64,.42);border-radius:4px;pointer-events:none;z-index:1}
+.tree-sheet.tap::after{content:"";position:absolute;inset:12px;border:.75px dashed rgba(201,158,64,.28);border-radius:3px;pointer-events:none;z-index:1}
+.tpcorn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.tphead{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:16px 18px 10px;border-bottom:1px solid rgba(217,178,86,.22);background:linear-gradient(180deg,rgba(10,22,14,.68),rgba(10,22,14,0))}
+.tphead .tpttl{flex:1;min-width:0}
+.tphead h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:21px;line-height:1.08;color:#f4d984;letter-spacing:.04em;text-shadow:0 2px 2px rgba(0,0,0,.65)}
+.tphead .tpsub{font:italic 13px/1.2 var(--f-body);color:#bfd4ba;margin-top:2px}
+.tpx{width:30px;height:30px;border-radius:50%;background:rgba(244,217,132,.1);border:1.2px solid rgba(217,178,86,.65);color:#f4d984;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;flex:none}
+.tpfoot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 16px 14px;padding:6px 12px;background:rgba(10,22,14,.78);border:1px solid rgba(217,178,86,.42);border-radius:6px}
+.tpfoot .tphint{font:italic 12.5px var(--f-body);color:#d6c7a1}
+.tpfoot .ftzoom{margin:0;padding:4px 11px;font:12.5px var(--f-display);letter-spacing:.04em;background:#8a231d;border:1.2px solid #e8c04e;border-radius:4px;color:#fbf2da;box-shadow:none}
+/* the tree: continuous curved oak boughs (.ftv) drawn by treeVines after layout */
+.ftbox{position:relative;z-index:2;overflow-x:auto;overflow-y:hidden;margin:0 8px;padding:16px 10px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .ft,.ft ul{display:flex;justify-content:center;margin:0;padding:0;list-style:none}
 .ft{position:relative;width:max-content;min-width:100%;transform-origin:0 0}
-.ft ul{padding-top:34px}
-.ft li{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 2px}
-.ft li.fgrid{padding-top:12px}
-.ft ul.fg{display:grid;padding:0 0 0 12px;gap:16px 0;justify-items:center;align-items:start}
-.ft li.fgrid.stk>ul.fg{padding:10px 6px;margin-top:0;background:rgba(150,110,50,.13);border:1.5px solid rgba(150,110,50,.35);border-radius:14px}
+.ft ul{padding-top:38px}
+.ft li{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 5px}
+.ft li.fgrid{padding-top:14px}
+.ft ul.fg{display:grid;padding:0 0 0 12px;gap:16px 6px;justify-items:center;align-items:start}
+.ft li.fgrid.stk>ul.fg{padding:12px 10px;margin-top:0;background:rgba(10,22,14,.38);border:1px solid rgba(217,178,86,.32);border-radius:10px}
 .ftv{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .ftv path{fill:none;stroke-linecap:round}
-.ftv .vn{stroke:#b08a3a;stroke-width:2.5}
-.ftv .vc0{stroke:#6a4a22;stroke-width:6.5}.ftv .vc{stroke:#f0c75a;stroke-width:3.5}
-.ftv .vl path{fill:#6f8a3a;stroke:#4f6b2a;stroke-width:.6}
-.fn{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;width:92px;gap:1px;line-height:1.15;padding:0;background:none;border:0;color:inherit;font:inherit}
-.fn.wed{width:124px}.fn.wed2{width:160px}
-.fpr{display:flex;align-items:flex-start;margin-bottom:6px}
-.fp{position:relative;width:54px;height:54px;border-radius:50%;flex:none;box-shadow:0 0 0 2.5px #d6aa48,0 0 0 4px #6a4a22,0 3px 6px rgba(0,0,0,.35)}
+.ftv .vn0{stroke:#162218;stroke-width:7.2}.ftv .vn{stroke:#85582e;stroke-width:4.2}.ftv .vn1{stroke:#b8854c;stroke-width:1.3;opacity:.72}
+.ftv .vc0{stroke:#162218;stroke-width:8.6}.ftv .vc{stroke:#d6a43e;stroke-width:5.4}.ftv .vc1{stroke:#f6df8c;stroke-width:1.6;opacity:.82}
+.ftv .vl .vl1{fill:#4e7a3a;stroke:#18261a;stroke-width:.9}.ftv .vl .vl2{fill:#3a602c;stroke:#18261a;stroke-width:.9}
+.ftv .vgem{fill:#f0cf74;stroke:#18261a;stroke-width:1.1}
+.fn{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;min-width:96px;gap:0;line-height:1.15;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.fn.wed{min-width:128px}.fn.wed2{min-width:164px}
+.fpr{display:flex;align-items:flex-start;margin-bottom:5px}
+.fp{position:relative;width:50px;height:50px;border-radius:50%;flex:none;background:#fbf3dc;box-shadow:0 0 0 2.2px #d9b256,0 0 0 3.6px #1c1108,0 4px 10px rgba(0,0,0,.55)}
+.fn.now .fp{width:58px;height:58px;box-shadow:0 0 0 2.6px #f0cf74,0 0 0 5px #8a231d,0 0 0 6.5px #1c1108,0 5px 14px rgba(0,0,0,.65)}
+.fn.heir .fp{box-shadow:0 0 0 2.4px #f0cf74,0 0 0 4.4px #8a231d,0 0 0 5.8px #1c1108,0 4px 10px rgba(0,0,0,.6)}
 .fp svg.pt,.fsp svg.pt{display:block;border-radius:50%}
-.fring{width:11px;height:11px;margin:18px -1px 0 3px;border:2px solid #c99a3c;border-radius:50%;flex:none;box-shadow:-5px 0 0 -2px #c99a3c}
-.fsp{position:relative;width:32px;height:32px;border-radius:50%;flex:none;margin:4px 0 0 5px;box-shadow:0 0 0 2px #c9a35a,0 0 0 3px #6a4a22}
+.fring{width:10px;height:10px;margin:17px -2px 0 3px;border:1.8px solid #e8c04e;border-radius:50%;flex:none;box-shadow:-4px 0 0 -1.5px #e8c04e}
+.fsp{position:relative;width:34px;height:34px;border-radius:50%;flex:none;margin:6px 0 0 4px;background:#fbf3dc;box-shadow:0 0 0 1.8px #d9b256,0 0 0 3px #1c1108,0 3px 6px rgba(0,0,0,.45)}
 .fsp+.fsp{margin-left:9px}
-.fsp i{position:absolute;top:36px;left:50%;transform:translateX(-50%);max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:normal 11px/13px var(--f-display);color:var(--ink2)}
-.fsp.gone svg.pt{filter:sepia(.4) saturate(.75)}
-.fp .cr{position:absolute;top:-9px;left:-9px;color:#8a6a1e;background:#f1dc94;border-radius:50%;padding:2px;box-shadow:0 0 0 1.5px #8a6a1e}
-.fno{position:absolute;top:-6px;right:-7px;min-width:19px;height:19px;border-radius:50%;background:var(--lapis);color:#f3e6c2;font:normal 12px/19px var(--f-display);box-shadow:0 0 0 1.5px #f1dc94}
-.fnew{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%) rotate(-6deg);padding:0 5px;border-radius:3px;background:var(--moss);color:#f3e6c2;font:normal 11.5px/16px var(--f-display);white-space:nowrap}
-.fheir{justify-self:center;margin:-2px 0 2px;padding:0 9px;background:var(--rubric2);color:#f6e7c4;font:normal 12px/17px var(--f-display);letter-spacing:.06em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
-.fn.dead .fp svg.pt{filter:sepia(.4) saturate(.75)}
-.fn.now .fp{box-shadow:0 0 0 3px #f0c75a,0 0 0 4.5px #6a4a22,0 0 12px 3px rgba(240,199,90,.75)}
-.fn.open .fp{box-shadow:0 0 0 3px var(--rubric2),0 0 0 4.5px #6a4a22,0 3px 6px rgba(0,0,0,.35)}
-.fn b{font-family:var(--f-display);font-weight:400;font-size:15px;color:var(--ink)}
-.fn.dead b{color:var(--ink2)}
-.fn .fe{font-style:normal;font-family:var(--f-display);font-size:13px;color:var(--rubric)}
-.fn small{font-style:italic;font-size:12.5px;color:var(--ink2)}
-.fn .nw{white-space:nowrap}.fn .fic{display:inline-block;vertical-align:-2px;margin-right:3px;color:var(--rubric)}
-.fn .fgl{font-size:12px;color:var(--ink);opacity:.8;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.fn .more{font-style:normal;font-family:var(--f-display);font-size:13.5px;color:var(--rubric);padding:4px 0 2px}
-.ftally{margin:-6px 0 0;font-family:var(--f-display);font-size:16px;color:var(--rubric);text-align:center}
-.ftzoom{display:none;justify-self:center}.ftwide .ftzoom{display:block}
+.fsp i{position:absolute;top:37px;left:50%;transform:translateX(-50%);max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:normal 10.5px/12px var(--f-display);color:#e4d6b4;text-shadow:0 1px 2px #000}
+.fsp.gone svg.pt,.fn.dead .fp svg.pt{filter:sepia(.45) saturate(.7) brightness(.94)}
+.fn.dead .fp{box-shadow:0 0 0 2px #a69c88,0 0 0 3.4px #1c1108,0 3px 6px rgba(0,0,0,.45)}
+.fp .cr{position:absolute;top:-9px;left:-9px;color:#8a6a1e;background:#f1dc94;border-radius:50%;padding:2px;box-shadow:0 0 0 1.5px #1c1108}
+.fno{position:absolute;top:-5px;right:-6px;min-width:18px;height:18px;border-radius:50%;background:var(--lapis);color:#f3e6c2;font:normal 11.5px/18px var(--f-display);box-shadow:0 0 0 1.5px #f1dc94}
+.fnew{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%) rotate(-5deg);padding:0 5px;border-radius:3px;background:var(--moss);color:#f3e6c2;font:normal 11px/15px var(--f-display);white-space:nowrap;border:1px solid #1c1108}
+/* curled vellum ribbon scroll under each medallion */
+.fscroll{position:relative;display:grid;justify-items:center;background:linear-gradient(180deg,#fcf5e3,#efe0bc);border:1.5px solid #2b1a0e;border-radius:3px;padding:2px 9px 3px;min-width:74px;max-width:128px;box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,250,235,.7)}
+.fscroll::before,.fscroll::after{content:"";position:absolute;top:5px;bottom:5px;width:5px;background:#c9b07c;border:1.2px solid #2b1a0e}
+.fscroll::before{left:-5px;border-right:0;border-radius:2px 0 0 2px}.fscroll::after{right:-5px;border-left:0;border-radius:0 2px 2px 0}
+.fn.open .fscroll{box-shadow:0 0 0 2px #e8c04e,0 3px 8px rgba(0,0,0,.55)}
+.fn b{font-family:var(--f-display);font-weight:400;font-size:13.5px;color:#26160a;line-height:1.1;letter-spacing:.02em}
+.fn.dead b{color:#5e4a32}
+.frole{font-style:normal;display:inline-block;background:#8a231d;color:#fbf2da;font-size:9px;letter-spacing:.06em;padding:1px 4px;border-radius:2px;vertical-align:1px;text-transform:uppercase}
+.fn .fe{font-style:normal;font-family:var(--f-display);font-size:11.5px;color:#8a231d;line-height:1.1}
+.fn small{font-style:italic;font-size:11px;color:#6e4f28;line-height:1.15}
+.fn .nw{white-space:nowrap}.fn .fic{display:inline-block;vertical-align:-2px;margin-right:2px;color:#8a231d}
+.fn .fgl{font-size:11px;color:#3a2410;opacity:.85;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ftzoom{display:none}.ftwide .ftzoom{display:block}
 .ftbox.ftz{overflow:hidden;cursor:zoom-in}
-.ftcard{justify-self:center;margin:8px auto 0}
 .fthint{display:none}.ftwide .fthint{display:inline}
-.tstory{display:grid;gap:4px;border-top:1.5px solid rgba(138,106,54,.5);padding-top:10px}
-.tstory h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:19px}
+.tstory{position:relative;z-index:2;display:grid;gap:4px;margin:4px 16px 8px;padding:10px 12px;background:#f4e6c4;border:1.5px solid #2b1a0e;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.5);color:var(--ink)}
+.tstory h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:18px}
 .life{display:grid;gap:5px;margin-top:4px}
 .life li{display:grid;grid-template-columns:38px 1fr;gap:8px;font-size:15.5px;line-height:1.25;border-left:3px solid rgba(90,66,40,.4);padding-left:8px;color:var(--ink)}
 .life .dt{font-family:var(--f-display);font-size:13.5px;color:var(--rubric);padding-top:2px}
@@ -478,15 +497,14 @@ canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100
 body.tipon .toast{bottom:calc(94px + var(--tiph,112px) + env(safe-area-inset-bottom,0px))}
 body.tipon:has(.maudmed) .toast{bottom:calc(112px + var(--tiph,112px) + env(safe-area-inset-bottom,0px))}
 body.tipon #main{padding-bottom:max(150px,calc(var(--tiph,110px) + 40px))}
-#tabs button.nudge .seal{animation:nudge 1.2s ease-in-out infinite}
-@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(224,185,84,0)}50%{box-shadow:0 0 0 5px rgba(224,185,84,.8)}}
+#tabs button.nudge{animation:nudge 1.2s ease-in-out infinite;opacity:1}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(224,185,84,0)}50%{box-shadow:0 0 0 4px rgba(224,185,84,.85)}}
 /* House notes: told when that part of the House tab is opened; a soft dot shows where one waits (not the pulsing nudge) */
 .hnote{display:grid;gap:8px;font-size:16px;line-height:1.3;border-left:3px solid #e0b954}
 .hnote small{display:block;font-family:var(--f-display);font-size:13px;letter-spacing:.08em;color:var(--rubric)}
 .hnote .btn{padding:7px 10px;font-size:15px}
-#tabs button.dot .seal{position:relative}
-#tabs button.dot .seal::after,.ndot{content:"";position:absolute;top:-2px;right:-2px;width:10px;height:10px;border-radius:50%;background:#e0b954;box-shadow:0 0 6px 1px rgba(224,185,84,.75)}
-.ndot{position:relative;display:inline-block;top:-6px;right:auto;margin-left:3px;width:8px;height:8px}
+#tabs button.dot .seal::after,.ndot{content:"";position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:#e0b954;border:1.5px solid #2d1c10;box-shadow:0 0 5px rgba(224,185,84,.8)}
+.ndot{position:relative;display:inline-block;top:-6px;right:auto;margin-left:3px;width:8px;height:8px;border:0}
 /* character: ornaments and motion */
 .parch.card,.folk{position:relative}
 .parch.card::before,.folk::before{content:"";position:absolute;inset:4px;pointer-events:none;--c:rgba(138,106,54,.6);background:linear-gradient(var(--c),var(--c)) 0 0/14px 1.5px,linear-gradient(var(--c),var(--c)) 0 0/1.5px 14px,linear-gradient(var(--c),var(--c)) 100% 0/14px 1.5px,linear-gradient(var(--c),var(--c)) 100% 0/1.5px 14px,linear-gradient(var(--c),var(--c)) 0 100%/14px 1.5px,linear-gradient(var(--c),var(--c)) 0 100%/1.5px 14px,linear-gradient(var(--c),var(--c)) 100% 100%/14px 1.5px,linear-gradient(var(--c),var(--c)) 100% 100%/1.5px 14px;background-repeat:no-repeat}
@@ -505,8 +523,8 @@ canvas#map{touch-action:pan-x pan-y}canvas#map.zoomed{touch-action:none}
 .bar i::after{content:"";position:absolute;left:2px;right:2px;top:1px;height:35%;border-radius:3px;background:rgba(255,240,200,.35)}
 .view.enter{animation:viewIn .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#tabs button.on .seal{animation:stamp .4s cubic-bezier(.3,1.6,.5,1)}
-@keyframes stamp{0%{transform:scale(1.45) rotate(-12deg);opacity:.4}60%{transform:scale(.92) rotate(2deg);opacity:1}100%{transform:none}}
+#tabs button.on .seal{animation:stamp .28s ease-out}
+@keyframes stamp{0%{transform:translateY(-3px) scale(1.1);opacity:.7}100%{transform:none;opacity:1}}
 #tabs button{position:relative}
 
 .seg button.on{box-shadow:inset 0 1px 0 rgba(255,200,170,.4),0 0 7px rgba(224,110,60,.55)}
@@ -674,7 +692,6 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 .whorow figure.mr.hi .pt{box-shadow:0 0 0 3px var(--mc),0 0 10px 3px rgba(224,185,84,.8)}
 .whorow figure.mr.low .pt{animation:ringPulse 1.6s ease-in-out infinite}
 /* a cloth ribbon slides under the chosen tab */
-#tabs::after{content:"";position:absolute;bottom:5px;height:5px;width:calc((100% - 16px)/4*.56);left:calc(8px + (100% - 16px)/4*(var(--ti,0) + .22));border-radius:1px;background:linear-gradient(180deg,#d8553e,#9b2e1e 60%,#6e1d12);box-shadow:0 0 0 1px rgba(224,185,84,.75),0 2px 4px rgba(0,0,0,.6);transition:left .38s cubic-bezier(.3,1.35,.5,1);pointer-events:none}
 /* Build tab: upgrades on top, picture tiles two across, the built as icons */
 .dfold{display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:40px;margin-top:10px}.dfold .chev{font-size:20px;letter-spacing:0}
 .bkind{font-family:var(--f-display);font-size:15px;color:var(--gold2);margin:10px 4px 4px;display:flex;align-items:center;gap:8px}.bkind::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(224,185,84,.5),transparent)}
@@ -719,9 +736,9 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 .sealfx svg{opacity:.85;filter:sepia(.4) saturate(.6)}
 @keyframes waxseal{0%{transform:scale(2.4);opacity:0}18%{transform:scale(.92);opacity:1}26%{transform:scale(1)}75%{opacity:1}100%{transform:scale(1);opacity:0}}
 #tabs button{position:relative}
-.tbadge{position:absolute;top:-4px;left:calc(50% + 10px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--gold2);color:#3a2606;font-family:var(--f-display);font-weight:400;font-size:12.5px;line-height:19px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.5)}
-/* a warning to fix on that tab, years 1-2 (tabWarn, 10-screen.js): a red dot on the left of the seal; the gold count (.tbadge) sits on the right */
-.twarn{position:absolute;top:0;left:calc(50% - 25px);width:11px;height:11px;border-radius:50%;background:#c43d2a;box-shadow:0 0 0 2px #2a1a0c,0 0 7px 1px rgba(214,70,48,.85);pointer-events:none;animation:twarn 1.8s ease-in-out infinite}
+.tbadge{position:absolute;top:4px;right:5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold2);color:#3a2606;font-family:var(--f-display);font-weight:400;font-size:12px;line-height:18px;text-align:center;border:1.5px solid #2d1c10;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+/* a warning to fix on that tab, years 1-2 (tabWarn, 10-screen.js): a red dot on the left of the bookmark; the gold count (.tbadge) sits on the right */
+.twarn{position:absolute;top:6px;left:7px;width:10px;height:10px;border-radius:50%;background:#c43d2a;box-shadow:0 0 0 1.5px #2d1c10,0 0 6px 1px rgba(214,70,48,.85);pointer-events:none;animation:twarn 1.8s ease-in-out infinite}
 @keyframes twarn{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 .twarn.gold{background:#e0b954;box-shadow:0 0 0 2px #2a1a0c,0 0 7px 1px rgba(224,185,84,.85)}/* holding court (A2): someone waits in the hall */
 @media (prefers-reduced-motion:reduce){.twarn{animation:none}}
@@ -870,15 +887,28 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 .nbsay::before{content:"";position:absolute;left:6px;bottom:-9px;width:13px;height:13px;background:#fbf2da;border:solid #2d1c10;border-width:0 0 2px 2px;transform:skewY(-42deg)}
 .nbsay b{display:block;text-align:right;font:400 12px var(--f-display);color:#9e2b25}
 .nbtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;justify-self:stretch}
-.nbpage .nbt{display:flex;flex-direction:column;padding:0;overflow:hidden;cursor:pointer;background:#fbf2da;border:2px solid #2d1c10;border-radius:10px 8px 11px 7px;box-shadow:0 3px 0 rgba(60,35,10,.35);color:#3a2410}
-.nbt svg{display:block;width:100%;height:50px;border-bottom:2px solid #2d1c10}.nbt .t{display:block;padding:2px 3px 3px;font:15px/1.05 var(--f-display)}.nbt small{display:block;font:italic 12.5px/1.1 var(--f-body);color:#7a5a30}
+.actiles{margin-top:6px}.actiles.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nbt{display:flex;flex-direction:column;padding:0;overflow:hidden;cursor:pointer;background:#fbf2da;border:2px solid #2d1c10;border-radius:10px 8px 11px 7px;box-shadow:0 3px 0 rgba(60,35,10,.35);color:#3a2410;text-align:center}
+.nbt svg{display:block;width:100%;height:50px;border-bottom:2px solid #2d1c10}.nbt .t{display:block;padding:3px 4px 4px;font:15px/1.05 var(--f-display)}.nbt small{display:block;margin-top:1px;font:italic 12.5px/1.1 var(--f-body);color:#7a5a30}
+.nbt.act.wide{flex-direction:row;align-items:stretch;width:100%;text-align:left;margin-top:6px}
+.nbt.act.wide svg{width:92px;min-width:92px;height:auto;min-height:60px;border-bottom:0;border-right:2px solid #2d1c10}
+.nbt.act.wide .t{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 10px;font-size:16px}
+.nbt.act.wide small{margin-top:2px;font-size:13.5px;line-height:1.25}
+.nbt.act.wide.who .wpt{flex:none;width:68px;display:flex;align-items:center;justify-content:center;background:#4a3560;border-right:2px solid #2d1c10;padding:4px}
+.nbt.act.wide.who .wpt svg{width:48px;height:48px;min-width:48px;min-height:48px;border:0;border-radius:50%;background:#fbf3dc;box-shadow:0 0 0 2px #e0b954,0 0 0 3.5px #2d1c10}
+.nbt.on{box-shadow:0 0 0 2px #d9a93e,0 3px 0 rgba(60,35,10,.35)}.nbt small.odd{color:#9e2b25;font-weight:600}.nbt small.good{color:#3d6a2e;font-weight:600}
+.nbt.done:disabled svg{filter:none;opacity:1}.nbt.done:disabled .t{color:#3a2410}.nbt.done{box-shadow:0 0 0 1.5px #7fa35a,0 3px 0 rgba(60,35,10,.35)}
+.nbt.dim svg{filter:grayscale(.75) brightness(.95);opacity:.78}.nbt.dim .t{color:#6b5a44}
+.cnpt{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#fbf3dc;box-shadow:0 0 0 2px #e0b954,0 0 0 3.5px #2d1c10,0 2px 5px rgba(40,20,5,.3)}.cnpt svg{display:block;width:44px;height:44px}
+.cnchair svg{width:46px;height:36px;border-radius:7px;border:2px solid #2d1c10;display:block}
+.lawopen{margin-top:10px;padding-top:10px;border-top:1px solid rgba(90,66,40,.35)}
 .nbt:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(60,35,10,.35)}.nbt:disabled{cursor:default}.nbt:disabled svg{filter:grayscale(.85) brightness(.95);opacity:.75}.nbt:disabled .t{color:#6b5a44}
 .nbfacts{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;line-height:1.2;font:italic 13.5px/1.2 var(--f-body);color:#5a4028}
-.nbfoot{display:flex;gap:8px;align-items:stretch;justify-self:stretch}.nbfoot button{cursor:pointer}
-.nbmeds{display:flex;gap:2px;align-items:flex-start;padding:2px 0 0;background:none;border:0;box-shadow:none}.nbmed{display:block;position:relative;width:52px;text-align:center}.nbmed>svg{position:absolute;left:1px;top:0;width:50px;height:58px}
+.nbfoot{display:flex;gap:8px;align-items:stretch;justify-self:stretch;margin-top:2px}.nbfoot button{cursor:pointer}
+.nbmeds{display:flex;gap:5px;align-items:flex-start;padding:2px 0 0;background:none;border:0;box-shadow:none}.nbmed{display:block;position:relative;width:54px;min-width:54px;text-align:center}.nbmed>svg{position:absolute;left:2px;top:0;width:50px;height:58px}
 .nbmed i{display:block;position:relative;width:40px;height:40px;margin:3px auto 17px;border-radius:50%;overflow:hidden;background:#fbf3dc;box-shadow:0 0 0 2px #e0b954,0 0 0 3.5px #2d1c10,0 3px 6px rgba(40,20,5,.35)}.nbmed i svg{display:block;width:40px;height:40px}
 .nbmed.gather i,.nbmed.grudge i{box-shadow:0 0 0 2px #c0392b,0 0 0 3.5px #2d1c10}.nbmed.fav i{box-shadow:0 0 0 2px #7fa35a,0 0 0 3.5px #2d1c10}
-.nbmed b{display:block;font:11px var(--f-display);color:#3a1a0e;white-space:nowrap}.nbmed b.long{font-size:9px}.nbmeds em{align-self:center;font:italic 13px var(--f-body);color:#7a5a30}
+.nbmed b{display:block;max-width:54px;overflow:hidden;text-overflow:ellipsis;font:11px/1.15 var(--f-display);color:#3a1a0e;white-space:nowrap}.nbmed b.long{font-size:8.5px;letter-spacing:-.02em}.nbmeds em{align-self:center;font:italic 13px var(--f-body);color:#7a5a30}
 .nbnews{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 8px;text-align:left;background:#fbf2da;border:2px solid #2d1c10;border-radius:8px;color:#3a2410}
 .nbnews .vfrom{display:flex;align-items:center;gap:6px;margin:0}.nbnews b{font:14px/1.1 var(--f-display)}.nbex{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:italic 12.5px/1.2 var(--f-body);color:#5a3a1a}.nbnews u{text-decoration:none;font:13px var(--f-body);color:#9e2b25}
 .nbfold{display:grid;gap:9px;justify-self:stretch}.nbfold[hidden]{display:none}.nbfold>p{margin:0;font-size:15.5px;line-height:1.3}
@@ -7436,6 +7466,7 @@ const maudUp=()=>adults().filter(s=>!sick(s)&&!away(s)&&s.agt==null);// grown fo
 function maudTeach(){const t=new Set();for(const c of G.settlers){const a=age(c);if(a>=7&&a<14&&c.ap&&!c.ap.r&&c.ap.id!=null)t.add(c.ap.id)}return t}
 function maudWho(tch){tch=tch||maudTeach();return maudUp().filter(s=>!s.ruler&&!s.pin&&s.ta==null&&s.ward==null&&!(s.tl&&s.tl.j===s.job)&&!(tch.has(s.id)&&isMaster(s)))}
 const maudWorst=s=>{const v=MJ.map(j=>s.skills[MSK[j]]),lo=Math.min(...v);return v.filter(x=>x===lo).length===1?MJ[v.indexOf(lo)]:null};
+const maudPk=(s,j)=>{const ps=s.perks||[];return ps.some(p=>PERKS[p]&&PERKS[p].job===j)?1:ps.some(p=>PERKS[p]&&PERKS[p].job)?-1:0};
 // farmers needed to bring in `want` food a day this season: the best places first (a place past its room gives a third), plus what the buildings land unworked
 function maudFarmers(want,si){const tl=workTl(),sl=[];
   for(const t of FOODP){const c=wpCap(t);for(let i=0;i<c;i++)sl.push(yPlace(null,t,si,tl,i))}
@@ -7474,14 +7505,14 @@ function maudTarget(W,mv){const set=new Set(mv),T={},fx={};MJ.forEach(j=>{fx[j]=
   for(const s of maudUp())if(!set.has(s)&&fx[s.job]!=null)fx[s.job]++;
   let room=mv.length;for(const j of MJ){T[j]=Math.min(room,Math.max(0,W[j]-fx[j]));room-=T[j]}
   if(room>0){T.wood+=Math.ceil(room/2);T.stone+=Math.floor(room/2)}return T}
-// moves the fewest people to the targets; by skill, never onto the job a person is worst at when anyone else will do. Returns [[person, from, to]]
+// moves the fewest people to the targets; keeps perked folk on their trained job first, then by skill, never onto the job a person is worst at when anyone else will do. Returns [[person, from, to]]
 function maudMove(mv,T){
   const c={};MJ.forEach(j=>{c[j]=mv.filter(s=>s.job===j)});
   const lv0=mv.filter(s=>!MJ.includes(s.job));// on Rest: always moved
-  for(const j of MJ)if(c[j].length>T[j])lv0.push(...c[j].slice().sort((a,b)=>a.skills[MSK[j]]-b.skills[MSK[j]]||b.id-a.id).slice(0,c[j].length-T[j]));
+  for(const j of MJ)if(c[j].length>T[j])lv0.push(...c[j].slice().sort((a,b)=>maudPk(a,j)-maudPk(b,j)||a.skills[MSK[j]]-b.skills[MSK[j]]||b.id-a.id).slice(0,c[j].length-T[j]));
   const out=[];
   for(const j of MJ){let k=T[j]-c[j].length;while(k>0&&lv0.length){
-      const p=lv0.slice().sort((a,b)=>(maudWorst(a)===j)-(maudWorst(b)===j)||b.skills[MSK[j]]-a.skills[MSK[j]]||a.id-b.id)[0];
+      const p=lv0.slice().sort((a,b)=>(maudWorst(a)===j)-(maudWorst(b)===j)||maudPk(b,j)-maudPk(a,j)||b.skills[MSK[j]]-a.skills[MSK[j]]||a.id-b.id)[0];
       lv0.splice(lv0.indexOf(p),1);if(p.job!==j){out.push([p,p.job,j]);p.job=j}k--}}
   for(const p of lv0){const j=p.job==='rest'||!MJ.includes(p.job)?'wood':p.job;if(p.job!==j){out.push([p,p.job,j]);p.job=j}}
   if(out.length)mMoved(out);return out}
@@ -7493,9 +7524,9 @@ function maudSplit(why){
   const mv=maudWho(),T=maudTarget(W,mv),c={};MJ.forEach(j=>{c[j]=mv.filter(s=>s.job===j).length});
   const off=why!=='season'||c.farm<T.farm||c.farm-T.farm>=2||mv.some(s=>!MJ.includes(s.job))||MJ.some(j=>j!=='farm'&&(Math.abs(c[j]-T[j])>=2||T[j]>0&&c[j]===0));// a job she wants with nobody on it counts too (his save 2026-12-10: no quarrier all year)
   if(!off)return [];
-  if(why==='food'){// low food: only onto the fields, from Rest first, then the jobs most over their share, the best farmers first
+  if(why==='food'){// low food: only onto the fields, from Rest first, then the jobs most over their share, farm-perked and best farmers first
     const k=T.farm-c.farm;if(k<=0)return [];const over=s=>(c[s.job]||0)-(T[s.job]||0);
-    const out=mv.filter(s=>s.job!=='farm').sort((a,b)=>(MJ.includes(a.job)-MJ.includes(b.job))||over(b)-over(a)||b.skills.farm-a.skills.farm||a.id-b.id).slice(0,k).map(p=>{const o=p.job;p.job='farm';return [p,o,'farm']});
+    const out=mv.filter(s=>s.job!=='farm').sort((a,b)=>(MJ.includes(a.job)-MJ.includes(b.job))||maudPk(b,'farm')-maudPk(a,'farm')||over(b)-over(a)||maudPk(a,a.job)-maudPk(b,b.job)||b.skills.farm-a.skills.farm||a.id-b.id).slice(0,k).map(p=>{const o=p.job;p.job='farm';return [p,o,'farm']});
     if(out.length){mMoved(out);maudSay(why,out)}return out}
   const out=maudMove(mv,T);if(why==='season'&&out.length<2&&!out.some(([,a,b])=>a==='farm'||b==='farm'))return out;
   if(out.length||why==='on')maudSay(why,out);return out}
@@ -7503,7 +7534,7 @@ function maudSplit(why){
 function maudBuild(){
   const up=maudUp(),bs=up.filter(s=>s.job==='build'),mv=maudWho(),W=maudWant();if(!W)return;
   if(G.proj&&!bs.length){const T=maudTarget(W,mv),c={};MJ.forEach(j=>{c[j]=mv.filter(s=>s.job===j).length});
-    const from=mv.filter(s=>s.job!=='farm'||c.farm>T.farm).sort((a,b)=>(a.job==='farm')-(b.job==='farm')||b.skills.build-a.skills.build||a.id-b.id)[0];
+    const from=mv.filter(s=>s.job!=='farm'||c.farm>T.farm).sort((a,b)=>(a.job==='farm')-(b.job==='farm')||maudPk(b,'build')-maudPk(a,'build')||maudPk(a,a.job)-maudPk(b,b.job)||b.skills.build-a.skills.build||a.id-b.id)[0];
     if(from){const o=from.job;from.job='build';mMoved([[from,o,'build']]);maudSay('build',[[from,o,'build']])}}
   else if(!G.proj){const idle=mv.filter(s=>s.job==='build');if(!idle.length)return;const T=maudTarget(W,mv),c={};MJ.forEach(j=>{c[j]=mv.filter(s=>s.job===j).length});
     const out=[];for(const s of idle){const j=['farm','wood','stone','guard'].sort((a,b)=>(T[b]-c[b])-(T[a]-c[a]))[0]||'wood';c[j]++;out.push([s,'build',j]);s.job=j}
@@ -8320,8 +8351,8 @@ function addXp(s,n){
     if(k&&s.skills[k]<10){s.skills[k]++;t+=` (${k==='farm'?foodL(s,2):SKL[k]} +1)`}
     const pk=PERKLV.includes(s.lvl);
     if(pk){s.perkPts++;t+=' and can learn a perk'}
-    // a perk is told with a note that can be tapped straight to the perk sheet
-    if(pk){log(t+'.','good');noteHTML(`${t}.<br><button class="cgo" data-act="perks">Choose a perk ›</button>`)}else if(G.ssn)(G.ssn.lv||(G.ssn.lv=[])).push(s.name);auPlay('levelup');think(s,'star',0,0,'Reached level '+s.lvl);if(s.lvl===5)life(s,'Reaches level 5. '+gx(pick(['Starting to know what they are doing.','Has stopped asking where the tools go.','Now gives advice nobody asked for.','Handles the work without swearing at it, mostly.','Younger hands now watch to see how it is done.','Has a favourite spot and defends it quietly.']),s));if(s.lvl===10){G.m10=(G.m10||0)+1;life(s,'Reaches level 10. '+gx(pick(['Insufferable about it.','Tells the young ones how it was done in their day.','Could do the work asleep, and sometimes does.','Makes hard work look easy, which annoys everyone else.','A master of the craft, and well aware of it.','Other holds have heard the name, or so the boast goes.']),s))}
+    // a perk is told with a note that can be tapped straight to the perk sheet (in holds of 15+ folk, only toast for family and council; others wait quietly on the Folk pennant)
+    if(pk){log(t+'.','good');const r=ruler(),vip=G.settlers.length<15||bloodOf(s)||(r&&r.spouse===s.id)||Object.keys(COUNCIL).some(c=>councillor(c)===s);if(vip)noteHTML(`${t}.<br><button class="cgo" data-act="perks">Choose a perk ›</button>`)}else if(G.ssn)(G.ssn.lv||(G.ssn.lv=[])).push(s.name);auPlay('levelup');think(s,'star',0,0,'Reached level '+s.lvl);if(s.lvl===5)life(s,'Reaches level 5. '+gx(pick(['Starting to know what they are doing.','Has stopped asking where the tools go.','Now gives advice nobody asked for.','Handles the work without swearing at it, mostly.','Younger hands now watch to see how it is done.','Has a favourite spot and defends it quietly.']),s));if(s.lvl===10){G.m10=(G.m10||0)+1;life(s,'Reaches level 10. '+gx(pick(['Insufferable about it.','Tells the young ones how it was done in their day.','Could do the work asleep, and sometimes does.','Makes hard work look easy, which annoys everyone else.','A master of the craft, and well aware of it.','Other holds have heard the name, or so the boast goes.']),s))}
   }
 }
 function guardsXp(n){G.settlers.forEach(s=>{if(isChild(s)||sick(s)||away(s))return;addXp(s,s.job==='guard'?n:Math.round(n/3))})}
@@ -11829,15 +11860,16 @@ const ORD=['','Heir','2nd in line','3rd in line'];
 function treeHTML(){
   syncKin();const K=kinBook(),all=Object.values(K),seen=new Set(),r=ruler(),line=G.over?[]:succLine(3),tap=!G.over&&!G.modal;let gens=0;
   const row=k=>{const live=byId(k.id),sp=k.sp.map(id=>K[id]).filter(Boolean);
-    const life=k.died!=null?`${yearOf(k.born)} to ${yearOf(k.died)}`:`Born ${yearOf(k.born)}`,fate=kinFate(k,live);
+    const life=k.died!=null?`${yearOf(k.born)}–${yearOf(k.died)}`:`b. ${yearOf(k.born)}`,isR=r&&r.id===k.id;
     const story=!live&&k.life&&k.life.length,op=treeOpen===k.id,li=line.indexOf(k.id)+1,nw=live&&G.day-k.born<DPY/2;
-    const sps=sp.slice(-2).map(o=>`<span class="fsp${byId(o.id)?'':' gone'}">${kinFace(o,32)}<i>${o.name}</i></span>`).join('');
-    const gl=!live&&k.died!=null?kinLine(k):'';
-    const inner=`<span class="fpr"><span class="fp">${kinFace(k,54)}${k.ruled&&!(r&&r.id===k.id)?ic('renown',17,'cr'):''}${li>1?`<i class="fno">${li}</i>`:''}${nw?'<i class="fnew">New!</i>':''}</span>${sp.length?`<span class="fring" aria-hidden="true"></span>${sps}`:''}</span>`
-      +`${li===1?'<i class="fheir">Heir</i>':''}<b>${k.name}</b>${k.ep?`<i class="fe">${k.ep}</i>`:''}${k.bas?'<i class="fe">baseborn</i>':''}<small><span class="nw">${k.died!=null||!live&&(k.ex||k.br)?fateIc(k.died!=null?k.cause:'exile'):''}${life}.</span> ${fate}.${li>1?` ${ORD[li]}.`:''}</small>${gl?`<small class="fgl">“${gl}”</small>`:''}`;
-    const cl=`fn${live?'':' dead'}${r&&r.id===k.id?' now':''}${op?' open':''}${sp.length?sp.length>1?' wed wed2':' wed':''}`;
-    if(live&&tap)return `<button class="${cl}" data-act="kinfolk" data-id="${k.id}">${inner}<small class="more">Their card ›</small></button>`;
-    return story?`<button class="${cl}" data-act="kinlife" data-id="${k.id}" aria-expanded="${op}">${inner}<small class="more">${op?'Hide their story':'Their story ›'}</small></button>`:`<div class="${cl}">${inner}</div>`};
+    const sps=sp.slice(-2).map(o=>`<span class="fsp${byId(o.id)?'':' gone'}">${kinFace(o,34)}<i>${o.name.split(' ')[0]}</i></span>`).join('');
+    const gl=!live&&k.died!=null?kinLine(k):'',role=isR?'Ruler':li===1?'Heir':'';
+    const meta=`<span class="nw">${k.died!=null||!live&&(k.ex||k.br)?fateIc(k.died!=null?k.cause:'exile'):''}${life}</span>${!live&&k.died==null?` · ${kinFate(k,live)}`:''}${li>1?` · ${ORD[li]}`:''}`;
+    const inner=`<span class="fpr"><span class="fp">${kinFace(k,isR?58:50)}${k.ruled&&!isR?ic('renown',16,'cr'):''}${li>1?`<i class="fno">${li}</i>`:''}${nw?'<i class="fnew">New!</i>':''}</span>${sp.length?`<span class="fring" aria-hidden="true"></span>${sps}`:''}</span>`
+      +`<span class="fscroll"><b>${k.name}${role?` <i class="frole">${role}</i>`:''}</b>${k.ep?`<i class="fe">${k.ep}</i>`:''}${k.bas?'<i class="fe">baseborn</i>':''}<small>${meta}</small>${gl?`<small class="fgl">“${gl}”</small>`:''}</span>`;
+    const cl=`fn${live?'':' dead'}${isR?' now':''}${li===1?' heir':''}${op?' open':''}${sp.length?sp.length>1?' wed wed2':' wed':''}`;
+    if(live&&tap)return `<button class="${cl}" data-act="kinfolk" data-id="${k.id}">${inner}</button>`;
+    return story?`<button class="${cl}" data-act="kinlife" data-id="${k.id}" aria-expanded="${op}">${inner}</button>`:`<div class="${cl}">${inner}</div>`};
   // four or more brothers and sisters with no children of their own (and who never ruled) stand in a block two or three across,
   // where their first one would be, so a big brood does not stretch the tree across nine screens (treeVines draws them a comb)
   const group=(ks,d)=>{const hs=ks.map(c=>[c,node(c,d)]).filter(x=>x[1]),lf=hs.filter(([c,h])=>!h.includes('<ul')&&!c.ruled);
@@ -11848,29 +11880,35 @@ function treeHTML(){
     return `<li data-id="${k.id}">${row(k)}${ch?`<ul>${ch}</ul>`:''}</li>`};
   const roots=all.filter(k=>!k.inlaw&&!k.parents.some(p=>K[p]&&!K[p].inlaw)).sort((a,b)=>a.born-b.born),tree=group(roots,1);
   const o=treeOpen!=null&&K[treeOpen],st=o&&o.life&&o.life.length?`<div class="tstory">${illumH('The story of '+o.name+(o.ep?' '+o.ep:''))}${lifeHTML(o.life)}</div>`:'';
-  return `<div class="start-in"><div class="roller"></div><div class="unroll fresh"><div class="sheet parch tree-sheet illum"><div class="hsig">${shield(G.house,52)}</div><p class="eyebrow">The line of House ${G.house}</p><div class="bhead"><h3>Family tree</h3></div><p class="ftally">${treeTally(K,gens)}</p><div class="sub">Children sit below their parents, husbands and wives beside them. A crown marks those who ruled, and the gold vine follows the high seat.<span class="fthint"> Swipe sideways to see them all.</span></div><button class="btn sm ftzoom" data-act="treezoom">${treeZ?'Close up':'Whole tree'}</button><div class="ftbox${treeZ?' ftz':''}"${treeZ?' data-act="treein"':''}><ul class="ft">${tree}</ul></div>${st}<button class="btn wax" data-act="treeclose">Close</button></div></div><div class="roller"></div></div>`;
+  const corn=(x,y,sx,sy)=>`<g transform="translate(${x} ${y}) scale(${sx} ${sy})" fill="none" stroke="#d9b256" stroke-linecap="round"><path d="M0 24V0H24" stroke-width="1.8" opacity=".85"/><path d="M4 18V4H18" stroke-width="1" opacity=".55"/><path d="M4 4C10 4 12 10 8 14C5 17 12 18 15 13" stroke-width="1.1" opacity=".7"/><circle cx="4" cy="4" r="2" fill="#f0cf74" stroke="none"/></g>`;
+  return `<div class="start-in tapwrap"><div class="tprod" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="unroll fresh"><div class="sheet tree-sheet tap"><svg class="tpcorn" viewBox="0 0 384 812" preserveAspectRatio="none" aria-hidden="true">${corn(10,10,1,1)}${corn(374,10,-1,1)}${corn(10,802,1,-1)}${corn(374,802,-1,-1)}</svg><div class="tphead">${shield(G.house,42)}<div class="tpttl"><h3>House ${G.house}</h3><div class="tpsub">${treeTally(K,gens)}</div></div><button class="tpx" data-act="treeclose" aria-label="Close">×</button></div><div class="ftbox${treeZ?' ftz':''}"${treeZ?' data-act="treein"':''}><ul class="ft">${tree}</ul></div>${st}<div class="tpfoot"><span class="tphint">Tap any portrait<span class="fthint"> · swipe to pan</span></span><button class="btn sm ftzoom" data-act="treezoom">${treeZ?'Close up':'Whole tree'}</button></div></div></div></div>`;
 }
 let treeSpeed=0,treeOpen=null,treeZ=0;
-// the vines: one curve from under each parent to the top of each child's face, measured after layout (offsets within .ft, so they shrink
-// with the whole-tree view); a leaf halfway along each. Parent and child both ruled = the crown line, thick and bright.
+// the tapestry boughs: continuous curved oak branches from under each parent's scroll to each child's medallion; paired oak sprigs on the curves and gold gems at forks.
+// Burnished gold follows the crown line (parent & child both ruled, or current ruler -> heir).
 function treeVines(){const ft=$('#tree .ft');if(!ft||!ft.querySelectorAll)return;const K=kinBook(),old=ft.querySelector('.ftv');if(old)old.remove();
   const off=el=>{let x=0,y=0;while(el&&el!==ft){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return [x,y]};
-  let p='',c='',lv='',n=0;
+  const r=ruler(),hr=r&&heirOf(r);
+  let p='',c='',lv='',gm='',n=0;
+  const sprig=(lx,ly,a)=>`<g transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${a.toFixed(0)})"><path d="M0 0C4-5 10-6 15-1C10 3 4 3 0 0Z" class="vl1"/><path d="M0 0C3 5 9 6 13 2C8-1 3-1 0 0Z" class="vl2"/></g>`;
   for(const li of ft.querySelectorAll('li')){const ul=li.querySelector(':scope>ul'),fn=li.querySelector(':scope>.fn');if(!ul||!fn)continue;const fp=fn.querySelector('.fp');
-    const [px]=off(fp),[,fy]=off(fn),x0=px+fp.offsetWidth/2,y0=fy+fn.offsetHeight+2,pk=K[li.dataset.id];
+    const [px]=off(fp),[,fy]=off(fn),x0=px+fp.offsetWidth/2,y0=fy+fn.offsetHeight-2,pk=K[li.dataset.id];
+    let forked=0;
     for(const ch of ul.querySelectorAll(':scope>li')){
       if(ch.classList.contains('fgrid')){const rows={};for(const q of ch.querySelectorAll(':scope>ul>li>.fn .fp')){const [qx,qy]=off(q);(rows[qy]=rows[qy]||[]).push(qx+q.offsetWidth/2)}
         const ys=Object.keys(rows).map(Number).sort((a,b)=>a-b),gu=ch.querySelector(':scope>ul'),xg=off(gu)[0]+3;
-        if(ys.length>1){const [ux,uy]=off(gu),xt=ux+gu.offsetWidth/2,m=(y0+uy)/2;p+=`M${x0} ${y0}C${x0} ${m} ${xt} ${m} ${xt} ${uy}`;continue}
-        ys.forEach((y,i)=>{const xs=rows[y],yr=y-12,xa=Math.min(...xs),xb=Math.max(...xs);
-          if(!i){const xt=Math.min(Math.max(x0,xa),xb),m=(y0+yr)/2;p+=`M${x0} ${y0}C${x0} ${m} ${xt} ${m} ${xt} ${yr}`}
-          p+=`M${ys.length>1?Math.min(xg,xa):xa} ${yr}H${xb}`;xs.forEach(x=>{p+=`M${x} ${yr}V${y-5}`})});
-        if(ys.length>1)p+=`M${xg} ${ys[0]-12}V${ys[ys.length-1]-12}`;continue}
-      const cp=ch.querySelector(':scope>.fn .fp'),[cx,cy]=off(cp),x1=cx+cp.offsetWidth/2,y1=cy-5,m=(y0+y1)/2;
-      const d=`M${x0} ${y0}C${x0} ${m} ${x1} ${m} ${x1} ${y1}`;if(pk&&pk.ruled&&K[ch.dataset.id]&&K[ch.dataset.id].ruled)c+=d;else p+=d;
-      if(Math.abs(x1-x0)>8){const lx=(x0+x1)/2,ly=m,a=Math.atan2(1.5*(y1-y0),x1-x0)*180/Math.PI+(n++%2?35:-35)+(x1<x0?180:0);
-        lv+=`<path d="M0 0q5 -4.5 11 0q-5 4.5 -11 0z" transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${a.toFixed(0)})"/>`}}}
-  const s=`<svg class="ftv" width="${ft.scrollWidth}" height="${ft.scrollHeight}" aria-hidden="true"><path d="${p}" class="vn"/><path d="${c}" class="vc0"/><path d="${c}" class="vc"/><g class="vl">${lv}</g></svg>`;
+        if(ys.length>1){const [ux,uy]=off(gu),xt=ux+gu.offsetWidth/2,m=(y0+uy)/2;p+=`M${x0} ${y0}C${x0} ${m} ${xt} ${m} ${xt} ${uy}`;forked=1;continue}
+        ys.forEach((y,i)=>{const xs=rows[y],yr=y-14,xa=Math.min(...xs),xb=Math.max(...xs);
+          if(!i){const xt=Math.min(Math.max(x0,xa),xb),m=(y0+yr)/2;p+=`M${x0} ${y0}C${x0} ${m} ${xt} ${m} ${xt} ${yr}`;forked=1}
+          p+=`M${ys.length>1?Math.min(xg,xa):xa} ${yr}H${xb}`;xs.forEach(x=>{p+=`M${x} ${yr}V${y+2}`})});
+        if(ys.length>1)p+=`M${xg} ${ys[0]-14}V${ys[ys.length-1]-14}`;continue}
+      const cp=ch.querySelector(':scope>.fn .fp'),[cx,cy]=off(cp),x1=cx+cp.offsetWidth/2,y1=cy+2,m=y0+(y1-y0)*.48,ck=K[ch.dataset.id];
+      const d=`M${x0} ${y0}C${x0} ${m} ${x1} ${m} ${x1} ${y1}`;
+      const crown=(pk&&pk.ruled&&ck&&ck.ruled)||(r&&pk&&pk.id===r.id&&hr&&ck&&ck.id===hr.id)||(hr&&pk&&pk.id===hr.id);
+      if(crown)c+=d;else p+=d;forked=1;
+      if(Math.abs(x1-x0)>10||y1-y0>36){const lx=(x0+x1)/2,ly=m,a=Math.atan2(1.4*(y1-y0),x1-x0)*180/Math.PI+(n++%2?38:-38)+(x1<x0?180:0);lv+=sprig(lx,ly,a)}}
+    if(forked)gm+=`<circle cx="${x0.toFixed(1)}" cy="${(y0+6).toFixed(1)}" r="3.2" class="vgem"/>`}
+  const s=`<svg class="ftv" width="${ft.scrollWidth}" height="${ft.scrollHeight}" aria-hidden="true"><path d="${p}" class="vn0"/><path d="${p}" class="vn"/><path d="${p}" class="vn1"/><path d="${c}" class="vc0"/><path d="${c}" class="vc"/><path d="${c}" class="vc1"/><g class="vl">${lv}</g>${gm}</svg>`;
   ft.insertAdjacentHTML('afterbegin',s)}
 // after drawing: vines, "swipe" only when the tree is wider than the screen, the whole-tree view, and where to start (x: keep a scroll):
 // the founder in the middle, or in a tree more than two screens wide the ruler, scrolled down to them once the scroll has unrolled
@@ -13771,7 +13809,7 @@ function evRegency(r){
 }
 function matchHTML(){
   if(!ruler())return '';const ms=matchable();if(!ms.length)return '';const w=matchWhy();
-  return `<h2 class="hh">Matches</h2><div class="parch card bcard"><div class="sub">Send envoys to find a match for one of the blood (${matchCost()} gold${finOn()?`, ${finWool()} wool`:''}). Suitors come from rival houses, merchants and your own hold.</div>`+(resVis('wool')?chips('fin',[['0','Pay in gold'],['1','Wedding finery']],finOn()?'1':'0'):'')+ms.slice(0,4).map(s=>`<button class="btn decree" data-act="match" data-id="${s.id}" ${w?'disabled':''}>${ic('heart',22)}<span class="t">${s.name}, ${age(s)}${s.ruler?', the ruler':''}<small>${w||trTxt(s)}</small></span></button>`).join('')+'</div>';
+  return `<h2 class="hh">Matches</h2><div class="parch card bcard"><div class="sub">Send envoys to find a match for one of the blood (${matchCost()} gold${finOn()?`, ${finWool()} wool`:''}). Suitors come from rival houses, merchants and your own hold.</div>`+(resVis('wool')?chips('fin',[['0','Pay in gold'],['1','Wedding finery']],finOn()?'1':'0'):'')+ms.slice(0,4).map(s=>`<button class="nbt act wide who" data-act="match" data-id="${s.id}" ${w?'disabled':''}><span class="wpt">${portrait(s,48)}</span><span class="t">${s.name}, ${age(s)}${s.ruler?', the ruler':''}<small>${w||trTxt(s)}</small></span></button>`).join('')+'</div>';
 }
 /* ---------- crown safety: every threat to the seat in one wry gauge (display only, changes no odds) ---------- */
 const CROWNL=[['Snug','#5f8f34'],['Wobbly','#c9a23a'],['Creaking','#c8702a'],['Hanging by a thread','#a8321e']];
@@ -13829,15 +13867,15 @@ function heirHTML(){
   const r=ruler();if(!r)return '';let h='<h2 class="hh">The Heir</h2>';
   if(G.regent){const x=byId(G.regent.id),y=Math.max(1,16-age(r));h+=`<div class="parch card bcard"><div class="sub"><b>Regency.</b> ${G.regent.k==='council'||!x?'A council of elders':x.name} rules for ${r.name} until ${r.sex==='m'?'he':'she'} turns sixteen, in about ${y} year${y>1?'s':''}, and teaches ${TUTOR[G.regent.f||regentFocus(x)].l}.</div></div>`}
   const hr=heirOf(r);
-  if(!hr){const k=bloodHeir(r),bb=!k&&basOf(r)[0],he=r.sex==='m'?'he':'she';return h+`<div class="parch card bcard"><div class="sub">${r.name} has no ${bb?'trueborn ':''}child to inherit. ${k?`If ${he} dies, the seat passes to ${k.name}, the nearest of the blood.`:bb?`If ${he} dies, ${bb.name}, born out of wedlock, takes the seat, for want of anyone else. If ${he} is overthrown, House ${G.house} ends.`:`<b>No one else carries the blood.</b> If ${he} dies or is overthrown, House ${G.house} ends. A spouse cannot carry the line.`}</div>${age(r)>=16?`<button class="btn" data-act="seekheir" style="margin-top:8px" ${heirWhy()?'disabled':''}>${ic('heart',22)}<span class="t">Seek an heir<small>${heirWhy()||(heirKin(r).can?'Pilgrimage, herbs or a ward':'Take in a ward')}</small></span></button>`:''}</div>`}
-  const tu=G.tutor,w=tutorWhy();
+  if(!hr){const k=bloodHeir(r),bb=!k&&basOf(r)[0],he=r.sex==='m'?'he':'she',sk=NBART.h_seek;return h+`<div class="parch card bcard"><div class="sub">${r.name} has no ${bb?'trueborn ':''}child to inherit. ${k?`If ${he} dies, the seat passes to ${k.name}, the nearest of the blood.`:bb?`If ${he} dies, ${bb.name}, born out of wedlock, takes the seat, for want of anyone else. If ${he} is overthrown, House ${G.house} ends.`:`<b>No one else carries the blood.</b> If ${he} dies or is overthrown, House ${G.house} ends. A spouse cannot carry the line.`}</div>${age(r)>=16?`<button class="nbt act wide" data-act="seekheir" ${heirWhy()?'disabled':''}><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${sk[0]}">${sk[1]}</svg><span class="t">Seek an heir<small>${heirWhy()||(heirKin(r).can?'Pilgrimage, herbs or a ward':'Take in a ward')}</small></span></button>`:''}</div>`}
+  const tu=G.tutor,w=tutorWhy(),ln=NBART.h_learn,TA={war:'war',faith:'a_pray',coin:'a_sell',charm:'a_court'};
   h+=`<div class="parch card bcard"><div class="prow">${portrait(hr,56)}<div><b>${hr.name}</b><div class="sub">${ageW(age(hr))}. ${readyTxt(hr)}</div></div></div>`;
   h+=`<div class="kv"><div><span>Fighting</span><span>${hr.skills.fight}</span></div><div><span>Speech</span><span>${hr.skills.charm}</span></div><div><span>Farming, building</span><span>${hr.skills.farm}, ${hr.skills.build}</span></div></div>`;
   if(tu&&byId(tu.id)){const t=byId(tu.tid);h+=`<div class="sub" style="margin-top:8px">${byId(tu.id).name} is learning ${TUTOR[tu.f].n.toLowerCase()}${t?' with '+t.name:''}. ${nDays(Math.max(0,tu.until-G.day))} left.</div>`}
-  else if(!HO.les)h+=`<button class="btn" data-act="leso" style="margin-top:8px">${ic('library',22)}<span class="t">Lessons<small>${w||'A season for '+tutorCost()+' gold'}</small></span></button>`;
-  else h+=`<div class="sub" style="margin-top:8px">A season of lessons: ${w?`<b>${w}</b>`:tutorCost()+' gold'}. A well-taught heir is harder to challenge, and what they learn colours how they rule.</div><div class="btnrow4">${Object.keys(TUTOR).map(f=>`<button class="btn" data-act="tutor" data-f="${f}" ${w?'disabled':''}><span class="t">${TUTOR[f].n}<small>${TUTOR[f].s}</small></span></button>`).join('')}</div>`;
+  else if(!HO.les)h+=`<button class="nbt act wide" data-act="leso"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${ln[0]}">${ln[1]}</svg><span class="t">Lessons<small>${w||'A season for '+tutorCost()+' gold'}</small></span></button>`;
+  else h+=`<div class="sub" style="margin-top:8px">A season of lessons: ${w?`<b>${w}</b>`:tutorCost()+' gold'}. A well-taught heir is harder to challenge, and what they learn colours how they rule.</div><div class="nbtiles actiles c2">${Object.keys(TUTOR).map(f=>{const a=NBART[TA[f]];return `<button class="nbt act" data-act="tutor" data-f="${f}" ${w?'disabled':''}><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${a[0]}">${a[1]}</svg><span class="t">${TUTOR[f].n}<small>${TUTOR[f].s}</small></span></button>`}).join('')}</div>`;
   const others=livingKids(r).filter(k=>k!==hr&&age(k)>=8),cd=Math.max(0,(G.cd.heir||0)-G.day);
-  if(others.length)h+=`<div class="sub" style="margin-top:10px">Name another child heir. ${hr.name} will resent it.</div>`+others.map(k=>`<button class="btn decree" data-act="nameheir" data-id="${k.id}" ${cd?'disabled':''}>${ic('renown',22)}<span class="t">${k.name}, ${age(k)}<small>${cd?'Ready in '+nDays(cd):`Fighting ${k.skills.fight}, speech ${k.skills.charm}. ${readyTxt(k)}`}</small></span></button>`).join('');
+  if(others.length)h+=`<div class="sub" style="margin-top:10px">Name another child heir. ${hr.name} will resent it.</div>`+others.map(k=>`<button class="nbt act wide who" data-act="nameheir" data-id="${k.id}" ${cd?'disabled':''}><span class="wpt">${portrait(k,48)}</span><span class="t">${k.name}, ${age(k)}<small>${cd?'Ready in '+nDays(cd):`Fighting ${k.skills.fight}, speech ${k.skills.charm}. ${readyTxt(k)}`}</small></span></button>`).join('');
   return h+'</div>';
 }
 // "here's the fix" buttons: they only take you to the place to act, never act or reveal anything hidden; none on Hard
@@ -13997,12 +14035,15 @@ function setLaw(k,v,ev){// ev: from an event choice (the card is still open)
   syncRates();refresh();
 }
 function lawsHTML(){
-  let h='<h2 class="hh">Laws of the hold</h2><div class="parch card laws">';
+  let h='<h2 class="hh">Laws of the hold</h2><div class="parch card laws"><div class="nbtiles lawtiles">';
   for(const k in LAWS){
-    const L=LAWS[k],cur=law(k),w=lawWait(k);
-    // folded: one line with the setting in force; a tap opens the three choices (HO.law)
-    if(HO.law!==k){h+=`<button class="law lrow" data-law="${k}" data-act="lawo" data-k="${k}"><span class="lhead">${ic(L.ic,20)}<b>${L.n}</b><span class="lcur${cur!==1?' odd':''}">${L.o[cur].n}</span><span class="chev">›</span></span></button>`;continue}
-    h+=`<div class="law" data-law="${k}"><div class="lhead" data-act="lawo" data-k="${k}">${ic(L.ic,20)}<b>${L.n}</b><small>${w?`Can change in ${w} day${w>1?'s':''}`:'Can change now'}</small></div><div class="btnrow3">`
+    const L=LAWS[k],cur=law(k),on=HO.law===k,art=NBART['l_'+k]||NBART.home;
+    h+=`<button class="nbt act${on?' on':''}" data-law="${k}" data-act="lawo" data-k="${k}" aria-expanded="${on}"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${art[0]}">${art[1]}</svg><span class="t">${L.n}<small${cur!==1?' class="odd"':''}>${L.o[cur].n}</small></span></button>`;
+  }
+  h+='</div>';
+  if(HO.law&&LAWS[HO.law]){
+    const k=HO.law,L=LAWS[k],cur=law(k),w=lawWait(k);
+    h+=`<div class="law lawopen" data-law="${k}"><div class="lhead" data-act="lawo" data-k="${k}"><b>${L.n}</b><small>${w?`Can change in ${w} day${w>1?'s':''}`:'Can change now'}</small></div><div class="btnrow3">`
       +L.o.map((o,i)=>`<button class="btn${i===cur?' wax':''}" data-act="law" data-k="${k}" data-v="${i}" ${i!==cur&&w?'disabled':''}><span class="t">${o.n}<small>${o.s}</small></span></button>`).join('')
       +`</div><div class="sub">${L.o[cur].d}</div></div>`;
   }
@@ -14115,12 +14156,13 @@ function councilHTML(){
   const r=ruler();if(!r)return '';councilFill();const S=Object.keys(COUNCIL).map(k=>[k,councillor(k)]).filter(x=>x[1]),E=seatEmpty();
   let h='<h2 class="hh">The council</h2><div class="parch card bcard council">';
   if(!S.length&&!E.length)return '';
+  const CNI={steward:'l_tax',marshal:'l_arms',chaplain:'a_pray',spymaster:'spy'};
   // an empty seat (A2): Choose opens the pick-from list (seatPickHTML)
-  for(const k of E){const d=seatFor(k),why=seatWhy(k),op=HO.crep===k&&!why;h+=`<div class="prow cnrow cnempty"><span class="cnchair">${ic(COUNCIL[k].ic,26)}</span><div><b class="cnnm">The ${COUNCIL[k].n.toLowerCase()}'s seat is empty</b><small class="cnjob">${d<1?'Since today':'For '+nDays(d)}${d>=DPS?' · folk notice':''}</small><div class="sub">${seatLoss(k)}</div></div><button class="btn sm crepb${op?'':' wax'}" data-act="crep" data-k="${k}"${why?' disabled':''}>${op?'Close':'Choose'}</button></div>`;
+  for(const k of E){const d=seatFor(k),why=seatWhy(k),op=HO.crep===k&&!why,a=NBART[CNI[k]]||NBART.a_court;h+=`<div class="prow cnrow cnempty"><span class="cnchair"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${a[0]}">${a[1]}</svg></span><div><b class="cnnm">The ${COUNCIL[k].n.toLowerCase()}'s seat is empty</b><small class="cnjob">${d<1?'Since today':'For '+nDays(d)}${d>=DPS?' · folk notice':''}</small><div class="sub">${seatLoss(k)}</div></div><button class="btn sm crepb${op?'':' wax'}" data-act="crep" data-k="${k}"${why?' disabled':''}>${op?'Close':'Choose'}</button></div>`;
     if(op)h+=seatPickHTML(k)}// nothing to show until advisers sit (the Later line on Rule says when)
   const once=famS().rp===famSn();// one Replace a season for the whole council (09-family.js)
   for(const [k,s] of S){const w=councilWish(k,s),o=getOp(s,r),feel=s.buffs.some(b=>b.l==='Ignored at council'&&b.until>G.day)?'Sulking':o>=50?'Loyal':o>=15?'Content':o>-20?'Cool':'Wary',why=famRepWhy(k),op=HO.crep===k&&!why;
-    h+=`<div class="prow cnrow">${portrait(s,44)}<div><b class="cnnm">${s.name}</b><small class="cnjob">${cap1(COUNCIL[k].n.toLowerCase())} · ${feel}</small><div class="sub">${w?`Would like to ${LAWASK[w[0]+w[1]]}.`:k==='spymaster'?'Listening at doors. The whispers are just below.':'Happy with the laws, for now.'}</div></div>`
+    h+=`<div class="prow cnrow"><span class="cnpt">${portrait(s,44)}</span><div><b class="cnnm">${s.name}</b><small class="cnjob">${cap1(COUNCIL[k].n.toLowerCase())} · ${feel}</small><div class="sub">${w?`Would like to ${LAWASK[w[0]+w[1]]}.`:k==='spymaster'?'Listening at doors. The whispers are just below.':'Happy with the laws, for now.'}</div></div>`
       +`<button class="btn sm crepb${op?' wax':''}" data-act="crep" data-k="${k}"${why?' disabled':''}>${op?'Close':'Replace'}</button></div>`;
     if(op)h+=councilRepHTML(k,s)}
   if(once)h+='<div class="sub crepw">You have changed the council this season. The next change waits for a new season.</div>';
@@ -14624,31 +14666,32 @@ const VIGILW=[
   [ALW,()=>'Before the last candle burns down, the chills pass in the sickroom. Someone credits heaven; the apothecary points quietly at the empty herb bowls.']
 ];
 const ACTS={
-  court:{n:'Call the council',d:'Call the council. Each adviser makes their case; heed one, or none.',cd:DPS,need:()=>{councilFill();return !councilSeated()?'No council yet':!councilAsks().length?'The council is content':''},fn(){queueEvent(evSitting());return 'You call the council to the hall.'}},
-  banish:{n:'Banish a troublemaker',d:'Drive out the most disliked adult. Peace returns, mostly.',cd:30,need:()=>troublemaker()?'':'No one deserves it',fn(){
+  court:{n:'Call the council',s:'Heed your advisers',d:'Call the council. Each adviser makes their case; heed one, or none.',cd:DPS,need:()=>{councilFill();return !councilSeated()?'No council yet':!councilAsks().length?'The council is content':''},fn(){queueEvent(evSitting());return 'You call the council to the hall.'}},
+  banish:{n:'Banish a troublemaker',s:'Drives out worst',d:'Drive out the most disliked adult. Peace returns, mostly.',cd:30,need:()=>troublemaker()?'':'No one deserves it',fn(){
     const t=troublemaker();addGrudge(t,'banished');memPush({k:'banished',sid:t.id,name:t.name,sex:t.sex,traits:t.traits.slice(),d:G.day});removeSettler(t,false,{why:'heartbroken'});// their kin may carry it on (memPass)
     G.settlers.forEach(o=>{if(isKin(o,t))addBuff(o,'Kin banished',-8,10);else addBuff(o,'Peace restored',3,8)});
     G.renown-=1;annal(`${t.name} is banished from the hold.`,'bad');return `${t.name} is escorted to the road with a bundle and a warning. The hold exhales.`}},
   // Settle new land (every bed taken: 10 food, 10 wood) and its late form Found a farmstead (beds to spare: the rising cost and the crew), one act (colonies part 2)
   settle:{get n(){return G&&G.settlers.length<housing()?'Found a farmstead':'Settle new land'},cd:DPS,
+    get s(){if(!G||G.settlers.length>=housing())return '10 food, 10 wood';const c=fdCost();return `${c.wood} wood, ${c.stone} stone`},
     get d(){if(!G||G.settlers.length>=housing())return 'Every bed is taken. A family leaves to make a farmstead of their own (10 food, 10 wood).';const c=fdCost();return `A family rides out with a crew to found a farmstead (${c.wood} wood, ${c.stone} stone, ${c.food} food).`},
     need(){const F=settleFams();
       if(G.settlers.length>=housing())return !F.length?'No family can go':(G.food<10||G.wood<10)&&fdWhy(fdFams()[0])?'Needs 10 food and 10 wood':'';
       const c=fdCost();if(!F.length||G.wood<c.wood/2||G.stone<c.stone/2)return 'There is room enough';return fdWhy(fdFams()[0])},
     fn(){queueEvent(evSettle());return G.settlers.length<housing()?'Word goes round that the hold means to found a farmstead, and the carters start looking busy.':'Word goes round that there is land to be had past the far woods.'}},
-  feast:{n:'Hold a feast',d:'20 food, 4 gold. Everyone cheers and your name spreads.',cd:14,need:()=>G.food<20?'Needs 20 food':G.gold<4?'Needs 4 gold':'',fn(){G.food-=20;G.gold-=4;allBuff('Feast',10,6);G.renown+=calling('palace')?4:3;return pick(['The long tables come out. By midnight someone is singing on one.','A pig, two barrels and a fiddler. Nobody remembers the end of the evening.','The hall roars till dawn. The dogs eat better than they have all year.','Roast meats, spiced ale and three separate toasts to the roof. Even the grumpy ones grin.','Lanterns in the yard, pies on the boards, and a dance that knocks over two benches.','The kitchen empties itself onto the high table. Everyone goes home full and fond of each other.'])}},
-  sell:{n:'Sell goods',get d(){const p=sellPlan();if(p.g<1)return 'Sell what the hold can spare for gold.';return G.built.market?`The cart takes ${sellList(p)} to market for ${p.g} gold.`:`A pedlar would give ${p.g} gold for ${sellList(p)}. A market pays better.`},cd:8,need:()=>sellPlan().g<1?'Nothing spare to sell':'',fn(){
+  feast:{n:'Hold a feast',s:'20 food, 4 gold',d:'20 food, 4 gold. Everyone cheers and your name spreads.',cd:14,need:()=>G.food<20?'Needs 20 food':G.gold<4?'Needs 4 gold':'',fn(){G.food-=20;G.gold-=4;allBuff('Feast',10,6);G.renown+=calling('palace')?4:3;return pick(['The long tables come out. By midnight someone is singing on one.','A pig, two barrels and a fiddler. Nobody remembers the end of the evening.','The hall roars till dawn. The dogs eat better than they have all year.','Roast meats, spiced ale and three separate toasts to the roof. Even the grumpy ones grin.','Lanterns in the yard, pies on the boards, and a dance that knocks over two benches.','The kitchen empties itself onto the high table. Everyone goes home full and fond of each other.'])}},
+  sell:{n:'Sell goods',get s(){const p=sellPlan();return p.g>0?`+${p.g} gold`:'Spare goods'},get d(){const p=sellPlan();if(p.g<1)return 'Sell what the hold can spare for gold.';return G.built.market?`The cart takes ${sellList(p)} to market for ${p.g} gold.`:`A pedlar would give ${p.g} gold for ${sellList(p)}. A market pays better.`},cd:8,need:()=>sellPlan().g<1?'Nothing spare to sell':'',fn(){
     const p=sellPlan(),l=sellList(p);for(const k of SELLK)G[k]-=p.n[k];G.gold+=p.g;auPlay('coin');coinPuff();
     return G.built.market?pick([`The cart goes to market with ${l} and comes back with ${p.g} gold.`,`Market day: ${l} sold for ${p.g} gold, plus a heated argument over the price of turnips.`,`The cart rolls back from market lighter by ${l} and heavier by ${p.g} gold.`,`Good trade at the cross: ${l} brings in ${p.g} gold and a very smug carter.`,`The market stalls clear out ${l} before noon, leaving ${p.g} gold in the purse.`]):pick([`A pedlar haggles over ${l}, sighs a great deal, and pays ${p.g} gold.`,`A travelling pedlar swears ${l} is barely worth carrying, then buys the lot for ${p.g} gold.`,`The pedlar counts out ${p.g} gold for ${l} coin by coin, hoping someone will soften. Nobody does.`,`A passing trader loads up ${l} and leaves ${p.g} gold, grumbling all the way down the lane.`])}},
-  tools:{n:'New tools',d:'8 iron. +20% farming, wood and stone for 40 days.',cd:40,need:()=>!G.built.smithy?'Needs a smithy':(G.iron||0)<8?'Needs 8 iron':G.tools>G.day?'Tools are still sharp':'',fn(){G.iron-=8;G.tools=G.day+40;return pickLine(TOOLSL,'tools')}},
-  clothes:{n:'New clothes',get d(){return `${clothWool()} wool. New cloaks and hose for everyone: +6 mood for 24 days.`},cd:36,need:()=>(G.wool||0)<clothWool()?'Needs '+clothWool()+' wool':'',fn(){G.wool-=clothWool();G.clothDay=G.day;allBuff('New clothes',6,24);return pickLine(CLOTHL,'cloth')}},
-  hunt:{n:'Call a hunt',d:'Send the best fighters out. Food, or a limp.',cd:6,need:()=>homeAd().length<2?'Needs two grown-ups at home':'',fn(){
+  tools:{n:'New tools',s:'8 iron · +20% work',d:'8 iron. +20% farming, wood and stone for 40 days.',cd:40,need:()=>!G.built.smithy?'Needs a smithy':(G.iron||0)<8?'Needs 8 iron':G.tools>G.day?'Tools are still sharp':'',fn(){G.iron-=8;G.tools=G.day+40;return pickLine(TOOLSL,'tools')}},
+  clothes:{n:'New clothes',get s(){return `${clothWool()} wool · +6 mood`},get d(){return `${clothWool()} wool. New cloaks and hose for everyone: +6 mood for 24 days.`},cd:36,need:()=>(G.wool||0)<clothWool()?'Needs '+clothWool()+' wool':'',fn(){G.wool-=clothWool();G.clothDay=G.day;allBuff('New clothes',6,24);return pickLine(CLOTHL,'cloth')}},
+  hunt:{n:'Call a hunt',s:'Food, or a limp',d:'Send the best fighters out. Food, or a limp.',cd:6,need:()=>homeAd().length<2?'Needs two grown-ups at home':'',fn(){
     const hs=homeAd().sort((a,b)=>b.skills.fight-a.skills.fight).slice(0,2);try{huntScene(hs)}catch(e){}
     const p=clamp(.5+hs.reduce((a,s)=>a+s.skills.fight,0)*.03,.4,.9);
     if(chance(p)){const f=14+R(12);return pickLine(HUNTW,'huntw',f)+gainFood(f)}
     const v=pick(hs);if(chance(.25)){injure(v,5);return pickLine(HUNTH,'hunth',v.name)}
     return pickLine(HUNTL,'huntl')}},
-  pray:{n:'Call a vigil',d:'5 food. Blessing, and the sick may recover.',get cd(){return rpTouch('g')?16:20},/* a Godly House: 16 days (09-repute.js) */need:()=>!G.built.chapel?'Needs a chapel':G.food<5?'Needs 5 food':'',fn(){
+  pray:{n:'Call a vigil',s:'5 food · blessing',d:'5 food. Blessing, and the sick may recover.',get cd(){return rpTouch('g')?16:20},/* a Godly House: 16 days (09-repute.js) */need:()=>!G.built.chapel?'Needs a chapel':G.food<5?'Needs 5 food':'',fn(){
     rpDeed('vigil');G.food-=5;allBuff('Blessed',4,8);G.renown+=1;G.blessed=G.day+10;let n=0;G.settlers.forEach(s=>{if(sick(s)&&s.fate==='die'&&chance(.5)){s.fate='live';n++}});
     return n?pickLine(VIGILW,'vigw'):pickLine(VIGILL,'vigil')}}
 };
@@ -14660,8 +14703,9 @@ const ACTBLD={market:['sell'],chapel:['pray'],cathedral:['pray'],smithy:['tools'
 const ACTMOOD=['feast','clothes'],ACTRULE=['banish','settle'];
 // what each sheet says about its law (the top-bar sheet for that resource)
 const RESLAW={gold:'tax',food:'food',wood:'work',stone:'work',iron:'arms'};
-function actBtn(k){const d=ACTS[k],left=Math.max(0,(G.cd[k]||0)-G.day),nd=d.need();
-  return `<button class="btn decree" data-act="decree" data-d="${k}" ${!left&&!nd?'':'disabled'}>${ic(DECI[k],24)}<span class="t">${d.n}<small>${left?`Ready in ${nDays(left)}`:nd?nd:d.d}</small></span></button>`}
+function actBtn(k,grid){const d=ACTS[k],left=Math.max(0,(G.cd[k]||0)-G.day),nd=d.need(),art=NBART['a_'+k]||NBART.home;
+  return `<button class="nbt act${grid?'':' wide'}" data-act="decree" data-d="${k}" ${!left&&!nd?'':'disabled'} title="${d.d.replace(/"/g,'&quot;')}"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${art[0]}">${art[1]}</svg><span class="t">${d.n}<small>${left?`Ready in ${nDays(left)}`:nd?nd:grid?d.s:d.d}</small></span></button>`}
+const actTiles=ks=>ks.length>1?`<div class="nbtiles actiles${ks.length===2?' c2':''}">${ks.map(k=>actBtn(k,1)).join('')}</div>`:ks.length?actBtn(ks[0]):'';
 // what an event choice says about the ruler, read from its title
 function choiceDeed(t){t=t||'';if(/flog|cellar|crush|shame|fine them|retch|arrest|burn their|rob their|banish|hang|execut/i.test(t))rc('h');else if(/pardon|welcome|take (them|in|the)|alms|give 20|share it out|offer a bed|let love|feast|festival|hear them out|judge fairly|carry them home|sing for|bless the match|grain|let them rest/i.test(t))rc('k');else if(/pray|vigil|pilgrimage|preach/i.test(t))rc('p')}
 function decree(k){
@@ -15636,7 +15680,7 @@ function personHTML(){const s=PERS&&byId(PERS.id);if(!s)return '<div class="plin
   const jp=PERS.jp&&!isChild(s)&&!sick(s)&&!away(s)?jobPick(s):'';
   return `<div class="plin pers"><span class="pcandle"></span>${x}<div class="poil"><span class="pframe" style="--mc:${moodCol(s.mood)}"><span class="pin2">${portrait(s,100)}</span>${!isChild(s)&&s.perkPts>0?'<span class="pbadge">Perk</span>':''}</span>`
     +`<div class="pr"><h3${Math.max(...nm.split(' ').map(w=>w.length))>7?' class="lng"':''}><span class="pnm"><span class="dl">${nm[0]}</span>${nm.slice(1)}</span><button class="pquill" data-act="rename" data-id="${s.id}" aria-label="Rename ${nm}">${ic('quill',15)}</button></h3>${rib?`<span class="prib">${rib}</span>`:''}${hearts}</div></div>${tags}`
-    +`<div class="plbody">${s.perkPts>0?perkBtn(s):''}${seal}${persSign(s)}${jp}<button class="pmore" data-act="pstory">Friends, rivals and ${s.ruler?'your ':he?'his ':'her '}story ›</button></div>`
+    +`<div class="plbody">${s.perkPts>0?illumH('Ready to learn')+perkPickHTML(s):''}${seal}${persSign(s)}${jp}<button class="pmore" data-act="pstory">Friends, rivals and ${s.ruler?'your ':he?'his ':'her '}story ›</button></div>`
     +`<div class="plmaud">${penMaud(s.mood<35||f.o<=-40?'sigh':'smile')}<span><b>${MAUD}:</b> <i>${persMaud(s)}</i></span></div></div>`}
 
 // the Hall / Work switch: two banners in the house colour on an oak rod; the open one hangs low with a gold stud, the other is pulled up and greyed
@@ -16558,7 +16602,7 @@ function renderFolk(){
   let h=fvSwitch()+`<div class="sub">${G.settlers.length} souls, ${housing()} beds. ${FV==='hall'?'Tap a face to see them.':FV==='yard'?'Tap a face to see them, or the job beneath it to change it.':'Tap Move to change someone\'s job, or a face to see more.'}</div>`;
   // asked for the unhappy or the mutterers (a Hold warning, the crown card): them first, with a way to cheer the hold up
   if(FV==='yard'&&(UI.f==='unhappy'||UI.f==='hint')){const f=FFIL.find(x=>x[0]===UI.f)[2],l=G.settlers.filter(f);
-    h+=`<div class="parch card asked"><button class="x" data-act="ffil" data-k="all" aria-label="Close">×</button><h3 class="sh">${UI.f==='unhappy'?'Unhappy':'Muttering about the seat'} (${l.length})</h3>${l.length?l.map(s=>`<button class="cgo" data-act="whoat" data-id="${s.id}">${s.name} ›</button>`).join(''):'<div class="sub">No one, for now.</div>'}${UI.f==='unhappy'?`<div class="moodacts">${ACTMOOD.map(actBtn).join('')}<button class="btn" data-act="gofix" data-k="law:work">Or ease the laws</button></div>`:''}</div>`}
+    h+=`<div class="parch card asked"><button class="x" data-act="ffil" data-k="all" aria-label="Close">×</button><h3 class="sh">${UI.f==='unhappy'?'Unhappy':'Muttering about the seat'} (${l.length})</h3>${l.length?l.map(s=>`<button class="cgo" data-act="whoat" data-id="${s.id}">${s.name} ›</button>`).join(''):'<div class="sub">No one, for now.</div>'}${UI.f==='unhappy'?`<div class="moodacts">${actTiles(ACTMOOD)}<button class="btn" data-act="gofix" data-k="law:work">Or ease the laws</button></div>`:''}</div>`}
   h+=FV==='hall'?hallHTML():FV==='yard'?yardHTML(common):workHTML(common);
   $('#v-folk').innerHTML=h;
   // holding court (A2): opening the tab with folk waiting, a short screen (the itch.io box) scrolls just far enough to show them, once per visit
@@ -16785,12 +16829,13 @@ function buySpl(k){
 }
 function lordsHallHTML(){
   if(!G.built.hall)return '<h2 class="hh">The Lord\'s Hall</h2><div class="parch card"><div class="sub">Banners, peacocks, a fountain: ways to spend gold on splendour open once you build a great hall.</div></div>';
-  let h='<h2 class="hh">The Lord\'s Hall</h2><div class="sub" style="margin:0 2px 8px">Spend gold on splendour. Each adds to your Legacy, the measure of your house when its story ends.</div>';
+  let h='<h2 class="hh">The Lord\'s Hall</h2><div class="sub" style="margin:0 2px 8px">Spend gold on splendour. Each adds to your Legacy, the measure of your house when its story ends.</div><div class="nbtiles actiles c2">';
   for(const k of Object.keys(SPL).concat('patron')){
-    const d=k==='patron'?{n:'Patronise the arts',d:'Ballads, portraits and alms. Can be repeated.',cost:PATRON.cost,pts:PATRON.pts}:SPL[k],w=splWhy(k);
-    h+='<button class="btn decree" data-act="spl" data-k="'+k+'" '+(w?'disabled':'')+'>'+ic(k==='patron'?'gold':'renown',24)+'<span class="t">'+d.n+'<small>'+(w==='Done'?'Done. '+d.d:(w?w+'. ':'')+d.cost+' gold'+(d.wool?', '+d.wool+' wool':'')+', +'+d.pts+' legacy. '+d.d)+'</small></span></button>';
+    const d=k==='patron'?{n:'Patronise the arts',d:'Ballads, portraits and alms. Can be repeated.',cost:PATRON.cost,pts:PATRON.pts}:SPL[k],w=splWhy(k),done=w==='Done',art=NBART['s_'+k]||NBART.home;
+    const note=done?'Done · +'+d.pts+' legacy':w?w:d.cost+'g'+(d.wool?', '+d.wool+' wool':'')+' · +'+d.pts+' legacy';
+    h+='<button class="nbt act'+(done?' done':'')+'" data-act="spl" data-k="'+k+'" '+(w?'disabled':'')+' title="'+d.d.replace(/"/g,'&quot;')+'"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:'+art[0]+'">'+art[1]+'</svg><span class="t">'+d.n+'<small'+(done?' class="good"':'')+'>'+note+'</small></span></button>';
   }
-  return h;
+  return h+'</div>';
 }
 // a Great Work's row on the Legacy page (one row each, his hunt-19 OK; was one long sentence): picture, name (its own name once built), what it is or what it waits for
 function greatState(t){const b=BUILD[t],nm=G.gwn&&G.gwn[t];let a,s;if(G.built[t]){a=gwCap(t);s=nm?b.n+', built':'Built'}else{a=b.n;s=G.proj&&G.proj.type===t&&!G.proj.up?'Under way':b.req&&!b.req()?(typeof b.reqT==='function'?b.reqT():b.reqT):'Ready to build'}
@@ -16990,14 +17035,16 @@ function rulerCard(){const r=ruler(),nx=RANKS[G.rank+1];
   if(G.known&&KNOWN[G.known])h+=`<div class="sub">The valley knows House ${G.house} for ${KNOWN[G.known].w}.</div>`;
   // only acts that could be done now (or are cooling down after use); none, no heading
   const ra=ACTRULE.filter(k=>!ACTS[k].need());
-  if(ra.length)h+='<h3 class="sh" style="margin-top:10px">The ruler&#39;s business</h3>'+ra.map(actBtn).join('');
+  if(ra.length)h+='<h3 class="sh" style="margin-top:10px">The ruler&#39;s business</h3>'+actTiles(ra);
   return h+'</div>'}
 function cellarHTML(){const pr=prisoners();if(!pr.length)return '<div class="sub">The cellar is empty. The rats have it to themselves.</div>';let h='';
-  pr.forEach((p,i)=>{h+=`<div class="parch card pris"><div class="prow">${portrait(grudgeFace(p),52)}<div><b>${p.name}</b><div class="sub">${p.why}. Best at ${SKN[bestSkill(p)]}. Eats 0.5 food a day.</div></div></div><div class="btnrow">`
-      +(p.cr?`<button class="btn" disabled><span class="t">Ransom<small>Nobody will pay for them</small></span></button>`:`<button class="btn" data-act="jail" data-i="${i}" data-m="ransom"><span class="t">Ransom<small>+${ransomOf(p)} gold${p.cl?'. May come back for the seat':''}</small></span></button>`)
-      +`<button class="btn" data-act="jail" data-i="${i}" data-m="pardon"><span class="t">Pardon<small>Joins, remembers</small></span></button>`
-      +`<button class="btn" data-act="jail" data-i="${i}" data-m="execute"><span class="t">Execute<small>${p.cr?'Jailed for nothing: a murder, and everyone sees it':'-1 renown. Kin remember'}</small></span></button>`
-      +`<button class="btn" data-act="jail" data-i="${i}" data-m="release"><span class="t">Release<small>${p.cl?'May come back for the seat':'May return'}</small></span></button></div></div>`});return h}
+  const tile=(k,m,i,n,s,off)=>`<button class="nbt act" ${off?'disabled':`data-act="jail" data-i="${i}" data-m="${m}"`}><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${NBART[k][0]}">${NBART[k][1]}</svg><span class="t">${n}<small>${s}</small></span></button>`;
+  pr.forEach((p,i)=>{h+=`<div class="parch card pris"><div class="prow">${portrait(grudgeFace(p),52)}<div><b>${p.name}</b><div class="sub">${p.why}. Best at ${SKN[bestSkill(p)]}. Eats 0.5 food a day.</div></div></div><div class="nbtiles actiles c2">`
+      +tile('j_ransom','ransom',i,'Ransom',p.cr?'Nobody will pay':`+${ransomOf(p)} gold${p.cl?' · may claim':''}`,p.cr)
+      +tile('j_pardon','pardon',i,'Pardon','Joins, remembers',0)
+      +tile('j_execute','execute',i,'Execute',p.cr?'Murder: everyone sees':'-1 renown · kin mind',0)
+      +tile('j_release','release',i,'Release',p.cl?'May claim the seat':'May return',0)
+      +'</div></div>'});return h}
 function bloodHTML(){const r=ruler(),sp=byId(r.spouse),kids=livingKids(r),hr=heirOf(r);
   let h='<div class="parch card"><div class="fam">';
   if(sp)h+=`<figure>${portrait(sp,60)}<figcaption>${sp.name}</figcaption><small>Spouse, ${age(sp)}</small></figure>`;
@@ -17005,14 +17052,22 @@ function bloodHTML(){const r=ruler(),sp=byId(r.spouse),kids=livingKids(r),hr=hei
   if(!sp&&!kids.length){const bh=bloodHeir(r);// no spouse or children: show who of the blood would follow
     if(bh){const sib=(bh.parents||[]).some(p=>(r.parents||[]).includes(p));h+=`<figure>${portrait(bh,60)}<span class="badge" title="Heir">${ic('renown',14)}</span><figcaption>${bh.name}</figcaption><small>Heir, ${sib?(bh.sex==='m'?'brother':'sister'):'kin'}, ${age(bh)<1?'babe':age(bh)}</small></figure>`}
     h+=`<div class="sub" style="grid-column:1/-1">${bh?'No spouse or children yet.':'No family yet.'}</div>`}
-  return h+'</div><div class="btnrow" style="margin-top:10px"><button class="btn" data-act="tree">Family tree</button><button class="btn" data-act="chron">The Chronicle</button></div><button class="btn" data-act="share" style="margin-top:8px"><span class="t">Share your hold<small>A picture for the comments, with your score</small></span></button></div>'}
-function legacyHTML(){return `<div class="parch card"><div class="sub">Legacy score: <b>${fmt(legacy())}</b>, the measure of your house when its story ends.</div>${G.rank>=1?`<div class="gwl"><div class="k">Great Works</div>${GREAT.map(greatState).join('')}</div>`:""}<button class="btn" data-act="ach" style="margin-top:8px">${ic('renown',20)}<span class="t">Achievements<small>${ACH.filter(d=>achs()[d.id]).length} of ${ACH.length} won</small></span></button></div>`+annalsCard()}
-function setHTML(){let h=`<h2 class="hh">Difficulty</h2><div class="diffs dk">${diffsHTML(dif()===DIFF[0]?0:dif()===DIFF[2]?2:1,'setdiff')}</div><div class="sub" style="margin-top:6px">${dif().d} You can change this at any time.</div>`;
-  if(fsCan())h+=`<h2 class="hh">Screen</h2><button class="btn" data-act="fs"><span class="t">${fsOn()?'Leave full screen':'Full screen'}<small>${fsOn()?'Back to the window':'Give the hold the whole screen. On a computer, the map sits beside the tabs'}</small></span></button>`;
-  h+=`<h2 class="hh">Guide</h2><button class="btn" data-act="tutreplay"><span class="t">Replay tutorial<small>Walk through the basics again</small></span></button>`;
-  h+=`<h2 class="hh">Time</h2><button class="btn" data-act="mpause"><span class="t">Pause in menus<small>${UI.mp===false?'Off: days keep passing in Folk, Build and House':'On: time stops in Folk, Build and House'}</small></span></button>`;
-  h+=`<h2 class="hh">Sound</h2><div class="btnrow"><button class="btn" data-act="snd">${ic(AU.on?'sound':'mute',22)}<span class="t">Sound<small>${AU.on?'On':'Off'}</small></span></button><button class="btn" data-act="mus">${ic('music',22)}<span class="t">Music<small>${AU.music?'On':'Off'}</small></span></button></div>`;
-  h+=`<h2 class="hh">Move to another device</h2><div class="btnrow"><button class="btn" data-act="xferout"><span class="t">Copy save code<small>Take this hold elsewhere</small></span></button><button class="btn" data-act="xferin"><span class="t">Load save code<small>Replaces this hold</small></span></button></div>`;
+  return h+'</div><div class="nbtiles actiles c2" style="margin-top:10px"><button class="nbt act" data-act="tree"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:'+NBART.st_tree[0]+'">'+NBART.st_tree[1]+'</svg><span class="t">Family tree<small>Every branch</small></span></button><button class="nbt act" data-act="chron"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:'+NBART.st_chron[0]+'">'+NBART.st_chron[1]+'</svg><span class="t">The Chronicle<small>Your house’s tale</small></span></button></div><button class="nbt act wide" data-act="share" style="margin-top:8px"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:'+NBART.st_share[0]+'">'+NBART.st_share[1]+'</svg><span class="t">Share your hold<small>A picture for the comments, with your score</small></span></button></div>'}
+function legacyHTML(){return `<div class="parch card"><div class="sub">Legacy score: <b>${fmt(legacy())}</b>, the measure of your house when its story ends.</div>${G.rank>=1?`<div class="gwl"><div class="k">Great Works</div>${GREAT.map(greatState).join('')}</div>`:""}<button class="nbt act wide" data-act="ach" style="margin-top:8px"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${NBART.st_ach[0]}">${NBART.st_ach[1]}</svg><span class="t">Achievements<small>${ACH.filter(d=>achs()[d.id]).length} of ${ACH.length} won</small></span></button></div>`+annalsCard()}
+function setHTML(){
+  const stile=(ak,act,t,s,off,wide)=>{const a=NBART[ak]||NBART.home;return `<button class="nbt act${wide?' wide':''}${off?' dim':''}" data-act="${act}"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${a[0]}">${a[1]}</svg><span class="t">${t}<small>${s}</small></span></button>`};
+  let h=`<h2 class="hh">Difficulty</h2><div class="diffs dk">${diffsHTML(dif()===DIFF[0]?0:dif()===DIFF[2]?2:1,'setdiff')}</div><div class="sub" style="margin-top:6px">${dif().d} You can change this at any time.</div>`;
+  if(fsCan())h+=`<h2 class="hh">Screen</h2>`+stile('set_fs','fs',fsOn()?'Leave full screen':'Full screen',fsOn()?'Back to the window':'Give the hold the whole screen',0,1);
+  h+=`<h2 class="hh">Sound &amp; play</h2><div class="nbtiles actiles c2">`
+    +stile('set_snd','snd','Sound',AU.on?'On':'Off',!AU.on)
+    +stile('s_patron','mus','Music',AU.music?'On':'Off',!AU.music)
+    +stile('h_learn','tutreplay','Replay tutorial','Walk through basics',0)
+    +stile('set_time','mpause','Pause in menus',UI.mp===false?'Off · time runs':'On · time stops',UI.mp===false)
+    +'</div>';
+  h+=`<h2 class="hh">Move to another device</h2><div class="nbtiles actiles c2">`
+    +stile('set_out','xferout','Copy save code','Take hold elsewhere',0)
+    +stile('set_in','xferin','Load save code','Replaces this hold',0)
+    +'</div>';
   if(G.lov&&!G.over&&lovNow())h+=`<h2 class="hh">${lovT()}</h2><button class="btn wax" data-act="lovend"><span class="t">${confirmGold?'Tap again to end the tale':'End the tale here'}<small>Close the chronicle with the valley at your feet. Your legacy score is final.</small></span></button>`;
   if(G.golden&&!G.over)h+=`<h2 class="hh">The Golden Age</h2><button class="btn wax" data-act="goldend"><span class="t">${confirmGold?'Tap again to end the tale':'End the tale here'}<small>Close the chronicle on a happy page. Your legacy score is final.</small></span></button>`;
   return h+`<h2 class="hh">The Hold</h2><button class="btn" data-act="restart">${confirmRestart?'Tap again to abandon this hold':'Abandon this hold'}</button>`}
@@ -17328,7 +17383,55 @@ return {
  call:['#7a5a2a',stage('#9a7a3a','#fbf2da',P('M22 40q4 16 26 12 24-6 30-34l-12-4q-4 16-20 20-10 2-16-4z','#e8d6a8')+F('M30 47q22 8 38-12 6-8 10-17-6 30-30 34-12 1-18-5z','#c9ac72',.9)+P('M22 40q-6 1-7 7 4 4 11 1z','#d9a93e')+P('M66 14l12 4q4-5 2-8-6-4-14 4z','#d9a93e')+P('M40 46l4 8M56 40l6 7',0,2.6)+P('M82 24q6 1 9 5M80 33q5 3 6 8',0,1.4))],
  home:['#4a6a6a',stage('#628a86','#f4e9d1',P('M30 56V32l20-18 20 18v24z','#f4e9d1')+F('M58 22l12 10v24H58z','#d9c9a0',.85)+P('M23 34l27-25 27 25-6 4-21-19-21 19z','#9e2b25')+P('M44 56V40q6-7 12 0v16z','#8a5a30')+C(53,48,1.4,I,0)+P('M33 37h7v8h-7zM60 37h7v8h-7z','#e8c04e'))],
  scheme:['#4a2f52',stage('#66466e','#f0cf74',P('M24 20h52v34H24z','#f4e9d1')+F('M50 39l26-19v34H50z','#d9c9a0',.6)+P('M24 20l26 20 26-20',0,1.4)+P('M24 54l19-19M76 54l-19-19',0,.9,.7)+C(50,40,7.5,'#9e2b25')+P('M46 37l8 7M54 37l-8 7',0,1.4)+P('M70 6l7 7-22 24-6 2 1-7z','#e4e1d8')+P('M66 8l10 10',0,3.2))],
- rise:['#6a3a14',stage('#8a5420','#fbf2da',P('M30 8v50',0,3.6)+C(30,7,3,'#d9a93e')+P('M32 12q14-6 24 0t22-1q-6 12 0 24-12 7-22 1t-24 0z','#9e2b25')+F('M56 12q8 5 22-1-6 12 0 24-12 7-22 1z','#6e1a15',.6)+P('M52 18l4 7h8l-6 5 2 8-8-5-8 5 2-8-6-5h8z','#e8c04e')+P('M22 56h16',0,2))]};
+ rise:['#6a3a14',stage('#8a5420','#fbf2da',P('M30 8v50',0,3.6)+C(30,7,3,'#d9a93e')+P('M32 12q14-6 24 0t22-1q-6 12 0 24-12 7-22 1t-24 0z','#9e2b25')+F('M56 12q8 5 22-1-6 12 0 24-12 7-22 1z','#6e1a15',.6)+P('M52 18l4 7h8l-6 5 2 8-8-5-8 5 2-8-6-5h8z','#e8c04e')+P('M22 56h16',0,2))],
+ // the nine decree paintings (docs/art-style.md §11): same 100x64 stage, one bold centred object each
+ a_hunt:['#5e7a42',stage('#7a9858','#f4e9d1',P('M34 11C59 13 66 29 53 55',0,4.2)+P('M34 11C59 13 66 29 53 55','#b67c3a',2.2)+P('M34 12L53 54',0,1.1,.85)+P('M24 44L72 16','#7a4d22',2.4)+P('M67 13l11-1-5 10z','#e4e1d8')+F('M72 16l6-4-5 10z','#b7b3a8')+P('M21 40l8 2-5 7-7-3z','#b23a2e')+P('M27 37l6 1-4 6',0,1.2))],
+ a_feast:['#9a3424',stage('#ba4e3a','#f4e9d1',P('M17 44h66q-6 10-33 10t-33-10z','#d9a93e')+F('M50 44h33q-6 10-33 10z','#b28222',.8)+P('M25 44C26 24 40 19 52 21c12 1 20 8 22 23z','#b56328')+F('M52 21c12 1 20 8 22 23H56q-2-14-4-23z','#874218',.85)+P('M36 27q4 5 2 12M47 25q4 6 2 14M58 27q3 5 1 11',0,1.2,.6)+P('M70 30l9-5 3 5-9 5z','#f4e9d1')+C(81,27,3.5,'#fbf2da')+P('M38 14q-3-4 0-8M50 12q-3-4 0-8M62 15q-3-4 0-7','#fbf2da',1.5,.75))],
+ a_sell:['#c8932e',stage('#e0b954','#fbf2da',P('M50 12v42M37 54h26',0,3)+P('M50 12v42M37 54h26','#e8c04e',1.4)+P('M25 18h50','#d9a93e',2.4)+C(50,12,3.5,'#e8c04e')+P('M27 18l-8 19M27 18l8 19M73 18l-8 19M73 18l8 19',0,1.1)+P('M17 37h20q-2 8-10 8t-10-8z','#d9a93e')+P('M63 37h20q-2 8-10 8t-10-8z','#d9a93e')+coin(23,35)+coin(31,35)+coin(27,30)+P('M66 37q7-12 14 0z','#f4e9d1')+P('M70 31h6',0,1.4))],
+ a_tools:['#3f4f6e',stage('#56688c','#f4e9d1',P('M19 31h14l6-4h28v10h-8l5 15H30l5-15H24z','#8e949c')+F('M52 27h15v10h-8l5 15H50z','#686e76',.85)+P('M22 31h45v3H22z','#cfd3d8')+P('M36 10l24 22','#8a5828',3.4)+P('M52 8l12 11-6 6-12-11z','#d4d8dc')+F('M58 14l6 5-6 6-6-5z','#9ea4ac',.85)+C(24,20,2.2,'#f0b840')+C(30,15,1.6,'#e87424'))],
+ a_clothes:['#4a3560',stage('#654b7e','#f4e9d1',P('M32 14l10-4h16l10 4 12 14-9 7-6-8v28H35V27l-6 8-9-7z','#9e2b25')+F('M52 10h6l10 4 12 14-9 7-6-8v28H52z','#731c18',.8)+P('M40 10q10 9 20 0l-3 8q-7 5-14 0z','#f4e9d1')+C(50,19,3.2,'#e8c04e')+P('M35 49h30','#e8c04e',2.4))],
+ a_pray:['#24365c',stage('#344e82','#f0cf74',C(50,15,9,'#f0cf74',0)+P('M50 6q6 8 0 15q-6-7 0-15z','#f2a628')+F('M50 11q3 4 0 8q-3-4 0-8z','#fbf2da')+P('M42 22h16v24H42z','#f4e9d1')+F('M51 22h7v24h-7z','#d9c9a0',.85)+P('M44 22q1 6 4 6t3-4',0,1.1)+P('M34 46h32l-4 5H38zM45 51h10v4H45zM36 55h28','#d9a93e'))],
+ a_banish:['#5a1a14',stage('#7d2b22','#d9a93e',P('M16 52L80 12','#8a5828',4.2)+P('M16 52L80 12','#c48b48',1.8)+P('M43 26l6-8 6 7M53 25l7-6 3 7','#f4e9d1')+P('M39 34C32 43 37 56 52 56c14 0 20-12 12-22q-6-6-13-4z','#c43a2e')+F('M52 30c9 2 16 11 12 22-3 3-7 4-12 4q4-12 0-26z','#8f2018',.85)+P('M43 32q8 4 17-2','#e8c04e',2.4)+P('M41 44q11 4 21-2M49 33q2 12 1 22','#f4e9d1',1.2,.65))],
+ a_settle:['#3d6a5a',stage('#568a78','#f4e9d1',P('M62 20v-8h6v13','#b5a890')+P('M65 10q4-4 8-2',0,1.3,.75)+P('M30 56V32l20-18 20 18v24z','#f4e9d1')+F('M58 22l12 10v24H58z','#d9c9a0',.85)+P('M23 34l27-25 27 25-6 4-21-19-21 19z','#b23a2e')+P('M44 56V40q6-7 12 0v16z','#8a5a30')+C(53,48,1.4,I,0)+P('M33 37h7v8h-7zM60 37h7v8h-7z','#e8c04e'))],
+ a_court:['#6a2434',stage('#8c384a','#f0cf74',P('M26 14h48v36H26z','#f4e9d1')+F('M56 14h18v36H56z','#d9c9a0',.75)+P('M22 10h56v6H22zM22 48h56v6H22z','#d9a93e')+P('M33 23h34M33 29h24',0,1.4,.65)+C(50,38,8.5,'#9e2b25')+P('M45 40l1-5 4 3 4-3 1 5z','#e8c04e',1))],
+ // cellar, laws and heir tiles (same 100x64 stage)
+ j_ransom:['#c8932e',stage('#e0b954','#fbf2da',P('M39 20l-5-9h32l-5 9z','#b57e22')+P('M30 46c0-15 8-26 20-26s20 11 20 26c0 8-7 10-20 10s-20-2-20-10z','#d9a032')+F('M50 20c12 0 20 11 20 26 0 8-7 10-20 10q4-18 0-36z','#b27a1c',.85)+P('M37 21h26','#9e2b25',3)+coin(26,51)+coin(74,50)+coin(67,54))],
+ j_pardon:['#5e7a42',stage('#7a9858','#f4e9d1',P('M28 14h44v36H28z','#f4e9d1')+F('M55 14h17v36H55z','#d9c9a0',.75)+P('M34 22h32M34 28h24',0,1.4,.65)+C(50,39,7.5,'#7fa35a')+P('M22 50q14-14 34-18','#5a7a36',2)+P('M32 42q-2-7 5-8q2 7-5 8zM44 37q-1-7 6-7q1 6-6 7z','#7fa35a'))],
+ j_execute:['#5a1a14',stage('#7d2b22','#d9a93e',P('M24 44h52v11H24z','#6e4220')+F('M54 44h22v11H54z','#4e2c14',.85)+P('M24 44q26-3 52 0','#8a5828')+P('M24 48L72 10','#8a5828',4.2)+P('M24 48L72 10','#b67c3a',1.6)+P('M61 18C49 9 36 14 34 28c10-2 17 0 24 6z','#cfd3d8')+F('M42 15c-5 2-7 7-8 13 6-1 11 0 16 3-3-6-5-11-8-16z','#9aa0a8',.85))],
+ j_release:['#3d6a5a',stage('#568a78','#f4e9d1',P('M34 32a12 12 0 1 1 0 .1z','#d9a93e',2)+C(22,32,6,'#568a78')+P('M34 32h44','#d9a93e',4.2)+P('M34 32h44','#f0cf74',1.6)+P('M60 32v12h7v-7h5v7h6V32','#d9a93e'))],
+ l_tax:['#c8932e',stage('#e0b954','#fbf2da',P('M24 38h24v16H24z','#d9a93e')+P('M24 38q12-6 24 0q-12 6-24 0z','#f0cf74')+P('M24 44q12 5 24 0M24 49q12 5 24 0',0,1.2)+P('M50 24h24v30H50z','#d9a93e')+F('M63 24h11v30H63z','#b27a1c',.8)+P('M50 24q12-6 24 0q-12 6-24 0z','#f0cf74')+P('M50 30q12 5 24 0M50 36q12 5 24 0M50 42q12 5 24 0M50 48q12 5 24 0',0,1.2))],
+ l_food:['#5e7a42',stage('#7a9858','#f4e9d1',P('M24 48C26 30 38 24 52 24c14 0 24 8 24 24z','#c88b3a')+F('M52 24c14 0 24 8 24 24H56q-2-14-4-24z','#9e6520',.85)+P('M36 30q5 5 3 12M48 28q5 5 3 13M60 30q4 5 2 12',0,1.4,.65)+P('M22 48h56q-4 7-28 7t-28-7z','#e8d6a8'))],
+ l_work:['#3f4f6e',stage('#56688c','#f4e9d1',P('M26 52L72 14','#8a5828',3.8)+P('M74 52L28 14','#8a5828',3.8)+P('M23 12q14-2 22 8l-6 6q-6-6-16-8z','#cfd3d8')+P('M58 10l14 4-4 14q-9-3-12-10z','#cfd3d8')+F('M65 12l7 2-4 14q-4-1-6-4z','#9ea4ac',.85))],
+ l_just:['#8a2620',stage('#a8362c','#f0cf74',P('M50 8l3 6v39h-6V14z','#e4e1d8')+P('M38 46h24','#d9a93e',3)+P('M24 21h52','#d9a93e',2.2)+P('M26 21l-7 17M26 21l7 17M74 21l-7 17M74 21l7 17',0,1.1)+P('M17 38h18q-2 7-9 7t-9-7z','#e8c04e')+P('M65 38h18q-2 7-9 7t-9-7z','#e8c04e'))],
+ l_arms:['#24365c',stage('#344e82','#f0cf74',P('M30 14h40v21q0 15-20 22-20-7-20-22z','#b9b6ac',1.6)+F('M50 14h20v21q0 15-20 22z','#8a877f',.85)+P('M30 27h40M50 14v42','#9e2b25',3.2)+C(50,27,5,'#e8c04e'))],
+ h_seek:['#5c3858',stage('#7a4e74','#f4e9d1',P('M26 26h48l-6 20H32z','#a66a38')+F('M54 26h20l-6 20H54z','#7d4d24',.85)+P('M20 48q30 9 60 0','#8a5828',3)+P('M33 26q17-9 34 0z','#f4e9d1')+P('M41 21l2-8 7 5 7-5 2 8z','#e8c04e'))],
+ h_learn:['#24365c',stage('#344e82','#f0cf74',P('M20 18q15-4 30 4q15-8 30-4v32q-15-4-30 4q-15-8-30-4z','#f4e9d1')+F('M50 22q15-8 30-4v32q-15-4-30 4z','#d9c9a0',.75)+P('M50 22v32M27 28h16M27 35h15M57 28h16M57 35h14',0,1.2,.65)+P('M58 40L79 11q-9 1-16 11z','#fbf2da'))],
+ // Lord's Hall splendour and Story tiles (same 100x64 stage)
+ s_banners:['#8a2620',stage('#a8362c','#f0cf74',P('M26 12h48','#d9a93e',3)+C(25,12,2.5,'#e8c04e')+C(75,12,2.5,'#e8c04e')+P('M32 14h36v38l-18-11-18 11z','#9e2b25')+F('M50 14h18v38l-18-11z','#6e1a15',.75)+P('M36 14v33M64 14v33','#e8c04e',1.8)+P('M43 26l3-6 4 4 4-4 3 6z','#e8c04e'))],
+ s_tapestry:['#4a3560',stage('#654b7e','#f4e9d1',P('M24 12h52','#d9a93e',2.8)+P('M28 14h44v39H28z','#b23a2e')+F('M52 14h20v39H52z','#85221a',.75)+P('M33 19h34v29H33z','#24365c',1.4)+P('M33 19h34v29H33z',0,1.4)+P('M50 23l10 10.5-10 10.5-10-10.5z','#e8c04e')+C(50,33.5,3,'#9e2b25')+P('M28 53h44','#e8c04e',2.4))],
+ s_peacocks:['#2f6a66',stage('#448a84','#f0cf74',P('M50 48C20 46 16 20 34 12c10-4 22-4 32 0 18 8 14 34-16 36z','#2e7a56')+C(32,26,4,'#e8c04e')+C(32,26,2,'#24365c',0)+C(42,17,4,'#e8c04e')+C(42,17,2,'#24365c',0)+C(58,17,4,'#e8c04e')+C(58,17,2,'#24365c',0)+C(68,26,4,'#e8c04e')+C(68,26,2,'#24365c',0)+P('M46 53c0-10 1-16 4-22 3 6 4 12 4 22z','#244e8c')+C(50,29,4.5,'#244e8c')+P('M54 29l5 1-4 2z','#e8c04e',1)+P('M48 24l-2-5M50 24v-5M52 24l2-5','#e8c04e',1.1))],
+ s_fountain:['#3d5a78',stage('#55789c','#f4e9d1',P('M22 44h56q-4 11-28 11t-28-11z','#b9b6ac')+F('M50 44h28q-4 11-28 11z','#8a877f',.8)+P('M45 27h10v17H45z','#a8a49a')+P('M32 27h36q-3 7-18 7t-18-7z','#cfc9be')+P('M50 10v17','#b8dcf0',2.2)+P('M50 14q-12 0-15 13M50 14q12 0 15 13M34 30q-9 3-10 14M66 30q9 3 10 14','#b8dcf0',1.8,.85))],
+ s_statue:['#6a2434',stage('#8c384a','#f0cf74',P('M30 10h40v44H30z','#d9a93e',2)+P('M35 15h30v34H35z','#3a2414')+P('M39 49c1-11 5-14 11-14s10 3 11 14z','#9e2b25')+C(50,27,7,'#e8c49e')+P('M43 26q7-7 14 0','#5a3a22',2.4)+P('M44 30q6 9 12 0','#5a3a22',3)+P('M47 26h2M51 26h2',0,1.4))],
+ s_barge:['#24365c',stage('#344e82','#f0cf74',P('M18 42h64l-10 11H28z','#8a5828')+F('M50 42h32l-10 11H50z','#6a401a',.85)+P('M26 42h48','#e8c04e',2)+P('M32 24h36v18H32z','#f4e9d1')+P('M28 24l6-9h32l6 9z','#9e2b25')+P('M40 15v9M50 15v9M60 15v9','#f4e9d1',2)+P('M16 53q17-4 34 0t34 0','#7aa2c4',2.2))],
+ s_crown:['#c8932e',stage('#e0b954','#fbf2da',P('M28 34C32 16 68 16 72 34z','#9e2b25')+P('M24 48l-4-24 14 11 16-20 16 20 14-11-4 24z','#e8c04e',1.6)+F('M50 15l16 20 14-11-4 24H50z','#c89428',.75)+P('M24 44h52v6H24z','#d9a93e')+C(50,14,3,'#fbf2da')+C(36,47,2.4,'#9e2b25')+C(50,47,2.8,'#244e8c')+C(64,47,2.4,'#9e2b25'))],
+ s_patron:['#5e7a42',stage('#7a9858','#f4e9d1',P('M34 38c0-11 8-17 16-17s16 6 16 17c0 11-7 17-16 17s-16-6-16-17z','#c48238')+F('M50 21c8 0 16 6 16 17 0 11-7 17-16 17z','#9e6222',.8)+P('M58 26L76 8','#7a4d22',4)+P('M74 6l6 6','#d9a93e',2.4)+C(49,38,5.5,'#3a2210')+P('M42 46h14','#d9a93e',2)+P('M48 45L74 10','#f4e9d1',1,.7))],
+ st_tree:['#5e7a42',stage('#7a9858','#f4e9d1',P('M45 54l2-18h6l2 18z','#7a4d22')+P('M38 54q12-4 24 0',0,2)+P('M24 34c-2-14 10-24 26-24s28 10 26 24c-2 8-12 10-26 10s-24-2-26-10z','#3f6e34')+F('M50 10c16 0 28 10 26 24-2 8-12 10-26 10z','#2f5426',.75)+C(38,26,4,'#e8c04e')+C(50,19,4,'#9e2b25')+C(62,27,4,'#e8c04e'))],
+ st_chron:['#6a2434',stage('#8c384a','#f0cf74',P('M26 12h44v40H26z','#9e2b25',1.6)+F('M54 12h16v40H54z','#6e1a15',.75)+P('M26 12h9v40h-9z','#6e1a15')+P('M68 18h6v6h-6zM68 38h6v6h-6z','#e8c04e')+P('M42 22h18v18H42z','#e8c04e',1.2)+P('M44 52v8l4-3 4 3v-8','#d9a93e'))],
+ st_share:['#c8932e',stage('#e0b954','#fbf2da',P('M20 12h60v40H20z','#f4e9d1',1.8)+P('M25 17h50v24H25z','#bfd3e2')+P('M25 34h50v7H25z','#6f8c44')+P('M41 29h18v10H41z','#f4e9d1')+P('M38 29l12-8 12 8z','#9e2b25')+C(72,46,6,'#9e2b25'))],
+ st_ach:['#24365c',stage('#344e82','#f0cf74',P('M34 14h32v14c0 11-7 16-16 16s-16-5-16-16z','#e8c04e')+F('M50 14h16v14c0 11-7 16-16 16z','#c49224',.8)+P('M34 18c-9 0-9 13 0 13M66 18c9 0 9 13 0 13',0,2.4)+P('M46 44h8v7h-8zM36 51h28v4H36z','#d9a93e'))],
+ // Settings tiles (same 100x64 stage)
+ set_snd:['#c8932e',stage('#e0b954','#fbf2da',P('M50 12c-12 0-16 10-16 24l-5 8h42l-5-8c0-14-4-24-16-24z','#e8c04e')+F('M50 12c12 0 16 10 16 24l5 8H50z','#c49224',.8)+C(50,48,4.5,'#b27a1c')+P('M45 12a5 5 0 0 1 10 0',0,2)+P('M22 26q-4 6 0 12M78 26q4 6 0 12','#fbf2da',1.6,.8))],
+ set_time:['#4a3560',stage('#654b7e','#f4e9d1',P('M32 10h36v5H32zM32 49h36v5H32z','#d9a93e')+P('M36 15h28l-11 17 11 17H36l11-17z','#f4e9d1')+F('M40 19h20l-10 12z','#e8c04e',.9)+F('M42 49l8-10 8 10z','#e8c04e',.9))],
+ set_out:['#24365c',stage('#344e82','#f0cf74',P('M24 14h40v36H24z','#f4e9d1')+P('M30 23h24M30 30h20M30 37h14',0,1.4,.65)+P('M52 34h20v-7l12 11-12 11v-7H52z','#e8c04e'))],
+ set_in:['#3d6a5a',stage('#568a78','#f4e9d1',P('M36 14h40v36H36z','#f4e9d1')+P('M44 23h24M44 30h24M44 37h18',0,1.4,.65)+P('M16 34h20v-7l12 11-12 11v-7H16z','#e8c04e'))],
+ set_fs:['#3f4f6e',stage('#56688c','#f4e9d1',P('M22 14h56v36H22z','#f4e9d1',1.8)+P('M28 24v-4h6M72 24v-4h-6M28 40v4h6M72 40v4h-6','#9e2b25',2.6))],
+ // Perk tiles (same 100x64 stage)
+ pk_wood:['#3f6a3e',stage('#5a8c58','#f4e9d1',P('M20 41h46q6 0 6 7t-6 7H20q-6 0-6-7t6-7z','#8a5828')+P('M20 41q6 0 6 7t-6 7','#d9b67a')+P('M44 43L68 12','#8a5828',3.8)+P('M62 12l14 6-7 13q-8-4-11-11z','#cfd3d8')+F('M68 15l8 3-7 13q-4-2-6-5z','#9ea4ac',.8))],
+ pk_build:['#b67c28',stage('#d49a40','#fbf2da',P('M26 52V20h10v22h34v10z','#d9a93e')+P('M31 25v20M39 47h24',0,1.1,.55)+P('M46 34L72 10','#7a4d22',3.8)+P('M62 8l14 10-6 7-14-10z','#8a5828'))],
+ pk_frugal:['#6f8448',stage('#8ea260','#f4e9d1',P('M39 20l-4-8h30l-4 8z','#c8b07a')+P('M30 46c0-15 8-26 20-26s20 11 20 26c0 7-7 9-20 9s-20-2-20-9z','#e6d4a4')+F('M50 20c12 0 20 11 20 26 0 7-7 9-20 9q4-17 0-35z','#c7b07a',.8)+P('M37 21h26','#8a5828',2.6)+P('M45 34q5-7 10 0M50 29v16',0,1.5,.7))],
+ pk_hardy:['#9a3e28',stage('#ba5840','#f4e9d1',P('M30 14h40v21q0 15-20 22-20-7-20-22z','#8a5828',1.6)+F('M50 14h20v21q0 15-20 22z','#6a3e1a',.85)+P('M30 22h40M30 34h40','#b9b6ac',2)+P('M50 23c-4-5-11-2-11 4 0 5 11 12 11 12s11-7 11-12c0-6-7-9-11-4z','#e8c04e'))],
+ pk_healer:['#3d6a5a',stage('#568a78','#f4e9d1',P('M26 32h48q-3 22-24 22t-24-22z','#b9b6ac')+F('M50 32h24q-3 22-24 22z','#8a877f',.8)+P('M24 30h52v4H24z','#cfc9be')+P('M52 30L69 11','#8a5828',4.4)+P('M32 29q2-12 12-15q-2 11-12 15zM42 29q5-10 13-10q-4 9-13 10z','#7fa35a'))],
+ pk_cheer:['#7a2a42',stage('#9c405c','#f0cf74',P('M32 22h30v31H32z','#c48238')+F('M49 22h13v31H49z','#9a5e20',.8)+P('M62 27q11 0 11 9t-11 9',0,3.6)+P('M29 22q5-10 13-7q6-8 14-1q8-3 9 8z','#fbf2da')+P('M32 33h30M32 45h30','#d9a93e',2))]};
 })();
 
 const nbTile=(i,m,k,name,note,off,cl)=>`<button class="nbt${cl?' '+cl:''}" data-act="rival" data-i="${i}" data-m="${m}" ${off?'disabled':''}><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${NBART[k][0]}">${NBART[k][1]}</svg><span class="t">${name}<small>${note}</small></span></button>`;
@@ -17353,8 +17456,8 @@ function nbMore(k){NBF=NBF===k?'':k;document.querySelectorAll('.nbpage .nbfold')
   const el=NBF&&document.querySelector(`.nbpage .nbfold[data-k="${NBF}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({block:'start',behavior:'smooth'})}
 // the great families' heads as medallions (the first three), ringed red when your agent says one is plotting
 function nbMedals(i){const rv=rivals()[i],fs=vFams(rv);if(!fs.length)return '';const ag=agOf(i);
-  return `<button class="nbmeds" data-act="nbmore" data-k="fam" aria-expanded="${NBF==='fam'}" aria-label="The great families">`+fs.slice(0,3).map(F=>{const fl=vFeel(F,ag);
-    return `<span class="nbmed ${fl[0]}"><svg viewBox="0 0 50 58" aria-hidden="true"><path d="M13 30L9 56l8-5 6 6 3-25zM37 30l4 26-8-5-6 6-3-25z" fill="${F.col}" stroke="#2d1c10" stroke-width="1.3" stroke-linejoin="round"/></svg><i>${vKinPt(F.hd,F.col,40)}</i><b class="${F.nm.length>8?'long':''}">${vCap(vFamPl(F).slice(4))}</b></span>`}).join('')+(fs.length>3?`<em>+${fs.length-3}</em>`:'')+'</button>'}
+  return `<button class="nbmeds" data-act="nbmore" data-k="fam" aria-expanded="${NBF==='fam'}" aria-label="The great families">`+fs.slice(0,3).map(F=>{const fl=vFeel(F,ag),nm=vCap(vFamPl(F).slice(4));
+    return `<span class="nbmed ${fl[0]}"><svg viewBox="0 0 50 58" aria-hidden="true"><path d="M13 30L9 56l8-5 6 6 3-25zM37 30l4 26-8-5-6 6-3-25z" fill="${F.col}" stroke="#2d1c10" stroke-width="1.3" stroke-linejoin="round"/></svg><i>${vKinPt(F.hd,F.col,40)}</i><b class="${nm.length>8?'long':''}">${nm}</b></span>`}).join('')+(fs.length>3?`<em>+${fs.length-3}</em>`:'')+'</button>'}
 // your own bond on a house's page (mock-up 5): your vassal or kin's seat, its loyalty bar and the tribute dial; your overlord, what you pay. Ties among the others are nbTiesHTML, in the folded story
 const loyBar=l=>{const w=Math.max(4,Math.round(clamp(l,0,100)));return `<div class="loy"><div class="ltrack"><span style="width:${w}%;background-size:${Math.round(1e4/w)}% 100%"></span></div><b>${loyWord(l)}</b></div>`};// the fill shows its own slice of the red-to-green scale, a sliver even near 0
 function nbBondHTML(i){const rv=rivals()[i];let h='';
@@ -17774,7 +17877,8 @@ document.addEventListener('click',e=>{
   else if(a==='crepgo'){const r=famReplace(t.dataset.k,+t.dataset.id);HO.crep=null;if(r){auPlay('decree');toast(r)}refresh()}
   else if(a==='famact'){const r=famAct(+t.dataset.id,t.dataset.k);if(r){auPlay('tap');toast(r)}refresh();if(BI&&BI.fams)$('#binfo').innerHTML=binfoHTML()}
   else if(a==='perks'){auPlay('tap');openBinfo({perks:1})}
-  else if(a==='learn'){const s=byId(+t.dataset.id);learnPerk(s,t.dataset.k);if(G.settlers.some(o=>o.perkPts>0))$('#binfo').innerHTML=binfoHTML();else closeBinfo()}
+  else if(a==='learn'){const s=byId(+t.dataset.id);learnPerk(s,t.dataset.k);if(BI&&BI.perks){if(G.settlers.some(o=>o.perkPts>0))$('#binfo').innerHTML=binfoHTML();else closeBinfo()}else{refresh();if(PERS){$('#penl').innerHTML=personHTML()}}}
+  else if(a==='learnall'){const pp=G.settlers.filter(o=>o.perkPts>0);let n=0;for(const s of pp){while(s.perkPts>0){const k=perkOffer(s)[0];if(!k)break;s.perkPts--;s.perks.push(k);s.po=null;n++}}if(n){auPlay('levelup');log(`${n} folk followed their trade and learned a new perk.`,'good')}closeBinfo();refresh()}
   else if(a==='perktag'){const s=byId(+t.dataset.id),P=PERKS[t.dataset.t];auPlay('tap');if(s&&P)toast(P.n+': '+P.d+(P.job&&s.job!==P.job?` Sleeps while ${s.name} is not ${PJOB[P.job].toLowerCase()}.`:''))}
   else if(a==='snd'){AU.on=!AU.on;auApply();if(view==='house'&&G)renderHouse();if(!$('#start').hidden)$('#startIcons').innerHTML=stIconsHTML()}
   else if(a==='mus'){AU.music=!AU.music;auApply();if(view==='house'&&G)renderHouse()}
@@ -18301,25 +18405,25 @@ function famPageHTML(id){const L=famL(id);if(!famRow(L)||!famLive(id).length){FA
   const T=(L.t||[]).slice().reverse();
   b+=illumH('What they remember')+(T.length?`<div class="parch card fmrem">${T.map(x=>`<p class="${x.v>0?'up':'dn'}">${x.v>0?'✓':'✗'} ${x.x}.</p>`).join('')}</div>`:`<div class="sub">Nothing you have done has stuck with them yet, for good or ill.</div>`);
   if(famSecLive(L))b+=`<div class="parch card fmrem fmsec"><p><b>Your spymaster knows:</b> ${L.sec.t}</p><p class="sub">Held over them, it sends them away with no grudge when they come to complain. Used once, and secrets leak.</p></div>`;
-  const btn=(k,t,sub)=>{const w=famActWhy(id,k);return `<button class="btn decree" data-act="famact" data-id="${id}" data-k="${k}"${w?' disabled':''}>${ic(k==='grant'?'gold':'chapel',24)}<span class="t">${t}<small>${w||sub}</small></span></button>`};
-  b+=illumH('What you can do')+btn('grant','Grant them a favour',`${famGrantCost(id)} gold.${f==='grudge'?' Dearer while they hold a grudge, and it does less.':' They will remember it.'}`)
-    +btn('honour','Honour their dead',(()=>{const d=famUnhon(L);return d?`${famHonCost()} food. A cup raised to ${d.n.split(' ')[0]}.`:''})())
-    +famDemHTML(L)+famRaiseHTML(L)
-    +`<button class="btn" data-act="fams">All the families</button>`;
+  const btn=(k,ak,t,sub)=>{const w=famActWhy(id,k),a=NBART[ak]||NBART.gift;return `<button class="nbt act" data-act="famact" data-id="${id}" data-k="${k}"${w?' disabled':''}><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${a[0]}">${a[1]}</svg><span class="t">${t}<small>${w||sub}</small></span></button>`};
+  b+=illumH('What you can do')+`<div class="nbtiles actiles c2">`+btn('grant','gift','Grant them a favour',`${famGrantCost(id)} gold${f==='grudge'?' · grudge':''}`)
+    +btn('honour','a_pray','Honour their dead',(()=>{const d=famUnhon(L);return d?`${famHonCost()} food · ${d.n.split(' ')[0]}`:''})())
+    +'</div>'+famDemHTML(L)+famRaiseHTML(L)
+    +`<button class="btn" data-act="fams" style="margin-top:8px">All the families</button>`;
   return illumPage({kind:'A family of the hold',title:famNm(L),pic:famHomePic([L]),body:b,maud:[f==='grudge'?'sigh':'smile',n===1&&!famFsN(L)?'A lone soul is not a family yet. Give it time, and a wedding.':FAMMAUD2[pw+f]]})}
 let FAMPG=null;
 // part D: a demand waiting on their page (Grant it, Refuse), and Raise them up: one greyed button with the reason, or the four rungs
 function famDemHTML(L){const d=L.dm;if(!d)return '';const D=FAMDEM[d.k],b=(k,t,sub)=>{const w=famActWhy(L.id,k);return `<button class="btn sm${k==='dyes'?' wax':''}" data-act="famact" data-id="${L.id}" data-k="${k}"${w?' disabled':''}><span class="t">${t}<small>${w||sub}</small></span></button>`};
   return `<div class="parch card fmrem fmdem"><p><b>They ask:</b> ${famDemW(L,d.k)}. They will wait another ${nDays(Math.max(1,d.u-G.day))} for an answer.</p><div class="btnrow2">${b('dyes','Grant it',d.a+' '+D.r)}${b('dno','Refuse','They will mind')}</div></div>`}
 function famRaiseHTML(L){const id=L.id,g=famRaiseGate(L);
-  if(g)return `<button class="btn decree" disabled>${ic('hall',24)}<span class="t">Raise them up<small>${g}</small></span></button>`;
+  if(g){const a=NBART.s_banners;return `<button class="nbt act wide" disabled><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${a[0]}">${a[1]}</svg><span class="t">Raise them up<small>${g}</small></span></button>`}
   const S=famRungSeat(L),M=famRungMatch(L),N=famRungLand(L);
-  const btn=(k,icn,t,sub)=>{const w=famActWhy(id,k);return `<button class="btn decree" data-act="famact" data-id="${id}" data-k="${k}"${w?' disabled':''}>${ic(icn,24)}<span class="t">${t}<small>${w||sub}</small></span></button>`};
-  return illumH('Raise them up')+'<div class="sub">Every rung buys their goodwill, and makes them stronger. Once a year.</div>'
-    +btn('rseat','hall','A seat on the council',Array.isArray(S)?`${S[1].name} as ${COUNCIL[S[0]].n.toLowerCase()}. ${councillor(S[0]).name} is passed over.`:'')
-    +btn('rmatch','heart','A match into the blood',Array.isArray(M)?`${M[1].name} put forward for ${M[0].name}. The suitors' card decides.`:'')
-    +btn('rland','field','Land of their own',Array.isArray(N)?`${N[0].length===1?firstName(N[0][0])+' leaves':capW(N[0].length)+' of them leave'} for ${famFarmNm(L,N[0])}. 10 food, 10 wood.`:'')
-    +btn('rnseat','keep',"A neighbour's seat",'')}
+  const btn=(k,ak,t,sub)=>{const w=famActWhy(id,k),a=NBART[ak]||NBART.a_court;return `<button class="nbt act" data-act="famact" data-id="${id}" data-k="${k}"${w?' disabled':''}><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${a[0]}">${a[1]}</svg><span class="t">${t}<small>${w||sub}</small></span></button>`};
+  return illumH('Raise them up')+'<div class="sub">Every rung buys their goodwill, and makes them stronger. Once a year.</div><div class="nbtiles actiles c2">'
+    +btn('rseat','a_court','A seat on the council',Array.isArray(S)?`${S[1].name} as ${COUNCIL[S[0]].n.toLowerCase()}`:'')
+    +btn('rmatch','h_seek','A match into the blood',Array.isArray(M)?`${M[1].name} for ${M[0].name}`:'')
+    +btn('rland','a_settle','Land of their own',Array.isArray(N)?`${famFarmNm(L,N[0])} · 10f, 10w`:'')
+    +btn('rnseat','s_banners',"A neighbour's seat",'')+'</div>'}
 // the line on a person's card: "of the Thatchers", once they have kin in the hold or the hold is a Village (a tap opens the family)
 function famCardLine(s){if(s.fm==null||bloodOf(s))return '';const L=famL(s.fm);if(!famRow(L))return '';const kin=famLive(L.id).length>1;if(!kin)return '';// a lone soul is not "of" their own folk
   const n=famName(L);return famOn()&&!G.over?`<button class="cgo fmof" data-act="fampg" data-id="${L.id}">of ${n} ›</button>`:` <span class="fmof">of ${n}</span>`}
@@ -18350,7 +18454,7 @@ function binfoHTML(){
   else if(!site)h+=`<div class="sub">Nobody needs to work here. It serves the whole hold.</div>`;
   if(r)h+=`<h3 class="sh">Lives here</h3>`+(r.length?pchips(r):'<div class="sub">Empty for now.</div>');
   if(t==='chapel'&&!site&&G.built.chapel)h+=relicHTML();
-  {const ac=ACTBLD[t];if(ac&&!site&&(G.built[t]||t==='hall'))h+=illumH('What you can do here')+ac.map(actBtn).join('')}
+  {const ac=ACTBLD[t];if(ac&&!site&&(G.built[t]||t==='hall'))h+=illumH('What you can do here')+actTiles(ac)}
   return illumPage({kind:site?'Being built':lt?lt+' building':'Building',title:n,seal:waxSeal(ICONS[t]?t:'hall'),pic:bldScene(seat,seat===t&&G.built[t]?lv(t):null),body:illumHs(h)});
 }
 // the sheet behind a top-bar number: what it is doing, the law that touches it, and the acts that help
@@ -18383,19 +18487,23 @@ function sheetHTML(k){
   let h=`<div class="sub">${RESTIP[k]} Yesterday: ${Math.abs(d)<.05?'no change':(d>0?'+':'')+d.toFixed(1)}${k==='food'?`. The stores hold ${foodCap()}${G.food>=foodCap()?'. Full: extra food is lost. A granary or a feast helps':''}`:''}.</div>`;
   if(k==='food')h+=foodSrcHTML();
   if(lk){const L=LAWS[lk];h+=illumH('The law')+`<div class="sub"><b>${L.n}, ${lawOpt(lk).n.toLowerCase()}.</b> ${lawOpt(lk).d}</div><button class="btn" data-act="gofix" data-k="law:${lk}">Change the laws</button>`}
-  const ac=ACTRES[k]||[];if(ac.length)h+=illumH('What you can do')+ac.map(actBtn).join('');
+  const ac=ACTRES[k]||[];if(ac.length)h+=illumH('What you can do')+actTiles(ac);
   if(RESJOB[k])h+=`<button class="btn" data-act="jobgo" data-k="${RESJOB[k]}">See who works it</button>`;
   return illumPage({kind:'Stores',title:`${l}: ${fmtC(G[k])}`,pic:k==='food'?larderPic():'',body:h});
 }
 // everyone with a perk point on one sheet: each row offers their job's perk or one for the hold
 const PJOB={farm:'Farming',wood:'Woodcutting',stone:'Mining',build:'Building',guard:'Guarding'};
+const PKART={green:'l_food',seedsman:'l_food',logger:'pk_wood',carpenter:'pk_wood',delver:'l_work',prospector:'l_work',builder:'pk_build',architect:'pk_build',veteran:'war',sentinel:'war',quiet:'spy',frugal:'pk_frugal',hardy:'pk_hardy',healer:'pk_healer',cheerful:'pk_cheer'};
+function perkPickHTML(s){const os=perkOffer(s);if(!os.length)return '';
+  return `<div class="nbtiles actiles c2">${os.map(k=>{const P=PERKS[k],a=NBART[PKART[k]]||NBART.h_learn;
+    return `<button class="nbt act" data-act="learn" data-id="${s.id}" data-k="${k}"><svg viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="background:${a[0]}">${a[1]}</svg><span class="t">${P.n}<small>${P.d}</small></span></button>`}).join('')}</div>`}
 function perkSheetHTML(){
   const pp=G.settlers.filter(s=>s.perkPts>0);
-  let h=`<div class="sub">${pp.length?'Each can take one calling: get better at their own work, or help the whole hold.':'Nobody is waiting to learn a perk.'}</div>`;
+  let h=`<div class="sub">${pp.length?'Choose each person’s calling: grow stronger in their trade, or help the whole hold.':'Nobody is waiting to learn a perk.'}</div>`;
+  if(pp.length>=2)h+=`<button class="btn wax" data-act="learnall" style="margin:6px 0 4px"><span class="t">Let all ${pp.length} follow their trade<small>Picks each person’s job perk at once</small></span></button>`;
   for(const s of pp){
-    const lv=s.perks.length?10:5;
-    h+=`<div class="pkrow"><button class="pwho" data-act="whoat" data-id="${s.id}">${portrait(s,46)}<span><b>${s.name}</b><small>${isChild(s)?'Child':jobTitle(s)}, level ${lv} perk${s.perkPts>1?' (2 waiting)':''}</small></span></button>`
-      +perkOffer(s).map(k=>{const P=PERKS[k];return `<button class="btn" data-act="learn" data-id="${s.id}" data-k="${k}"><span class="t">${P.n}<small>${P.job?PJOB[P.job]:'For the hold'}: ${P.d[0].toLowerCase()+P.d.slice(1)}</small></span></button>`}).join('')+'</div>';
+    const lv=s.perks.length?10:5,has=(s.perks||[]).map(k=>PERKS[k]&&PERKS[k].n).filter(Boolean).join(', ');
+    h+=`<div class="parch card pkrow"><button class="pwho" data-act="whoat" data-id="${s.id}"><span class="cnpt">${portrait(s,44)}</span><span><b>${s.name}</b><small>${isChild(s)?'Child':jobTitle(s)} · level ${lv}${s.perkPts>1?' (2 waiting)':''}${has?' · has '+has:''}</small></span></button>${perkPickHTML(s)}</div>`;
   }
   return illumPage({kind:'Training',title:'Ready to learn',seal:waxSeal('build'),body:h,maud:pp.length?['smile','Old dogs, new tricks. I have seen it happen. Once.']:null});
 }
@@ -18544,7 +18652,13 @@ function seasonReport(){
 }
 function daily(){if(!G||G.over)return;achKick();if(!(G.tut>=0))LSMS=Math.max(0,LSMS-DAYMS[speed||1]);Y1Q=Math.max(0,Y1Q-DAYMS[speed||1]);renderTop();{const n=noteOn(),k=n?n.id:'';if(k!==NOTEK){NOTEK=k;if(view==='house')renderHouse()}}if(view==='hold')renderHold();renderTip();}
 /* ---------- boot ---------- */
-document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=ic(el.dataset.ic,el.classList.contains('seal')?22:18)});
+const TABEMB={
+  hold:'<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26V12h4v3h4v-4h4v4h4v-3h4v14H6z" fill="currentColor" opacity=".94"/><path d="M13 26v-7a3 3 0 0 1 6 0v7" fill="#2a160c"/><path d="M16 11V5m0 0 6 2.5L16 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 17h2v3H9zm12 0h2v3h-2z" fill="#2a160c"/></svg>',
+  folk:'<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="10" r="3.6" fill="currentColor"/><path d="M10 25c0-4.5 2.5-7.5 6-7.5s6 3 6 7.5H10z" fill="currentColor"/><circle cx="8.5" cy="13" r="2.6" fill="currentColor" opacity=".78"/><path d="M4 25c0-3.5 1.8-5.8 4.5-5.8 1.2 0 2.2.5 3 1.3" fill="currentColor" opacity=".78"/><circle cx="23.5" cy="13" r="2.6" fill="currentColor" opacity=".78"/><path d="M28 25c0-3.5-1.8-5.8-4.5-5.8-1.2 0-2.2.5-3 1.3" fill="currentColor" opacity=".78"/><path d="M13.5 6.8 14.5 4.5 16 5.8 17.5 4.5 18.5 6.8z" fill="currentColor"/></svg>',
+  build:'<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 24 20 12" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M16 7.5 24.5 16l-3 3L13 10.5z" fill="currentColor"/><path d="M24 24 14 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".82"/><path d="M9 9.5 14 14l-3 3-3.5-3.5z" fill="currentColor" opacity=".82"/></svg>',
+  house:'<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7.5 6.5h17v10.5c0 5.8-8.5 9.5-8.5 9.5S7.5 22.8 7.5 17V6.5z" fill="currentColor" opacity=".94"/><path d="M11.5 17.5 13 12l3 2.8 3-2.8 1.5 5.5z" fill="#2a160c"/><path d="M11.5 19.2h9" stroke="#2a160c" stroke-width="1.4" stroke-linecap="round"/></svg>'
+};
+document.querySelectorAll('[data-ic]').forEach(el=>{const k=el.dataset.ic;el.innerHTML=el.classList.contains('seal')&&TABEMB[k]?TABEMB[k]:ic(k,el.classList.contains('seal')?22:18)});
 ['click','touchend','keydown'].forEach(ev=>document.addEventListener(ev,auUnlock,true));
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;try{if(document.hidden)AU.ctx.suspend();else if(AU.on)AU.ctx.resume()}catch(e){}});
 auApply();
