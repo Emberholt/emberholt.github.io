@@ -19,6 +19,7 @@
   --rubric:#8e2b1d; --rubric2:#b43a27; --gold:#b98a2c; --gold2:#e0b954;
   --moss:#4f6f2c; --lapis:#2e4d78; --plum:#6b3f78; --wood-ic:#7a4f24; --stone-ic:#5d6e76;
   --f-display:'IM Fell English SC',Georgia,'Times New Roman',serif;
+  --f-head:var(--f-display);
   --f-title:'UnifrakturCook','IM Fell English SC',Georgia,serif;
   --f-body:'Crimson Pro',Georgia,'Times New Roman',serif;
   --paper:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .38 0 0 0 0 .24 0 0 0 0 .08 0 0 0 .3 -.04'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>");
@@ -475,6 +476,9 @@ canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100
 .achl.tapl span{display:grid;gap:2px;line-height:1.2;flex:1;min-width:0}
 .achl.tapl b{font-family:var(--f-display);font-weight:400;font-size:16.5px;color:#d6e0f0}
 .achl.tapl li.got b{color:#26160a}
+/* houses that were, at the foot of the Feats page (achPastHTML): a heading row, then each past house with its shield */
+.achl.tapl li.achsec{display:block;margin-top:10px;padding:8px 4px 2px;border:0;background:none;text-align:center}.achl.tapl li.achsec b{display:block;font-family:var(--f-display);font-size:17px;letter-spacing:.08em;color:#e9c96e}.achl.tapl li.achsec small{display:block;color:#c9d2e2;font-size:13px}
+.achl.tapl li.past .achic{background:#f3e3bc;overflow:hidden}.achl.tapl li.past .achic svg{width:24px;height:auto}
 .achl.tapl .pips{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
 .achl.tapl .pips i{width:7px;height:7px;border-radius:50%;border:1.2px solid #a8791c;opacity:.55}
 .achl.tapl .pips i.on{background:#e0b84a;opacity:1}
@@ -977,9 +981,9 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 .ccard .cs{position:absolute;right:-8px;bottom:-6px;width:30px}.ccard .cs svg{width:30px;height:auto}
 .ccard .ct{flex:1;min-width:0}.ccard .k{display:block;font-family:var(--f-display);font-size:12px;letter-spacing:.12em;color:var(--rubric);text-transform:uppercase}
 .ccard b{display:block;font-family:var(--f-title);font-size:24px;line-height:1.1;overflow-wrap:anywhere}.ccard small{display:block;font-size:14px;color:var(--ink2);line-height:1.3}.ccard .go{font-family:var(--f-display);font-size:24px;color:var(--rubric)}
-.dfold,.pfold{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;background:rgba(255,250,232,.55);border:1.5px solid #b08a4a;border-radius:6px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dfold{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;background:rgba(255,250,232,.55);border:1.5px solid #b08a4a;border-radius:6px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .dfold .k{display:block;font-family:var(--f-display);font-size:13px;letter-spacing:.08em;color:var(--ink2)}.dfold b{font-family:var(--f-display);font-weight:400;font-size:19px;letter-spacing:.04em;color:var(--rubric)}.dfold small{color:var(--ink2);font-size:14px}
-.dfold .ar,.pfold .ar{font-size:22px;color:var(--rubric);transition:transform .2s}.dfold[aria-expanded=true] .ar,.pfold[aria-expanded=true] .ar{transform:rotate(90deg)}
+.dfold .ar{font-size:22px;color:var(--rubric);transition:transform .2s}.dfold[aria-expanded=true] .ar{transform:rotate(90deg)}
 /* the Build tab's More buildings and Not yet bars: parchment like the cards beside them, not grey on the wood (hunt 19) */
 .dcat.dfold{box-sizing:border-box;margin:12px 0 0;background:var(--paper),radial-gradient(ellipse at 28% 18%,#f3e6c2 0%,#e8d6a8 52%,#d4bb84 100%);border:1px solid var(--edge);border-radius:5px;box-shadow:inset 0 0 22px rgba(120,80,30,.45),inset 0 0 2px rgba(60,35,10,.7),0 3px 8px rgba(0,0,0,.55);color:var(--rubric)}
 .dcat.dfold .chev{color:var(--rubric)}
@@ -996,10 +1000,6 @@ body:has(#modal:not([hidden])) #top .seg,body:has(#binfo:not([hidden])) #top .se
 .irow{display:flex;justify-content:space-evenly;gap:8px;width:100%;padding-inline:4px}
 .irow button{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 1 0;min-width:0;max-width:86px;min-height:44px;padding:0;background:none;border:0;color:#5a3a1e;font-family:var(--f-display);font-size:12.5px;letter-spacing:.04em;text-align:center;line-height:1.15;cursor:pointer}
 .irow i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,#6a4426,#3e2614);color:#f3e2b8;box-shadow:0 2px 5px rgba(0,0,0,.35),inset 0 0 0 2px rgba(201,162,58,.6)}.irow i svg{width:22px;height:22px}
-.stpast{width:100%;display:grid;gap:6px}.stpast[hidden]{display:none}
-.pfold{font-family:var(--f-display);font-size:17px;letter-spacing:.06em;color:#5a3a1e}.pfold .pbest{display:block;font-family:var(--f-body);font-size:14px;letter-spacing:0;color:var(--ink2)}
-.plist{text-align:left}.plist .ph{display:flex;gap:10px;align-items:center;padding:8px 4px;border-top:1px dashed #b89a68}.plist .ph svg{width:32px;height:auto;flex:none}
-.plist .ph b{display:block;font-family:var(--f-title);font-size:18px;line-height:1.15}.plist .ph small{display:block;font-size:14px;color:var(--ink2);line-height:1.3}
 /* Sister Maud, the chronicler: her notes in the news log, and her name and face in the Chronicle */
 #chron li.scribe{font-style:italic;color:var(--ink2);border-color:rgba(110,60,110,.45)}#chron li.scribe .ci{color:var(--plum)}
 .maudby{display:flex;align-items:center;gap:10px;margin:2px 0 10px}.maudby p{margin:0;font-style:italic;color:var(--ink2);font-size:14px}.maudpic{flex:none;filter:drop-shadow(0 1px 1px rgba(42,27,16,.25))}
@@ -1718,9 +1718,10 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 #start.folio-on .folio-in::-webkit-scrollbar{display:none}
 #start:not(.folio-on) .folio-head{display:none}
 #start.folio-on .folio-head{text-align:center;flex:none}
-#start.folio-on .f-title{display:flex;align-items:center;justify-content:center;margin:0;font-family:inherit;font-weight:inherit;font-size:clamp(26px,7.6vw,31px);line-height:1;color:#2d1c10;letter-spacing:.04em}
-#start.folio-on .f-title .ecap{font-size:1.12em;padding:.07em .16em .04em;margin:0 .06em 0 0;vertical-align:0;animation:fGold 4.8s ease-in-out infinite}
-#start.folio-on .f-eye{margin:1px 0 0;font:italic 12px var(--f-body);color:#7a241b;letter-spacing:.03em}
+/* the title in blackletter after its painted E, the red line above it (his pick 2026-12-16: the old start screen's title, back) */
+#start.folio-on .f-title{display:flex;align-items:center;justify-content:center;margin:0;font-family:var(--f-title);font-weight:700;font-size:clamp(34px,10.5vw,44px);line-height:1;color:var(--ink);letter-spacing:0;text-shadow:0 0 18px rgba(224,120,40,.35),1px 1px 0 rgba(185,138,44,.4)}
+#start.folio-on .f-title .ecap{font-size:.95em;padding:.07em .16em .04em;margin:0 .06em 0 0;vertical-align:0;animation:fGold 4.8s ease-in-out infinite}
+#start.folio-on .f-eye{margin:0 0 3px;font:14px var(--f-display);color:#8e2b1d;letter-spacing:.07em}
 #start.folio-on .dv{display:none}
 #start.folio-on .lead{margin:0;font-size:12px;line-height:1.2;color:#4a3016;text-align:center}
 #start.folio-on .ccard{min-height:50px;padding:6px 8px;gap:8px;background:linear-gradient(180deg,#a82d24,#781913);border:1.8px solid #2d1c10;color:#fbf2da;box-shadow:inset 0 0 0 1.2px rgba(217,169,62,.55),0 2px 6px rgba(45,28,16,.38)}
@@ -1747,7 +1748,7 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 #start.folio-on .irow{gap:7px;margin-top:0}
 #start.folio-on .irow .ibtn{width:28px;height:28px}
 #start.folio-on .irow .ibtn svg{width:14px;height:14px}
-@media (max-height:680px){#start.folio-on .lead{display:none}#start.folio-on .f-title{font-size:20px}#start.folio-on .f-eye{font-size:10.5px}#start.folio-on .ccard{min-height:42px;padding:4px 7px}#start.folio-on .ccard small{display:none}#start.folio-on .f-newbtn{padding:4px 8px;font-size:12px}#start.folio-on .irow .ibtn{width:24px;height:24px}}
+@media (max-height:680px){#start.folio-on .lead{display:none}#start.folio-on .f-title{font-size:28px}#start.folio-on .f-eye{font-size:11px;margin-bottom:1px}#start.folio-on .ccard{min-height:42px;padding:4px 7px}#start.folio-on .ccard small{display:none}#start.folio-on .f-newbtn{padding:4px 8px;font-size:12px}#start.folio-on .irow .ibtn{width:24px;height:24px}}
 @keyframes fSpin{to{transform:rotate(360deg)}}
 @keyframes fSun{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.18)}}
 @keyframes fSmoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.78}100%{opacity:0;transform:translate(18px,-46px) scale(2.4)}}
@@ -1909,7 +1910,7 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
       <div id="startA" class="spage">
       <div id="startPic" class="bookb stpic"></div>
       <div class="folio-in">
-      <div class="folio-head"><h1 class="title f-title"><span class="ecap">E</span>mberholt</h1><p class="f-eye">A small hold, a long line</p></div>
+      <div class="folio-head"><p class="f-eye">A small hold, a long line</p><h1 class="title f-title"><span class="ecap">E</span>mberholt</h1></div>
       <i class="dv" aria-hidden="true"></i>
       <p class="lead">Lead a family through hard winters, war and quarrels, and keep the bloodline alive.</p>
       <div id="startWarn" class="stwarn" role="note" hidden></div>
@@ -1927,7 +1928,6 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
       </div>
       <button class="btn wax" id="sharedBtn" data-act="shared" hidden>Start from the shared hold</button>
       <div class="irow" id="startIcons"></div>
-      <div id="startPast" class="stpast" hidden></div>
       </div>
       </div>
       <div id="startB" class="spage" hidden></div>
@@ -2928,7 +2928,7 @@ function chronBeats(ps){
   }
   return out;
 }
-function chronScene(b,isEnd,used){
+function chronScene(b,isEnd,used,needOne){
   const pl=b.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const C=typeof CHBAN!=='undefined'?CHBAN:{},W=typeof WONBAN!=='undefined'?WONBAN:{},I=typeof INHBAN!=='undefined'?INHBAN:{};
   const rules=[
@@ -2953,29 +2953,26 @@ function chronScene(b,isEnd,used){
     used.add('hold');pick={k:'hold',svg:holdPic(holdSnap()),ttl:'The Hold Today'};
   } else {
     for(const [re,k,src,ttl] of rules){if(src&&re.test(pl)&&!used.has(k)){pick={k,src,ttl};used.add(k);break}}
-    if(!pick){
-      for(const [re,k,src,ttl] of rules){if(src&&re.test(pl)){pick={k,src,ttl,dup:1};break}}
-    }
-    if(!pick){
-      const fb=[['folk',W.folk,'By the Hearth'],['land',W.land,'The Seasons'],['feast',I.feast,'In the Hall'],['gold',W.gold,'The Ledger']];
+    if(!pick&&needOne){
+      const fb=[['founding',C.founding,'Early Days'],['land',W.land,'The Seasons'],['feast',I.feast,'In the Hall'],['gold',W.gold,'The Ledger'],['abbey',I.abbey,'Quiet Days'],['bridge',I.bridge,'The Valley'],['folk',W.folk,'By the Hearth']];
       for(const [k,src,ttl] of fb){if(src&&!used.has(k)){pick={k,src,ttl};used.add(k);break}}
     }
   }
   const short=pl.length>102?pl.slice(0,98).replace(/\s+\S*$/,'').replace(/[.,;:!?]+$/,'')+'…':pl;
   return {pick,short,full:b,more:pl.length>102};
 }
-function chronHTML(){const c=chronicle(),K=typeof kinBook==='function'?kinBook():{};
+function chronHTML(){const c=chronicle(),K=typeof kinBook==='function'?kinBook():{},used=new Set();
   const body=c.parts.map((x,ci)=>{
     const kf=x.id!=null&&K[x.id]&&typeof kinFace==='function'?`<span class="cnpt">${kinFace(K[x.id],44)}</span>`:'';
     const isEnd=ci===c.parts.length-1&&x.id==null;
-    const beats=chronBeats(x.p),used=new Set(),vis=[],extra=[];let lastYr='';
+    const beats=chronBeats(x.p),vis=[],extra=[];let lastYr='';
     beats.forEach((b,i)=>{
       const same=/^(?:That|The) same year\b/.test(b);
       const lm=b.match(/^(?:In|Then,\s*in|Between|The year|By|From)\s+(1\d{3})\b/);
       const ym=same&&lastYr?null:(lm||b.match(/\b(1\d{3})\b/));
       const yr=same&&lastYr?lastYr:(ym?ym[1]:'');if(yr)lastYr=yr;
-      const sc=chronScene(b,isEnd&&i===0,used);
-      if(sc.pick&&(!sc.pick.dup||vis.length<2))vis.push({yr,sc});
+      const sc=chronScene(b,isEnd&&i===0,used,vis.length===0);
+      if(sc.pick)vis.push({yr,sc});
       else extra.push({yr,b});
     });
     const rows=vis.map(({yr,sc},idx)=>{
@@ -12408,7 +12405,7 @@ function achHTML(){
     const txt=top?(nx?`Next: ${nx.d}${so}`:`${top.d} Won by House ${a[top.id].h} in ${a[top.id].y}.`):ts[0].d;
     return `<li class="${top?'got':''}"><span class="achic">${ic(top?'renown':'lock',20)}</span><span><b>${(top||ts[0]).n}${pips}</b><small>${txt}</small></span></li>`}).join('');
   const cup=typeof NBART!=='undefined'&&NBART.st_ach?`<svg class="achcup" viewBox="0 0 100 64" aria-hidden="true" style="background:${NBART.st_ach[0]}">${NBART.st_ach[1]}</svg>`:'';
-  return `<div class="start-in tapwrap"><div class="tprod" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="unroll fresh"><div class="sheet tree-sheet tap lapis achsheet"><div class="tphead">${cup}<div class="tpttl"><h3>Achievements</h3><div class="tpsub">${n} of ${ACH.length} won · kept across every hold</div><div class="achbar"><i style="width:${n/ACH.length*100}%"></i></div></div><button class="tpx" data-act="achclose" aria-label="Close">×</button></div><ol class="achl tapl">${rows}</ol><div class="tpfoot"><span class="tphint">Deeds of every house</span><button class="btn sm ftzoom" style="display:block" data-act="achclose">Close</button></div></div></div></div>`;
+  return `<div class="start-in tapwrap"><div class="tprod" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="unroll fresh"><div class="sheet tree-sheet tap lapis achsheet"><div class="tphead">${cup}<div class="tpttl"><h3>Achievements</h3><div class="tpsub">${n} of ${ACH.length} won · kept across every hold</div><div class="achbar"><i style="width:${n/ACH.length*100}%"></i></div></div><button class="tpx" data-act="achclose" aria-label="Close">×</button></div><ol class="achl tapl">${rows}${typeof achPastHTML==='function'?achPastHTML():''}</ol><div class="tpfoot"><span class="tphint">Deeds of every house</span><button class="btn sm ftzoom" style="display:block" data-act="achclose">Close</button></div></div></div></div>`;
 }
 let achSpeed=0;
 function openAch(){achSpeed=speed;if(G)setSpeed(0);$('#achv').innerHTML=achHTML();$('#achv').hidden=false;$('#achv').scrollTop=0}
@@ -15771,7 +15768,7 @@ function hallSVG(L,hc,sh){
       +(K?`<rect x="129" y="206" width="142" height="${fh}" fill="none" stroke="#f0cc6a" stroke-width="2.2"/>`+Array.from({length:Math.floor((fh-90)/80)},(_,i)=>{const y=310+i*80;return `<path d="M200 ${y-16}l14 16-14 16-14-16z" fill="none" stroke="#f0cc6a" stroke-width="1.3" opacity=".46"/>`}).join('')
         :`<rect x="${rx+7}" y="206" width="${rw-14}" height="${fh}" fill="none" stroke="#e0b954" stroke-width="1.5" stroke-dasharray="6 4" opacity=".74"/>`)+`<path d="M${rx} 206V${FB}M${rx+rw} 206V${FB}" stroke="#3c150c" stroke-width="1.6"/>`}
   const side=rk<=1?'#4e2e16':rk===4?'#9a8a70':'#6c5c48';
-  floor+=`<rect y="206" width="${W}" height="18" fill="url(#${p}gwsh)"/><rect x="0" y="206" width="7" height="${fh}" fill="${side}" stroke="#2d1c10" stroke-width="1.2"/><rect x="${W-7}" y="206" width="7" height="${fh}" fill="${side}" stroke="#2d1c10" stroke-width="1.2"/>`;
+  floor+=(rk===0?`<rect y="206" width="${W}" height="48" fill="url(#${p}gwsh)" opacity=".92"/><rect x="0" y="199" width="${W}" height="9" fill="#4f3016" stroke="#2d1c10" stroke-width="1.4"/><path d="M0 200.8H${W}" stroke="#8f6034" stroke-width="1.2" opacity=".68"/>`:`<rect y="206" width="${W}" height="18" fill="url(#${p}gwsh)"/>`)+`<rect x="0" y="206" width="7" height="${fh}" fill="${side}" stroke="#2d1c10" stroke-width="1.2"/><rect x="${W-7}" y="206" width="7" height="${fh}" fill="${side}" stroke="#2d1c10" stroke-width="1.2"/>`;
   if(rk===4)floor+=Array.from({length:Math.floor((fh-120)/102)},(_,i)=>{const y=320+i*102;return `<rect x="0" y="${y}" width="11" height="22" rx="1" fill="#b5a48a" stroke="#2d1c10" stroke-width="1.1"/><rect x="${W-11}" y="${y}" width="11" height="22" rx="1" fill="#b5a48a" stroke="#2d1c10" stroke-width="1.1"/><circle cx="8" cy="${y+11}" r="18" fill="url(#${p}gtorch)" opacity=".55"/><circle cx="${W-8}" cy="${y+11}" r="18" fill="url(#${p}gtorch)" opacity=".55"/>`}).join('');
   // the dais and the high table
   let dais='';
@@ -16139,7 +16136,7 @@ function consortW(s){return s.sex==='f'?(G.rank>=2?RANKS[G.rank].tf:'Lady'):(G.r
    - the House tab (his pick B, 2026-11-25): a picture board, HPT (one entry per tile and its page), hpTile, hpPageHTML (the page in the tab, UI.hp; act hpo; an entry's foot goes under its picture), rulerCard, cellarHTML, bloodHTML, legacyHTML, setHTML, hpArt, hpNoteK, lawsW, renderHouse
    - the hold from the front: the neighbours' pictures (HPROW, hpCot in the house style, the land: hpCrag, hpWood, hpRiver; hpWorks; life: hpWar, hpSnow; nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap; a burned seat hpAsh), holdPic (dusk with p.dk, style p.st, land p.ld, life p.lf, war p.war), holdSnap; nbPageHTML as picture tiles (NBART, nbTile, nbSay, nbMedals) with Declare war among them and, from valley scheming part 1, the titles line (nbTitles), allies by wedding (nbAllies) and one card per great family (nbFamsHTML, vFamCard, vFeel, VAGL); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
    - the share card (after legacy): shareSVG, shareBlob, openShare (the picture with the hold code, for itch.io comments)
-   - the start screen, its three pages in the page template (frame in body.html; hpHall and the founder-look hpThrone give the sigil and founder headers): the title page (renderStartPic, stCardHTML, stIconsHTML, stWarnHTML: a browser that will not keep the hold, the houses that were: pastAdd, stPastHTML), the sigil maker, the founder page, startPage, renderDiffs, showStart
+   - the start screen, its three pages in the page template (frame in body.html; hpHall and the founder-look hpThrone give the sigil and founder headers): the title page (renderStartPic, stCardHTML, stIconsHTML, stWarnHTML: a browser that will not keep the hold, the houses that were: pastAdd, achPastHTML: a section of the Feats page), the sigil maker, the founder page, startPage, renderDiffs, showStart
    - the House tab pages' header pictures (hpFolk, HPC, hpFlag, hpTorch, hpWin, hpFloor, HPREL, hpRelic, hpLook, hpCast, HPFOC, hpWinS, hpWinT, hpSet, hpChand, hpRug, hpCouncil, hpThrone, hpCourt, hpKnight, hpHost, hpRat, hpDungeon, HPDEF, hpTree, hpBarrel, hpTent, hpImg, HPBG, HPSC, hpScene), after landPic
    - colonies part 1: the drawn place and the Send a crew page (CLS, CLMAP, clArt, clWall, CLPOS, clLane, clImg, clPlot, clCrew, clTufts, PALP, LANDBK, landPic, CRW, crewFix, crewSwap, crewPageHTML; acts crewpg, crewsw, crewgo; BI.crew)
    - Families of the Hold (Notable families part B): FAMALL, FAMCOL, famPic, famHomePic (FHPIC), famCol, FAMPW, FAMFL, famChip, famLine, famRowHTML, FAMMAUD2, famListHTML, famTree, famPageHTML, FAMPG, famDemHTML, famRaiseHTML (part D: a waiting demand, Raise them up), famCardLine (the person card's "of the Brannocks")
@@ -18053,7 +18050,7 @@ function begin(fresh){
   tally(fresh?'start-'+(['easy','normal','hard'][G.diff]||'normal'):'continue');if(fresh&&G.maud)tally('maud-on-start');// Maud sees to the work: read first-starve counts with and without her
 }
 function sanitize(v){return String(v||'').replace(/[^A-Za-z' \-]/g,'').trim().slice(0,18)}
-/* the title page (#startA): the hold at dusk in a book border (renderStartPic), the saved hold's card (stCardHTML), the difficulty folded (#dfold), a row of round buttons (stIconsHTML) and the houses that were (stPastHTML) */
+/* the title page (#startA): the hold at dusk in a book border (renderStartPic), the saved hold's card (stCardHTML), the difficulty folded (#dfold), a row of round buttons (stIconsHTML) (the houses that were live in the Feats page: achPastHTML) */
 let SSV;// the saved hold, read once each time the title opens: null when there is none, or none loadSave would take
 function startSave(){if(SSV!==undefined)return SSV;SSV=null;try{const g=JSON.parse(localStorage.getItem('emberholt.save.v1'));if(g&&g.settlers&&g.settlers.length&&!g.over)SSV=g}catch(e){}return SSV}
 // the picture: the saved hold as it stands, else a hamlet under the sigil being made
@@ -18100,10 +18097,10 @@ const PASTK='emberholt.past',PASTN=5;
 function pastGet(){try{const a=JSON.parse(localStorage.getItem(PASTK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 function pastAdd(){try{const a=pastGet().filter(x=>!(x.s===G.seed&&x.h===G.house));a.unshift({h:G.house,sig:G.sig||sigHash(G.house),a:Y0,b:yearNum(),l:G.lastOf||'',w:G.endWhy||'',s:G.seed});localStorage.setItem(PASTK,JSON.stringify(a.slice(0,PASTN)))}catch(e){}}
 const PASTW={line:'The blood ran out.',overthrown:'Driven out, with no heir to follow.',deposed:'Sent into exile, blood and all.',golden:'Ended in a Golden Age, on a happy page.',empty:'Emptied, down to the last soul.'};
-let PFO=false;// the houses-that-were fold, closed each time the title opens
-function stPastHTML(){const a=pastGet();if(!a.length)return '';let best=0;try{best=+localStorage.getItem('emberholt.best')||0}catch(e){}// the best legacy score of any house, saved at each game over (gameOver)
-  return `<button class="pfold" data-act="pfold" aria-expanded="${PFO}"><span>Houses that were${best?`<small class="pbest">Best legacy ${fmt(best)}</small>`:''}</span><span class="ar" aria-hidden="true">›</span></button>`+(PFO?`<div class="plist">${a.map(x=>`<div class="ph">${shield(x.sig||x.h,32)}<span><b>House ${x.h}</b><small>${x.a}–${x.b}.${x.l?` Last ruled by ${x.l}.`:''} ${PASTW[x.w]||'Nobody was left at all.'}</small></span></div>`).join('')}</div>`:'')}
-function renderStartPast(){const el=$('#startPast'),h=stPastHTML();el.hidden=!h;el.innerHTML=h}
+// houses that were: a section at the foot of the Feats page (achHTML), with the best legacy score (his pick 2026-12-17: the title page's fold
+// opened out of sight, so it moved into Feats)
+function achPastHTML(){const a=pastGet();if(!a.length)return '';let best=0;try{best=+localStorage.getItem('emberholt.best')||0}catch(e){}// the best legacy score of any house, saved at each game over (gameOver)
+  return `<li class="achsec"><b>Houses that were</b>${best?`<small>Best legacy ${fmt(best)}</small>`:''}</li>`+a.map(x=>`<li class="got past"><span class="achic">${shield(x.sig||x.h,26)}</span><span><b>House ${x.h}</b><small>${x.a}–${x.b}.${x.l?` Last ruled by ${x.l}.`:''} ${PASTW[x.w]||'Nobody was left at all.'}</small></span></li>`).join('')}
 // the sigil page, the last step before the game (STSIG: starts as the last sigil used, remembered in UI.sig, else rolled)
 let STSIG=null;
 const sigOk=u=>u&&u.c>=0&&u.c<SIGC.length&&u.e>=0&&u.e<SIGE.length&&u.p>=0&&u.p<SIGP.length;
@@ -18242,10 +18239,10 @@ let TLT=0;// the title page counted once per visit (itch.io only), so visitors w
 function showStart(){
   {const st=$('#start');if(st.classList){st.classList.remove('pt-exit')}if(PTX)PTX()}
   if(!TLT){TLT=1;tally('title')}
-  $('#start').hidden=false;$('#startA').hidden=false;$('#startB').hidden=true;$('#startC').hidden=true;FND=null;SSV=undefined;PFO=false;renderDiffs();$('#dfold').setAttribute('aria-expanded','false');$('#dpick').hidden=true;$('#hcfold').setAttribute('aria-expanded','false');$('#hcpick').hidden=true;$('#codeInput').value='';$('#hcMsg').className='';$('#hcMsg').textContent='The same map, the same first settlers and the same neighbours as their hold. Your founder and their family are still yours.';$('#houseInput').value=pick(HOUSES);
+  $('#start').hidden=false;$('#startA').hidden=false;$('#startB').hidden=true;$('#startC').hidden=true;FND=null;SSV=undefined;renderDiffs();$('#dfold').setAttribute('aria-expanded','false');$('#dpick').hidden=true;$('#hcfold').setAttribute('aria-expanded','false');$('#hcpick').hidden=true;$('#codeInput').value='';$('#hcMsg').className='';$('#hcMsg').textContent='The same map, the same first settlers and the same neighbours as their hold. Your founder and their family are still yours.';$('#houseInput').value=pick(HOUSES);
   {const w=stWarnHTML(),e=$('#startWarn');e.hidden=!w;e.innerHTML=w}
   {const g=startSave(),c=$('#startCard'),nb=$('#stNewBtn'),bx=$('#stNewBox');c.hidden=!g;c.innerHTML=g?stCardHTML(g):'';if(nb&&bx){nb.hidden=!g;bx.hidden=!!g;nb.textContent='Found a New Hold'}}
-  renderStartPic();$('#startIcons').innerHTML=stIconsHTML();renderStartPast();
+  renderStartPic();$('#startIcons').innerHTML=stIconsHTML();
   {const b=$('#sharedBtn'),c=sharedHold();b.hidden=!c;if(c)unpackSave(c).then(j=>{const g=JSON.parse(j);b.innerHTML=`<span class="t">Start as House ${g.house}<small>A hold shared with you, in year ${Math.floor(g.day/DPY)+1}${hasSave()?'. Replaces your saved hold':''}</small></span>`}).catch(()=>{b.hidden=true})}
 }
 
@@ -18389,7 +18386,6 @@ document.addEventListener('click',e=>{
   else if(a==='restart2'){$('#over').hidden=true;G=null;setSpeed(0);showStart()}
   else if(a==='reroll'){$('#houseInput').value=pick(HOUSES)}
   else if(a==='dfold'){const o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',String(!o));$('#dpick').hidden=o}
-  else if(a==='pfold'){PFO=!PFO;renderStartPast()}
   else if(a==='stcont'){if(loadSave())begin()}
   else if(a==='xferout'){if(G)openXfer(true)}
   else if(a==='xferin')openXfer(false);
