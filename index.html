@@ -2159,12 +2159,15 @@ const doy=()=>G.day%DPY;
 const seasonIdx=()=>Math.floor(doy()/DPS);
 const yearNum=()=>Y0+Math.floor(G.day/DPY);
 function dateStr(){return `${SEASONS[seasonIdx()]} ${doy()%DPS+1}, ${yearNum()}`}
-// anonymous play counts (GoatCounter, no cookies, nothing personal): only when played on itch.io, so never in tests, the phone link or a local copy; a lost ping is fine
-const ITCH=typeof location!=='undefined'&&/(^|[.])itch[.](zone|io)$/.test(location.hostname||'');
+// anonymous play counts (GoatCounter, no cookies, nothing personal): only when played on itch.io ('itch') or the installable app site ('app', his pick
+// 2026-12-18; its counts start with app- so the two stay apart), so never in tests, the phone link or a local copy; a lost ping is fine
+const CNT=typeof location==='undefined'?'':/(^|[.])itch[.](zone|io)$/.test(location.hostname||'')?'itch':/^emberholt[.]github[.]io$/.test(location.hostname||'')?'app':'';
+// the version being made, stamped by build.js (newest in docs/versions.md + 1); sent as each count's referrer, so goat.js --by-version splits counts by version
+const GAMEV='113';
 // b: send as a beacon, which still goes out while the page is being hidden or closed
-function tally(p,b){if(!ITCH)return;try{const c=window.screen||{},u='https://seratur.goatcounter.com/count?e=true&p='+encodeURIComponent(p)+'&s='+encodeURIComponent([c.width|0,c.height|0,window.devicePixelRatio||1].join(','))+'&rnd='+Math.random();if(b&&navigator.sendBeacon&&navigator.sendBeacon(u))return;new Image().src=u}catch(e){}}
+function tally(p,b){if(!CNT)return;try{const c=window.screen||{},u='https://seratur.goatcounter.com/count?e=true&p='+encodeURIComponent((CNT==='app'?'app-':'')+p)+'&r='+encodeURIComponent('v'+GAMEV)+'&s='+encodeURIComponent([c.width|0,c.height|0,window.devicePixelRatio||1].join(','))+'&rnd='+Math.random();if(b&&navigator.sendBeacon&&navigator.sendBeacon(u))return;new Image().src=u}catch(e){}}
 // once per hold (kept in the save as G.tl): the first time a tab is opened, the hold starves or freezes, or a kind of event card shows
-function tally1(k){if(!ITCH||!G)return;const t=G.tl||(G.tl={});if(t[k])return;t[k]=1;tally(k)}
+function tally1(k){if(!CNT||!G)return;const t=G.tl||(G.tl={});if(t[k])return;t[k]=1;tally(k)}
 // play-style counts (2026-11-26, to tune the bots to how people really play): kept in memory only (not in the save), bucketed, sent once at year 1 (tag y1), year 5 (y5) and when a young hold is put away (y0); itch.io only
 const PS={};const psn=(k,n)=>{PS[k]=(PS[k]||0)+(n||1)};
 const psB=n=>n<=0?'0':n<=2?'1-2':n<=5?'3-5':n<=10?'6-10':n<=20?'11-20':n<=40?'21-40':'41+',psP=p=>p<=0?'0':p<=25?'1-25':p<=50?'26-50':p<=75?'51-75':'76+';
@@ -2173,7 +2176,7 @@ function psList(tag){const t=PS.taps||0,pk=PS.picks||0,dy=(PS.d1||0)+(PS.d2||0)+
   add('taps',psB(t));add('tabs',psB(PS.tabs||0));add('jobs',psB(PS.jobs||0));add('speeds',psB(PS.speeds||0));add('builds',psB(PS.builds||0));add('picks',psB(pk));
   if(pk)add('first',psP(100*(PS.pick0||0)/pk));if(t)add('paused',psP(100*(PS.ptaps||0)/t));if(dy)add('fast',psP(100*((PS.d2||0)+(PS.d3||0))/dy));
   if(PS.fb!=null)add('fbuild',psB(Math.floor(PS.fb/10)));if(PS.fj!=null)add('fjob',psB(Math.floor(PS.fj/10)));return o}
-function psSend(tag,b){if(!ITCH||!G)return;const t=G.tl||(G.tl={});if(t['ps-'+tag])return;t['ps-'+tag]=1;psList(tag).forEach(p=>tally(p,b))}
+function psSend(tag,b){if(!CNT||!G)return;const t=G.tl||(G.tl={});if(t['ps-'+tag])return;t['ps-'+tag]=1;psList(tag).forEach(p=>tally(p,b))}
 function stamp(d){const o=((d%DPY)+DPY)%DPY;return `${SEASONS[Math.floor(o/DPS)].slice(0,3)} ${o%DPS+1}`}
 const byId=id=>G.settlers.find(s=>s.id===id);
 const ruler=()=>byId(G.rulerId);
@@ -18229,12 +18232,28 @@ function renderDiffs(){
 }
 // minutes of play in one sitting (itch.io only): counted every 10 seconds while a hold is on screen and the page is in view, menus too
 let PLAYT=0,PLAYN=0,PLAYSEEN=0;const PLAYM=[5,15,30,60];
-if(ITCH)setInterval(()=>{if(!document.hidden&&G&&!G.over&&$('#start').hidden)PLAYSEEN++},1000);// seconds of play seen this visit, for awayIn
-if(ITCH)setInterval(()=>{if(document.hidden||!G||G.over||!$('#start').hidden)return;PLAYT+=10;while(PLAYN<PLAYM.length&&PLAYT>=PLAYM[PLAYN]*60)tally('play-'+PLAYM[PLAYN++]+'m')},10000);
+if(CNT)setInterval(()=>{if(!document.hidden&&G&&!G.over&&$('#start').hidden)PLAYSEEN++},1000);// seconds of play seen this visit, for awayIn
+if(CNT)setInterval(()=>{if(document.hidden||!G||G.over||!$('#start').hidden)return;PLAYT+=10;while(PLAYN<PLAYM.length&&PLAYT>=PLAYM[PLAYN]*60)tally('play-'+PLAYM[PLAYN++]+'m')},10000);
 // put away before year 1 (itch.io only, once per visit): where a new player was when they hid or closed the page: the guide step, or the season of year 1
-let AWAY=0;if(ITCH&&typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(!document.hidden||AWAY||!G||G.over||G.day>=DPY||!$('#start').hidden)return;AWAY=1;psSend('y0',1);const w=G.tut>=0&&TUT[G.tut]?'guide-'+TUT[G.tut].id:'y0-'+SEASONS[Math.floor(G.day/DPS)%4].toLowerCase();tally('away-'+w,1);tally('awayin-'+w+'-'+awayIn(),1)});
+let AWAY=0;if(CNT&&typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(!document.hidden||AWAY||!G||G.over||G.day>=DPY||!$('#start').hidden)return;AWAY=1;psSend('y0',1);const w=G.tut>=0&&TUT[G.tut]?'guide-'+TUT[G.tut].id:'y0-'+SEASONS[Math.floor(G.day/DPS)%4].toLowerCase();tally('away-'+w,1);tally('awayin-'+w+'-'+awayIn(),1)});
 // how long the player had been playing (seen, not on the start pages) when they put the hold away: under 30 s, under 2 min, or longer (his OK 2026-11-27, to tell a quick look from being stuck)
 const awayIn=()=>PLAYSEEN<30?'30s':PLAYSEEN<120?'2m':'more';
+// coming back (his pick 2026-12-18): a small note on this device (emberholt.visits: f the first day, n visits, b the returns already counted), so a
+// return can be told from a stranger. Counts visit-first, sit-2/3/6/11 as the visits pass those, and back-1d/7d/28d the first visit that many days on.
+// Players from before it start fresh, as if new. Nothing personal: two numbers and a day.
+const VISK='emberholt.visits';
+function visitNote(){if(!CNT)return;try{const d=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);let v=null;try{v=JSON.parse(localStorage.getItem(VISK)||'null')}catch(e){}
+  if(!v||typeof v.f!=='number')v={f:d,n:0,b:{}};v.b=v.b||{};v.n=(v.n|0)+1;if(v.n===1)tally('visit-first');if([2,3,6,11].includes(v.n))tally('sit-'+v.n);
+  for(const k of [1,7,28])if(d-v.f>=k&&!v.b[k]){v.b[k]=1;tally('back-'+k+'d')}localStorage.setItem(VISK,JSON.stringify(v))}catch(e){}}
+visitNote();
+// each sitting's length (seconds the page was in view, any screen), sent once a visit when the page is first put out of view; and someone who leaves
+// from the title page before ever starting or continuing (no hold this visit) sends how long they looked: tleave-0-10s, 10-30s, 30+s
+let VISS=0,SITSENT=0,TBG=0;
+if(CNT&&typeof document!=='undefined'){setInterval(()=>{if(!document.hidden)VISS++},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden||SITSENT)return;SITSENT=1;const m=VISS/60;
+  tally('sitlen-'+(m<2?'0-2':m<10?'2-10':m<30?'10-30':'30+')+'m',1);const a=$('#startA');if(!TBG&&!G&&!$('#start').hidden&&a&&!a.hidden)tally('tleave-'+(VISS<10?'0-10':VISS<30?'10-30':'30+')+'s',1)})}
+// the title book's buttons, each counted once a visit (tb-<act>): which ones strangers try before founding, whether they re-roll the founder or change the sigil, turn back
+const TBACT=['found','reroll','dfold','diff','hcfold','xferin','ach','snd','fs','stcont','stnewtog','shared','fname','fsex','fage','flk','fbd','ftr','fdice','fmore','fback','fnext','sig','sroll','sback','fbegin'],TBS={};
+function tbTap(a){if(!CNT||TBS[a]||!TBACT.includes(a))return;const s=$('#start');if(!s||s.hidden)return;TBS[a]=1;if(a!=='ach'&&a!=='snd'&&a!=='fs'&&a!=='xferin')TBG=1;tally('tb-'+a)}
 let TLT=0;// the title page counted once per visit (itch.io only), so visitors who never start show up
 function showStart(){
   {const st=$('#start');if(st.classList){st.classList.remove('pt-exit')}if(PTX)PTX()}
@@ -18252,7 +18271,7 @@ document.addEventListener('click',e=>{if(!PENO||!e.target||!e.target.closest)ret
 closePen();e.stopPropagation();e.preventDefault()},true);
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t){if(BI&&e.target.closest&&e.target.closest('#binfo')&&!e.target.closest('#binfo .sheet'))closeBinfo();return}// a tap beside a building box closes it (never an event card: those wait for a choice)
-  const a=t.dataset.act;psn('taps');if(speed===0)psn('ptaps');if(a==='tab')psn('tabs');else if(a==='speed')psn('speeds');
+  const a=t.dataset.act;psn('taps');tbTap(a);if(speed===0)psn('ptaps');if(a==='tab')psn('tabs');else if(a==='speed')psn('speeds');
   if(['tab','jpick','ffo','fview','open','speed','reroll','jobgo','bedgo','hpgo','medal','mwmore','wkmode','chold','fname','fsex','fage','flk','fbd','ftr','fdice','fmore','fback','sback'].includes(a))auPlay('tap');
   if(a==='tab')setView(t.dataset.tab);
   else if(a==='pen'){auPlay('tap');openPen(t.dataset.k)}
