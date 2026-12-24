@@ -1509,13 +1509,16 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 .gh svg.ghall{display:block;width:100%;height:auto}
 .gh .flk{transform-box:fill-box;transform-origin:50% 100%;animation:ghflk 1.6s ease-in-out infinite alternate}
 @keyframes ghflk{from{transform:scale(1,1)}to{transform:scale(.9,1.12)}}
-.gp{position:absolute;transform:translate(-50%,-26%);display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;cursor:pointer;z-index:2;color:inherit;-webkit-tap-highlight-color:transparent}
+.gp{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;cursor:pointer;z-index:2;color:inherit;-webkit-tap-highlight-color:transparent}
 .gp .fc{position:relative;display:block;border-radius:50%;line-height:0;background:#f3e4bf;box-shadow:0 0 0 2px #e6c67c,0 0 0 3px #3d2410,0 3px 6px rgba(0,0,0,.55);transition:transform .15s}
 .gp:active .fc{transform:scale(.94)}
 .gp .fc>svg{border-radius:50%;display:block}
 .gp.king .fc{box-shadow:0 0 0 2.5px #f5d478,0 0 0 4px #7a1e14,0 4px 10px rgba(0,0,0,.65)}
 .gp.sick .fc{filter:saturate(.55)}
-.gp .nm{margin-top:3px;max-width:80px;padding:0 4px;border-radius:3px;background:rgba(30,15,5,.42);overflow:hidden;text-overflow:ellipsis;font:400 12px/1.1 var(--f-display);letter-spacing:.02em;color:#fbf0d6;white-space:nowrap;text-shadow:0 1px 2px #140a03,0 0 4px #140a03,0 0 6px #140a03}
+.gh .ghfolk{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none}/* the folk, over the room (hallDraw) */
+.gp .fs{position:relative;display:block;width:100%}.gp:active .fs{background:radial-gradient(ellipse at 50% 60%,rgba(255,226,150,.4),transparent 68%)}
+.gp .fs .fe{right:auto;bottom:auto;left:72%;transform:translateY(-50%)}.gp .fs .cdot{left:74%;right:auto}.gp .fs .pbadge{position:absolute;left:50%;right:auto;top:-10px;transform:translateX(-50%)}
+.gp .nm{max-width:80px;padding:0 4px;border-radius:3px;background:rgba(30,15,5,.42);overflow:hidden;text-overflow:ellipsis;font:400 12px/1.1 var(--f-display);letter-spacing:.02em;color:#fbf0d6;white-space:nowrap;text-shadow:0 1px 2px #140a03,0 0 4px #140a03,0 0 6px #140a03}
 .gp .tt{margin-top:1px;padding:1px 6px;font:400 10px/1.15 var(--f-display);letter-spacing:.04em;color:#fbf0d6;white-space:nowrap;background:linear-gradient(180deg,#a8331f,#751b0e);border:1px solid #d9b25a;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .gp .fe{position:absolute;right:-5px;bottom:-3px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fbf1d6;border:1px solid #7a5a10;box-shadow:0 1px 2px rgba(0,0,0,.45)}.gp .fe svg{width:12px;height:12px}
 .gp .pbadge{top:-9px;bottom:auto;font-size:9px;padding:1px 4px}
@@ -2325,7 +2328,7 @@ function dateStr(){return `${SEASONS[seasonIdx()]} ${doy()%DPS+1}, ${yearNum()}`
 // 2026-12-18; its counts start with app- so the two stay apart), so never in tests, the phone link or a local copy; a lost ping is fine
 const CNT=typeof location==='undefined'?'':/(^|[.])itch[.](zone|io)$/.test(location.hostname||'')?'itch':/^emberholt[.]github[.]io$/.test(location.hostname||'')?'app':'';
 // the version being made, stamped by build.js (newest in docs/versions.md + 1); sent as each count's referrer, so goat.js --by-version splits counts by version
-const GAMEV='116';
+const GAMEV='117';
 // b: send as a beacon, which still goes out while the page is being hidden or closed
 function tally(p,b){if(!CNT)return;try{const c=window.screen||{},u='https://seratur.goatcounter.com/count?e=true&p='+encodeURIComponent((CNT==='app'?'app-':'')+p)+'&r='+encodeURIComponent('v'+GAMEV)+'&s='+encodeURIComponent([c.width|0,c.height|0,window.devicePixelRatio||1].join(','))+'&rnd='+Math.random();if(b&&navigator.sendBeacon&&navigator.sendBeacon(u))return;new Image().src=u}catch(e){}}
 // once per hold (kept in the save as G.tl): the first time a tab is opened, the hold starves or freezes, or a kind of event card shows
@@ -4013,7 +4016,7 @@ function drawNight(ctx,now,W,H){
   ctx.globalCompositeOperation='source-over';
 }
 
-/* Contents of 04-art.js: How the map looks: buildings, terrain, roads, people and monsters (drawing only).
+/* Contents of 04-art.js: How the map looks: buildings, terrain, roads, people (drawing only; the monsters are in 05-beasts.js).
    - map art: th, house styles (HSTY, hstyPermFor, hstyPerm, hstyI), (everything that stands on the map is drawn in 04-kit.js), where the statue stands (STATX, STATY), harvest, turning (the last days of a season), meltFrom (one day's map fading into the next), buildTerrain (mapItems; put together by KIT, 04-kit.js), roads, homes that show who lives there (homeLooks, homeKey, homeTool, homeSign), building wear (wearSt, wearKey), the graves (graveXY, graveYrs, flowerAge, yardKey; painted by the kit), clothes (garb, jobHat, feasting, GHATS, JHAT, gDraw, gSvg), drawPerson, think, drawMonster
    - the woods: treeSpec (where a tree stands and its kind), oldOak, bankWillow; FELL (felled trees growing back)
    - the wall: wallShape, wallR, inWallPx, byWall, wallTree, workTrees (trees on the wall line left as stumps), wallClash (an outer tile the drawn wall would touch), wallPlan (the wall laid out for painting and for guards on it), palisadeItems
@@ -4783,62 +4786,6 @@ function drawThought(c,x,y,ic,t){
   c.restore();
 }
 
-function drawMonster(c,type,now){
-  const t=now/1000;c.save();c.lineCap='round';c.lineJoin='round';
-  if(type==='wolves'){
-    for(let i=0;i<4;i++){
-      const bx=(11.9+(i%2)*1.05+(i>1?.35:0))*TS+monX().wolves+Math.sin(t*2+i)*3,by=(4.9+i*.62)*TS+Math.cos(t*1.7+i)*2;
-      shadow(c,bx,by+13,18,5,.3);
-      c.strokeStyle='#44484c';c.lineWidth=3.4;c.beginPath();
-      for(const lx of [-10,-3,4,10]){c.moveTo(bx+lx,by+6);c.lineTo(bx+lx+(Math.sin(t*6+i+lx)*1.5),by+14)}
-      c.moveTo(bx+16,by-2);c.quadraticCurveTo(bx+28,by-10,bx+27,by);c.stroke();
-      c.fillStyle='#70757a';c.beginPath();c.ellipse(bx,by,17,9,0,0,7);c.fill();
-      c.fillStyle='#595e63';c.beginPath();c.ellipse(bx-2,by-3,11,5,0,0,7);c.fill();
-      c.fillStyle='#7d8287';c.beginPath();c.ellipse(bx-17,by-3,8,6,-.2,0,7);c.fill();
-      c.beginPath();c.moveTo(bx-15,by-8);c.lineTo(bx-13,by-16);c.lineTo(bx-9,by-8);c.closePath();c.fill();
-      c.fillStyle='#cfc9b8';c.beginPath();c.moveTo(bx-23,by-4);c.lineTo(bx-30,by-1);c.lineTo(bx-23,by+1);c.closePath();c.fill();
-      c.fillStyle=DARK>.3?'#ff5a3a':'#e0b954';c.beginPath();c.arc(bx-19,by-5,1.9,0,7);c.fill();
-    }
-  }else if(type==='troll'){
-    const bx=monX().troll,by=(HY+.8)*TS+Math.sin(t*1.5)*2;
-    shadow(c,bx,by+34,36,9,.35);
-    c.fillStyle='#3f5a3a';c.fillRect(bx-18,by+10,14,24);c.fillRect(bx+4,by+10,14,24);
-    c.fillStyle='#55784a';c.beginPath();c.ellipse(bx,by-4,29,31,0,0,7);c.fill();
-    c.fillStyle='#6f9460';c.beginPath();c.ellipse(bx-7,by-11,14,17,0,0,7);c.fill();
-    c.strokeStyle='#4a6a40';c.lineWidth=11;c.beginPath();c.moveTo(bx+23,by-12);c.lineTo(bx+39,by+4);c.moveTo(bx-23,by-12);c.lineTo(bx-35,by+10);c.stroke();
-    c.save();c.translate(bx+39,by+4);c.rotate(-.9+Math.sin(t*2)*.12);c.fillStyle='#6a4a22';c.fillRect(-4,-46,9,52);c.beginPath();c.ellipse(0,-48,11,16,0,0,7);c.fill();c.restore();
-    c.fillStyle='#5f8453';c.beginPath();c.ellipse(bx,by-38,16,14,0,0,7);c.fill();
-    c.fillStyle='#ece3c0';c.beginPath();c.moveTo(bx-9,by-30);c.lineTo(bx-7,by-38);c.lineTo(bx-4,by-30);c.fill();c.beginPath();c.moveTo(bx+9,by-30);c.lineTo(bx+7,by-38);c.lineTo(bx+4,by-30);c.fill();
-    c.fillStyle='#ffcf5a';c.beginPath();c.arc(bx-6,by-42,2.6,0,7);c.arc(bx+6,by-42,2.6,0,7);c.fill();
-    c.fillStyle='rgba(120,170,90,.8)';for(let i=0;i<4;i++){c.beginPath();c.arc(bx-16+i*10,by+16+((i%2)*4),4,0,7);c.fill()}
-  }else if(type==='wraith'){
-    const bx=10.3*TS+Math.sin(t*.8)*14,by=3.7*TS+Math.cos(t*1.1)*8;
-    c.translate(bx,by);c.scale(1.5,1.5);c.translate(-bx,-by);
-    const aura=c.createRadialGradient(bx,by,4,bx,by,90);aura.addColorStop(0,'rgba(170,210,255,.28)');aura.addColorStop(1,'rgba(170,210,255,0)');c.fillStyle=aura;c.fillRect(bx-90,by-90,180,180);
-    c.globalAlpha=.62+Math.sin(t*2)*.12;
-    const g=c.createLinearGradient(bx,by-40,bx,by+44);g.addColorStop(0,'#eef6ff');g.addColorStop(1,'rgba(150,190,255,.05)');
-    c.fillStyle=g;c.beginPath();c.moveTo(bx+20,by+34);c.quadraticCurveTo(bx+30,by-22,bx,by-42);c.quadraticCurveTo(bx-30,by-22,bx-20,by+34);
-    for(let k=0;k<4;k++){const x=bx-20+(k+1)*10;c.quadraticCurveTo(bx-20+k*10+5,by+34+(k%2?12:-4)+Math.sin(t*3+k)*4,x,by+34)}
-    c.closePath();c.fill();
-    c.fillStyle='rgba(20,30,60,.85)';c.beginPath();c.ellipse(bx,by-20,10,12,0,0,7);c.fill();
-    c.fillStyle='#8fe8ff';c.beginPath();c.arc(bx-4,by-21,2.4,0,7);c.arc(bx+4,by-21,2.4,0,7);c.fill();
-    c.globalAlpha=1;
-  }else if(type==='wyrm'){
-    const bx=(HX+.5)*TS+Math.sin(t*.7)*40,by=1.5*TS+Math.sin(t*1.4)*6,fl=Math.sin(t*3)*16;
-    shadow(c,bx+30,by+TS*1.9,70,16,.3);
-    c.fillStyle='#7a2a1e';
-    c.beginPath();c.moveTo(bx-10,by+4);c.lineTo(bx-86,by-44+fl);c.lineTo(bx-62,by-4);c.lineTo(bx-72,by+16+fl*.4);c.lineTo(bx-32,by+16);c.closePath();c.fill();
-    c.beginPath();c.moveTo(bx+10,by+4);c.lineTo(bx+86,by-44+fl);c.lineTo(bx+62,by-4);c.lineTo(bx+72,by+16+fl*.4);c.lineTo(bx+32,by+16);c.closePath();c.fill();
-    c.strokeStyle='#a63a28';c.lineWidth=9;c.beginPath();c.moveTo(bx+8,by+26);c.quadraticCurveTo(bx+60,by+50,bx+86,by+30);c.stroke();
-    c.fillStyle='#a63a28';c.beginPath();c.ellipse(bx,by+16,27,19,0,0,7);c.fill();
-    c.beginPath();c.moveTo(bx-10,by+24);c.quadraticCurveTo(bx-6,by+52,bx+2,by+68);c.lineTo(bx+16,by+62);c.quadraticCurveTo(bx+12,by+40,bx+13,by+20);c.closePath();c.fill();
-    c.fillStyle='#c4503a';c.beginPath();c.ellipse(bx+9,by+72,15,11,.2,0,7);c.fill();
-    c.fillStyle='#e8d8a0';c.beginPath();c.moveTo(bx+1,by+66);c.lineTo(bx-3,by+56);c.lineTo(bx+5,by+63);c.fill();c.beginPath();c.moveTo(bx+19,by+66);c.lineTo(bx+24,by+57);c.lineTo(bx+15,by+63);c.fill();
-    c.fillStyle='#ffd84a';c.beginPath();c.arc(bx+3,by+70,2.4,0,7);c.arc(bx+15,by+70,2.4,0,7);c.fill();
-    const f=c.createRadialGradient(bx+9,by+96,2,bx+9,by+96,34+Math.sin(t*9)*5);f.addColorStop(0,'rgba(255,240,150,.95)');f.addColorStop(.5,'rgba(255,130,40,.6)');f.addColorStop(1,'rgba(255,60,20,0)');c.fillStyle=f;c.fillRect(bx-30,by+62,80,70);
-  }
-  c.restore();
-}
 /* Contents of 04-kit.js: the storybook drawing kit and the picture store the map is put together from (his pick A, 2026-12-21).
    - the store: base (grass and river) and land (base, lanes, worn earth) per season, one small picture per thing on the map
      (piece), put together by paint; make paints what will be needed a few milliseconds a frame: a hold being opened (opened), the sharper map
@@ -6514,9 +6461,220 @@ const CROP={forest:[212,336,270],hills:[962,268,330],river:[579,196,280]};
 const crop=ld=>{const [x,y,z]=CROP[ld],r=v=>+v.toFixed(2);return `background-size:${r(115200/z)}% ${r(86400/z)}%;background-position:${r((x-z/2)/(1152-z)*100)}% ${r((y-z/2)/(864-z)*100)}%`};
 return {canvas,show,crop,AT};
 })();
+/* Contents of 05-beasts.js: the four monsters on the map (looks only), painted with the folk's brush (05-folk.js FOLK.brush, inked) so they match the folk and buildings.
+   - BEAST: part (one piece of a beast painted once and kept in the folk's store), place (a piece on its joint), rag, hairs, glow (helpers), wolf (WK, COAT), troll (TK), wyrm (YK, wing, flame, horn), wraith; each in three looks, A, B and C
+   - beastLook (which look this visit wears: picked once from the hold's seed and the day, never the game's dice, and kept on the event as `look`), drawMonster (where each stands and its shadow)
+   - How they come and go: drawBeast, MONIN, MONPOS, monX in 05-life.js. More: docs/map.md The monsters. Names: docs/where.md. Keep this list true when a section is added or moved. */
+const BEAST=(()=>{
+const mix=mixHex,dk=(k,t)=>mix(k,'#2a160e',t),lt=(k,t)=>mix(k,'#fff0c4',t);
+// one part of a beast, painted once and kept: b = [left, top, right, bottom] round its own joint at 0,0
+function part(key,b,paint,o){o=o||{};const Z=Math.min(FOLK.tier,3.4),k='B'+key+'/'+Z;let p=FOLK.KEEP.get(k);if(p){FOLK.KEEP.delete(k);FOLK.KEEP.set(k,p);return p}
+  return FOLK.put(k,()=>{const w=b[2]-b[0],h=b[3]-b[1],W=Math.ceil(w*Z),H=Math.ceil(h*Z),c=FOLK.folkSheet(W,H);c.setTransform(Z,0,0,Z,-b[0]*Z,-b[1]*Z);
+    paint({c,...FOLK.brush(c,Z,1,(b[1]+b[3])/2,w/2,[b[0],b[1],w,h]),sm:FOLK.sm,el:FOLK.el});const cv=FOLK.inked(W,H,Z,o.k||.8,o.ink);if(o.fade){const g=cv.getContext('2d'),q=g.createLinearGradient(0,(o.fade[0]-b[1])*Z,0,(o.fade[1]-b[1])*Z);q.addColorStop(0,'rgba(0,0,0,1)');q.addColorStop(1,'rgba(0,0,0,0)');g.globalCompositeOperation='destination-out';g.fillStyle=q;g.fillRect(0,0,W,H)}return {cv,x:b[0],y:b[1],w:W/Z,h:H/Z}})}
+function place(c,p,x,y,a,sx,sy){if(!p)return;c.save();c.translate(x,y);if(a)c.rotate(a);if(sx!=null)c.scale(sx,sy==null?1:sy);c.drawImage(p.cv,p.x,p.y,p.w,p.h);c.restore()}
+// a ragged edge from a to b, n teeth hanging d down
+function rag(a,b,n,d,s){const r=[];for(let i=0;i<=n*2;i++){const t=i/(n*2),q=i%2?d*(.7+((i*7+(s||0))%5)*.13):0;r.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+q,1])}return r}
+const hairs=(soft,L,k,w,al)=>{for(const l of L)soft(l,k,w||.8,al==null?.7:al)};
+const glow=(c,x,y,r,k)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,k);g.addColorStop(1,k.replace(/[\d.]+\)$/,'0)'));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)};
+
+/* ---- wolves: nose to the left, feet at 0 ---- */
+const COAT=[['#7d7c7c','#55535a','#d9d2bf'],['#8b8176','#5e5049','#e2d6bc'],['#6e727c','#474a56','#cfcfc6'],['#9a8a72','#6b5a46','#eadfc4']];
+const WK={
+  A:{hip:[11,-13],sh:[-9,-13],leg:1,head:[-11,-20],tail:[15,-18],hs:1,body:[[-16,-16],[-13,-24],[-7,-25],[3,-21],[12,-21.6],[17,-17],[16,-10],[9,-8.6],[3,-11.4],[-6,-7.6],[-13,-9]],coat:i=>COAT[i%4]},
+  B:{hip:[12,-13],sh:[-10,-14],leg:1.05,head:[-14,-18],tail:[16,-19],hs:1.12,body:[[-18,-15],[-17,-23,1],[-13.6,-24.6],[-13.4,-29.4,1],[-9.8,-26.8],[-8,-31,1],[-5,-27],[-1.4,-29.4,1],[.6,-24.4],[5,-25.4,1],[7,-22],[13,-21.6],[18,-17],[16.6,-10],[9,-8.8],[3,-12.4],[-5,-7],[-14,-7.6]],coat:i=>[['#4d4b55','#2f2c38','#a39c92'],['#565158','#36303a','#b0a698'],['#454854','#292a38','#989894'],['#5a5250','#3a3032','#b3a794']][i%4]},
+  C:{hip:[8,-9],sh:[-7,-9],leg:.72,head:[-9,-17],tail:[11,-13],hs:1.34,body:[[-13,-12],[-11,-19],[-4,-20],[5,-17.4],[11,-16.4],[13,-11],[11,-5.4],[3,-6],[-6,-4.6],[-12,-6.6]],coat:i=>[COAT[0],['#a87f52','#75502f','#efe0c0'],['#55545e','#35333e','#b9b2a6'],['#cfc6b4','#968c7c','#f6f0e0']][i%4]}};
+// eyes: only the glow of the eyes, lit over the dark once the night is painted
+function wolf(c,x,y,i,t,V,eyes){
+  const K=WK[V],q=K.coat(i),[col,dark,pale]=q,k='w'+V+i%4,st=t*4.2+i*1.7,sz=[1,.94,1.08,.98][i%4]*(V==='C'?1.02:.98);
+  const nod=(V==='B'?.16:.02)+Math.sin(t*1.8+i*2)*.07,bob=Math.abs(Math.sin(st))*.9;
+  if(eyes){const q=K.hs,e=V==='C'?[-9.6,-3.8]:[-10,-4],ex=e[0]*q,ey=e[1]*q,X=x+(K.head[0]+ex*Math.cos(nod)-ey*Math.sin(nod))*sz,Y=y+(K.head[1]-bob*1.3+ex*Math.sin(nod)+ey*Math.cos(nod))*sz;glow(c,X,Y,8,'rgba(255,170,60,.6)');c.fillStyle='#ffdc62';c.beginPath();c.ellipse(X,Y,V==='C'?2.1:1.7,V==='C'?1.9:1.4,.25,0,7);c.fill();c.fillStyle='#2a1408';c.beginPath();c.arc(X-.4,Y,.75,0,7);c.fill();return}
+  const leg=(hind,far)=>part(k+'l'+hind+far,[-9,-7,9,17],({piece,soft,sm})=>{const a=far?dk(col,.3):col,l=K.leg;
+    piece(sm(hind?[[-5,-4],[2,-5.4],[5.4,-1],[4.6,3.6*l],[5.4,6.6*l],[3.6,10.6*l],[3.2,12.6*l],[-.6,12.9*l],[-1.6,11.6*l],[1,10.2*l],[1.6,6.8*l],[-3.6,3]]:[[-4,-4],[3,-4.4],[4,1],[2.4,6*l],[2.3,12.4*l],[-2.4,12.9*l],[-3.2,11.4*l],[-1,10.4*l],[-1.4,5.6*l],[-4,1]]),a,{w:6});
+    for(const d of [-1,.6])soft([[(hind?1:-.4)+d,12.6*l],[(hind?1:-.4)+d,11.4*l]],'#2a1b10',.5,.8)},far?null:{fade:[-5,2]});
+  c.save();c.translate(x,y);c.scale(sz,sz);const sw=.34;
+  place(c,leg(1,1),K.hip[0]-2.6,K.hip[1]-.2,Math.sin(st+2.6)*sw);place(c,leg(0,1),K.sh[0]+3,K.sh[1],Math.sin(st+.9)*sw);
+  place(c,part(k+'t',[-4,-14,25,14],({piece,soft,sm})=>{const P=V==='C'?[[-1,-2],[5,-7],[11,-11],[17,-9.6,1],[13.6,-6.6],[15.6,-3.6,1],[9,-1.6],[1,3]]:[[-1,-2.4],[7,-2.6],[13,1],[18,2.8],[23,9.6,1],[17.4,9],[16,12,1],[10,8.4],[4,4.4],[-1,3]];
+    piece(sm(P),col,{w:12,x:8,in:()=>{hairs(soft,V==='C'?[[[3,-2],[9,-5.6]],[[6,-1.6],[12,-5]]]:[[[3,0],[10,4]],[[8,1.4],[15,5.6]]],dark,1.1)}});piece(sm(V==='C'?[[12,-10.8],[17,-9.6,1],[13.6,-6.6],[12.4,-8]]:[[17,3.4],[23,9.6,1],[17.6,8.8],[17,6]]),dark,{w:4,x:18,sh:0,e:.3})}),K.tail[0],K.tail[1]-bob,Math.sin(t*2.6+i)*(V==='B'?.1:.2)+(V==='B'?.12:0));
+  place(c,part(k+'b',[-24,-36,24,0],({piece,soft,sm})=>{piece(sm(K.body),col,{w:20,in:()=>{
+    const top=K.body.filter(p=>p[1]<-17).map(p=>[p[0],p[1]]);if(V!=='C')soft(top.map(p=>[p[0],p[1]+1.4]),dark,4,.75);else soft([[-11,-18],[-4,-19],[5,-16.6],[11,-15]],dark,3.4,.6);
+    soft(V==='C'?[[-11,-5.6],[0,-5],[9,-5]]:[[-13,-8],[-6,-7],[3,-10.6],[10,-8]],pale,3,.55);hairs(soft,V==='C'?[[[-2,-13],[2,-11]],[[4,-12],[8,-10.4]]]:[[[-3,-17],[1,-14.6]],[[2,-16.6],[6,-14]],[[8,-17],[11.6,-14]],[[-6,-13],[-3,-10.6]],[[6,-13],[9,-11]]],dark,.8);
+    if(V==='A'&&i%4===1||V==='B')hairs(soft,[[[-1,-16],[0,-11.6]],[[2.6,-16],[3.4,-12.4]]],dk(col,.35),.9)}})}),0,-bob);
+  place(c,leg(1,0),K.hip[0],K.hip[1]-bob*.5,Math.sin(st)*sw);place(c,leg(0,0),K.sh[0],K.sh[1]-bob*.5,Math.sin(st+3.6)*sw);
+  const op=V==='B'?1:0;
+  place(c,part(k+'h',[-27,-19,11,16],({c,piece,soft,sm,el})=>{c.scale(K.hs,K.hs);const big=V==='C';
+    // the far ear, the ruff, the jaw, the head
+    piece(sm([[-4.6,-6],[-4.4,-13.4,1],[-1,-7]]),dk(col,.34),{w:3,x:-3});
+    piece(sm([[-3,-8,1],[2,-8.4],[6.4,-6,1],[5.6,-2.6],[8,1.6,1],[4.4,2],[4,6.4,1],[.4,4.4],[-2.4,8,1],[-4.4,4],[-7.4,4.4,1],[-7,-2]]),mix(col,pale,.26),{w:9,in:()=>hairs(soft,[[[2,-5],[4.6,-2]],[[0,0],[2.6,3]],[[-4,1],[-2.6,4.4]]],dark,.9)});
+    if(op)piece(sm([[-6,1],[-12,2.6],[-17,6],[-15.6,8],[-10,7],[-4,5]]),mix(col,pale,.4),{w:7,x:-10,in:()=>soft([[-7,2.4],[-12,4],[-15.4,6.4]],'#a8433c',2,.95)});
+    piece(sm(big?[[-1,-7.4],[-6,-9.2],[-10.4,-6.6],[-13,-3],[-16.8,-1.8],[-18,.6],[-16,2.8],[-10,3.8],[-4,3.4],[0,-1]]:[[-1,-6.6],[-6,-8.4],[-10,-6],[-12.6,-3.8],[-18.4,-2.4],[-19.8,-.4],[-18,1.4],[-12,2.6],[-5,3.6],[0,0]]),col,{w:11,x:-9,in:()=>{soft(big?[[-16,2.6],[-9,2.8],[-3,2.2]]:[[-18,1],[-11,1.6],[-4,2.4]],pale,3,.95);soft([[-8.6,-6.6],[-4,-7.4],[0,-5]],dark,2.4,.6)}});
+    if(op)for(const [x,y,d] of [[-17.6,1,3],[-14.4,1.8,2.2],[-11.4,2.2,2.2]])piece(sm([[x-.9,y,1],[x+.9,y+.2,1],[x+.1,y+d,1]]),'#f4ecd2',{w:2,x,e:.3,sh:0});
+    else{const m=big?3.1:2.1;soft(big?[[-17,1],[-12.6,m-.6],[-8.4,1.4]]:[[-18.8,.4],[-14,1.1],[-10,.6]],'#2a1b10',.7);for(const x of big?[-14.6,-11.6]:[-16.2,-13])piece(sm([[x-.8,m-2,1],[x+.8,m-1.9,1],[x,m+.7,1]]),'#f4ecd2',{w:2,x,e:.3,sh:0})}
+    piece(el(big?-17.2:-19.2,big?-.9:-1.5,1.7,1.4),'#251a1c',{w:2,x:-18,e:0,sh:0});
+    // the near ear, notched on the old one
+    piece(sm(i%4===2?[[-3.6,-6,1],[-1.8,-14,1],[.2,-11.4,1],[.4,-13,1],[2.4,-5.4,1]]:[[-3.6,-6,1],[-1.6,-14.6,1],[2.4,-5.4,1]]),col,{w:3,x:0,in:()=>soft([[-1,-7],[-1.2,-11]],'#a5766a',1.7,.8)});
+    const ex=big?-9.6:-10,ey=big?-3.8:-4,er=big?2.3:1.7;piece(el(ex,ey,er,er*.92),V==='B'?'#f2c437':'#f0c750',{w:2,x:ex,e:.4,sh:0});c.fillStyle='#1c1210';c.fill(el(ex-.5,ey+.1,big?1:.75,big?1.2:1));soft([[ex-2.6,ey-(big?1:.4)],[ex+2.4,ey-er-.5]],'#2a1b10',1.1);
+    if(i%4===2&&big)soft([[ex-1,ey-4.4],[ex+1.4,ey+4]],'#e0b0a0',.7,.9);
+    if(i%4===3&&big)piece(sm([[-14,3],[-10.6,3],[-10.4,7],[-12.4,8.4],[-14.4,6.6]]),'#d2695f',{w:3,x:-12,e:.4})}),K.head[0],K.head[1]-bob*1.3,nod);
+  c.restore()}
+
+/* ---- the troll: facing us, feet at 0 ---- */
+const TK={A:{arm:[25,-60],far:[-25,-58],head:[0,-62]},B:{arm:[27,-62],far:[-28,-62],head:[-3,-62]},C:{arm:[22,-52],far:[-22,-52],head:[0,-56]}};
+function troll(c,x,y,t,V){
+  const K=TK[V],br=Math.sin(t*1.5),k='t'+V,S={A:['#6f8f4c','#a9b56e','#4c6a34'],B:['#8f9690','#b3b6a6','#5f665f'],C:['#b98f68','#d6b48a','#7a5638']}[V],[col,pale,dark]=S;
+  c.save();c.translate(x,y);
+  const body=part(k+'b',[-46,-84,46,8],({c,piece,soft,sm,el})=>{
+    if(V==='C')piece(sm([[18,-18],[32,-12],[38,-20],[37,-29],[41,-34,1],[44,-24],[40,-10],[28,-4],[16,-10]]),dk(col,.1),{w:14,x:30});
+    for(const d of [-1,1]){const fx=d*(V==='B'?17:15);piece(sm([[fx-9,-24],[fx+9,-24],[fx+8,-6],[fx+10+d*2,-1],[fx+8,3,1],[fx-8,3,1],[fx-10+d*2,-1],[fx-8,-6]]),d>0?dk(col,.12):col,{w:11,x:fx});
+      for(let i=0;i<3;i++)piece(el(fx+d*2+(i-1)*5.6,1.6,2.9,2.3),V==='B'?dark:pale,{w:3,x:fx,e:.5})}
+    if(V==='A'){piece(sm([[-15,-70],[0,-76],[15,-70],[28,-58],[31,-36],[24,-16],[0,-11],[-24,-16],[-31,-36],[-28,-58]]),col,{w:32,in:()=>{soft([[-26,-58],[-14,-68],[14,-68],[26,-58]],dark,7,.5);for(const [x,y,r] of [[-24,-40,2],[-20,-47,1.4],[24,-44,2.2],[20,-52,1.5],[25,-34,1.3]])piece(el(x,y,r),lt(col,.25),{w:2,x,e:.4,sh:0})}});
+      piece(sm([[-15,-42],[0,-47],[15,-42],[19,-28],[11,-17],[-11,-17],[-19,-28]]),pale,{w:20,e:.3,sh:0,in:()=>{for(const y of [-38,-31,-24])soft([[-11,y],[0,y+2.6],[11,y]],dk(pale,.3),.8,.6);soft(el(0,-25,1.2),dk(pale,.5),.9)}});
+      piece(sm([[-25,-20],[0,-14],[25,-20],...rag([24,-10],[-24,-10],5,6)]),'#a98a58',{w:25,in:()=>{hairs(soft,[[[-15,-15],[-16,-6]],[[-2,-13],[-3,-4]],[[12,-15],[13,-6]]],'#6a4f2c',.9);soft([[-7,-11],[-4,-9]],'#6a4f2c',.8)}});soft([[-25,-20],[0,-14],[25,-20]],'#5b4a26',2.4);
+      for(const [a,b] of [[[-27,-56],[-22,-44]],[[27,-57],[25,-47]]])soft([a,[(a[0]+b[0])/2+1.6,(a[1]+b[1])/2],b],'#4b7a3a',2)}
+    if(V==='B'){piece(sm([[-18,-76],[-4,-82,1],[14,-78],[31,-66,1],[34,-46],[29,-24,1],[15,-13],[-14,-13,1],[-30,-26],[-35,-48,1],[-31,-66]]),col,{w:35,in:()=>{for(const l of [[[-24,-48],[-17,-42],[-19,-34]],[[-17,-42],[-9,-40]],[[20,-54],[14,-45],[18,-36],[13,-28]],[[14,-45],[6,-43]],[[-8,-24],[0,-28],[5,-22]]])soft(l,dark,1.1,.8);
+        for(const [x,y,a,b] of [[-15,-55,8,4],[10,-32,7,4],[-12,-28,6,4]])piece(el(x,y,a,b),lt(col,.18),{e:0,sh:0,w:9,x});}});
+      piece(sm([[-35,-58],[-31,-69],[-16,-79],[0,-84],[16,-79],[32,-68],[34,-57,1],[27,-61],[22,-55,1],[15,-63],[8,-60,1],[-4,-65],[-12,-59,1],[-20,-63],[-27,-55,1]]),'#6d9440',{w:34,in:()=>{for(const [x,y] of [[-24,-66],[-12,-73],[14,-72],[25,-65],[2,-76]])soft([[x-3,y],[x,y-2.2],[x+3,y]],'#a2bf5a',1.5,.8)}});
+      for(const [x,y] of [[26,-70],[21,-73.6]]){soft([[x,y+3],[x,y]],'#f0e6cc',1.6);piece(sm([[x-3,y+.4,1],[x,y-3.4],[x+3,y+.4,1]]),'#c8483f',{w:3,x,e:.5})}}
+    if(V==='C'){piece(sm([[-12,-68],[12,-68],[24,-54],[28,-34],...rag([30,-13],[-30,-13],8,8),[-28,-34],[-24,-54]]),'#6b4a30',{w:31,in:()=>{for(let r=0;r<4;r++)for(let i=0;i<8;i++){const x=-26+i*7.4+(r%2)*3.6,y=-54+r*11;soft([[x,y],[x+.8,y+4],[x-.6,y+8]],i%3?'#4a3020':'#94683f',1.4,.8)}}});
+      piece(sm([[-11,-44],[0,-48],[11,-44],[13,-32],[6,-23],[-6,-23],[-13,-32]]),pale,{w:15,sh:0,e:.4,in:()=>soft(el(0,-30,1.3),dk(pale,.5),.9)})}});
+  const arm=(club)=>part(k+'a'+club,[-24,-72,V==='B'?56:44,54],({c,piece,soft,sm,el})=>{const d=club?1:-1,sk=club?dk(col,.05):col;
+    if(club){// a whole tree, held near its roots
+      const tx=15,ty=21;c.save();c.translate(tx,ty);c.rotate(.3);const wd=V==='B'?'#ddd5c2':'#7d5634';
+      if(V==='B'){for(const [a,b] of [[[0,-34],[-10,-46]],[[1,-42],[11,-54]]])soft([a,b],'#432c1b',3.4),soft([a,b],wd,2.2);for(const [x,y,r] of [[-11,-49,8],[11,-57,8.4],[0,-64,9.4],[-2,-54,8.4]])piece(sm([[x-r,y],[x-r*.8,y-r*.7],[x,y-r],[x+r*.8,y-r*.7],[x+r,y],[x+r*.6,y+r*.7],[x-r*.6,y+r*.7]]),x>5?'#6f9440':'#83a94c',{w:r,x,in:()=>{for(const q of [-3,1,4])soft([[x+q-1,y-2+q%2],[x+q+1,y-1]],'#b7cf6e',1.2,.8)}})}
+      piece(sm(V==='B'?[[-3.4,13],[3.4,13],[2.4,-54],[-2.2,-54]]:[[-3.2,12],[3.2,12],[5.2,-22],[8.6,-46],[5,-55],[-5,-55],[-8.6,-46],[-5.2,-22]]),wd,{w:V==='B'?4:9,in:()=>{if(V==='B')for(let i=0;i<8;i++)soft([[i%2?-2.6:.4,8-i*8],[i%2?-.4:2.6,7.6-i*8]],'#4a4038',1.1);else hairs(soft,[[[-2,8],[-3,-20]],[[1.4,6],[2.6,-26]],[[-4,-30],[-5,-48]],[[3,-34],[4.6,-48]]],'#4c321c',1)}});
+      if(V!=='B'){piece(el(0,-54,5.2,2.2),'#c89c66',{w:5,e:.6,in:()=>soft(el(0,-54,2.6,1),'#8a6038',.6)});for(const [x,y,s] of [[-8,-40,-1],[7.6,-32,1],[-5.6,-26,-1]])piece(sm([[x,y-2.6,1],[x+s*7,y-6,1],[x,y+2.6,1]]),V==='A'?'#c9c0a6':'#946a42',{w:4,x});if(V==='A')piece(sm([[-8,-50],[0,-47],[8.4,-49],[7,-43],[3,-45],[0,-40,1],[-3,-45],[-7,-42,1]]),'#6d9440',{w:9})}
+      else for(const s of [-1,0,1])soft([[0,12],[s*4,17],[s*6,19]],'#8a7d66',1.8);
+      c.restore()}
+    const L=V==='B'?1.12:1;const A=[[-7,-6],[5*d,-8],[10*d,0],[15*d,12*L],[(club?21:14)*d,22*L],[(club?17:8)*d,28*L],[(club?9:2)*d,25*L],[4*d,15*L],[-6*d,6]];
+    piece(sm(A),V==='C'?'#6b4a30':sk,{w:15,x:6*d,in:()=>{if(V==='C')hairs(soft,[[[0,-2],[3*d,6]],[[6*d,2],[9*d,11]],[[9*d,10],[13*d,18]]],'#94683f',1.5);if(V==='B')hairs(soft,[[[2*d,2],[7*d,8],[6*d,14]]],dark,1.1);if(V==='A')for(const [x,y] of [[6,2],[9,9]])piece(el(x*d,y,1.4),lt(col,.25),{e:.35,sh:0,w:2,x:x*d})}});
+    const h=[(club?15:10)*d,(club?22:27)*L];piece(sm([[h[0]-7,h[1]-3],[h[0],h[1]-6.4],[h[0]+7,h[1]-3],[h[0]+6.6,h[1]+4],[h[0],h[1]+6.6],[h[0]-6.6,h[1]+4]]),V==='C'?col:sk,{w:8,x:h[0]});for(const q of [-2.8,.4,3.4])soft([[h[0]+q,h[1]+1],[h[0]+q,h[1]+5.4]],dk(col,.5),.8)});
+  place(c,body,0,0);const wag=Math.sin(t*2)*.1;
+  place(c,arm(0),K.far[0],K.far[1]-br,-wag*.7+(V==='B'?.05:.08));place(c,arm(1),K.arm[0],K.arm[1]-br,wag-(V==='B'?0:.05));
+  place(c,part(k+'h',[-36,-38,36,22],({c,piece,soft,sm,el})=>{
+    const eye=(x,y,r,k)=>{piece(el(x,y,r,r*.9),k||'#f6d65e',{w:r,x,e:.5});c.fillStyle='#1c1210';c.fill(el(x+(x<0?.5:-.5),y+.5,r*.42,r*.5))},tusk=(x,y,h,d)=>piece(sm([[x-2,y,1],[x+2,y,1],[x+d*1.4,y-h,1]]),'#f2e8c8',{w:2,x,e:.5});
+    if(V==='A'){for(const d of [-1,1])piece(sm([[d*13,-12],[d*24,-17],[d*31,-14,1],[d*24,-7],[d*14,-3]]),d>0?dk(col,.14):col,{w:9,x:d*22,in:()=>soft([[d*16,-9],[d*25,-13]],'#c08a72',2.6,.7)});
+      piece(sm([[-18,-4],[-16,-17],[-8,-24],[8,-24],[16,-17],[18,-4],[17,7],[9,13],[-9,13],[-17,7]]),lt(col,.08),{w:18});
+      piece(sm([[-15,3],[0,6],[15,3],[16,9],[9,14.6],[-9,14.6],[-16,9]]),mix(col,pale,.55),{w:16,in:()=>soft([[-13,5],[0,8],[13,5]],'#33201a',1.4)});tusk(-9,7,8,-1);tusk(9,7,7,1);
+      soft([[-14,-13.4],[-8,-12],[-3,-9.6]],dark,3.2);soft([[14,-13.4],[8,-12],[3,-9.6]],dark,3.2);eye(-8.4,-7.4,3.5);eye(8.4,-7.4,3.5);
+      piece(sm([[-3,-9],[3,-9],[6.6,1],[5,5.6],[0,7],[-5,5.6],[-6.6,1]]),mix(col,'#c98a6a',.3),{w:7,in:()=>{for(const d of [-1,1])soft(el(d*3,4,.9),'#33201a',.9);piece(el(2.6,-1.4,1.5),lt(col,.3),{e:.35,sh:0,w:2,x:2.6})}});
+      piece(sm([[-18,-15],[-14,-26],[0,-30],[14,-26],[18,-15,1],[14,-18],[12,-10,1],[8,-19],[2,-16,1],[-3,-20],[-8,-11,1],[-11,-18],[-15,-7,1]]),'#4f7a38',{w:18,in:()=>hairs(soft,[[[-10,-25],[-12,-16]],[[0,-27],[1,-19]],[[8,-25],[11,-16]]],'#86ab52',1.3)});
+      // a frog who has not noticed
+      piece(sm([[1,-28.6,1],[2,-33],[6,-34.4],[10,-33],[11.4,-28.6,1]]),'#a4c653',{w:6,x:6});for(const x of [4,8.4]){piece(el(x,-34.6,1.7),'#a4c653',{w:2,x,e:.45});c.fillStyle='#1c1210';c.fill(el(x,-34.7,.7))}soft([[4,-31.2],[6.3,-30.4],[8.8,-31.2]],'#3d5420',.7)}
+    if(V==='B'){piece(sm([[-19,-8],[-15,-20,1],[-2,-24],[12,-21,1],[18,-10],[17,4,1],[10,13],[-9,14,1],[-18,5]]),lt(col,.12),{w:19,in:()=>{soft([[8,-20],[5,-13],[9,-9]],dark,1);soft([[-15,6],[-10,8]],dark,1)}});
+      piece(sm([[-17,-13,1],[-8,-16],[0,-12.6],[9,-16],[17,-12,1],[16,-7],[8,-8.4],[0,-6.4],[-8,-8.4],[-16,-7]]),mix(col,dark,.35),{w:18});eye(-8.2,-5,3,'#ffc24a');eye(7.8,-5,3,'#ffc24a');for(const x of [-8.2,7.8])soft([[x-3.4,-6.6],[x+3.4,-6.4]],dark,1.8);
+      piece(sm([[-5,-7,1],[4,-7,1],[8,2],[3,6,1],[-5,6],[-8.4,2,1]]),mix(col,'#b58a72',.2),{w:8});soft([[-12,9],[-3,8],[5,9.4],[12,7.6]],'#2f2a28',1.5);tusk(-7,9,5,-.6);tusk(8,8.6,6,.6);
+      piece(sm([[-20,-12],[-16,-23],[-2,-28],[13,-24],[19,-13,1],[12,-17],[7,-14,1],[1,-20],[-6,-15,1],[-11,-18],[-16,-10,1]]),'#6d9440',{w:19,in:()=>{for(const [x,y] of [[-10,-21],[2,-23.6],[11,-20]])soft([[x-3,y],[x,y-2],[x+3,y]],'#a2bf5a',1.4,.8)}});
+      soft([[-5,-26],[-5.6,-32]],'#6b4a2c',1.4);for(const [x,y,a] of [[-9,-34,-.5],[-2.4,-34.6,.5],[-5.8,-36,0]])piece(el(x,y,3.3,2.1),'#8fb24c',{w:3,x,e:.5})
+      piece(sm([[-12,12],[-6,14],[0,13],[7,14],[12,11],[8,19],[3,16.4],[0,21.4,1],[-4,17],[-9,19,1]]),'#5f8438',{w:12})}
+    if(V==='C'){for(const d of [-1,1])piece(sm([[d*13,-8],[d*24,-10],[d*32,-4,1],[d*24,0],[d*14,2]]),d>0?dk(col,.14):col,{w:9,x:d*22,in:()=>soft([[d*16,-4],[d*26,-4.6]],'#a35f4c',2.4,.7)});
+      piece(sm([[-18,-4],[-13,-20],[0,-25],[13,-20],[18,-4],[14,10],[0,15],[-14,10]]),col,{w:18});
+      soft([[-9,9],[0,12],[9,9]],'#33201a',1.4);tusk(-6,10.6,4.6,-.4);tusk(5.6,10.8,3.6,.4);eye(-8,-5,3.2);eye(8,-5,3.2);
+      piece(sm([[-4,-9],[4,-9],[8.6,2],[8,8],[1,11.4],[-7,8.6],[-8.4,2]]),mix(col,'#c8604a',.38),{w:9,in:()=>{soft([[-4,-1],[-2.6,-4]],'#f0c8a0',1.5,.7);for(const d of [-1,1])soft(el(d*3.6,7.4,1),'#33201a',.9)}});
+      piece(sm([[-21,-2,1],[-22,-16],[-12,-29],[0,-32],[12,-29],[22,-16],[21,0,1],[17,-6],[15,2,1],[12,-8],[8,-7.6,1],[4,-13],[0,-9,1],[-5,-13],[-8,-7,1],[-12,-9],[-15,3,1],[-17,-6]]),'#6b4a30',{w:22,in:()=>hairs(soft,[[[-8,-28],[-16,-14]],[[-2,-30],[-6,-16]],[[4,-30],[6,-17]],[[10,-27],[16,-12]]],'#94683f',1.4)});
+      // a nest, let
+      piece(sm([[-9,-31,1],[9,-31,1],[7,-25.6],[-7,-25.6]]),'#b08a4c',{w:9,in:()=>hairs(soft,[[[-8,-30],[6,-27]],[[8,-30],[-6,-27]]],'#6e4f24',.8)});piece(sm([[-5,-31,1],[-4,-35.4],[0,-37],[3.4,-34.6],[5.6,-31,1]]),'#c8503f',{w:5});piece(sm([[-4,-34.8,1],[-7,-33.6,1],[-4,-33,1]]),'#e3b23c',{w:2,x:-5,e:.4});c.fillStyle='#1c1210';c.fill(el(-2.4,-34.4,.6))}
+  }),K.head[0],K.head[1]-br*1.4,Math.sin(t*.9)*.05);
+  c.restore()}
+
+/* ---- the wyrm ---- */
+const horn=(piece,sm,x,y,d,l)=>piece(sm([[x-2.4*d,y,1],[x+2.4*d,y+.6,1],[x+d*(l*.55),y-l*.6],[x+d*l*.7,y-l,1],[x+d*l*.2,y-l*.55]]),'#ecdcae',{w:3,x:x+d*3});
+const flame=(c,x,y,a,l,t)=>{c.save();c.translate(x,y);c.rotate(a);glow(c,0,l*.55,l*.9,'rgba(255,170,60,.5)');for(const [k,w,h] of [['#d8481f',.4,1],['#f58a25',.29,.82],['#ffd34f',.18,.6],['#fff6c8',.08,.36]]){const L=l*h,W=l*w*.8,j=(n,m)=>Math.sin(t*11+n*2.1+h*5)*W*m,P=FOLK.sm([[-1.6,0],[-W*.62,L*.24],[-W+j(1,.12),L*.5],[-W*.86+j(2,.2),L*.86,1],[-W*.42,L*.7],[j(3,.35),L*(1+Math.sin(t*9+h)*.06),1],[W*.42,L*.68],[W*.9+j(4,.2),L*.8,1],[W+j(5,.12),L*.46],[W*.6,L*.22],[1.6,0]]);c.fillStyle=k;if(h===1){c.strokeStyle='#6a2416';c.lineWidth=1;c.lineJoin='round';c.stroke(P)}c.fill(P)}c.restore()};
+const YK={A:['#b5402f','#e6b877','#7f2a28','#d98a4a'],B:['#4f8a4a','#dccf8c','#2f5a3c','#c9a23e'],C:['#c98a2c','#f0dba0','#8a5420','#a8432f']};
+function wing(V,d,s){const [col,pale,dark,mem]=YK[V];s=s||1;return part('y'+V+'w'+d+s,[d>0?-8:-100,-62,d>0?100:8,48],({piece,soft,sm,c})=>{c.scale(s,s);
+  const F=[[94,-22],[84,16],[57,33],[29,35]],P=(p)=>[p[0]*d,p[1],p[2]],wr=[44,-46];
+  piece(sm([[0,-4],wr,[94,-24,1],[83,-6],[86,18,1],[69,13],[58,35,1],[45,20],[29,37,1],[17,18],[0,14]].map(P)),d>0?dk(mem,.12):mem,{w:46*1.02,x:46*d,in:()=>{for(const f of F)soft([wr,[(wr[0]+f[0])/2+4,(wr[1]+f[1])/2-4],[f[0]*.9,f[1]*.82]].map(P),dk(mem,.42),1.4,.8);for(const f of F.slice(1))soft([[wr[0]*.7+f[0]*.3+5,wr[1]*.7+f[1]*.3],[f[0]*.9+7,f[1]*.7]].map(P),lt(mem,.3),2.2,.4)}});
+  piece(sm([[-3,-6],[20,-30],[42,-51],[48,-49],[72,-40],[95,-24,1],[70,-34],[47,-42],[24,-18],[2,7]].map(P)),col,{w:48,x:46*d,in:()=>soft([[4,-3],[24,-24],[45,-45]].map(P),lt(col,.2),1.6,.5)});piece(sm([[42,-49,1],[45,-60,1],[49,-48,1]].map(P)),'#ecdcae',{w:3,x:45*d})})}
+function wyrm(c,x,y,t,V){
+  const [col,pale,dark,mem]=YK[V],k='y'+V,fl=Math.sin(t*3),up=-fl;
+  const eye=(c,piece,soft,el,x,y,r,d)=>{piece(el(x,y,r,r*.85),'#ffd84a',{w:r,x,e:.5});c.fillStyle='#1c1210';c.fill(el(x+d*.5,y+.2,r*.28,r*.75))};
+  const plates=(soft,L,w)=>{for(const [x,y,h] of L)soft([[x-h,y],[x,y+h*.28],[x+h,y]],dk(pale,.32),w||.9,.75)};
+  const spikes=(piece,sm,L)=>{for(const [x,y,dx,dy] of L)piece(sm([[x-dy*.35,y+dx*.35,1],[x+dy*.35,y-dx*.35,1],[x+dx,y+dy,1]]),dk(mem,.1),{w:4,x,e:.5})};
+  c.save();c.translate(x,y);
+  if(V==='A'){
+    for(const d of [-1,1])place(c,wing(V,d),d*11,4,d*up*.2,1,.94+up*.12);
+    place(c,part(k+'t',[-6,-24,78,36],({piece,soft,sm})=>{piece(sm([[-2,-6],[16,8],[36,14],[54,6],[60,-6],[63,-6],[60,12],[42,25],[16,22],[-4,10]]),dk(col,.08),{w:34,x:28,in:()=>soft([[4,12],[24,20],[44,19],[58,6]],pale,3,.7)});spikes(piece,sm,[[14,5,3,-6],[27,10,1,-7],[41,10,-1,-6],[52,4,-4,-5]]);piece(sm([[61,-4],[55,-9,1],[62,-21,1],[70,-8,1]]),mem,{w:8,x:62})}),10,24,Math.sin(t*1.6)*.09);
+    place(c,part(k+'b',[-34,-18,34,52],({piece,soft,sm,el})=>{for(const d of [-1,1]){piece(sm([[d*8,18],[d*22,20],[d*26,32],[d*20,40],[d*13,38],[d*15,31]]),d>0?dk(col,.14):col,{w:10,x:d*18});for(const q of [-4,0,4])piece(sm([[d*17+q-1.6,38,1],[d*17+q+1.6,38,1],[d*17+q,45,1]]),'#ecdcae',{w:2,x:d*17+q,e:.45})}
+      piece(sm([[-14,-8],[0,-13],[14,-8],[22,8],[19,26],[8,36],[-8,36],[-19,26],[-22,8]]),col,{w:23,in:()=>{for(const [x,y] of [[-16,4],[-14,14],[-15,22],[16,6],[15,16]])soft([[x-2,y],[x,y+1.8],[x+2,y]],dark,.9,.8)}});
+      piece(sm([[-8,-6],[8,-6],[12,12],[8,33],[-8,33],[-12,12]]),pale,{w:13,sh:0,e:.35,in:()=>plates(soft,[[0,24,9],[0,30,7]])})}),0,4+fl*1.4);
+    const s=Math.sin(t*1.1)*.11;place(c,part(k+'n',[-30,-12,30,80],({c,piece,soft,sm,el})=>{
+      piece(sm([[-10,-6],[10,-6],[12,14],[9,34],[11,44],[-7,44],[-8,30],[-12,12]]),col,{w:12,in:()=>{soft([[0,-4],[1,14],[0,30],[2,44]],pale,9,1);plates(soft,[[0,2,5],[.6,9,5],[.8,16,5],[.4,23,5],[.4,30,5]])}});
+      for(const d of [-1,1]){horn(piece,sm,1+d*8,43,d,17);piece(sm([[1+d*11,46,1],[1+d*23,42,1],[1+d*20,50],[1+d*22,55,1],[1+d*11,55,1]]),mem,{w:7,x:1+d*16,in:()=>soft([[1+d*12,49],[1+d*21,46]],dk(mem,.4),.9)})}
+      piece(sm([[-11,42],[1,37],[13,42],[15,52],[11,61],[9,70],[1,74],[-7,70],[-9,61],[-13,52]]),lt(col,.06),{w:15,x:1,in:()=>{soft([[1,40],[1,58]],dark,1,.6);for(const y of [42,46])soft([[-3,y],[1,y+1.6],[5,y]],dark,.8,.6)}});
+      piece(sm([[-7,67],[1,65],[9,67],[7,75],[1,77],[-5,75]]),'#5a1c1c',{w:8,x:1,sh:0});for(const x of [-5,7])piece(sm([[x-1.5,67,1],[x+1.5,67,1],[x,73,1]]),'#f6eed2',{w:2,x,e:.4,sh:0});for(const d of [-1,1])soft(el(1+d*3.4,63.6,.9),'#33120e',1);
+      for(const d of [-1,1]){eye(c,piece,soft,el,1+d*7,52,2.9,-d);soft([[1+d*12,46.6],[1+d*3.6,50.6]],dark,2.4)}}),0,14+fl*1.4,s);
+    const fx=-Math.sin(s)*78+Math.cos(s),fy=14+Math.cos(s)*74;flame(c,fx,fy,s*.6,40+Math.sin(t*9)*4,t)}
+  if(V==='B'){
+    c.translate(12,4);place(c,wing(V,1,.86),4,2,up*.24-.75,1,1);
+    place(c,part(k+'b',[-52,-26,104,56],({piece,soft,sm,el})=>{piece(sm([[14,-6],[34,-3],[54,8],[72,8],[86,-6],[91,-4],[80,16],[60,21],[38,16],[14,18]]),col,{w:44,x:46,in:()=>soft([[14,15],[36,13],[58,18],[78,12]],pale,3.4,.8)});piece(sm([[87,-3],[81,-9,1],[92,-21,1],[97,-7,1]]),mem,{w:8,x:90});
+      spikes(piece,sm,[[24,-4,3,-7],[36,-1,3,-7],[48,5,3,-6],[60,8.6,1,-6],[72,7,-2,-6]]);
+      piece(sm([[10,10],[18,14],[22,26],[14,32],[10,28],[13,24],[6,18]]),dk(col,.2),{w:9,x:14});for(const q of [8,12,16])piece(sm([[q-1.3,29,1],[q+1.3,29,1],[q-1.6,36,1]]),'#ecdcae',{w:2,x:q,e:.45});
+      piece(sm([[-24,-6],[-8,-13],[12,-9],[24,2],[20,16],[4,22],[-14,18],[-26,8]]),col,{w:26,in:()=>{soft([[-24,10],[-10,19],[8,20],[20,13]],pale,7,1);for(const x of [-16,-9,-2,5,12])soft([[x-1,13],[x+2,22]],dk(pale,.32),.9,.7);for(const [x,y] of [[-12,-3],[-4,-5],[5,-3],[-8,4],[1,3],[10,4]])soft([[x-2,y],[x,y+1.8],[x+2,y]],dark,.9,.8)}});spikes(piece,sm,[[-12,-11,1,-7],[0,-12,2,-7],[12,-8,3,-7]]);
+      piece(sm([[-8,10],[3,10],[6,24],[-2,32],[-6,29],[-2,23],[-9,18]]),lt(col,.04),{w:9,x:-1});for(const q of [-7,-3,1])piece(sm([[q-1.3,29,1],[q+1.3,29,1],[q-1.6,36,1]]),'#ecdcae',{w:2,x:q,e:.45})}),0,fl*1.4,Math.sin(t*1.3)*.03);
+    const s=Math.sin(t*1.1)*.08;place(c,part(k+'n',[-62,-34,14,36],({c,piece,soft,sm,el})=>{
+      piece(sm([[8,-9],[-8,-12],[-22,-22],[-36,-20],[-42,-9],[-33,-4],[-28,-10],[-20,-7],[-8,8],[4,10]]),col,{w:26,x:-16,in:()=>{soft([[2,7],[-10,1],[-21,-9],[-30,-12]],pale,5,1);for(const [a,b] of [[[-3,8],[0,2]],[[-9,4],[-6,-2]],[[-15,-2],[-12,-7]],[[-21,-7],[-19,-12]]])soft([a,b],dk(pale,.32),.9,.7)}});spikes(piece,sm,[[-5,-11,2,-7],[-15,-17,3,-7],[-26,-21,1,-7]]);
+      piece(sm([[-36,-5],[-44,8],[-47,18],[-42,20],[-35,12],[-30,0]]),mix(col,pale,.4),{w:9,x:-39,in:()=>soft([[-36,2],[-44,17]],'#8c2f2a',2.4)});
+      horn(piece,sm,-33,-18,1,17);piece(sm([[-28,-14],[-36,-21],[-44,-17],[-50,-4],[-57,8],[-55,14],[-50,14],[-42,4],[-32,-1],[-27,-7]]),lt(col,.06),{w:15,x:-42,in:()=>{soft([[-52,11],[-43,2]],pale,2,.7)}});horn(piece,sm,-36,-17,1,19);piece(sm([[-28,-12,1],[-16,-15,1],[-19,-9],[-17,-4,1],[-29,-4,1]]),mem,{w:7,x:-23});
+      for(const [x,y] of [[-52,13],[-47,9.6],[-43,5.4]])piece(sm([[x-1.2,y-.6,1],[x+1.2,y-1.4,1],[x+1.2,y+4,1]]),'#f6eed2',{w:2,x,e:.4,sh:0});soft(el(-54.4,7.6,.8),'#17241a',1);eye(c,piece,soft,el,-41,-9,2.9,-1);soft([[-46,-10.6],[-37,-13.4]],dark,2.4)}),-20,2+fl*1.4,s);
+    place(c,wing(V,1),2,0+fl*1.4,up*.26-.42,1,1);
+    flame(c,-20-49*Math.cos(s)-15*Math.sin(s),2+15*Math.cos(s)-49*Math.sin(s),.62,42+Math.sin(t*9)*4,t)}
+  if(V==='C'){
+    for(const d of [-1,1])place(c,wing(V,d,.72),d*17,-2,d*up*.32,1,1);
+    place(c,part(k+'t',[-6,-20,70,32],({piece,soft,sm})=>{piece(sm([[-2,-8],[14,6],[32,10],[46,2],[50,-8],[54,-7],[51,10],[34,21],[12,19],[-4,8]]),dk(col,.08),{w:28,x:24,in:()=>soft([[4,10],[22,16],[38,14],[49,2]],pale,3,.7)});spikes(piece,sm,[[12,4,3,-6],[24,8,1,-6],[36,7,-2,-6]]);piece(sm([[51,-6],[46,-10,1],[53,-20,1],[60,-9,1]]),mem,{w:8,x:53})}),22,38,Math.sin(t*1.6)*.12);
+    place(c,part(k+'b',[-40,-28,40,72],({piece,soft,sm,el})=>{for(const d of [-1,1]){piece(sm([[d*8,46],[d*26,42],[d*30,54],[d*24,61],[d*12,60]]),d>0?dk(col,.14):col,{w:12,x:d*18});for(const q of [-5,0,5])piece(sm([[d*20+q-1.8,58,1],[d*20+q+1.8,58,1],[d*20+q,65,1]]),'#ecdcae',{w:2,x:d*20+q,e:.45})}
+      piece(sm([[-14,-14],[14,-14],[25,2],[34,24],[30,44],[14,56],[-14,56],[-30,44],[-34,24],[-25,2]]),col,{w:35,in:()=>{for(const [x,y] of [[-24,12],[-27,24],[-24,36],[25,14],[28,26],[25,38]])soft([[x-2.4,y],[x,y+2],[x+2.4,y]],dark,1,.8)}});piece(sm([[-11,-8],[11,-8],[21,14],[22,34],[12,52],[-12,52],[-22,34],[-21,14]]),pale,{w:23,sh:0,e:.35,in:()=>{plates(soft,[[0,8,16],[0,18,19],[0,28,20],[0,38,18],[0,46,13]]);soft(el(0,33,1.5),dk(pale,.5),1)}});
+      for(const d of [-1,1]){piece(sm([[d*22,4],[d*28,12],[d*24,23],[d*15,26],[d*13,21],[d*19,17],[d*17,10]]),d>0?dk(col,.1):lt(col,.05),{w:9,x:d*20});for(const q of [-3,0,3])piece(sm([[d*14-d*.5,22+q*.8-1,1],[d*14-d*.5,22+q*.8+1,1],[d*8.6,23.6+q,1]]),'#ecdcae',{w:2,x:d*12,e:.4})}}),0,fl*1.6);
+    const s=Math.sin(t*1.1)*.07;place(c,part(k+'n',[-38,-46,34,24],({c,piece,soft,sm,el})=>{
+      for(const d of [-1,1])piece(sm([[d*12,-10,1],[d*27,-17,1],[d*24,-7],[d*28,0,1],[d*12,2,1]]),mem,{w:8,x:d*19,in:()=>soft([[d*13,-6],[d*24,-11]],dk(mem,.4),1)});horn(piece,sm,-9,-20,-1,14);horn(piece,sm,11,-20,1,16);
+      piece(sm([[-14,4],[-4,16],[10,14],[14,2],[6,-4]]),'#6d2420',{w:14});piece(sm([[-28,9],[-16,13],[0,12],[13,4],[13,12],[2,20],[-14,21],[-26,16]]),mix(col,pale,.45),{w:20,x:-6});
+      piece(sm([[-16,-14],[-6,-24],[8,-24],[17,-14],[17,0],[10,8],[-6,9],[-24,10],[-32,6],[-31,-1],[-22,-6]]),lt(col,.08),{w:24,x:-7,in:()=>{soft([[-30,7],[-16,8],[0,6]],pale,3,.6);for(const [x,y] of [[6,-19],[11,-13],[2,-15]])soft([[x-2,y],[x,y+1.8],[x+2,y]],dark,.9,.7)}});for(const x of [-27,-20,-12])piece(sm([[x-1.6,8.6,1],[x+1.6,8.6,1],[x,14,1]]),'#f6eed2',{w:2,x,e:.4,sh:0});
+      for(const x of [-28.6,-23.6])soft(el(x,.4,1),'#33120e',1.1);eye(c,piece,soft,el,-11,-9,3.7,-1);eye(c,piece,soft,el,3,-9.4,3.9,-1);soft([[-16,-11.4],[-7,-14]],dark,2.4);soft([[-1.6,-14.4],[8,-13]],dark,2.4);
+      // somebody's crown
+      c.save();c.translate(3,-24);c.rotate(.2);piece(sm([[-9,2,1],[-10,-9,1],[-5,-4,1],[0,-12,1],[5,-4,1],[10,-9,1],[9,2,1]]),'#f2cf55',{w:10,in:()=>soft([[-9,.4],[9,.4]],'#a8772a',1)});for(const x of [-5,0,5])piece(el(x,-1.4,1.2),x?'#4f7fae':'#c8483f',{w:2,x,e:.35,sh:0});c.restore()}),0,-14+fl*1.6,s);
+    flame(c,-27,2+fl*1.6-s*27,.5,40+Math.sin(t*9)*4,t)}
+  c.restore()}
+
+/* ---- the wraith: floats, its hem runs out like mist ---- */
+function wraith(c,x,y,t,V){
+  const ink='#22304f',O={ink,k:.6},P=part('g'+V,[-52,-66,52,70],({c,piece,soft,sm,el})=>{
+    const cl={A:'#cfdcec',B:'#8fa3bd',C:'#dbe6f0'}[V],sh='#6d86ad',nt='#101a33';
+    const ghostEyes=(x,y,d,r)=>{for(const q of [-1,1]){c.fillStyle='#9ff0ff';c.fill(el(x+q*d,y,r,r*1.1));c.fillStyle='#f2ffff';c.fill(el(x+q*d-.4,y-.4,r*.45))}};
+    const bony=(x,y,d)=>{for(const [a,b] of [[-4,8],[-1.4,10],[1.4,10],[4,7.4]])soft([[x,y],[x+a*.7+d*2,y+b*.5],[x+a+d*3,y+b]],ink,3);piece(el(x,y,3.6,3.2),'#eaf3fa',{w:4,x,e:.4});for(const [a,b] of [[-4,8],[-1.4,10],[1.4,10],[4,7.4]])soft([[x,y],[x+a*.7+d*2,y+b*.5],[x+a+d*3,y+b]],'#eaf3fa',1.9)};
+    if(V==='A'){piece(sm([[0,-60],[13,-54],[19,-36],[21,-10],...rag([27,46],[-27,46],5,18),[-21,-10],[-19,-36],[-13,-54]]),cl,{w:27,in:()=>hairs(soft,[[[-10,-20],[-13,10],[-16,44]],[[-2,-14],[-3,20],[-5,52]],[[8,-18],[9,14],[7,48]],[[15,-14],[18,16],[20,44]]],sh,1.6,.7)});
+      for(const d of [-1,1]){bony(d*36,-4,d*.5);piece(sm([[d*13,-34],[d*26,-28],[d*40,-12,1],[d*38,-1],[d*33,2,1],[d*32,10,1],[d*27,5],[d*24,14,1],[d*20,2],[d*13,-8]]),d>0?mix(cl,sh,.25):cl,{w:16,x:d*26,in:()=>hairs(soft,[[[d*18,-24],[d*30,-6]],[[d*17,-16],[d*24,2]]],sh,1.3,.7)})}
+      piece(sm([[0,-63,1],[13,-55],[18,-38],[14,-22],[0,-17],[-14,-22],[-18,-38],[-13,-55]]),lt(cl,.2),{w:18});piece(sm([[0,-53],[9,-47],[11,-36],[7,-26],[0,-23],[-7,-26],[-11,-36],[-9,-47]]),nt,{w:11,e:.6});ghostEyes(0,-38,4.4,2.5);soft([[-3,-29.6],[0,-31],[3,-29.6]],'#5f8fb5',1)}
+    if(V==='B'){soft([[-24,-20],[-38,36]],ink,6);soft([[-24,-20],[-38,36]],'#c4d2dc',3.6);soft([[-24.4,-19],[-37,30]],'#eef6fa',1);soft([[-31,-20],[-17,-16]],ink,5);soft([[-31,-20],[-17,-16]],'#c9a84e',2.8);
+      piece(sm([[-14,-34],[0,-40],[14,-34],[26,-18],[25,8],...rag([31,44],[-31,44],6,18,2),[-25,8],[-26,-18]]),cl,{w:31,in:()=>hairs(soft,[[[-12,-14],[-16,14],[-21,44]],[[-3,-10],[-4,20],[-6,50]],[[9,-12],[11,16],[10,50]],[[18,-10],[22,14],[25,42]]],'#5a6f96',1.8,.75)});
+      piece(sm([[-5,-28,1],[5,-28,1],[8,10],[3,40,1],[-4,40,1],[-8,10]]),nt,{w:9,sh:0,in:()=>{for(const y of [-20,-14,-8,-2])soft([[-6,y+1],[0,y-1],[6,y+1]],'#d6e4ea',1.7,.9);soft([[0,-24],[0,6]],'#d6e4ea',1.7,.9)}});
+      for(const d of [-1,1])piece(sm([[d*4,-34],[d*18,-35],[d*28,-24],[d*24,-18,1],[d*20,-22],[d*15,-16,1],[d*11,-23],[d*6,-18,1]]),'#e2e6e6',{w:12,x:d*15,in:()=>hairs(soft,[[[d*10,-30],[d*11,-25]],[[d*18,-31],[d*20,-26]]],'#6b7488',1.4,.7)});bony(-25,-22,-.2);soft([[-13,-24],[-24,-22]],ink,5.4);soft([[-13,-24],[-24,-22]],'#eaf3fa',3);
+      piece(sm([[-12,-48],[-8,-57],[0,-59],[8,-57],[12,-48],[10,-41],[6,-38,1],[6,-32,1],[-6,-32,1],[-6,-38,1],[-10,-41]]),'#eef2ea',{w:12,in:()=>{for(const d of [-1,1])c.fillStyle=nt,c.fill(el(d*4.8,-46,3.6,4));c.fill(sm([[0,-42,1],[1.6,-38.6,1],[-1.6,-38.6,1]]));for(const x of [-3,0,3])soft([[x,-36],[x,-32.4]],nt,.9)}});ghostEyes(0,-46,4.8,1.8);
+      c.save();c.translate(1,-55);c.rotate(-.12);piece(sm([[-11,3,1],[-12,-9,1],[-6,-3,1],[-3.4,-11,1],[1,-3,1],[5,-10,1],[7,-3,1],[12,-8,1],[11,3,1]]),'#d9b852',{w:11,in:()=>soft([[-11,1],[11,1]],'#7c6a34',1)});c.restore()}
+    if(V==='C'){piece(sm([[-15,-46],[0,-56],[15,-46],[22,-26],[28,-6],[33,0,1],[25,6],[27,18,1],[17,12],[14,24,1],[-14,24,1],[-17,14],[-26,20,1],[-24,4],[-31,2,1],[-24,-14],[-20,-30]]),'#8b9fc4',{w:30,in:()=>hairs(soft,[[[-14,-34],[-20,-8],[-24,12]],[[15,-34],[20,-10],[25,8]]],'#5a6f9c',1.5,.8)});
+      piece(sm([[-9,-26],[9,-26],[14,-6],[17,16],...rag([26,48],[-26,48],5,17,1),[-17,16],[-14,-6]]),cl,{w:26,in:()=>hairs(soft,[[[-7,-4],[-11,22],[-17,46]],[[1,-6],[1,22],[-2,52]],[[8,-4],[13,22],[17,46]]],sh,1.5,.7)});soft([[-12,-7],[0,-4],[12,-7]],sh,2);
+      piece(sm([[-8,-24],[-16,-16],[-26,-12],[-37,-15],[-38,-10],[-26,-4],[-20,4,1],[-14,-4]]),cl,{w:16,x:-22});piece(el(-38,-13,3,2.8),'#f2f8fc',{w:3,x:-38,e:.4});piece(sm([[8,-24],[15,-14],[13,-2],[4,4],[2,-1],[8,-6],[7,-14]]),mix(cl,sh,.2),{w:8,x:9});
+      piece(sm([[-10,-40],[-7,-50],[0,-53],[7,-50],[10,-40],[6,-30],[0,-27],[-6,-30]]),'#f2f8fc',{w:11});for(const d of [-1,1]){c.fillStyle=nt;c.fill(el(d*4,-39.6,2.9,3.4))}ghostEyes(0,-39.4,4,1.4);soft(el(0,-32,1,1.4),nt,1);soft([[-6.4,-45],[-2.4,-46.4]],sh,.9);soft([[6.4,-45],[2.4,-46.4]],sh,.9);
+      piece(sm([[-12,-34,1],[-13,-48],[0,-58],[13,-48],[12,-34,1],[9,-45],[1,-51],[-8,-46]]),'#a5b7d6',{w:13});for(const [x,y] of [[-9,-51],[-3.4,-55],[3.4,-55],[9,-51]])piece(el(x,y,2.6,2.2),'#dce9d8',{w:3,x,e:.4})}
+    // the hem runs out into nothing
+    c.globalCompositeOperation='destination-out';const g=c.createLinearGradient(0,8,0,66);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,1)');c.fillStyle=g;c.fillRect(-52,8,104,62);c.globalCompositeOperation='source-over'},O);
+  if(!P)return;c.save();c.translate(x,y);glow(c,0,-4,120,'rgba(150,200,255,.34)');c.fillStyle='rgba(190,215,245,.13)';for(let i=0;i<5;i++){const a=t*.5+i*1.4;c.beginPath();c.ellipse(Math.sin(a)*26,50+Math.cos(a*1.3)*6+i*2,34-i*3,7,0,0,7);c.fill()}
+  c.globalAlpha=.88+Math.sin(t*2)*.07;const ph=Math.max(1,Math.round(P.cv.height/136)),n=Math.ceil(P.cv.height/ph);for(let i=0;i<n;i++){const u=i/n,w=Math.max(0,u-.38)*Math.sin(t*2.6-u*8)*(V==='B'?6:10);c.drawImage(P.cv,0,i*ph,P.cv.width,Math.min(ph,P.cv.height-i*ph),P.x+w,P.y+u*P.h,P.w,Math.min(ph,P.cv.height-i*ph)/P.cv.height*P.h)}c.globalAlpha=1;
+  if(V==='C'){const lx=-39+Math.sin(t*1.7)*1.6,ly=5;c.strokeStyle='#22304f';c.lineWidth=1.2;c.beginPath();c.moveTo(-38.5,-11);c.lineTo(lx,ly-9);c.stroke();glow(c,lx,ly,46+Math.sin(t*7)*3,'rgba(130,240,255,.7)');place(c,part('glan',[-9,-11,9,12],({piece,soft,sm,el})=>{piece(sm([[-5,-4,1],[5,-4,1],[6,7,1],[-6,7,1]]),'#c8fbff',{w:6});piece(sm([[-6.4,-3.4,1],[0,-10],[6.4,-3.4,1]]),'#5b6684',{w:6});piece(sm([[-7,6.4,1],[7,6.4,1],[7,9.4,1],[-7,9.4,1]]),'#5b6684',{w:7});for(const x of [-5.4,0,5.4])soft([[x,-3.4],[x,6.4]],'#5b6684',1);soft([[0,4],[-.4,0]],'#ffffff',2)},{ink:'#22304f'}),lx,ly)}
+  c.restore()}
+return {wolf,troll,wyrm,wraith}})();
+
+const beastLook=(m,type)=>m.look||(m.look='ABC'[Math.floor(th(G.day,type.length*3+type.charCodeAt(1),811)*3)]);
+// m: the event the beast belongs to; eyes: only what shines in the dark (the wolves' eyes)
+function drawMonster(c,type,now,m,eyes){
+  if(eyes&&type!=='wolves')return;
+  const t=now/1000,V=beastLook(m,type);c.save();c.lineCap='round';c.lineJoin='round';
+  if(type==='wolves')for(let i=0;i<4;i++){const bx=(11.9+(i%2)*1.05+(i>1?.35:0))*TS+monX().wolves+Math.sin(t*2+i)*3,by=(4.9+i*.62)*TS+Math.cos(t*1.7+i)*2+14;if(!eyes)shadow(c,bx,by,18,4.6,.3);BEAST.wolf(c,bx,by,i,t,V,eyes)}
+  else if(type==='troll'){const bx=monX().troll,by=(HY+.8)*TS+34;shadow(c,bx,by+1,38,9,.35);BEAST.troll(c,bx,by,t,V)}
+  else if(type==='wraith')BEAST.wraith(c,10.3*TS+Math.sin(t*.8)*14,3.7*TS+Math.cos(t*1.1)*8,t,V);
+  else if(type==='wyrm'){const bx=(HX+.5)*TS+Math.sin(t*.7)*40,by=1.5*TS+{A:0,B:26,C:34}[V]+Math.sin(t*1.4)*6;shadow(c,bx+30,by+TS*1.9,70,16,.3);BEAST.wyrm(c,bx,by,t,V)}
+  c.restore();
+}
 /* Contents of 05-folk.js: how folk look on the map (looks only; the same people as in the portraits, 10-screen.js, with bodies).
    - FOLK: BUILDS (the seven builds), brush (one painted piece: washes from the left, a thin edge), inked (the line round the whole), legsOf (legs apart, shared), arms (reach: shoulder, elbow, wrist), HOLD (where the hands go in each pose), CARRY (how each load is held), THING (the loads painted), figure (one picture of one person),
-     lookOf (what a picture depends on), the store of kept pictures (KEEP, room, sharp, pic, legs, prop, guest: visitors, gait), ready (a hold just opened), drawn by drawPerson
+     lookOf (what a picture depends on), guise (the same for the great hall, 10-hall.js), the store of kept pictures (KEEP, room, sharp, pic, legs, prop, guest: visitors, gait), ready (a hold just opened), drawn by drawPerson
+   - goesUp (are they walking away up the map, so their back shows), folkPose (what they are doing, as a pose)
    - drawPerson (someone at their spot: the picture, then what moves with them), load (what moves with them: the barrow, flames, banners), polePx and flagPx (poles, waving cloth), overHead (notes, bubbles, their name), sentry (the hall's two guards)
    - More: docs/map.md The folk. Names: docs/where.md. Keep this list true when a section is added or moved. */
 const FOLK=(()=>{
@@ -6534,17 +6692,19 @@ const WORKP=new Set(['chop','mine','hammer','hoe','scythe']),TURNED=new Set(['ch
 function reach(S,H,u,l,out){let dx=H[0]-S[0],dy=H[1]-S[1],d=Math.hypot(dx,dy);if(d<.01){dx=0;dy=d=1}const D=clamp(d,Math.abs(u-l)+.6,(u+l)*.985);dx/=d;dy/=d;
   const a=(u*u-l*l+D*D)/(2*D),h=Math.sqrt(Math.max(0,u*u-a*a)),m=[S[0]+dx*a,S[1]+dy*a],c=[1,-1].map(q=>[m[0]-dy*h*q,m[1]+dx*h*q]),v=p=>p[1]+p[0]*out*.75;
   return {E:v(c[0])>v(c[1])?c[0]:c[1],H:[S[0]+dx*D,S[1]+dy*D]}}
-/* where the hands go: [near hand, far hand, the far arm is in front of the body]. b: the build in numbers, w: how far along a wave or a shake (-1..1) */
+/* near(b,hx,hy,ex,ey): a near hand and its elbow, from the shoulder's edge. People face you, so the elbow stands out at their side, never in over the belly: that is an arm seen from behind */
+const near4=(b,hx,hy,ex,ey)=>[b.sw+hx*b.q,b.sy+hy*b.k,b.sw+ex*b.q,b.sy+ey*b.k];
+/* where the hands go: [near hand (with its elbow, when it has four numbers), far hand, the far arm is in front of the body]. b: the build in numbers, w: how far along a wave or a shake (-1..1) */
 const HOLD={
-  shoulder:b=>[[b.sw+4.4,b.sy-.4]],back:b=>[[b.sw*.2+.6,b.sy+1.6]],hug:b=>[[b.sw*.6+2.2,b.sy+10*b.k],[-b.sw*.6-.6,b.sy+10*b.k],1],tuck:b=>[[b.sw+.6,b.sy+9.4*b.k]],read:b=>[[4,b.sy+7.4*b.k],[-3.4,b.sy+7.4*b.k],1],
+  shoulder:b=>[near4(b,-2,7.4,3.6,8)],share:b=>[near4(b,4.6,6.6,3,9.4)],mug:b=>[near4(b,1,6.4,4.6,8.2)],sip:(b,w)=>[near4(b,-.4,3.8+w*.6,4.6,6.8)],stand:b=>{const q=near4(b,4.2,9.4,3.2,6.4);q[1]=Math.min(q[1],b.ch?-6:-8.6);return [q]},back:b=>[[b.sw*.2+.6,b.sy+1.6]],hug:b=>[[b.sw*.6+2.2,b.sy+10*b.k],[-b.sw*.6-.6,b.sy+10*b.k],1],tuck:b=>[[b.sw+.6,b.sy+9.4*b.k]],read:b=>[[4,b.sy+7.4*b.k],[-3.4,b.sy+7.4*b.k],1],
   vow:b=>[[b.sw+5.4,b.sy+8*b.k]],posy:b=>[[2.6,b.sy+8*b.k],[-1.6,b.sy+8.4*b.k],1],cap:b=>[[2.8,b.sy+7.4*b.k],[-2,b.sy+8*b.k],1],bound:b=>[[3.2,b.sy+9.6*b.k],[.4,b.sy+9.8*b.k],1],rein:b=>[[b.sw+3,b.sy+7.4],[b.sw+.4,b.sy+8.4],1],lute:(b,w)=>[[1.4+w*1.4,b.sy+9.4],[-b.sw-3.4,b.sy+5.6],1],
-  lap:b=>[[b.sw*.7+.6,b.sy+10.4*b.k],[-b.sw*.7-.6,b.sy+10.4*b.k],1],sleep:b=>[[3.4,b.sy+5.6*b.k],[-2.6,b.sy+5.8*b.k],1],toast:(b,w)=>[[b.sw+4.6,b.sy-1.6+w*1.6]],eat:(b,w)=>[[b.sw+3,b.sy+1.8+w*1.8]],wave:(b,w)=>[[b.sw+5.6+w*1.8,b.sy-6.4]],cheer:(b,w)=>[[b.sw+5.6,b.sy-7+w*1.6],[-b.sw-5.6,b.sy-7-w*1.6]],
-  dance:(b,w)=>[[b.sw+5.4,b.sy-5+w*2],[-b.sw-5.4,b.sy-5-w*2]],dance1:(b,w)=>w<0?[[b.sw+1,b.sy+9.6*b.k],[-b.sw-5.2,b.sy-6.4]]:[[b.sw+5.2,b.sy-6.4],[-b.sw-1,b.sy+9.6*b.k]],dance2:(b,w)=>[[w>0?b.sw*.5+5.2:1.7,b.sy+4*b.k],[w>0?-b.sw*.5-4.8:-1.3,b.sy+4*b.k],1],argue:(b,w)=>[[b.sw+5,b.sy+1+w*1.8],[-b.sw-3.6,b.sy+1-w*1.8]],chat:(b,w)=>[[b.sw+4.6,b.sy+6+w*1.2]],
+  lap:b=>[[b.sw*.7+.6,b.sy+10.4*b.k],[-b.sw*.7-.6,b.sy+10.4*b.k],1],sleep:b=>[[3.4,b.sy+5.6*b.k],[-2.6,b.sy+5.8*b.k],1],toast:(b,w)=>[[b.sw+4.6,b.sy-1.6+w*1.6]],eat:(b,w)=>[near4(b,1,5+w*1.2,4.6,8)],wave:(b,w)=>[[b.sw+5.6+w*1.8,b.sy-6.4]],cheer:(b,w)=>[[b.sw+5.6,b.sy-7+w*1.6],[-b.sw-5.6,b.sy-7-w*1.6]],
+  ribbon:(b,w)=>[[b.sw+4.8,b.sy-6.2+w],[-b.sw-1,b.sy+9.6*b.k]],dance:(b,w)=>[[b.sw+5.4,b.sy-5+w*2],[-b.sw-5.4,b.sy-5-w*2]],dance1:(b,w)=>w<0?[[b.sw+1,b.sy+9.6*b.k],[-b.sw-5.2,b.sy-6.4]]:[[b.sw+5.2,b.sy-6.4],[-b.sw-1,b.sy+9.6*b.k]],dance2:(b,w)=>[[w>0?b.sw*.5+5.2:1.7,b.sy+4*b.k],[w>0?-b.sw*.5-4.8:-1.3,b.sy+4*b.k],1],argue:(b,w)=>[[b.sw+5,b.sy+1+w*1.8],[-b.sw-3.6,b.sy+1-w*1.8]],chat:(b,w)=>[near4(b,6,4.6+w*1.2,2.8,8.6)],
   throw:b=>[[b.sw+5.6,b.sy-3]],light:b=>[[b.sw+3.4,b.sy-4]],pray:b=>[[3.4,b.sy+6.4],[2,b.sy+6.8],1],mourn:b=>[[1.6,b.sy+10*b.k],[-1.4,b.sy+10*b.k],1],baby:b=>[[5,b.sy+9],[-1,b.sy+9.6],1],
-  cart:b=>[[b.sw+4,b.sy+8.6],[b.sw+1.4,b.sy+9.4],1],fish:b=>[[b.sw+3.6,b.sy+8],[b.sw+.6,b.sy+9.4],1],pole:b=>[[b.sw+3,b.sy+6.4]],item:b=>[[b.sw+2.6,Math.min(b.sy+b.hang-.3,b.ch?-7:-9.6)]],drop:b=>[[b.sw+3.6,b.sy+12*b.k],[b.sw+.6,b.sy+12*b.k],1],
+  cart:b=>[[b.sw+4,b.sy+8.6],[b.sw+1.4,b.sy+9.4],1],fish:b=>[[b.sw+3.6,b.sy+8],[b.sw+.6,b.sy+9.4],1],pole:b=>[near4(b,3.4,5.6,3.8,9)],item:b=>{const y=Math.min(b.sy+b.hang-.3,b.ch?-7:-9.6);return [[b.sw+2.6,y,b.sw+2.8*b.q,(b.sy+2.9*b.k+y)/2+.4]]},drop:b=>[[b.sw+3.6,b.sy+12*b.k],[b.sw+.6,b.sy+12*b.k],1],
   // both hands to the work: the near one on the shaft, the far one nearer its end
   tool:(b,w,r)=>[[b.sw+4.4-Math.max(0,r-1.5),b.sy+clamp(1.4+r*4,-.6,8)*b.k],null,1]};
-// how each thing is carried (HOLD)
+// how each thing is carried (HOLD; two with one log 'share' it)
 const CARRY={log:'shoulder',plank:'shoulder',sticks:'shoulder',sack:'back',stone:'hug',ore:'hug',basket:'item',bucket:'item',book:'tuck',baby:'baby',cart:'cart',cart0:'cart',posy:'posy',cap:'cap',lute:'lute'};
 // the mouth always fits the face: under the nose, small enough that its corners stay well inside chin and cheek. [size, room left to the edge, x, y]
 function mouthFit(hr,ch,t,fem){const my=hr*(ch?.6:.66),mx=-t*.4,at=k=>Math.hypot(Math.abs(mx+t)+5.5*k,my+2.6*k);let k=fem?.72:.8;while(k>.3&&at(k)>hr-1.3)k-=.02;return [k,hr-at(k),mx,my]}
@@ -6552,27 +6712,27 @@ const buildOf=(s,A,L)=>{const ch=isChild(s);return ch?(A<6?'tot':A>=11?'lanky':'
 const cv0=()=>document.createElement('canvas');let SC=null,SL=null;// two scratch sheets: the person, and their outline
 function folkSheet(W,H){if(!SC){SC=cv0();SL=cv0()}SC.width=W;SC.height=H;return SC.getContext('2d')}
 // one clean line round the whole of what is on the scratch sheet, a hair heavier on the dark side; k: the size it is drawn at
-function inked(W,H,Z,k){SL.width=W;SL.height=H;const q=SL.getContext('2d');q.drawImage(SC,0,0);q.globalCompositeOperation='source-in';q.fillStyle=INKF;q.fillRect(0,0,W,H);
+function inked(W,H,Z,k,ink){SL.width=W;SL.height=H;const q=SL.getContext('2d');q.drawImage(SC,0,0);q.globalCompositeOperation='source-in';q.fillStyle=ink||INKF;q.fillRect(0,0,W,H);
   const cv=cv0();cv.width=W;cv.height=H;const g=cv.getContext('2d'),r=.27*Z/(k||1);for(let i=0;i<12;i++){const an=i/12*6.2832;g.drawImage(SL,Math.cos(an)*r+.1*Z,Math.sin(an)*r+.09*Z)}g.drawImage(SC,0,0);return cv}
 // the brush for one picture. f: the way it faces, sy and bw: where its light and shade run
-function brush(c,Z,f,sy,bw){
+function brush(c,Z,f,sy,bw,bx){bx=bx||[-40,-64,80,74];
   // one painted piece: a soft shadow on what is already there, flat colour, light to dark across it (the light is always from the left of the map), a thin edge in its own darker shade
   const piece=(P,k,q)=>{q=q||{};c.save();if(q.sh!==0){c.globalCompositeOperation='source-atop';c.shadowColor='rgba(40,20,16,.42)';c.shadowBlur=.7*Z;c.shadowOffsetX=.5*Z;c.shadowOffsetY=.8*Z;c.fillStyle=k;c.fill(P);c.restore();c.save()}
     c.fillStyle=k;c.fill(P);c.clip(P);const w=q.w||bw+2,x=q.x||0,d=q.d||.34,g=c.createLinearGradient(x-w*f,sy,x+w*f,sy+6);g.addColorStop(0,'rgba(255,238,190,.3)');g.addColorStop(.2,'rgba(255,238,190,.24)');g.addColorStop(.25,'rgba(255,238,190,0)');g.addColorStop(.61,'rgba(50,20,40,0)');g.addColorStop(.65,'rgba(50,20,40,'+d*.72+')');g.addColorStop(1,'rgba(50,20,40,'+d*.95+')');
-    c.fillStyle=g;c.fillRect(-40,-64,80,74);if(q.in)q.in();c.restore();
+    c.fillStyle=g;c.fillRect(...bx);if(q.in)q.in();c.restore();
     if(q.e!==0){c.strokeStyle=mix(k,'#2a160e',.5);c.lineWidth=q.e||.5;c.lineJoin='round';c.globalAlpha=.8;c.stroke(P);c.globalAlpha=1}};
   const soft=(p,k,w,al)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.globalAlpha=al==null?1:al;c.stroke(Array.isArray(p)?sm(p,1,.2):p);c.globalAlpha=1};
   return {piece,soft}}
 /* legs in hose, soft leather boots: a small picture of their own, shared by everyone with the same ones, so a walk is a few bodies over eight steps. o as in figure, plus key */
-function legsOf(s,o,T){const ch=isChild(s),tod=!!lifeOf(s).tod,fem=s.sex==='f',B=BUILDS[T],hm=fem&&!tod?-3:(T==='old'||ch?B[4]:B[4]-1.7),low=o.legs==='kneel'?4:0,mv=o.st!=null,st=mv?o.st:0,FR=o.fr,skirt=fem&&!tod&&o.legs!=='kick'&&o.legs!=='ride';
+function legsOf(s,o,T){const ch=isChild(s),tod=!!lifeOf(s).tod,fem=s.sex==='f',B=BUILDS[T],hm=fem&&!tod?-3:(T==='old'||ch?B[4]:B[4]-1.7),low=o.legs==='kneel'?4:0,mv=o.st!=null,st=mv?o.st:0,FR=o.fr||!!o.bk,skirt=fem&&!tod&&o.legs!=='kick'&&o.legs!=='ride';
   const hose=['#8a6a48','#737a62','#96584a','#7c7260'][gh(s,92)%4],boot=['#7d5432','#6a5240','#8c6038'][gh(s,93)%3],odd=gh(s,94)%11===0,wide=T==='broad'?1.7:0,lw=T==='broad'?2.5:tod?1.9:2.1;
-  return {key:['L',o.f,FR?1:0,mv?Math.round(st*1.2732):'',o.legs||'',hm.toFixed(1),wide,lw,tod?1:0,skirt?'':hose,boot,odd?1:0].join(','),paint:Z=>{
+  return {key:['L',o.f,o.bk?2:FR?1:0,mv?Math.round(st*1.2732):'',o.legs||'',hm.toFixed(1),wide,lw,tod?1:0,skirt?'':hose,boot,odd?1:0].join(','),paint:Z=>{
     const Lx=mv||o.legs?13:9,Rx=mv||o.legs?15:9,U=Math.max(6,4-hm),W=Math.ceil((Lx+Rx)*Z),H=Math.ceil((U+(o.legs==='ride'?5:2))*Z),ox=o.f<0?Rx:Lx,c=folkSheet(W,H);c.setTransform(Z*o.f,0,0,Z,ox*Z,U*Z);const {piece,soft}=brush(c,Z,o.f,hm,6);
     if(o.legs==='ride'){const lh=ch?.72:1;piece(sm([[-.6,-8,1],[4.6,-8,1],[5.6*lh,-1.6],[2.2*lh,-1.4]]),hose,{w:4,x:2});piece(sm([[1.8*lh,-2.8,1],[5.4*lh,-2.9,1],[5.8*lh,.4],[7.6*lh,1.4],[7.4*lh,2.8],[2.4*lh,2.8,1]]),boot,{w:4,x:4});return {cv:inked(W,H,Z,o.k),x:-ox,y:-U,w:W/Z,h:H/Z}}
     if(o.legs==='sit'){const q=ch?.72:1;for(const d of [-1,1]){const x=d*(4.1+wide*.5)*q;if(!skirt)piece(sm([[d*1.2*q,-5.6*q],[d*5.2*q,-5.8*q],[x+2.1*q,-1.6],[x-2.1*q,-1.6]]),hose,{w:4,x});
       piece(sm([[x-2.2*q,-2*q],[x-1.9*q+d*.5,-4.4*q],[x+1.9*q+d*.5,-4.4*q],[x+2.2*q,-2*q],[x+1.7*q,.7],[x-1.7*q,.7]]),boot,{w:4,x});soft([[x-1.1*q,-.5],[x+1.1*q,-.5]],dk(boot,.45),.6,.7)}// on the ground, the soles of their boots to the world
       return {cv:inked(W,H,Z,o.k),x:-ox,y:-U,w:W/Z,h:H/Z}}
-    for(const k of [1,0]){const q=st+(k?Math.PI:0),x0=(k?-2.5:2.4)+(k?-wide:wide)*.6;let fx=(mv?Math.sin(q)*4.2*(tod?.6:1):k?-2.7:2.7)+(k?-wide:wide)*.7,fy=mv?-Math.max(0,Math.cos(q))*2.3:k&&!FR?-.35:0;
+    for(const k of [1,0]){const q=st+(k?Math.PI:0),x0=(k?-2.5:2.4)+(k?-wide:wide)*.6;let fx=(mv?Math.sin(q)*4.2*(tod?.6:1):k?-2.7:2.7)+(k?-wide:wide)*.7,fy=mv?-Math.max(0,Math.cos(q))*2.3:k&&!FR?-.35:0;if(o.bk){fx=(k?-2.7:2.7)+(k?-wide:wide)*.7;fy=mv?-Math.max(0,Math.sin(q))*3.4:0}
       if(o.legs==='kick'&&!k){fx=9;fy=-4}if(o.legs==='kneel'){fx=k?-8:6;fy=0}if(o.legs==='dl'&&k){fx-=2.6;fy=-3.2}if(o.legs==='dr'&&!k){fx+=2.6;fy=-3.2}
       if(!skirt)piece(sm([[x0-lw,hm-3+low],[x0+lw,hm-3+low],[fx+1.7,fy-2.6],[fx-1.6,fy-2.6]]),k?dk(hose,.22):hose,{w:4,x:x0});
       const bk=odd&&!k?'#a8402f':k?dk(boot,.12):boot,o1=k?-.5:.5;
@@ -6580,10 +6740,10 @@ function legsOf(s,o,T){const ch=isChild(s),tod=!!lifeOf(s).tod,fem=s.sex==='f',B
       soft([[fx-1.9,fy-2.7],[fx+1.9,fy-2.8]],mix(bk,'#f0d8a8',.35),.6,.8)}
     if(!skirt){c.globalCompositeOperation='source-atop';c.fillStyle='rgba(50,24,24,.3)';c.fillRect(-20,hm+low-3,40,4.4);c.globalCompositeOperation='source-over'}// the tunic's shadow on them
     return {cv:inked(W,H,Z,o.k),x:-ox,y:-U,w:W/Z,h:H/Z}}}}
-/* one picture of someone. o: f the way they face, fr from the front, sg how the arms swing in a walk (-1, 0, 1; null standing), hold the hands (HOLD), w a wave, tool what they hold, ang its angle, legs, and the
+/* one picture of someone. o: f the way they face, fr from the front, bk from behind (walking up the map: turned a little, the hands and what they hold painted before the body, the cloak, a sack and the back of the head after it), sg how the arms swing in a walk (-1, 0, 1; null standing), hold the hands (HOLD), w a wave, tool what they hold, ang its angle, legs, and the
    touches of a day (cru, mrn, bride, mug, hen, tor, hal); z pixels to a unit. Returns {cv,x,y,w,h} and, in units: hand, far, top (of the hat), for whatever they carry */
 function figure(s,o){
-  const L=lifeOf(s),A=age(s),ch=isChild(s),tod=!!L.tod,fem=s.sex==='f',f=o.f,FR=o.fr,gb=garb(s,A),mv=o.sg!=null,j=ch?'play':s.job,vb=k=>((((s.id|0)*2654435761+(s.born|0)*40503)>>>0)>>>k)&15;
+  const BK=!!o.bk,L=lifeOf(s),A=age(s),ch=isChild(s),tod=!!L.tod,fem=s.sex==='f',f=o.f,FR=o.fr||BK,gb=garb(s,A),mv=o.sg!=null,j=ch?'play':s.job,vb=k=>((((s.id|0)*2654435761+(s.born|0)*40503)>>>0)>>>k)&15;
   const T=o.fb||buildOf(s,A,L),old2=T==='old',B=BUILDS[T].slice(),k2=ch?.62:1,cru=o.cru,mrn=o.mrn;
   if(fem&&!ch){B[4]=-1.9;B[3]+=1.6;B[2]*=T==='round'?.93:.86;B[1]*=T==='broad'?.84:.92}
   if(ch){const q=(gh(s,96)%7-3)*.14;B[1]+=q;B[2]+=q*1.4;B[3]+=q;if(fem&&!tod)B[4]=-1.8}
@@ -6594,31 +6754,65 @@ function figure(s,o){
   const guard=j==='guard'&&!ch&&!s.ruler&&!o.hal&&!cru&&!mrn&&!o.bride&&!o.groom,mitt=gb.scarf&&!ch?dk(gb.scarf[0],.18):null;
   let col=cru?'#ece6d6':mrn&&!s.ruler?'#4a4550':s.ruler||o.hal?houseCol():(CLOAK[j]||'#7a6a52');if(o.col)col=o.col;else if(o.bride&&!s.ruler)col='#f0e6cf';else if(o.groom&&!s.ruler)col=mix(col,'#3f5f8e',.6);if(ch)col=mix(col,['#8a4a34','#5f7f4a','#4f6a8a','#c9a24a','#8a6a48'][gh(s,97)%5],.58);
   // the sheet: how far the picture reaches each way
-  const wkp=WORKP.has(o.pose),g0=o.thing,R=o.hold==='shoulder'?(o.help?30:20):ch?(wkp?26:o.tool?23:o.mug?22:o.hold?17:15):o.pose==='brace'?47:(wkp?33:o.tool==='guard'||o.hal?20:o.tool?24:o.mug||o.hen?21:o.hold?18:16)+(T==='broad'?4:2),Lf=cru?(ch?17:22):o.hold==='lute'?23:o.tor?19:o.hold==='back'?(ch?18:23):o.hold==='shoulder'?18:(ch?14:gb.cloak||s.ruler?18:15)+(o.hold?2:0)+(T==='broad'?1:0),U=Math.min(ch?46:58,Math.max(o.hal||o.tool==='guard'?48-sy*.12:0,-sy+hr*2+(gb.hat||s.ruler||cru||o.hal?12:7)+(gb.plume||gb.hat&&['partys','partyd','candle'].includes(gb.hat.k)?6:0)+(T==='tall'?4:2)+(wkp?3:0))),Dn=wkp?12:o.legs==='sit'?5:3,Z=o.z,W=Math.ceil((R+Lf)*Z),H=Math.ceil((U+Dn)*Z),ox=f<0?R:Lf;
+  const wkp=WORKP.has(o.pose),g0=o.thing,R=o.hold==='shoulder'?(o.help?30:ch?21:24):ch?(wkp?26:o.tool?23:o.mug?22:o.hold?17:15):o.pose==='brace'?47:(wkp?33:o.tool==='guard'||o.hal?20:o.tool?24:o.mug||o.hen?21:o.hold?18:16)+(T==='broad'?4:2),Lf=cru?(ch?17:22):o.hold==='lute'?23:o.tor?19:o.hold==='back'?(ch?18:23):o.hold==='shoulder'?18:(ch?14:gb.cloak||s.ruler?18:15)+(o.hold?2:0)+(T==='broad'?1:0),U=Math.min(ch?46:58,Math.max(o.hal||o.tool==='guard'?48-sy*.12:0,-sy+hr*2+(gb.hat||s.ruler||cru||o.hal?12:7)+(gb.plume||gb.hat&&['partys','partyd','candle'].includes(gb.hat.k)?6:0)+(T==='tall'?4:2)+(wkp?3:0))),Dn=wkp?12:o.legs==='sit'?5:3,Z=o.z,W=Math.ceil((R+Lf)*Z),H=Math.ceil((U+Dn)*Z),ox=f<0?R:Lf;
   const c=folkSheet(W,H);c.setTransform(Z*f,0,0,Z,ox*Z,U*Z);const {piece,soft}=brush(c,Z,nap?-o.face:f,sy,bw);
   const bob=low,lean=(FR?0:T==='tall'?-.02:T==='round'?-.05:T==='broad'?.02:0)+(mv?.05:0)+(WORKP.has(o.pose)?.1:o.pose==='drop'?.13:o.hold==='back'?.09:o.hold==='hug'?-.05:0);c.translate(0,bob);c.rotate(lean);
   const hx=hf,hy=old2?sy-4.2:T==='broad'?sy-4.6:T==='tall'?sy-6.6:sy-5.2,sg=mv?o.sg*2.7*k2:0;
   /* ---- a cloak, and hair down the back, behind the body ---- */
-  if((gb.cloak||s.ruler)&&!cru)piece(FR?sm([[-3,sy,1],[-sw-2.4,sy+4],[-hw-2.8,-6],[-hw-3.6,-.6-low,1],[0,.4-low],[hw+3.6,-.6-low,1],[hw+2.8,-6],[sw+2.4,sy+4],[3,sy,1]]):sm([[-3,sy,1],[-sw-2.6,sy+4],[-hw-4.4,-6],[-hw-6,-.6-low,1],[-hw*.3,.2-low],[hw*.7,-1.2-low,1],[sw,sy+3]]),dk(gb.cloak||houseCol(),.16),{w:hw+4,d:.4,
-    in:()=>{soft([[-sw,sy+5],[-hw-1.4,-1-low]],dk(houseCol(),.5),.7,.5);soft([[-hw-6.4,-.9-low],[-hw*.3,-.2-low],[hw+4,-1-low]],'#efe4c8',1.8,1)}});
-  const fs=vb(3)%3===2&&(gb.hat||s.ruler)?0:vb(3)%3,K=hr/(ch?9.5:11.5);
-  if(fem&&fs===0&&!tod)piece(sm([[hx-hr*.9,hy-2],[hx-hr*1.35,hy+hr*.9],[hx-hr*1.12,hy+hr*(ch?1.7:2.1)],[hx-hr*.2,hy+hr*(ch?1.8:2.25)],[hx+hr*.9,hy+hr*(ch?1.6:1.9)],[hx+hr*1.12,hy+hr*.5],[hx+hr*.8,hy-2]]),hair,{w:hr*1.4,x:hx,in:()=>{for(const q of [-1.1,-.75,.95])soft([[hx+hr*q,hy+2],[hx+hr*q*1.05,hy+hr*2]],hrSh,.5,.6)}});
+  const cloak=()=>{if((gb.cloak||s.ruler)&&!cru)piece(FR?sm([[-3,sy,1],[-sw-2.4,sy+4],[-hw-2.8,-6],[-hw-3.6,-.6-low,1],[0,.4-low],[hw+3.6,-.6-low,1],[hw+2.8,-6],[sw+2.4,sy+4],[3,sy,1]]):sm([[-3,sy,1],[-sw-2.6,sy+4],[-hw-4.4,-6],[-hw-6,-.6-low,1],[-hw*.3,.2-low],[hw*.7,-1.2-low,1],[sw,sy+3]]),dk(gb.cloak||houseCol(),.16),{w:hw+4,d:.4,
+    in:()=>{soft([[-sw,sy+5],[-hw-1.4,-1-low]],dk(houseCol(),.5),.7,.5);soft([[-hw-6.4,-.9-low],[-hw*.3,-.2-low],[hw+4,-1-low]],'#efe4c8',1.8,1);if(BK)for(const q of [-.45,0,.45])soft([[sw*q,sy+5],[hw*q*1.5,-1.6-low]],dk(gb.cloak||houseCol(),.55),.9,.4)}})};if(!BK)cloak();
+  const fs=o.hood?9:vb(3)%3===2&&(gb.hat||s.ruler)?0:vb(3)%3,K=hr/(ch?9.5:11.5);
+  if(fem&&fs===0&&!tod&&!BK)piece(sm([[hx-hr*.9,hy-2],[hx-hr*1.35,hy+hr*.9],[hx-hr*1.12,hy+hr*(ch?1.7:2.1)],[hx-hr*.2,hy+hr*(ch?1.8:2.25)],[hx+hr*.9,hy+hr*(ch?1.6:1.9)],[hx+hr*1.12,hy+hr*.5],[hx+hr*.8,hy-2]]),hair,{w:hr*1.4,x:hx,in:()=>{for(const q of [-1.1,-.75,.95])soft([[hx+hr*q,hy+2],[hx+hr*q*1.05,hy+hr*2]],hrSh,.5,.6)}});
   /* ---- arms: a sleeve through shoulder, elbow and wrist, a cuff, and a fist that closes over what it holds ---- */
-  const aw=T==='broad'?2.5:T==='round'?2.4:ch?1.75:2.2,len=clamp(-sy*.56,6.4,12.4),u1=len*.52,u2=len*.48,b={sy,sw,hy,hr,k:k2,ch,hang:2.9*k2+len*.95};
-  const bone=(S,H,out)=>{const r=reach(S,H,u1,u2,out);return {S,E:r.E,H:r.H}};
-  const sleeve=(q,k)=>{const n=(p,r)=>{const l=Math.hypot(r[0]-p[0],r[1]-p[1])||1;return [-(r[1]-p[1])/l,(r[0]-p[0])/l]},{S,E,H}=q,W1=[E[0]+(H[0]-E[0])*.86,E[1]+(H[1]-E[1])*.86],u=n(S,E),v=n(E,W1);let m=[u[0]+v[0],u[1]+v[1]];const l=Math.hypot(m[0],m[1]);m=l<.5?u:[m[0]/l,m[1]/l];const g=aw*.8;
-    piece(sm([[S[0]+u[0]*aw,S[1]+u[1]*aw],[E[0]+m[0]*aw,E[1]+m[1]*aw],[W1[0]+v[0]*g,W1[1]+v[1]*g,1],[W1[0]-v[0]*g,W1[1]-v[1]*g,1],[E[0]-m[0]*aw,E[1]-m[1]*aw],[S[0]-u[0]*aw,S[1]-u[1]*aw],[S[0]-(E[0]-S[0])*.14,S[1]-aw*.7]]),k,{w:aw*2,x:(S[0]+W1[0])/2});
+  const aw=T==='broad'?2.5:T==='round'?2.4:ch?1.75:2.2,len=clamp(-sy*.56,6.4,12.4),u1=len*.52,u2=len*.48,b={sy,sw,hy,hr,k:k2,q:ch?.7:1,ch,hang:2.9*k2+len*.95};
+  const bone=(S,H,out)=>{if(H.length>2)return {S,E:[H[2],H[3]],H:[H[0],H[1]]};const r=reach(S,H,u1,u2,out);return {S,E:r.E,H:r.H}};
+  // on: an arm in front of the body grows out of the shoulder: lit as one with the tunic, and its edge and shadow begin only partway down the upper arm, so no line runs over the shoulder
+  const sleeve=(q,k,on)=>{const n=(p,r)=>{const l=Math.hypot(r[0]-p[0],r[1]-p[1])||1;return [-(r[1]-p[1])/l,(r[0]-p[0])/l]},{S,E,H}=q,W1=[E[0]+(H[0]-E[0])*.86,E[1]+(H[1]-E[1])*.86],u=n(S,E),v=n(E,W1);let m=[u[0]+v[0],u[1]+v[1]];const l=Math.hypot(m[0],m[1]);m=l<.5?u:[m[0]/l,m[1]/l];const g=aw*.8,at=(p,n,r)=>[p[0]+n[0]*r,p[1]+n[1]*r],fold=u[0]*v[0]+u[1]*v[1]<.35;let up=[at(E,m,aw)],dn=[at(E,m,-aw)];
+    if(fold){const a=[u[1]-v[1],v[0]-u[0]],q=Math.hypot(a[0],a[1])||1,D=[a[0]/q,a[1]/q],o=u[0]*D[0]+u[1]*D[1]>v[0]*D[0]+v[1]*D[1]||u[0]*D[0]+u[1]*D[1]>0?1:-1,rd=[at(E,u,aw*o),at(E,D,aw),at(E,v,aw*o)],cr=[at(E,D,-aw*.9)];up=o>0?rd:cr;dn=o>0?cr:rd.reverse()}// a tight bend: a round elbow, not a point
+    const P=sm([[S[0]+u[0]*aw,S[1]+u[1]*aw],...up,[W1[0]+v[0]*g,W1[1]+v[1]*g,1],[W1[0]-v[0]*g,W1[1]-v[1]*g,1],...dn,[S[0]-u[0]*aw,S[1]-u[1]*aw],[S[0]-(E[0]-S[0])*.14,S[1]-aw*.7]]);
+    if(on){const from=(k,a)=>{const w=c.createRadialGradient(S[0],S[1],aw*1.1,S[0],S[1],Math.max(u1*.95,aw*1.7));w.addColorStop(0,k+'0)');w.addColorStop(1,k+a+')');return w};
+      c.save();c.globalCompositeOperation='source-atop';c.translate(.35,.6);soft(P,from('rgba(40,20,16,','.3'),1.5);c.restore();piece(P,k,{sh:0,e:0,d:.4,w:on>1?bw*3:0});const n=parseInt(mix(k,'#2a160e',.5).slice(1),16);soft(P,from('rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+',','.85'),.55)}
+    else piece(P,k,{w:aw*2,x:(S[0]+W1[0])/2});
     soft([[W1[0]+v[0]*g,W1[1]+v[1]*g],[W1[0]-v[0]*g,W1[1]-v[1]*g]],mix(k,'#f0dcae',.42),1,.95)};
   const fist=p=>piece(el(p[0],p[1],ch?1.5:1.85,ch?1.4:1.75),mitt||skin,{w:3,x:p[0],d:.2,e:.4});
   const wk=WORKP.has(o.pose),ang=o.ang||0,stick=old2&&!o.tool&&!o.hold&&!o.mug;
-  const hd=o.hold?HOLD[o.hold](b,o.w||0):wk?HOLD.tool(b,0,ang):null,NS=[sw-1,sy+2.9*k2],FS=[-sw+1,sy+2.9*k2],hang=2.9*k2+len*.95;
-  const near=bone(NS,hd?hd[0]:o.tool||o.hal?[sw+4.2,sy+7.4*k2]:stick?[sw+4,sy+7.6]:o.mug?[sw+3.4,sy+6]:o.hen?[sw+.6,sy+7]:[sw+1.3+sg,sy+hang],1);
+  const hd=o.hold?HOLD[o.hold==='shoulder'&&o.help?'share':o.hold](b,o.w||0):wk?HOLD.tool(b,0,ang):null,NS=[sw-1,sy+2.9*k2],FS=[-sw+1,sy+2.9*k2],hang=2.9*k2+len*.95;
+  const near=bone(NS,hd?hd[0]:o.tool||o.hal||stick?HOLD.stand(b)[0]:o.mug?HOLD.mug(b)[0]:o.hen?[sw+.6,sy+7]:[sw+1.3+sg,sy+hang],1);
   let fh=hd&&hd[1]?hd[1]:o.tor?[-sw-3.4,sy+3]:[-sw-1.3-sg,sy+hang],fr2=!!(hd&&hd[2]);if(wk)fh=[near.H[0]-Math.sin(ang)*4.2*k2,near.H[1]+Math.cos(ang)*4.2*k2];
-  const G0=(k,x,y,r,q)=>{c.save();c.translate(x,y);if(r)c.rotate(r);const z=q||(ch?.72:1);c.scale(z,z);THING[k]({c,...brush(c,Z,f,-3,6),s,o,ch});c.restore()};if(g0&&(o.hold==='shoulder'||o.hold==='back'))o.hold==='back'?G0(g0,-sw*.7-2.2,sy+4*k2):G0(g0,o.help?10.5:1,sy-1.7,-.06);// behind the head: a load never hides a face
-  if(cru&&!g0&&!nap)G0('pack',-sw-1.6,sy+5);
+  const G0=(k,x,y,r,q)=>{c.save();c.translate(x,y);if(r)c.rotate(r);const z=q||(ch?.72:1);c.scale(z,z);THING[k]({c,...brush(c,Z,f,-3,6),s,o,ch});c.restore()};if(g0&&o.hold==='back'&&!BK)G0(g0,-sw*.7-2.2,sy+4*k2);
+  if(cru&&!g0&&!nap&&!BK)G0('pack',-sw-1.6,sy+5);
   const far=bone(FS,fh,-1);if(o.tor){const [x,y]=far.H;soft([[x+.7,y+3.6],[x-1.7,y-8]],'#3f2a18',2.3);soft([[x+.7,y+3.6],[x-1.7,y-8]],'#8f6238',1.6);piece(sm([[x-3.2,y-7.4],[x-3.4,y-10.4],[x-.6,y-10.6],[x-.2,y-7.6]]),'#5a4a3a',{w:3,x:x-1.7})}if(!fr2){fist(far.H);sleeve(far,dk(col,.16))}
+  let late,wood,mug,clr=null;const N=near.H,wy=sy+(hm-sy)*(fem&&!ch?.4:.62),hands=()=>{
+  /* ---- what the hands hold: always over the sleeve and under the fist ---- */
+  wood='#8f6238';const steel='#b9c0bd',rod=(p,w)=>{soft(p,dk(wood,.5),w+.7);soft(p,wood,w)},q2=ch?.62:1;
+  mug=(x,y,d)=>{soft(el(x+3.3*d,y,1.9,2.3),dk(wood,.45),1.7);soft(el(x+3.3*d,y,1.9,2.3),wood,1);piece(sm([[x-2.8,y-3.6,1],[x+2.8,y-3.6,1],[x+2.5,y+3.6,1],[x-2.5,y+3.6,1]]),wood,{w:4,x});for(const q of [-1.4,1.9])soft([[x-2.6,y+q],[x+2.6,y+q]],'#5d4630',.8,.9);piece(sm([[x-3.4,y-3.2],[x-3,y-5.4],[x-.6,y-6.2],[x+2.2,y-5.8],[x+3.4,y-3.8],[x+1.4,y-2.8],[x-1.4,y-2.2]]),'#f6efda',{w:4,x,d:.16,e:.35})};// d: the side its handle is on
+  const tool=(k,x,y,r)=>{c.save();c.translate(x,y);c.rotate(r);if(ch)c.scale(q2,q2);
+    if(k==='guard'){if(ch){rod([[0,6],[.1,-17]],1.8);rod([[-3.6,-3.4],[3.6,-3.4]],1.6)}else{rod([[0,-y-bob],[.2,-24]],1.5);piece(sm([[-2.1,-24.6],[.2,-33,1],[2.6,-24.6],[.2,-22.8]],0,.1),steel,{w:3})}}
+    else if(k==='scythe'){rod([[0,7],[.2,-19]],1.5);piece(sm([[-.8,-19.6,1],[3.6,-18.6],[8,-15.4],[10.6,-10.4,1],[7,-13.4],[3,-16],[-.6,-17.2,1]]),steel,{w:6,x:4})}
+    else{rod([[0,wk?6.4:8.4],[.2,-12.5]],1.6);if(k==='wood')piece(sm([[-1.2,-14.2],[3,-14.4],[8,-16.8,1],[9.2,-12],[8.2,-7.4,1],[3,-10],[-1.2,-10]]),ch?'#b08a58':steel,{w:6,x:4,in:()=>soft([[7.4,-15.8],[8.3,-12],[7.4,-8.4]],'#eef0e6',1,.8)});
+      else if(k==='build')piece(sm([[-4.6,-16.2,1],[5,-16.4,1],[5.2,-11,1],[-4.6,-11,1]]),'#a59f92',{w:6});else if(k==='stone'){soft([[-7,-10.6],[0,-14.6],[7,-10.6]],dk(steel,.55),3);soft([[-7,-10.6],[0,-14.6],[7,-10.6]],steel,2.2)}
+      else piece(sm([[-.8,-13.8],[7.6,-12],[7.4,-8.8,1],[4,-10],[-.6,-11.4]]),steel,{w:5,x:3})}
+    c.restore()};
+  const front=q=>{sleeve(q,col,q===far?2:1);if(clr){c.save();c.clip(el(q.S[0],q.S[1],aw*1.35,aw*1.35));clr();c.restore()}};if(!BK){front(near);if(fr2)front(far)}else if(fr2)sleeve(far,dk(col,.1));// in front of the body
+  if(nap){const q=['#8a5a4a','#5f7a62','#5a6a8c','#a5803e','#7a5a7c'][gh(s,81)%5],w=Math.max(bw,sw)+1.8,y=sy+5.4*k2,d=o.face,H=-y;// their cloak for a blanket, tucked round the feet, boots out at the end
+    piece(sm([[-w+.6,y+.8],[-w*.3,y-.5],[w*.4,y+.5],[w-.4,y],[w+.5-d*.6,y+H*.3],[w*.86-d*1.1,y+H*.55],[w*.8,-3.4],[w*.45,-1.7],[0,-2.6],[-w*.5,-1.5],[-w*.8,-3.2],[-w*.86-d*1.1,y+H*.55],[-w-.5-d*.6,y+H*.3]]),q,{w:w+1,d:.3,in:()=>{soft([[w*.5,y+2],[w*.1,y+H*.45],[w*.3,-3]],dk(q,.5),.9,.4);soft([[-w*.35,y+3],[-w*.5,y+H*.5],[-w*.2,-3]],dk(q,.5),.8,.35);soft([[w*.05,y+3],[-w*.15,y+H*.6]],mix(q,'#fff0c4',.5),.8,.35);
+      for(let n=0;n<9;n++)soft(el((gh(s,300+n)%100/50-1)*w*.8,y+3+(gh(s,320+n)%100)/100*(H-5),.45),mix(q,'#f2e4c0',.6),.5,.6)}});
+    soft([[-w+.8,y+1.4],[-w*.3,y+.2],[w*.4,y+1.2],[w-.5,y+.8]],mix(q,'#f2e4c0',.55),1.3,.9)}
+  else if(g0&&o.hold==='shoulder')o.help?G0(g0,10.5,sy+4*k2,-.06):G0(g0,sw+3.4*b.q,sy-1.2*k2,-.98);// up over the near shoulder, its foot in the hand before them: painted before the head, so it never hides a face
+  else if(g0==='meat');else if(g0&&o.hold!=='back'){const mx=(N[0]+far.H[0])/2;o.hold==='hug'?G0(g0,mx,sy+6.8*k2):o.hold==='read'?G0('open',mx,sy+5.4*k2):o.hold==='baby'?G0(g0,mx,sy+7.4*k2):o.hold==='tuck'?G0(g0,N[0]-1.2,N[1]-2.2,-.12):G0(g0,N[0],N[1])}
+  if(o.hold==='back'&&!BK)soft([[-sw*.7,sy-.2],[N[0]-.4,N[1]]],'#a88a52',2.6,1);
+  if(o.hal){const x=N[0];rod([[x,.4],[x+.1,-32]],1.4);piece(sm([[x-1.2,-31.4,1],[x+.2,-36.5,1],[x+1.4,-31.4,1]],0,.1),steel,{w:2,x});piece(sm([[x+.4,-31.4,1],[x+4.6,-32.6,1],[x+5.4,-29],[x+4.6,-25.6,1],[x+.4,-27.4,1]]),steel,{w:4,x:x+3});piece(sm([[x-.4,-30.4,1],[x-3.2,-29,1],[x-.4,-27.8,1]]),steel,{w:2,x})}
+  else if(o.hen){const x=N[0]-.6,y=N[1]-1.2;piece(sm([[x-6.6,y-4.4,1],[x-3,y-2.6],[x+1.2,y-3],[x+2.8,y-7],[x+5,y-7],[x+5.4,y-2.6],[x+3.4,y+2.2],[x-2,y+2.6],[x-5.4,y]]),'#c4733e',{w:6,x});piece(sm([[x+5,y-5.9,1],[x+7.2,y-5,1],[x+5.1,y-4.4,1]]),'#e5b84c',{e:.3,sh:0,w:2});piece(sm([[x+2.9,y-7],[x+3.4,y-8.8],[x+4.4,y-7.9],[x+5.2,y-8.4],[x+5,y-6.8]]),'#c0392b',{e:.3,sh:0,w:2});c.fillStyle=ink;c.fill(el(x+4.2,y-5.7,.42));soft([[x-3,y-.6],[x-.4,y+1],[x+1.8,y-.8]],'#7a3f20',.6,.7)}
+  else if(o.mug&&o.hold!=='toast'&&!BK);else if(o.mug){const x=N[0]+4.3,y=N[1]-.6;mug(x,y,-1)}
+  else if(stick)rod([[N[0]-1.4,N[1]-2.6],[N[0]+.4,N[1]-3],[N[0]+.5,N[1]+2],[N[0]+1+(mv?sg*.5:0),-bob]],1.3);
+  else if(o.tool)tool(o.tool,N[0],N[1],wk||o.ang?ang:o.tool==='guard'?.03:o.tool==='scythe'?.12:.2);
+  late=g0==='meat'||o.mug&&o.hold!=='toast';// held up before the chin: painted after the head
+  if(fr2)fist(far.H);if(!late||BK)fist(N);if(BK)sleeve(near,dk(col,.1));
+  if((guard||cru&&j==='guard')&&!o.plain&&!o.tor&&!fr2&&!o.mug&&!g0&&!nap&&!/^(cheer|dance|eat|cart)/.test(o.hold||'')){const x=-sw-.6,y=wy-1;piece(el(x,y,5.7,6),cru?'#f2ece0':'#a5382c',{w:6,x,in:()=>{if(cru){c.fillStyle='#b3261e';c.fillRect(x-1.1,y-7,2.2,14);c.fillRect(x-7,y-1.1,14,2.2)}else for(const q of [-3,0,3])soft([[x+q,y-7],[x+q,y+7]],'#6e241c',.5,.6)}});soft(el(x,y,5,5.3),'#8a5e1c',1.7,.8);soft(el(x,y,5,5.3),'#e0b954',1.1,1);if(!cru)piece(el(x,y,1.7),'#e0b954',{w:2,x,e:.4})}
+  };if(BK)hands();
   /* ---- tunic or kirtle ---- */
-  const wy=sy+(hm-sy)*(fem&&!ch?.4:.62),R0=gh(s,86)%7*.12;
+  // a fur collar: it lies over the shoulders of arms painted later
+  const R0=gh(s,86)%7*.12;
   const bodyP=sm(old2&&FR?[[-3,sy-.3],[3,sy-.3],[sw+.8,sy+3.6],[bw+.6,wy],[hw,hm,1],[0,hm+1.2],[-hw,hm,1],[-bw-.6,wy],[-sw-.8,sy+3.6]]:old2?[[-1.6,sy-.4],[4.6,sy-.2],[sw+.8,sy+4],[bw+.4,wy],[hw+.4,hm,1],[hw*.2,hm+1.3],[-hw,hm+.4,1],[-bw-.8,wy],[-sw-1.6,sy+4.4]]:[[-sw*.5,sy-.2],[sw*.55,sy-.2],[sw+.1,sy+2.6*k2],[bw+bf,wy],[hw+bf*.4,hm-.2+R0,1],[hw*.15,hm+1.3],[-hw,hm+.5-R0,1],[-bw+bf*.3,wy],[-sw-.1,sy+2.6*k2]]);
   if(!ch&&!guard){c.save();c.translate(0,1);piece(bodyP,s.ruler?'#d9b052':dk(linen,.06),{e:.4});c.restore()}
   piece(bodyP,col,{d:.4,in:()=>{
@@ -6629,62 +6823,48 @@ function figure(s,o){
     if(cru){c.fillStyle='#b3261e';c.fillRect(bf-1.5,sy,3,hm-sy+3);c.fillRect(-bw,sy+4.4,bw*2.2,2.8)}
     if(o.hal)soft([[0,sy],[0,hm]],'#e0b954',2.2,.95);if(mrn&&s.ruler){c.fillStyle='rgba(20,16,24,.5)';c.fillRect(-20,sy-3,40,40)}
     if(s.ruler)soft([[-hw-1,hm-1.1],[0,hm-.2],[hw+1,hm-1.4]],'#e0b954',1.6,1);else if(gb.trim||o.bride||o.groom)soft([[-hw-1,hm-.8],[0,hm+.2],[hw+1,hm-1]],'#e0b954',1.2,1)}});
-  if(fem&&!ch&&!s.ruler&&!old2&&!guard&&!cru&&!mrn&&!o.bride&&gh(s,85)%3)piece(sm([[-2.2+bf,wy+.6,1],[bw*.72+bf,wy+.4,1],[hw*.62,hm-2.4,1],[1.6,hm-1.4],[-2.4,hm-2,1]]),linen,{w:7,x:2,d:.24,in:()=>{soft([[.4+bf,wy+2],[.2,hm-1]],'#a88f62',.6,.5);soft([[3+bf,wy+2],[3.6,hm-1]],'#a88f62',.6,.5)}});
+  const apron=fem&&!ch&&!s.ruler&&!old2&&!guard&&!cru&&!mrn&&!o.bride&&gh(s,85)%3;if(apron&&!BK)piece(sm([[-2.2+bf,wy+.6,1],[bw*.72+bf,wy+.4,1],[hw*.62,hm-2.4,1],[1.6,hm-1.4],[-2.4,hm-2,1]]),linen,{w:7,x:2,d:.24,in:()=>{soft([[.4+bf,wy+2],[.2,hm-1]],'#a88f62',.6,.5);soft([[3+bf,wy+2],[3.6,hm-1]],'#a88f62',.6,.5)}});
   const by=wy+(T==='round'?1.6:.4);c.save();c.clip(bodyP);soft([[-bw-3,by+.2],[bf,by+1.2],[bw+bf+3,by]],'#4a2f1c',2.3,.9);soft([[-bw-3,by-.1],[bf,by+.9],[bw+bf+3,by-.3]],s.ruler?'#c9973e':'#8a5c34',1.5,1);c.restore();
-  if(!tod){piece(el(1.8+bf,by+.95,1.35,1.45),'#e0b954',{e:.45,sh:0,w:2,x:2});soft(el(1.8+bf,by+.95,.45,.5),'#6a4418',.5,.8)}
+  if(BK&&apron){const y=by+.6;for(const d of [-1,1]){soft([[0,y],[d*1.5,y+4],[d*2,y+7.4]],dk(linen,.35),1.7);soft([[0,y],[d*1.5,y+4],[d*2,y+7.4]],linen,1.1);piece(sm([[0,y],[d*2.4,y-1.9],[d*3.5,y+.2],[d*2.2,y+1.6]]),linen,{w:3,e:.35})}piece(el(0,y,.9),linen,{w:2,e:.35,sh:0})}// the apron's bow
+  if(!tod&&!BK){piece(el(1.8+bf,by+.95,1.35,1.45),'#e0b954',{e:.45,sh:0,w:2,x:2});soft(el(1.8+bf,by+.95,.45,.5),'#6a4418',.5,.8)}
   // one darker patch on one in four grown-ups with old clothes (his pick: portraits keep all of theirs)
   if(patched(s,gb)&&!guard&&!cru&&!mrn&&!o.bride&&!o.groom){const i=gb.patch[0][0]%3,x=[-3.6,-4.4,2.6][i]*bw/7,y=[wy-4.4,hm-3.6,hm-4][i];c.save();c.clip(bodyP);c.translate(x,y);c.rotate(.12*(i%2?1:-1));piece(sm([[-1.7,-1.6,1],[1.7,-1.6,1],[1.7,1.6,1],[-1.7,1.6,1]]),dk(col,.2),{sh:0,e:0,w:4});soft([[-1.6,-1.5],[1.6,-1.5],[1.6,1.5],[-1.6,1.5],[-1.6,-1.5]],dk(col,.45),.35,.7);c.restore()}
   if(gb.purse&&!cru){const x=-bw*.5;piece(sm([[x-1.1,by+1,1],[x+1.1,by+1,1],[x+1.9,by+4],[x,by+5.2],[x-1.9,by+4]]),'#b98d4a',{w:3,x});soft([[x-1.2,by+1.9],[x+1.2,by+1.9]],'#a93a2e',.8,1);c.fillStyle='#f2d76a';c.fill(el(x+.5,by+3.7,.6))}
   const cross=(x,y,k,h)=>{for(const [q,w] of [[dk(k,.5),1.7],[k,1]]){soft([[x,y-h*.4],[x,y+h*.6]],q,w);soft([[x-h*.32,y-h*.08],[x+h*.32,y-h*.08]],q,w)}};
-  if(gb.cv&&!cru)cross(sw*.42,sy+5.4,'#c02a1e',5.4);
+  if(gb.cv&&!cru&&!BK)cross(sw*.42,sy+5.4,'#c02a1e',5.4);
   /* ---- the neck, then what lies on the shoulders ---- */
   piece(sm([[hx-2.2,hy+3,1],[hx+2,hy+3,1],[2.8,sy+1.2],[.4,sy+2.4],[-2,sy+1.2]]),mix(skin,'#7a3a24',.16),{w:4,e:0,d:.2});
   if(gb.shawl&&!cru)piece(sm([[-sw-1.6,sy+5.4,1],[-sw+.2,sy+.6],[hx*.4-1,sy-1],[sw+.4,sy+.8],[sw+2,sy+5,1],[sw*.4,sy+7.4],[.6,sy+10,1],[-sw*.6,sy+7.4]]),gb.shawl,{w:sw+2,in:()=>soft([[-sw-1.6,sy+4],[.6,sy+8.4],[sw+2,sy+3.6]],mix(gb.shawl,'#f2ece0',.5),.7,.8)});
   else if(gb.scarf&&!cru){const [a1,a2]=gb.scarf,q=ch?.72:1,bar=(x,y)=>{if(a2)soft([[x-1.6,y],[x+1.6,y+.2]],a2,1.1,1)};// a woollen scarf, one end down the front
-    piece(sm([[-3.6*q,sy+1.2,1],[-.6*q,sy+1.4,1],[-1.2*q,sy+8.6*q,1],[-4.4*q,sy+8.2*q,1]]),dk(a1,.1),{w:3,x:-2.6,in:()=>bar(-2.6*q,sy+6*q)});piece(sm([[-5*q,sy-.8],[0,sy-1.8],[5.4*q,sy-1],[5*q,sy+1.8],[0,sy+2.8],[-4.8*q,sy+1.8]]),a1,{w:5,in:()=>{if(a2)for(const x of [-3,.4,3.8])soft([[x*q,sy-2],[x*q-.4,sy+3]],a2,1.2,1)}})}
-  else if((s.ruler||gb.collar)&&!cru)piece(sm([[-sw-1.2,sy+3.4],[-sw*.5,sy-.6],[sw*.7,sy-.6],[sw+1.4,sy+3.2],[sw*.5,sy+4.6],[0,sy+4],[-sw*.6,sy+4.8]]),gb.collar===2?'#9a7852':'#f3ead6',{w:sw+2,d:.24,in:()=>{for(const q of [[-5,3],[-2.2,1.6],[.8,2.8],[3.8,1.8],[6,3.2]])soft([[q[0]*sw/6,sy+q[1]-.4],[q[0]*sw/6-.1,sy+q[1]+.5]],'#3a2a20',.8,.9)}});
-  else if(!fem&&!ch&&!guard&&!cru)piece(sm([[-3.4,sy-.2],[0,sy+.6],[3.8,sy-.2],[3,sy+1.8],[.6,sy+4,1],[-2,sy+2]]),linen,{w:4,e:.4,d:.2});
-  if(gb.chain&&!cru){soft([[-4,sy+3],[.4,sy+8],[4.6,sy+3]],'#8a5e1c',1.4,.8);soft([[-4,sy+2.8],[.4,sy+7.8],[4.6,sy+2.8]],'#efc75e',.9,1);piece(el(.4,sy+8.2,1.5),'#e0b954',{sh:0,e:.4,w:2})}
+    if(!BK)piece(sm([[-3.6*q,sy+1.2,1],[-.6*q,sy+1.4,1],[-1.2*q,sy+8.6*q,1],[-4.4*q,sy+8.2*q,1]]),dk(a1,.1),{w:3,x:-2.6,in:()=>bar(-2.6*q,sy+6*q)});piece(sm([[-5*q,sy-.8],[0,sy-1.8],[5.4*q,sy-1],[5*q,sy+1.8],[0,sy+2.8],[-4.8*q,sy+1.8]]),a1,{w:5,in:()=>{if(a2)for(const x of [-3,.4,3.8])soft([[x*q,sy-2],[x*q-.4,sy+3]],a2,1.2,1)}})}
+  else if((s.ruler||gb.collar)&&!cru){clr=()=>piece(sm([[-sw-1.2,sy+3.4],[-sw*.5,sy-.6],[sw*.7,sy-.6],[sw+1.4,sy+3.2],[sw*.5,sy+4.6],[0,sy+4],[-sw*.6,sy+4.8]]),gb.collar===2?'#9a7852':'#f3ead6',{w:sw+2,d:.24,in:()=>{for(const q of [[-5,3],[-2.2,1.6],[.8,2.8],[3.8,1.8],[6,3.2]])soft([[q[0]*sw/6,sy+q[1]-.4],[q[0]*sw/6-.1,sy+q[1]+.5]],'#3a2a20',.8,.9)}});if(!BK)clr()}
+  else if(!fem&&!ch&&!guard&&!cru&&!BK)piece(sm([[-3.4,sy-.2],[0,sy+.6],[3.8,sy-.2],[3,sy+1.8],[.6,sy+4,1],[-2,sy+2]]),linen,{w:4,e:.4,d:.2});
+  if(BK);else if(gb.chain&&!cru){soft([[-4,sy+3],[.4,sy+8],[4.6,sy+3]],'#8a5e1c',1.4,.8);soft([[-4,sy+2.8],[.4,sy+7.8],[4.6,sy+2.8]],'#efc75e',.9,1);piece(el(.4,sy+8.2,1.5),'#e0b954',{sh:0,e:.4,w:2})}
   else if(gb.cross&&!cru&&!mrn)cross(.4,sy+6.6,gb.cross,3.8);
-  /* ---- what the hands hold: always over the sleeve and under the fist ---- */
-  const wood='#8f6238',steel='#b9c0bd',rod=(p,w)=>{soft(p,dk(wood,.5),w+.7);soft(p,wood,w)},N=near.H,q2=ch?.62:1;
-  const tool=(k,x,y,r)=>{c.save();c.translate(x,y);c.rotate(r);if(ch)c.scale(q2,q2);
-    if(k==='guard'){if(ch){rod([[0,6],[.1,-17]],1.8);rod([[-3.6,-3.4],[3.6,-3.4]],1.6)}else{rod([[0,-y-bob],[.2,-24]],1.5);piece(sm([[-2.1,-24.6],[.2,-33,1],[2.6,-24.6],[.2,-22.8]],0,.1),steel,{w:3})}}
-    else if(k==='scythe'){rod([[0,7],[.2,-19]],1.5);piece(sm([[-.8,-19.6,1],[3.6,-18.6],[8,-15.4],[10.6,-10.4,1],[7,-13.4],[3,-16],[-.6,-17.2,1]]),steel,{w:6,x:4})}
-    else{rod([[0,wk?6.4:8.4],[.2,-12.5]],1.6);if(k==='wood')piece(sm([[-1.2,-14.2],[3,-14.4],[8,-16.8,1],[9.2,-12],[8.2,-7.4,1],[3,-10],[-1.2,-10]]),ch?'#b08a58':steel,{w:6,x:4,in:()=>soft([[7.4,-15.8],[8.3,-12],[7.4,-8.4]],'#eef0e6',1,.8)});
-      else if(k==='build')piece(sm([[-4.6,-16.2,1],[5,-16.4,1],[5.2,-11,1],[-4.6,-11,1]]),'#a59f92',{w:6});else if(k==='stone'){soft([[-7,-10.6],[0,-14.6],[7,-10.6]],dk(steel,.55),3);soft([[-7,-10.6],[0,-14.6],[7,-10.6]],steel,2.2)}
-      else piece(sm([[-.8,-13.8],[7.6,-12],[7.4,-8.8,1],[4,-10],[-.6,-11.4]]),steel,{w:5,x:3})}
-    c.restore()};
-  sleeve(near,mix(col,'#fff0c4',.07));if(fr2)sleeve(far,dk(col,.1));
-  if(nap){const q=['#8a5a4a','#5f7a62','#5a6a8c','#a5803e','#7a5a7c'][gh(s,81)%5],w=Math.max(bw,sw)+1.8,y=sy+5.4*k2,d=o.face,H=-y;// their cloak for a blanket, tucked round the feet, boots out at the end
-    piece(sm([[-w+.6,y+.8],[-w*.3,y-.5],[w*.4,y+.5],[w-.4,y],[w+.5-d*.6,y+H*.3],[w*.86-d*1.1,y+H*.55],[w*.8,-3.4],[w*.45,-1.7],[0,-2.6],[-w*.5,-1.5],[-w*.8,-3.2],[-w*.86-d*1.1,y+H*.55],[-w-.5-d*.6,y+H*.3]]),q,{w:w+1,d:.3,in:()=>{soft([[w*.5,y+2],[w*.1,y+H*.45],[w*.3,-3]],dk(q,.5),.9,.4);soft([[-w*.35,y+3],[-w*.5,y+H*.5],[-w*.2,-3]],dk(q,.5),.8,.35);soft([[w*.05,y+3],[-w*.15,y+H*.6]],mix(q,'#fff0c4',.5),.8,.35);
-      for(let n=0;n<9;n++)soft(el((gh(s,300+n)%100/50-1)*w*.8,y+3+(gh(s,320+n)%100)/100*(H-5),.45),mix(q,'#f2e4c0',.6),.5,.6)}});
-    soft([[-w+.8,y+1.4],[-w*.3,y+.2],[w*.4,y+1.2],[w-.5,y+.8]],mix(q,'#f2e4c0',.55),1.3,.9)}
-  else if(g0&&o.hold!=='shoulder'&&o.hold!=='back'){const mx=(N[0]+far.H[0])/2;o.hold==='hug'?G0(g0,mx,sy+6.8*k2):o.hold==='read'?G0('open',mx,sy+5.4*k2):o.hold==='baby'?G0(g0,mx,sy+7.4*k2):o.hold==='tuck'?G0(g0,N[0]-1.2,N[1]-2.2,-.12):G0(g0,N[0],N[1])}
-  if(o.hold==='back')soft([[-sw*.7,sy-.2],[N[0]-.4,N[1]]],'#a88a52',2.6,1);
-  if(o.hal){const x=N[0];rod([[x,.4],[x+.1,-32]],1.4);piece(sm([[x-1.2,-31.4,1],[x+.2,-36.5,1],[x+1.4,-31.4,1]],0,.1),steel,{w:2,x});piece(sm([[x+.4,-31.4,1],[x+4.6,-32.6,1],[x+5.4,-29],[x+4.6,-25.6,1],[x+.4,-27.4,1]]),steel,{w:4,x:x+3});piece(sm([[x-.4,-30.4,1],[x-3.2,-29,1],[x-.4,-27.8,1]]),steel,{w:2,x})}
-  else if(o.hen){const x=N[0]-.6,y=N[1]-1.2;piece(sm([[x-6.6,y-4.4,1],[x-3,y-2.6],[x+1.2,y-3],[x+2.8,y-7],[x+5,y-7],[x+5.4,y-2.6],[x+3.4,y+2.2],[x-2,y+2.6],[x-5.4,y]]),'#c4733e',{w:6,x});piece(sm([[x+5,y-5.9,1],[x+7.2,y-5,1],[x+5.1,y-4.4,1]]),'#e5b84c',{e:.3,sh:0,w:2});piece(sm([[x+2.9,y-7],[x+3.4,y-8.8],[x+4.4,y-7.9],[x+5.2,y-8.4],[x+5,y-6.8]]),'#c0392b',{e:.3,sh:0,w:2});c.fillStyle=ink;c.fill(el(x+4.2,y-5.7,.42));soft([[x-3,y-.6],[x-.4,y+1],[x+1.8,y-.8]],'#7a3f20',.6,.7)}
-  else if(o.mug){const x=N[0]+2,y=N[1]-1.6;soft(el(x+3,y,1.6,2.1),dk(wood,.3),1.1);piece(sm([[x-2.8,y-3.6,1],[x+2.8,y-3.6,1],[x+2.5,y+3.6,1],[x-2.5,y+3.6,1]]),wood,{w:4,x});for(const q of [-1.4,1.9])soft([[x-2.6,y+q],[x+2.6,y+q]],'#5d4630',.8,.9);piece(sm([[x-3.4,y-3.2],[x-3,y-5.4],[x-.6,y-6.2],[x+2.2,y-5.8],[x+3.4,y-3.8],[x+1.4,y-2.8],[x-1.4,y-2.2]]),'#f6efda',{w:4,x,d:.16,e:.35})}
-  else if(stick)rod([[N[0]-1.4,N[1]-2.6],[N[0]+.4,N[1]-3],[N[0]+.5,N[1]+2],[N[0]+1+(mv?sg*.5:0),-bob]],1.3);
-  else if(o.tool)tool(o.tool,N[0],N[1],wk||o.ang?ang:o.tool==='guard'?.03:o.tool==='scythe'?.12:.2);
-  if(fr2)fist(far.H);fist(N);
-  if((guard||cru&&j==='guard')&&!o.plain&&!o.tor&&!fr2&&!o.mug&&!g0&&!nap&&!/^(cheer|dance|eat|cart)/.test(o.hold||'')){const x=-sw-.6,y=wy-1;piece(el(x,y,5.7,6),cru?'#f2ece0':'#a5382c',{w:6,x,in:()=>{if(cru){c.fillStyle='#b3261e';c.fillRect(x-1.1,y-7,2.2,14);c.fillRect(x-7,y-1.1,14,2.2)}else for(const q of [-3,0,3])soft([[x+q,y-7],[x+q,y+7]],'#6e241c',.5,.6)}});soft(el(x,y,5,5.3),'#8a5e1c',1.7,.8);soft(el(x,y,5,5.3),'#e0b954',1.1,1);if(!cru)piece(el(x,y,1.7),'#e0b954',{w:2,x,e:.4})}
+  if(!BK)hands();else{cloak();if(clr)clr();if(cru&&!g0)G0('pack',0,sy+7);if(g0&&o.hold==='back')G0(g0,.6,sy+5.4*k2,0,(ch?.72:1)*1.12)}
   /* ---- the head: the portrait's own shapes, features turned a little the way they face ---- */
-  const m=o.glad?Math.max(72,s.mood||0):s.mood==null?50:s.mood,tr=s.traits||[],laugh=m>=80,angry=!o.glad&&(m<15||tr.includes('cruel')&&m<35),glum=m<35&&!angry,down=glum||mrn||o.pose==='mourn'||o.pose==='kneel';
-  c.translate(hx+(m<15?.7:0),hy+(m<15?.4:down?.9:0));c.rotate(-lean*.5+(gh(s,84)%5-2)*.018+(down?.07:0));c.scale(K,K);const Hy=ch?30:28,hrad=ch?9.5:11.5;c.translate(-30,-Hy);
+  const m=o.mood!=null?o.mood:o.glad?Math.max(72,s.mood||0):s.mood==null?50:s.mood,tr=s.traits||[],laugh=m>=80,angry=!o.glad&&(m<15||tr.includes('cruel')&&m<35),glum=m<35&&!angry,down=glum||mrn||o.pose==='mourn'||o.pose==='kneel';
+  c.save();c.translate(hx+(m<15?.7:0),hy+(m<15?.4:down?.9:0));c.rotate(-lean*.5+(gh(s,84)%5-2)*.018+(down?.07:0));c.scale(K,K);const Hy=ch?30:28,hrad=ch?9.5:11.5;c.translate(-30,-Hy);
   const P=d=>new Path2D(d),t=FR?0:1.9,gw=hrad+2,rnd=(p,k,q)=>piece(p,k,Object.assign({w:gw,x:30,e:.75},q)),ln=(d,k,w,al)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.globalAlpha=al==null?1:al;c.stroke(P(d));c.globalAlpha=1};
+  if(o.hood)rnd(P(`M13 ${Hy+2} C12 ${Hy-17} 22 ${Hy-19} 30 ${Hy-19} C38 ${Hy-19} 48 ${Hy-17} 47 ${Hy+2} L45 ${Hy+15} H15Z`),'#253652',{w:17});// the Spymaster's hood, as in the portrait
   if(fem&&fs===2&&!old2)rnd(el(FR?30:27,Hy-hrad-2,ch?4:5),hair);if(fem&&fs===2&&old2)rnd(el(30-hrad+1,Hy-hrad*.7,4.6),hair);
   rnd(el(30-hrad+(FR?.1:.9),Hy+1.7,2.3),skin,{e:.6});if(FR)rnd(el(30+hrad-.1,Hy+1.7,2.3),skin,{e:.6});
   rnd(el(30,Hy,hrad,hrad),skin,{d:.22});
   c.save();c.clip(el(30,Hy,hrad));{const g=c.createRadialGradient(30-f*3.5,Hy-4,1,30,Hy,hrad*1.25);g.addColorStop(0,'rgba(255,243,218,.34)');g.addColorStop(.5,'rgba(255,243,218,0)');g.addColorStop(1,'rgba(92,46,20,.16)');c.fillStyle=g;c.fillRect(10,5,45,45)}c.restore();
-  if(!fem&&!ch&&A>=58&&vb(7)%2){rnd(P(`M${30-hrad-1} ${Hy+2} q-.4 -6 3 -8.4 q2 4 1.4 8.4z`),hair);rnd(P(`M${30+hrad+.4} ${Hy+1} q0 -6 -2.4 -7.4 q-1 3 -.4 7z`),hair)}
+  const bald=!fem&&!ch&&A>=58&&vb(7)%2;if(BK){const x1=30+hrad*.5,nape=Hy+hrad+(fem?.6:-.2),x0=30-hrad-.9;
+    rnd(el(30+hrad+.1,Hy+3.4,1.2,1.5),mix(skin,'#c86a48',.15),{e:.5,sh:0});rnd(el(30+hrad*.52,Hy+1.9,1.9,2.5),skin,{e:.6});// a cheek and an ear on the side they walk to
+    const cap=bald?P(`M${x0} ${Hy-1} C${x0+1} ${Hy+3} ${30-6} ${Hy+2} 30 ${Hy+2} C${30+6} ${Hy+2} ${x1-1} ${Hy+3} ${x1} ${Hy-1} C${x1+.4} ${Hy+5} ${x1-2} ${nape} 30 ${nape+1} C${x0+2} ${nape} ${x0-.4} ${Hy+5} ${x0} ${Hy-1}Z`):P(`M${x0} ${Hy+1} C${x0-.6} ${Hy-hrad-5.6} ${30+hrad+1} ${Hy-hrad-5.6} ${30+hrad*.86} ${Hy-5} C${x1+.2} ${Hy} ${x1-1.4} ${nape-1} ${30+hrad*.2} ${nape+.6} L${30-3} ${nape+.6} C${x0+3} ${nape} ${x0} ${Hy+6} ${x0} ${Hy+1}Z`);
+    rnd(cap,hair,{in:()=>{const cx=31.6;if(!bald)for(const q of [-.8,-.45,-.12,.2,.52,.84])ln(`M${cx+q*2} ${Hy-hrad*.5} Q${cx+q*hrad*.95} ${Hy-2} ${cx+q*hrad*.86} ${nape+1}`,hrSh,.75,.5);ln(`M${30-hrad*.7} ${Hy-2} Q${30-hrad*.6} ${Hy+3} ${30-hrad*.45} ${Hy+6}`,mix(hair,'#f5e4bc',.34),1.1,.6);if(!bald)for(const q of [-.3,.4])ln(`M${30+q*2.6} ${Hy-hrad*.4} Q${30+q*hrad*1.05} ${Hy} ${30+q*hrad} ${nape-1.4}`,mix(hair,'#f5e4bc',.3),.8,.55)}});
+    if(fem&&fs===0&&!tod)rnd(P(`M${x0+.6} ${Hy-1} C${x0-2.6} ${Hy+10} ${x0-1} ${Hy+hrad*(ch?1.6:2)} ${x0+3} ${Hy+hrad*(ch?1.7:2.15)} Q30 ${Hy+hrad*(ch?1.95:2.45)} ${x1-3} ${Hy+hrad*(ch?1.7:2.1)} C${x1+1} ${Hy+hrad*1.8} ${x1+2.4} ${Hy+10} ${x1-.6} ${Hy-1} Q30 ${Hy-6} ${x0+.6} ${Hy-1}Z`),hair,{in:()=>{for(const q of [-.75,-.4,-.05,.3,.65])ln(`M${30+q*hrad*.7} ${Hy-2} Q${30+q*hrad*1.2} ${Hy+10} ${30+q*hrad*.95} ${Hy+hrad*2.2}`,hrSh,.8,.5);ln(`M${30-hrad*.7} ${Hy+3} Q${30-hrad*.9} ${Hy+10} ${30-hrad*.65} ${Hy+16}`,hrHi,1.1,.5)}});
+    if(fem&&fs===2)rnd(el(30,Hy-(old2?0:2),ch?3.6:4.6),hair,{in:()=>{ln(`M27 ${Hy-3} q3 -3 6 0 q1 3 -2 4`,hrSh,.8,.6)}})}
+  else if(bald){rnd(P(`M${30-hrad-1} ${Hy+2} q-.4 -6 3 -8.4 q2 4 1.4 8.4z`),hair);rnd(P(`M${30+hrad+.4} ${Hy+1} q0 -6 -2.4 -7.4 q-1 3 -.4 7z`),hair)}
   else{const px=30-hrad*.35+t,py=Hy-hrad*.8,top=P(`M${30-hrad-1} ${Hy+1.4} C${30-hrad-1.4} ${Hy-hrad-6} ${30+hrad+1} ${Hy-hrad-6} ${30+hrad+.8} ${Hy-1} C${30+hrad-1} ${Hy-7} ${px+6} ${Hy-5} ${px} ${py} C${px-3} ${Hy-5.5} ${30-hrad+3} ${Hy-5} ${30-hrad+2.2} ${Hy+1}Z`);
     rnd(top,hair,{in:()=>{for(let n=0;n<3;n++){ln(`M${px} ${py-.6-n*1.5} Q${30+hrad*.55} ${Hy-hrad-1.5-n} ${30+hrad-.5+n*.4} ${Hy-4.5-n*1.6}`,hrSh,.7,.5);ln(`M${px} ${py-.6-n*1.6} Q${30-hrad*.8} ${Hy-hrad*.9-n*1.4} ${30-hrad-.2} ${Hy-3.5-n*2}`,hrSh,.7,.5)}ln(`M${30-hrad*.62} ${Hy-hrad*.55} Q${30-hrad*.3} ${Hy-hrad*.95} ${30+hrad*.1} ${Hy-hrad*1.02}`,hrHi,1,.6)}});
     if(!fem&&vb(11)%3===0)for(const q of [-.7,-.35,0,.35,.7])rnd(el(30+q*hrad*1.15,Hy-hrad*(.95-Math.abs(q)*.45),2.6),hair,{e:.5});
     else if(ch&&!fem&&!gb.hat&&gh(s,98)%2)rnd(P(`M${px} ${Hy-hrad-1} q-.6 -3.4 -4.4 -3.6 q1.8 1.4 1.4 4.6z`),hair,{e:.5,sh:0})}// a cowlick that no comb has beaten
-  if(fem&&fs===1)for(const sd of FR?[-1,1]:[-1]){const x=30+sd*(hrad+.3);for(let i=0;i<(ch?5:6);i++)rnd(el(x+(i%2?.5:-.5),Hy+3.8+i*3.2,2.5,2.05),hair,{e:.6});rnd(P(`M${x-1.8} ${Hy+(ch?19:22)} h3.6 v1.8 h-3.6z`),'#b3261e',{e:0});ln(`M${x} ${Hy+(ch?21:24)} v2.6`,hair,2)}
+  if(fem&&fs===1)for(const sd of FR?[-1,1]:[-1]){const x=30+sd*(BK?hrad*.5:hrad+.3);for(let i=0;i<(ch?5:6);i++)rnd(el(x+(i%2?.5:-.5),Hy+3.8+i*3.2,2.5,2.05),hair,{e:.6});rnd(P(`M${x-1.8} ${Hy+(ch?19:22)} h3.6 v1.8 h-3.6z`),'#b3261e',{e:0});ln(`M${x} ${Hy+(ch?21:24)} v2.6`,hair,2)}
   const dark=lkOf(s).sk>=3,bd=!fem&&!ch&&beardOf(s);
-  c.save();c.translate(t,0);
+  if(!BK){c.save();c.translate(t,0);
   if(bd){const q=pBeard(Hy,hrad,skin,hair,longBeard(s,A)),ds=[...q.matchAll(/<path d="([^"]+)"/g)].map(q=>q[1]);c.save();c.translate(-t*.72,0);rnd(P(ds[0]),hair,{in:()=>{if(ds[1])ln(ds[1],'#000',1,.2);else for(const x of [24,27.4,32.6,36])ln(`M${x} ${Hy+9} q.4 3 ${(30-x)*.15} 5.4`,hrSh,.7,.5)}});c.restore();c.fillStyle=mix(skin,'#7a3a2a',.25);c.fill(el(30,Hy+8.7,3.7,2))}
   const sot=tr.includes('drunkard'),cheek=(x,r,k)=>{c.fillStyle=k;c.fill(el(x,Hy+4.5,r,r*.7))};
   if(angry){const k=dark?'rgba(214,92,58,.2)':'rgba(200,60,45,.26)';cheek(23.4,2.8,k);cheek(36,2.4,k)}else if(ch||sot||mitt||vb(13)%3===0){const k=dark?'rgba(226,120,84,.15)':`rgba(215,95,85,${ch||mitt?.3:.2})`;cheek(23.4,2.3,k);cheek(36,2,k)}
@@ -6700,23 +6880,27 @@ function figure(s,o){
   {const mo=laugh?'M24.5 35.5q5.5 6 11 0z':m>=60?'M24.5 35.5q5.5 4.5 11 0':angry?'M24.8 38.2 q2 -3 5.2 -2.8 q3.2 -.2 5.2 2.8':glum?'M25 38.2q5-4 10 0':ch?'M27.2 36.5h5.6':'M25.8 36.5h8.4';c.save();if(bd){c.translate(30,Hy+8.7);c.scale(.55,.55)}else{const [k,,mx,my]=mouthFit(hrad,ch,t,fem);c.translate(30+mx,Hy+my-(angry||glum?.5*k:0));c.scale(k,k)}
     c.translate(-30,-36.5);if(laugh){c.fillStyle='#7a2a1a';c.fill(P(mo))}if(dark){c.save();c.translate(0,1.3);ln(mo,mix(skin,'#f0b98c',.42),1.2,.75);c.restore()}ln(mo,MC,(fem?1.6:1.7)+(angry||glum?.3:0));c.restore()}
   if(!fem&&!ch&&!bd&&vb(21)%4===0)rnd(P(`M24 ${Hy+7} q3 -3 6 -1 q3 -2 6 1 q-3 1 -6 -.2 q-3 1.2 -6 .2z`),hair,{e:.6});
-  c.restore();
+  c.restore()}
   /* ---- the hat, the portrait's own, never quite straight ---- */
   const hk=(hrad/10)*1.07;let tall=0;const hat=ls=>{c.save();c.translate(30.5,Hy);c.rotate(((gh(s,83)%5)-2)*.03-.03);c.scale(hk,hk);const k=ls.k,big0=ls.find(q=>/^#/.test(q[1]));tall=Math.max(tall,['partys','partyd'].includes(k)?12:4);
     ls.forEach(([d,fl])=>{const Q=d.e?el(d.e[0],d.e[1],d.e[2]*(k==='straw'?1.12:1),d.e[3]*(k==='straw'?1.35:1)):P(d);if(!/^#/.test(fl)){c.fillStyle=fl;c.fill(Q);return}
       piece(Q,fl,{w:12,x:.01,e:.7,d:.36,in:()=>{if(k==='straw'&&fl!==ls[1][1]){for(let i=-17;i<=17;i+=1.7)soft([[i*.55,-18],[i*1.05,-1]],i%3<1.5?'#8a5e1c':'#fff0b8',.45,.45)}else if(['helm','kettle','cone'].includes(k))soft([[-6,-8],[-4,-13],[0,-15]],'#fff',1.3,.3);else if(big0&&big0[1]===fl)soft([[-1,-4],[-2.6,-12],[.6,-19]],dk(fl,.5),.6,.4)}})});
+    if(BK){const w={coif:[11,9],bonnet:[11.4,10.4],hood:[13,13],chaperon:[13,13],veil:[12.4,17]}[k];if(w){const fl=(k==='chaperon'?ls[1]:ls[0])[1],[a,h]=w,cover=P(`M${-a} 3 C${-a-1.6} -18.4 ${a+1.6} -18.4 ${a} 3 C${a} ${h*.8} ${a*.6} ${h} 0 ${h} C${-a*.6} ${h} ${-a} ${h*.8} ${-a} 3Z`);piece(cover,fl,{w:13,x:.01,e:.7,d:.36,in:()=>{for(const q of [-.5,0,.5])soft([[q*3,-9],[q*a*1.3,0],[q*a*1.1,h]],dk(fl,.5),.7,.35)}});if(k==='chaperon')piece(P(ls[0][0]),ls[0][1],{w:12,x:8,e:.7})}}
     if(k==='straw')for(const [x,y,q] of [[-16,-4.6,-2],[-13,-3,-1.4],[13.6,-3.2,1.4],[16.4,-5,2.2],[-6,-2.4,-.4],[7,-2.4,.6]])soft([[x,y],[x+q,y+1.4]],'#b98a34',.7,1);
     c.restore()};
-  if(s.ruler){tall=5;c.save();c.translate(30,Hy);c.rotate(.09);c.translate(-30,-Hy);const y=Hy-hrad+2.6;rnd(P(`M18.6 ${y} l1 -9 l5.2 4.8 l5.2 -7.6 l5.2 7.6 l5.2 -4.8 l1 9 q-11.4 3 -22.8 0z`),'#e6c05a',{e:.9});for(const [x,q,r,k] of [[30,-2.2,1.4,'#b8251a'],[24,-1.6,1,'#2c599d'],[36,-1.6,1,'#2c599d']]){c.fillStyle=k;c.fill(el(x,y+q,r))}ln(`M20.6 ${y-1.2} l.4 -4`,'#fff3c0',.9,.7);c.restore()}
+  if(o.hood){tall=7;rnd(P(`M16 ${Hy-6} Q30 ${Hy-16} 44 ${Hy-6} C46 ${Hy+4} 45 ${Hy+14} 42 ${Hy+18} L37 ${Hy+15} C40 ${Hy+9} 40 ${Hy-2} 38 ${Hy-6} Q30 ${Hy-11} 22 ${Hy-6} C20 ${Hy-2} 20 ${Hy+9} 23 ${Hy+15} L18 ${Hy+18} C15 ${Hy+14} 14 ${Hy+4} 16 ${Hy-6}Z`),'#2b4062',{w:15})}
+  else if(s.ruler){tall=5;c.save();c.translate(30,Hy);c.rotate(.09);c.translate(-30,-Hy);const y=Hy-hrad+2.6;rnd(P(`M18.6 ${y} l1 -9 l5.2 4.8 l5.2 -7.6 l5.2 7.6 l5.2 -4.8 l1 9 q-11.4 3 -22.8 0z`),'#e6c05a',{e:.9});for(const [x,q,r,k] of [[30,-2.2,1.4,'#b8251a'],[24,-1.6,1,'#2c599d'],[36,-1.6,1,'#2c599d']]){c.fillStyle=k;c.fill(el(x,y+q,r))}ln(`M20.6 ${y-1.2} l.4 -4`,'#fff3c0',.9,.7);c.restore()}
   else if(o.hatl)hat(o.hatl);
   else if(cru)hat(gLay(['helm','kettle','cone'][gh(s,79)%3],'#9aa4a8'));
   else if(mrn&&!ch){if(fem)hat(gLay('veil','#3d3746'))}// bareheaded men, black veils
   else if(o.hal)hat(gLay(T==='tall'?'cone':'kettle','#9aa4a8'));
+  else if(o.bride&&BK){rnd(P(`M${30-hrad-1.6} ${Hy+18} C${30-hrad-5} ${Hy-2} ${30-hrad-1} ${Hy-hrad-6} 30 ${Hy-hrad-5} C${30+hrad+1} ${Hy-hrad-6} ${30+hrad+5} ${Hy-2} ${30+hrad+1.6} ${Hy+18} Q30 ${Hy+22} ${30-hrad-1.6} ${Hy+18}Z`),'#faf7ee',{d:.18,e:.5,in:()=>{for(const q of [-6,0,6])ln(`M${30+q*.4} ${Hy-8} Q${30+q*1.2} ${Hy+6} ${30+q*1.2} ${Hy+20}`,'#b9ac8e',.7,.5)}});hat(gLay('flowers','1'))}
   else if(o.bride){rnd(P(`M${30-hrad-1.6} ${Hy+15} C${30-hrad-6} ${Hy-2} ${30-hrad-1} ${Hy-hrad-6} 30 ${Hy-hrad-5} C${30+hrad+1} ${Hy-hrad-6} ${30+hrad+6} ${Hy-2} ${30+hrad+1.6} ${Hy+15} C${30+hrad+1} ${Hy-2} ${30+hrad-3} ${Hy-6} 30 ${Hy-7} C${30-hrad+3} ${Hy-6} ${30-hrad-1} ${Hy-2} ${30-hrad-1.6} ${Hy+15}Z`),'#faf7ee',{d:.18,e:.5});hat(gLay('flowers','1'))}
   else if(isHead(s)&&!gb.over){hat(gb.hat||gLay('felt','#4a3a2a'));rnd(P(`M${30-hrad+4} ${Hy-8} q-7 -6 -13 -4 q4 6 13 6z`),'#b3261e',{e:.6})}
   else if(gb.hat||gb.bonnet){hat(gb.hat||gb.bonnet);if(gb.plume)hat(gb.plume)}
   else if(gb.noble){ln(`M${30-hrad+.6} ${Hy-5} Q30 ${Hy-9} ${30+hrad-.6} ${Hy-5}`,'#8a5e1c',3);ln(`M${30-hrad+.6} ${Hy-5.2} Q30 ${Hy-9.2} ${30+hrad-.6} ${Hy-5.2}`,'#e8c262',2);rnd(el(31,Hy-7.3,1.7),'#b3261e',{e:.5,sh:0})}
-  if(gb.flower&&!cru&&!mrn)hat(gb.flower);
+  if(gb.flower&&!cru&&!mrn&&!o.hood)hat(gb.flower);
+  c.restore();if(BK&&g0&&o.hold==='shoulder'){c.save();c.beginPath();c.rect(-40,-70,80,70+sy+.6);c.clip();G0(g0,sw+3.4*b.q,sy-1.2*k2,-.98);c.restore()}if(late&&!BK){g0==='meat'?G0(g0,N[0],N[1]):mug(N[0]-1.2,N[1]+.6,1);fist(N)}
   const lp=p=>[p[0]*Math.cos(lean)-p[1]*Math.sin(lean),p[0]*Math.sin(lean)+p[1]*Math.cos(lean)+bob];
   return {cv:inked(W,H,Z,o.k),x:-ox,y:-U,w:W/Z,h:H/Z,hand:lp(N),far:lp(far.H),top:hy+bob-hr-tall*K,arms:[near,far]}}
 /* what folk carry, painted into their picture: q: the brush, at 0,0 (a log, planks and sticks lie along the shoulder; the rest hang from the hand or rest on the arms) */
@@ -6745,10 +6929,14 @@ const patched=(s,gb)=>!isChild(s)&&!s.ruler&&s.job!=='guard'&&!gb.noble&&!isHead
 /* ---- the store: a picture for each person, pose and step, kept while it is used and let go oldest first ---- */
 const KEEP=new Map(),REC=new Map();let ZS=0,TIER=2.2,BYTES=0,CAP=40e6,FG=null,FT=-1,SPENT=0,ERR=0;
 // everything someone's look depends on, read again twice a second or when it plainly changes
-function lookOf(s,a,now){const m=s.mood==null?50:s.mood,q=(m>=80?4:m>=60?3:m>=35?2:m>=15?1:0)+(s.job||'')+(s.ruler?'r':'')+(a.pose==='nap'?'n':'')+(s.sick?'s':'');let r=REC.get(s.id);if(r&&r.s===s&&r.q===q&&now<r.t&&now>r.t-900)return r;
-  if(!r||r.s!==s)REC.set(s.id,r={s,last:null});const A=age(s),g=garb(s,A),h=l=>l?l.k+l.map(p=>p[1]).join(''):'';r.q=q;r.t=now+450+s.id%9*40;r.L=lifeOf(s);
+const band=m=>m==null?2:m>=80?4:m>=60?3:m>=35?2:m>=15?1:0;
+function lookOf(s,a,now){const q=band(s.mood)+(s.job||'')+(s.ruler?'r':'')+(a.pose==='nap'?'n':'')+(s.sick?'s':'');let r=REC.get(s.id);if(r&&r.s===s&&r.q===q&&now<r.t&&now>r.t-900)return r;
+  if(!r||r.s!==s)REC.set(s.id,r={s,last:null});r.q=q;r.t=now+450+s.id%9*40;return read(s,r,q)}
+function read(s,r,q){const A=age(s),g=garb(s,A),h=l=>l?l.k+l.map(p=>p[1]).join(''):'';r.L=lifeOf(s);
   r.sig=[q,A<14||A>=42?A|0:0,isSick(s)?1:0,s.scar||0,s.eye||0,isHead(s)?1:0,JSON.stringify(s.lk||0),(s.traits||[]).join(''),s.ruler||g.cloak?houseCol():'',h(g.hat),h(g.plume),h(g.flower),h(g.bonnet),(g.scarf||[]).join(''),g.shawl||'',patched(s,g)?g.patch[0][0]:'',g.trim?1:0,g.collar,g.chain?1:0,g.noble?1:0,g.cross||'',g.purse?1:0,g.sleepy?1:0,g.cv?1:0].join('|');
   r.k=isChild(s)?(.48+r.L.sc*.42)*.91:.91;return r}
+/* someone in the great hall (10-hall.js), which keeps its own pictures: their look with the face they show the ruler (mood), and, in units above the feet, where the head is (hy) and how big (hr) */
+function guise(s,mood){const r=read(s,{},band(mood)+(s.job||'')+(s.ruler?'r':'')),T=buildOf(s,age(s),r.L),ch=isChild(s),b=BUILDS[T],sy=b[0]-(ch?0:T==='old'?1:1.5);r.T=T;r.hr=b[5]*(ch?1:.93);r.hy=sy-(T==='old'?4.2:T==='broad'?4.6:T==='tall'?6.6:5.2);return r}
 const room=()=>{for(const [k,p] of KEEP){if(BYTES<=CAP)break;KEEP.delete(k);BYTES-=p.n;p.gone=1;p.cv.width=p.cv.height=0}};
 function put(k,make){let p;const t=performance.now();try{p=make()}catch(e){ERR++;if(typeof console!=='undefined')console.warn('folk art',e);return null}SPENT+=performance.now()-t;p.n=p.cv.width*p.cv.height*4||0;BYTES+=p.n;KEEP.set(k,p);if(BYTES>CAP)room();return p}
 // someone's picture for this moment. A few are painted each frame; one still waiting its turn is shown as it last was
@@ -6773,20 +6961,25 @@ function prop(k,o,rec){const z=TIER*rec.k,key='P'+k+(o.full?1:0)+'/'+z.toFixed(1
 // a hold just opened: everyone's plain picture first (a few a frame), so nobody pops in late; true once all are there
 function ready(now){if(FG===G)return true;const t=performance.now();if(FG!==G&&ready.g!==G){ready.g=G;for(const p of KEEP.values())p.cv.width=p.cv.height=0;KEEP.clear();REC.clear();BYTES=0;GUESTS.clear()}
   for(const s of G.settlers){const r=lookOf(s,{},now);if(r.last)continue;if(!ZS)sharp(MZ.z*1.25);pic(s,{f:1,fr:true,key:'1'},r,now,1);if(performance.now()-t>14)return false}FG=G;return true}
-return {BUILDS,HOLD,CARRY,THING,prop,guest,gait,WORKP,TURNED,KEEP,reach,mouthFit,buildOf,figure,lookOf,pic,legs,sharp,ready,patched,put,get bytes(){return BYTES},get err(){return ERR},set cap(v){CAP=v;room()}}})();
+return {BUILDS,HOLD,CARRY,THING,sm,el,brush,inked,folkSheet,get tier(){return TIER},prop,guest,gait,WORKP,TURNED,KEEP,reach,mouthFit,buildOf,figure,guise,legsOf,lookOf,pic,legs,sharp,ready,patched,put,get bytes(){return BYTES},get err(){return ERR},set cap(v){CAP=v;room()}}})();
 
 /* what someone is doing, as figure and the store need it: the hands, the tool, the legs, and a short name for the picture (key) */
 const TOOLJ=['farm','wood','stone','build','guard'],NOTOOL=['church','wed','tavern','lamp','maypole','bonfire'];
+// are they heading up the map, away from you? Read every tenth of a tile they cover; two readings must agree and a turn holds for at least .6 s, so a slanting path or a jostle in a crowd does not flicker
+// (memory only: a.bx, a.by where they were last read, a.up the answer, a.uw the reading before, a.ut when they may turn again)
+function goesUp(s,a){const dx=s.x-a.bx,dy=s.y-a.by,d=Math.hypot(dx,dy);if(!(d<1.5)){a.bx=s.x;a.by=s.y;a.up=a.uw=false;a.ut=0}
+  else if(d>.1){const w=-dy>Math.abs(dx)*(a.up?.6:1.1);a.bx=s.x;a.by=s.y;if(w!==a.up&&w===a.uw&&!(SCLK<a.ut)){a.up=w;a.ut=SCLK+.6}a.uw=w}return a.up}
 function folkPose(s,a,now,L,mt){
   const ch=isChild(s),j=ch?'play':s.job,wv=a.wave>SCLK,pose=a.moving?(a.pose==='hoe'?'hoe':'walk'):(a.pose||'idle'),mv=a.moving&&!mt,cru=a.role==='march'||a.role==='homecome',ML=a.role==='march'?MARCH:a.role==='homecome'?MARCHIN:a.role==='mourn'?FUN:null,lead=!!(ML&&ML.ids[0]===s.id),mrn=a.role==='mourn';
   const pair=a.role==='wed'&&!!WEDV&&(s.id===WEDV.a||s.id===WEDV.b),bride=pair&&s.sex==='f',vow=pair&&WEDV.arr&&!a.moving;
   const plough=a.plough&&pose==='hoe'&&seasonIdx()===0,fr=!a.moving&&!mt&&!vow&&!FOLK.TURNED.has(pose)&&!plough,face=(wv&&!a.moving?a.wf:a.face)||1;
-  const o={pose,face,f:fr?1:face,fr,st:null,sg:null,cru,mrn,bride,groom:pair&&!bride,lead,plough,wv,w:0,glad:pair||a.role==='visit'||a.role==='greet'?1:0,plain:['wed','mourn','visit','greet'].includes(a.role)?1:0,legs:mt?'ride':['sit','kneel','kick','nap'].includes(pose)?pose:null};let n='';
-  if(mv){const k=((Math.round((a.stride||0)/6.2832*8)%8)+8)%8;o.st=k/8*6.2832;o.sg=Math.round(Math.sin(o.st));n='s'+o.sg}
+  const o={pose,face,f:fr?1:face,fr,st:null,sg:null,cru,mrn,bride,groom:pair&&!bride,lead,plough,wv,w:0,glad:pair||a.role==='visit'||a.role==='greet'?1:0,plain:['wed','mourn','visit','greet'].includes(a.role)?1:0,legs:mt?'ride':['sit','kneel','kick','nap'].includes(pose)?pose:null};let n='';if(mv&&goesUp(s,a)&&!plough&&!a.help&&!/^cart/.test(a.carry||'')){o.bk=1;n='u'}
+  if(mv){const k=((Math.round((a.stride||0)/6.2832*8)%8)+8)%8;o.st=k/8*6.2832;o.sg=Math.round(Math.sin(o.st));n+='s'+o.sg}
   const shake=(per,ph)=>Math.round(Math.sin(now/per+ph)*2)/2,load=a.carry;
   if(load){o.hold=load==='book'&&pose==='sit'?'read':FOLK.CARRY[load]||'hug';if(o.hold!=='cart')o.thing=load;o.help=a.help&&o.hold==='shoulder'?1:0;if(load==='baby')o.babe=a.babe}
   else if(mt)o.hold='rein';else if(vow)o.hold='vow';else if(bride){o.hold='posy';o.thing='posy'}
   else if((cru||mrn)&&lead&&!ch)o.hold='pole';else if(mrn&&!s.ruler){const i=ML?ML.ids.indexOf(s.id):0;if(ch||i%4===1)o.hold=o.thing='posy';else if(s.sex==='m')o.hold=o.thing='cap';else o.hold='mourn'}else if(plough)o.hold='cart';
+  else if(a.q&&a.q[0]&&a.q[0].ring&&a.q[0].on){o.hold='ribbon';o.w=shake(400,s.id)}// in the ring at the maypole
   else if(pose==='dance'){const q=gh(s,80)%8,m=a.role==='gather'&&!ch?q:q%3,beat=Math.floor((now/170+s.id)/Math.PI)&1;// a dance of their own: arms high, a hand on the hip, a clap; at a feast some would rather eat
     if(m===6||m===7){o.hold=m===6?'toast':'eat';o.w=Math.round(Math.sin(now/520+s.id));if(m===6)o.mug=1;else o.thing='meat'}else{o.hold=['dance','dance1','dance2'][m%3];o.w=beat?1:-1;o.legs=beat?'dr':'dl'}}else if(pose==='argue'){o.hold='argue';o.w=shake(90,s.id)}else if(pose==='chat'){o.hold='chat';o.w=shake(400,s.id)}else if(pose==='cheer'){o.hold='cheer';o.w=shake(240,s.id*1.7)}
   else if(pose==='throw'||pose==='light'||pose==='fish'||pose==='drop')o.hold=pose;else if(pose==='kneel')o.hold='pray';else if(mrn||pose==='mourn')o.hold='mourn';else if(pose==='sit')o.hold='lap';else if(pose==='nap')o.hold='sleep';else if(wv){o.hold='wave';o.w=shake(110,s.id)}else if(a.role==='lamp'&&!ch)o.hold='pole';
@@ -6811,6 +7004,7 @@ function drawPerson(c,s,now){
   if((a.drunk||tipsy(s,a))&&a.moving)lean=Math.sin(now/260+s.id)*.16;
   if(a.fast&&a.moving&&!mt){lean+=.09*f;bob=-Math.abs(Math.sin(st))*1.6}
   if(/^dance/.test(o.hold||'')){bob=-Math.abs(Math.sin(now/170+s.id))*3.6;lean=Math.sin((now/170+s.id)/2)*.05}if(pose==='cheer')bob=-Math.abs(Math.sin(now/240+s.id*1.7))*2.5;
+  if(o.hold==='ribbon')bob=-Math.abs(Math.sin(now/210+s.id))*2.6;// they skip
   // one glad hop (a.hop, set by a hop step: the folk at a new baby's door)
   if(a.hop!=null){const h=(now-a.hop)/420;if(h>=0&&h<1)bob-=Math.sin(h*Math.PI)*7;else if(h>=1)a.hop=null}
   if(L.stoop&&!mt&&a.moving)lean+=L.stoop*.4*f;
@@ -6818,6 +7012,7 @@ function drawPerson(c,s,now){
   if(!mt)pose==='nap'?shadow(c,px-face*13*(ch?.6:1),py+1,ch?12:18,ch?3:4,.3):shadow(c,px+1.5,py+1,(ch?7:10)*k,3.4*k,.3);
   const p=FOLK.pic(s,o,R,now),br=a.moving||pose==='nap'?0:Math.sin(now/800+s.id)*.006,top=p?p.top*k+bob:-34*k;
   if(p){const l=FOLK.legs(s,o,R),step=o.st!=null?-Math.abs(Math.cos(o.st))*1.1*k:0;c.save();c.translate(px,py-lift+bob);if(lean)c.rotate(lean);const L1=()=>l&&c.drawImage(l.cv,l.x*k,l.y*k,l.w*k,l.h*k);if(pose==='nap')c.scale(1+Math.sin(now/900+s.id)*.02,1);if(o.legs!=='sit')L1();if(step)c.translate(0,step);c.drawImage(p.cv,p.x*k,p.y*k*(1+br),p.w*k,p.h*k*(1+br));if(o.legs==='sit')L1();c.scale(f,1);load(c,s,a,o,now,k,p);c.restore()}
+  if(o.hold==='ribbon'&&p&&a.q)a.q[0].h=[px+f*p.hand[0]*k,py+bob+p.hand[1]*k];
   overHead(c,s,a,o,now,px,py,k,top)}
 // a pole in ink and wood, from x,y up to tx,ty
 function polePx(c,x,y,tx,ty,w){c.lineCap='round';for(const [k,q] of [['#3a2616',w+1],['#96683c',w]]){c.strokeStyle=k;c.lineWidth=q;c.beginPath();c.moveTo(x,y);c.lineTo(tx,ty);c.stroke()}}
@@ -6870,8 +7065,8 @@ function sentry(c,x,y,f){
   const o={f:1,fr:true,st:null,z,hal:1,fb:f<0?'tall':'squat'},p=FOLK.KEEP.get(key)||FOLK.put(key,()=>FOLK.figure(s,o)),l=FOLK.legs(s,o,{k,L:lifeOf(s)},o.fb);if(!p||!l)return;
   shadow(c,x+1,y+1,6,2.2,.3);c.save();c.translate(x,y);c.scale(f<0?-1:1,1);c.drawImage(l.cv,l.x*k,l.y*k,l.w*k,l.h*k);c.drawImage(p.cv,p.x*k,p.y*k,p.w*k,p.h*k);c.restore()}
 /* Contents of 05-life.js: Life on the map: who walks where and why, and the scenes (memory only, never saved).
-   - life on the map: AN, POPB (a finished building's squash and pop: popBuild, popDraw), SCLK, weather, funerals, births, weddings, crusaders marching, crew walk-out (CRWOUT, crewWalkOut), coin & perk bursts (COINQ, coinPuff, PERKQ, perkPuff), animals, bells, chats, trait habits, river, night, festivals, zoom (MZ), HOUR, route (walk, wetLen, keepDry, blocks, BXH, clearOf, segIn, stepRound: round buildings, the wall and the river), boatReach, fishSpots, monX (beasts outside the wall), behind/clipBehind (folk hidden behind a building; trees and wall pieces in FRONT, 04, painted again over them), guards on top of the wall (wallTrip, drawUp)
-   - households: hhKey, households, homeOf, sceneNow, drySpots, riotRoles (REVB), roleOf, plan, room for everyone (settleIn, setOff, feastSpots, keepRoom), animate, drawSite, Great Works on the map (drawOpening, drawQuintain, drawCathLife, drawPigeon, hboat, drawHarbourLife, drawWorks), drawMap, frontOver, mapHid, mapGap, frame
+   - life on the map: AN, POPB (a finished building's squash and pop: popBuild, popDraw), SCLK, weather, funerals, births, weddings, crusaders marching, crew walk-out (CRWOUT, crewWalkOut), coin & perk bursts (COINQ, coinPuff, PERKQ, perkPuff), animals, bells, chats, trait habits, river, night, festivals (drawFestivals, the maypole: mayArt, mayPole, mayRibbon), zoom (MZ), HOUR, route (walk, wetLen, keepDry, blocks, BXH, clearOf, segIn, stepRound: round buildings, the wall and the river), boatReach, fishSpots, monX (beasts outside the wall), behind/clipBehind (folk hidden behind a building; trees and wall pieces in FRONT, 04, painted again over them), guards on top of the wall (wallTrip, drawUp)
+   - households: hhKey, households, homeOf, sceneNow, bucketLine (fire), mournSpots (funeral), drySpots, trialRoles, riotRoles (REVB), roleOf, plan, room for everyone (settleIn, setOff, feastSpots, keepRoom), open ground (greenMap, greenSpot, lawn, ringSpots; drySpots: a place in plain sight for each) and who dances at the maypole (mayCast), animate, drawSite, Great Works on the map (drawOpening, drawQuintain, drawCathLife, drawPigeon, hboat, drawHarbourLife, drawWorks), drawMap, frontOver, mapHid, mapGap, frame
    - More: docs/map.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
 /* ---------- life on the map (cosmetic only, kept in memory, never saved) ----------
@@ -6983,6 +7178,24 @@ function fireSite(){
 }
 const WELL=()=>[HX+.34,HY+.55];
 function waterNear(x,y){if(Math.hypot(x-HX,y-HY)<4.6)return [WELL()[0]-.4,WELL()[1]+.05];let w=null,bd=1e9;for(const p of WATER){const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;w=p}}return w?[w[0]+.8,w[1]]:[HX+.2,HY+1.3]}
+// where the mourners stand: two rows before the graves, in the open (not in the sheep or behind the wall), and a pace that gets them there
+function mournSpots(L){const g=L.at,n=L.ids.length,W=L.ids.map((d,i)=>{const row=i<6?0:1,k=row?i-6:i,m=row?n-6:Math.min(6,n);return [g[0]-(m-1)*.23+k*.46,g[1]+1+row*.32]}),
+    S=drySpots(W,[g[0],g[1]],{near:1.35}),P=route([HX,HY+1.2],S[0]);let d=0,p=[HX,HY+1.2];for(const q of P){d+=Math.hypot(q[0]-p[0],q[1]-p[1]);p=q}L.pace=clamp(.55*d/6,.55,1);L.ids.length=Math.min(n,S.length);return S}
+/* The bucket line (2026-12-24): up to 14 pass full buckets hand to hand from the water (w) to a spot beside the burning house, the ruler at the hot end;
+   everyone else minds the hold. at: each one's place, from the water on, along the way folk walk. With too few hands for the distance there is no line:
+   the few run with a bucket each (at null) */
+const PASS=.8;
+function bucketLine(x,y,w){
+  const all=G.settlers.filter(s=>!isChild(s)&&!away(s)&&!sick(s)),r=ruler(),D=s=>Math.hypot(s.x-(x+w[0])/2,s.y-(y+w[1])/2),P=all.filter(s=>s!==r).sort((a,b)=>(a.job==='guard')-(b.job==='guard')||D(a)-D(b)||a.id-b.id).slice(0,all.includes(r)?13:14);
+  greenMap();const len=L=>{let d=0;for(let i=1;i<L.length;i++)d+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);return d};
+  // the hot end: beside or before the house, in the open if it can be, nearest the water
+  let best=null,bs=1e9;for(const [dx,dy] of [[-.74,.3],[.74,.3],[-.74,.6],[.74,.6],[-.3,.72],[.3,.72]]){const p=[x+dx,y+dy];if(!roomAt(p[0],p[1],{x,y:y+.72}))continue;const L=[w].concat(route(w,p,null,1)),v=len(L)+(greenAt(p[0],p[1])>0?0:1.5);if(v<bs){bs=v;best=L}}
+  const L=best||[w,[x,y+.72]],T=len(L),n=P.length+(all.includes(r)?1:0),N=Math.max(3,Math.min(n,Math.round(T/.56)+1)),gap=T/(N-1),end=L[L.length-1];
+  if(n<3||gap>.95)return {ids:P.slice(0,7).concat(all.includes(r)?r:[]).map(s=>s.id),at:null,end};
+  const at=[];for(let i=0;i<N;i++){let d=gap*i,k=1;while(k<L.length-1){const l=Math.hypot(L[k][0]-L[k-1][0],L[k][1]-L[k-1][1]);if(d<=l)break;d-=l;k++}const a=L[k-1],b=L[k],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,q=Math.min(1,d/l);at.push([a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q])}
+  const near=s=>Math.hypot(s.x-w[0],s.y-w[1]),ids=P.slice(0,all.includes(r)?N-1:N).sort((a,b)=>near(a)-near(b)||a.id-b.id).map(s=>s.id);if(all.includes(r))ids.push(r.id);
+  return {ids,at,end};
+}
 function huntScene(hs){
   if(HUNTV)return;const r=ruler(),ids=[];
   if(r&&!isChild(r)&&!away(r)&&!sick(r))ids.push(r.id);
@@ -7006,12 +7219,17 @@ function rankScene(old,cr){
   RANKV={ids,r:r&&ok(r)?r.id:0,old,cr,go:SCLK+2,up:SCLK+12,end:SCLK+26};
 }
 // a Great Work's opening day: f the spot before its door (person units), the ruler at the ribbon, up to 14 folk in an arc behind
-// each wanted spot (person units) kept if the feet there are on dry ground clear of the wall, else the free dry spot nearest it (by the work at f)
-function drySpots(want,f){
-  const W=G.built.palisade>0?wallShape().pts:[],dry=([x,y])=>{const px=(x+.5)*TS,py=(y+.5)*TS+12;return px>12&&px<COLS*TS-12&&py<ROWS*TS&&!wetPx(px-14,py)&&!wetPx(px+14,py)&&!W.some(q=>Math.hypot(q.x-px,q.y-py)<20)};
-  const got=want.map(p=>dry(p)?p:null),free=[];
-  for(let dy=-1;dy<=4;dy+=.4)for(let dx=-3;dx<=3.5;dx+=.45){const p=[f[0]+dx,f[1]+1+dy];if(dry(p)&&!occupied(Math.round(p[0]),Math.round(p[1]))&&!got.some(q=>q&&Math.hypot(q[0]-p[0],q[1]-p[1])<.35))free.push(p)}
-  return got.map((p,i)=>{if(p)return p;if(!free.length)return want[i];let b=0;const d=q=>Math.hypot(q[0]-want[i][0],q[1]-want[i][1])+Math.hypot(q[0]-f[0],q[1]-f[1]-1);free.forEach((q,k)=>{if(d(q)<d(free[b]))b=k});return free.splice(b,1)[0]});
+// each wanted spot (person units) kept if someone there stands in plain sight on open ground (greenMap: dry, clear of the wall, nothing tall just
+// below) with room to the next, else the free one nearest it (by the scene at f, on its side of the wall). Crops are a last resort, unless o.crops (an
+// angry mob does not mind the beans). o.clear: ground to keep empty, so nobody stands before what the rest came to see (the first spot, the ruler's, is let off all but dry ground).
+// o.near: no further than that from f, and so fewer spots than asked for in a tight place (but never under four): a few close by read better than many far off
+function drySpots(want,f,o){o=o||{};greenMap();
+  const pal=G.built.palisade>0,W=pal?wallShape().pts:[],sd=pal&&inWalls(f[0],f[1]+1)?2:1,dry=([x,y])=>{const [px,py]=footOf([x,y]);return px>12&&px<COLS*TS-12&&py<ROWS*TS&&!wetPx(px-14,py)&&!wetPx(px+14,py)&&!W.some(q=>Math.hypot(q.x-px,q.y-py)<20)};
+  const cost=(p,i)=>{if(!i&&o.clear)return dry(p)?0:9;const g=greenAt(p[0],p[1]);return Math.abs(g)!==sd||!dry(p)||i&&o.clear&&o.clear(p[0],p[1])?9:g<0&&!o.crops?3:0},got=[],free=[],far=(p,q)=>Math.hypot(q[0]-p[0],(q[1]-p[1])*1.3);
+  want.forEach((p,i)=>got.push(cost(p,i)===0&&!got.some(q=>q&&far(p,q)<.4)?p:null));
+  for(let j=0;j<=14;j++)for(let i=0;i<=15;i++){const p=[f[0]-3+i*.46+(j%2)*.23,f[1]+j*.36],c=cost(p,1);if(c<9&&!got.some(q=>q&&far(p,q)<.42))free.push([p[0],p[1],c])}
+  const S=got.map((p,i)=>{if(p)return p;if(!free.length)return want[i];let b=0;const d=q=>Math.hypot(q[0]-want[i][0],q[1]-want[i][1])+Math.hypot(q[0]-f[0],q[1]-f[1]-1)+q[2];free.forEach((q,k)=>{if(d(q)<d(free[b]))b=k});return free.splice(b,1)[0].slice(0,2)});
+  if(!o.near)return S;const D=p=>Math.hypot(p[0]-f[0],p[1]-f[1]-1),T=S.slice(1).sort((p,q)=>D(p)-D(q));return S.slice(0,1).concat(T.filter((p,i)=>i<3||D(p)<o.near));
 }
 function openScene(t){
   const b=t==='palace'?{x:HX,y:HY}:bOf(t);if(!b||OPENV)return;
@@ -7019,7 +7237,8 @@ function openScene(t){
   const f=t==='statue'?[HX+.48,HY+.7]:[b.x+(t==='palace'?.2:0),b.y],[fx,fy]=f,n=ids.length;
   // where they stand: an arc in two rows below the door, anyone it would put in the river or on the wall moved to dry ground (his note 2026-12-11: people in the water)
   const arc=ids.map((id,i)=>{const row=i<8?0:1,k=row?i-8:i,m=row?n-8:Math.min(8,n),an=.3+(m>1?k/(m-1):.5)*2.54,rd=1.3+row*.5;return [fx+Math.cos(an)*rd,fy+1.9+Math.sin(an)*(.5+row*.25)]});
-  const at=drySpots([[fx,fy+.85]].concat(arc),f);
+  // the ruler stands beside the ribbon, not in front of it, and nobody else between it and the eye
+  const at=drySpots([[fx-.52,fy+.86]].concat(arc),f,{clear:(x,y)=>Math.abs(x-fx)<.95&&y<fy+1.65,near:2.3});ids.length=Math.min(ids.length,at.length-1);
   OPENV={t,b:[b.x,b.y],f,ids,at:at.slice(1),ra:at[0],r:r&&ok(r)?r.id:0,go:SCLK+2,cut:SCLK+12,end:SCLK+28};
 }
 function prisonScene(rec){
@@ -7032,6 +7251,8 @@ function tourneyScene(g,won){
   const b=bOf('lists');if(!b||TOURV)return;const ok=o=>!away(o)&&!sick(o)&&age(o)>=2&&o!==g,r=ruler();
   const ids=G.settlers.filter(o=>ok(o)&&o!==r&&o.job!=='guard').sort((x,y)=>(isChild(y)-isChild(x))||x.id-y.id).slice(0,10).map(o=>o.id);
   TOURV={ids,r:r&&ok(r)?r.id:0,g:g?g.id:0,won,b:[b.x,b.y],day:G.day,go:SCLK+16,on:0,hits:0,dur:24};
+  // the crowd stands to either side of the field (all to one side at the edge of the map), children nearest, nobody before the riders
+  const [cx,cy]=tourC(TOURV);TOURV.at=drySpots([0].concat(ids).map((d,i)=>{const k=Math.max(0,i-1),c=k>>2;return [cx+(k%2?1:-1)*(1+c*.45),cy-.12+(k>>1)%2*.42+c%2*.16]}),[cx,cy-1],{clear:(x,y)=>Math.abs(x-cx)<.92&&y<cy+1.1}).slice(1);
 }
 // the middle of the field, in map units (as people stand)
 const tourC=T=>[(T.b[0]*TS+TS/2)/TS-.5,(T.b[1]*TS+36-12)/TS-.5];
@@ -7142,14 +7363,19 @@ function drawPrisoner(c,now){
   shadow(c,px,py+1,9,3.4,.3);const o={f,fr:false,hold:'bound',col:'#77716a',key:'bound'};if(p.mv)FOLK.gait(o,p.stride);const q=FOLK.guest(c,px,py,.88,-32,{sex:p.sex||'m',lk:p.lk==null?7:p.lk,mood:20,build:'plain'},o);
   if(q){const x=(q.hand[0]+q.far[0])/2,y=q.hand[1]-.6;for(const [k,w] of [['#432c1b',3],['#c9ad74',1.9]]){c.strokeStyle=k;c.lineWidth=w;c.beginPath();c.moveTo(x-2.4,y-1);c.lineTo(x+2.4,y+.8);c.moveTo(x,y);c.quadraticCurveTo(x+f*2,y+5,x+f*1,y+8);c.stroke()}}
 }
+// inked like the folk and shaded blue, with a hat, a scarf and coal buttons, so he stands out from the snow by day and by night (k: how far built)
 function drawSnowman(c,p,k){
-  const x=(p[0]+.5)*TS,y=(p[1]+.5)*TS+12,s=k;shadow(c,x,y+1,11*s,3*s,.25);
-  c.fillStyle='#f6f9fb';c.strokeStyle='#c9d6dc';c.lineWidth=1;
-  for(const [dy,r] of [[-8,9],[-21,7],[-31,5]]){c.beginPath();c.arc(x,y+dy*s,r*s,0,7);c.fill();c.stroke()}
-  if(k>.6){c.fillStyle='#1a1a1a';c.beginPath();c.arc(x-2*s,y-32*s,.9,0,7);c.arc(x+2*s,y-32*s,.9,0,7);c.fill();
-    c.fillStyle='#e07a2a';c.beginPath();c.moveTo(x,y-30.5*s);c.lineTo(x+6*s,y-29.5*s);c.lineTo(x,y-29*s);c.fill();
-    c.strokeStyle='#5a3a20';c.lineWidth=1.4;c.beginPath();c.moveTo(x-6*s,y-22*s);c.lineTo(x-13*s,y-27*s);c.moveTo(x+6*s,y-22*s);c.lineTo(x+13*s,y-26*s);c.stroke();
-    c.fillStyle='#8e2b1d';c.fillRect(x-5*s,y-26.5*s,10*s,2.4*s)}
+  const x=(p[0]+.5)*TS,y=(p[1]+.5)*TS+12,I='#432c1b';c.save();c.translate(x,y);c.scale(k*1.12,k*1.12);c.lineCap=c.lineJoin='round';
+  c.fillStyle='rgba(70,96,140,.38)';c.beginPath();c.ellipse(3,1,16,4.6,0,0,7);c.fill();
+  const ln=(w,col,f)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();f();c.stroke()},arms=()=>{for(const q of [-1,1]){c.moveTo(q*6,-20);c.lineTo(q*14.5,-26);c.moveTo(q*11.6,-24);c.lineTo(q*15.5,-22.6)}};
+  if(k>.6){ln(3,I,arms);ln(1.5,'#8a5c34',arms)}
+  for(const [dy,r] of [[-8.5,9.6],[-21.5,7.4],[-32,5.8]]){c.fillStyle='#fbfdff';c.beginPath();c.arc(0,dy,r,0,7);c.fill();c.save();c.clip();c.fillStyle='#b9cde4';c.beginPath();c.arc(0,dy,r+6,0,7);c.arc(-r*.3,dy-r*.28,r*1.02,0,7,true);c.fill();c.restore();ln(1.5,I,()=>c.arc(0,dy,r,0,7))}
+  if(k>.6){c.fillStyle=I;for(const [u,v,r] of [[-2.1,-33,.95],[2.3,-33,.95],[0,-22.5,1.1],[0,-18.6,1.1],[0,-10,1.2]]){c.beginPath();c.arc(u,v,r,0,7);c.fill()}
+    const sh=(col,f)=>{c.beginPath();f();c.closePath();c.fillStyle=col;c.fill();ln(1.1,I,()=>{f();c.closePath()})};
+    sh('#e8812c',()=>{c.moveTo(.2,-32);c.lineTo(7.4,-30.4);c.lineTo(.2,-29.6)});
+    sh('#c23b2c',()=>{c.moveTo(3,-26);c.lineTo(7,-25);c.lineTo(8,-16);c.lineTo(4,-16.4)});sh('#d2493a',()=>{c.moveTo(-6,-28.4);c.quadraticCurveTo(0,-25.6,6,-28.4);c.lineTo(6.4,-25);c.quadraticCurveTo(0,-21.8,-6.4,-25)});
+    sh('#5b4634',()=>{c.moveTo(-4.8,-37);c.lineTo(-3.8,-44.5);c.lineTo(4.2,-44.5);c.lineTo(4.8,-37)});sh('#6b5340',()=>{c.moveTo(-8,-37.2);c.quadraticCurveTo(0,-34.8,8,-37.2);c.lineTo(7.6,-38.8);c.quadraticCurveTo(0,-36.6,-7.6,-38.8)});ln(1.6,'#d2493a',()=>{c.moveTo(-4.1,-39.4);c.quadraticCurveTo(0,-38,4.1,-39.4)})}
+  c.restore();
 }
 function drawAnimals(c,now,si){
   const t=now/1000;
@@ -7267,21 +7493,28 @@ function drawChalk(c){
     const bx=Math.round(h[0]),by=Math.round(h[1]-.1),x=(h[0]+.5+KIT.doorX('hut',bx,by))*TS,y=by*TS;for(const [w,col] of [[2.8,'rgba(60,36,22,.8)'],[1.5,'#f8f4ea']]){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x-2.6,y+36);c.lineTo(x+2.6,y+43);c.moveTo(x+2.6,y+36);c.lineTo(x-2.6,y+43);c.stroke()}}
 }
 function bellPeal(){try{if(AU.ctx&&AU.on)for(let i=0;i<6;i++)tone([784,659,523][i%3],1.6,{vol:.035,at:i*.5,bus:AU.amb,type:'triangle'})}catch(e){}}
+// a trial is held on a lawn, inside the wall if there is one: the accused in the middle between two guards, the ruler behind them, up to two dozen watching
+// from the back and the sides (their kin first), nobody in front; the rest get on with the day. Settled once for the card (m)
+let TRIALC=null,RIOTC=null;
 function trialRoles(){
-  const m=SCENE&&SCENE.m,acc=m&&m.who&&m.who[0];
-  const gs=G.settlers.filter(s=>s.job==='guard'&&!isChild(s)&&!away(s)&&!sick(s)&&s!==acc).sort((a,b)=>a.id-b.id).slice(0,2).map(s=>s.id);
-  const cr=G.settlers.filter(s=>!away(s)&&!sick(s)&&s!==acc&&!s.ruler&&!gs.includes(s.id)&&age(s)>=2).sort((a,b)=>a.id-b.id).map(s=>s.id);
-  return {acc:acc&&acc.id,gs,cr};
+  const m=SCENE&&SCENE.m;if(TRIALC&&TRIALC.m===m)return TRIALC;const acc=m&&m.who&&m.who[0]&&byId(m.who[0].id),L=lawn(1),at=L?L.at:[HX+.2,HY+1.6],ok=s=>!away(s)&&!sick(s)&&s!==acc;
+  const gs=G.settlers.filter(s=>s.job==='guard'&&!isChild(s)&&ok(s)).sort((a,b)=>a.id-b.id).slice(0,2).map(s=>s.id),seat=new Map(),
+    P=ringSpots(at,.6,3).filter(p=>Math.hypot(p[0]-at[0],p[1]-at[1]+.72)>.5);
+  G.settlers.filter(s=>ok(s)&&!s.ruler&&age(s)>=2&&(isChild(s)||s.job!=='guard')).sort((a,b)=>(acc?isKin(b,acc)-isKin(a,acc):0)||hs(a.id,4)-hs(b.id,4)).slice(0,Math.min(24,P.length)).forEach((s,i)=>seat.set(s.id,P[i]));
+  return TRIALC={m,acc:acc&&acc.id,gs,at,seat};
 }
 // a revolt card: the angry (the card's ringleaders, then the unhappy, up to 10) shout at the hall door with pitchforks and torches,
 // two guards brace before it and the ruler stands on the step; everyone else keeps indoors (REVB: now and then a cabbage flies)
 let REVB=1;
 function riotRoles(m){
+  if(RIOTC&&RIOTC.m===m)return RIOTC;
   const ok=s=>!away(s)&&!sick(s)&&!isChild(s)&&!s.ruler,rb=[];
   for(const w of m.who||[]){const s=byId(w.id);if(s&&ok(s)&&!rb.includes(s.id))rb.push(s.id)}
   for(const s of unrest())if(rb.length<10&&ok(s)&&!rb.includes(s.id))rb.push(s.id);
   const gs=G.settlers.filter(s=>ok(s)&&s.job==='guard'&&!rb.includes(s.id)).sort((a,b)=>a.id-b.id).slice(0,2).map(s=>s.id);
-  return {rb,gs};
+  // an arc below the guards, anyone a roof would hide moved into the open
+  const n=Math.max(3,rb.length),spots=drySpots([0].concat(rb).map((d,i)=>{const an=.3+Math.max(0,i-1)/(n-1)*2.54;return [HX+.2+Math.cos(an)*1.35,HY+2.05+Math.sin(an)*.5]}),[HX+.2,HY+.9],{crops:1,clear:(x,y)=>y<HY+1.95}).slice(1);
+  return RIOTC={m,rb,gs,spots};
 }
 // moods you can see: two folk who loathe each other have a row, two friends stop to chat (PAIR)
 let PAIR=null,pairT=8,OWL=null,SHOOT=null,FLOOD=0,BOAT=null,DUCKS=null,FLOES=[],LANT=[],LAMPER=0,lantKey='',
@@ -7303,8 +7536,10 @@ function traitPlan(s,a,r){
   if(isChild(s)||!FREEW.includes(r)||SCENE||NIGHT)return 0;
   const q=a.q,h=HOUR(),dst=(p,o)=>Math.hypot(p[0]-o.x,p[1]-o.y);
   if(hasTr(s,'lazy')&&seasonIdx()!==3&&h>=9&&h<17&&WX!=='rain'&&WX!=='storm'&&a.nap!==VDAY&&chance(.75)){a.nap=VDAY;
-    const t=G.trees.filter(t=>dst(t,s)<4.5).sort((p,o)=>dst(p,s)-dst(o,s))[0],hs=G.bld.filter(b=>b.type==='hut').sort((p,o)=>dst([p.x,p.y],s)-dst([o.x,o.y],s))[0];
-    const at=t?[t[0]+.15,t[1]+.42]:hs?[hs.x-.36,hs.y+.38]:[HX-.9,HY+.5];
+    // a tree or a cottage wall of their own: nowhere another sleeper lies, and nowhere a tree hides them; with none free they stay awake
+    const by=(L,f)=>L.sort((p,o)=>dst(p,s)-dst(o,s)).map(f),used=[];for(const [k,b] of AN)if(b!==a&&b.napAt&&b.q.some(o=>o.act==='nap'))used.push(b.napAt);
+    const at=by(G.trees.filter(t=>dst(t,s)<4.5),t=>[t[0]+.15,t[1]+.42]).concat(by(G.bld.filter(b=>b.type==='hut').map(b=>[b.x,b.y]),b=>[b[0]-.36,b[1]+.38]),[[HX-.9,HY+.5]]).find(p=>!used.some(u=>Math.hypot(u[0]-p[0],u[1]-p[1])<1.1)&&!G.trees.some(t=>Math.abs(t[0]-p[0])<.7&&t[1]-p[1]>-.3&&t[1]-p[1]<.8));
+    if(!at)return 0;a.napAt=at;
     q.push({go:at},{act:'nap',t:10+rnd()*8,face:chance(.5)?1:-1});return 1}
   if(hasTr(s,'kind')&&chance(.8)){let best=null,bd=5.5;
     for(const o of G.settlers){if(o===s||isChild(o))continue;const b=AN.get(o.id);if(!b||b.in||!b.moving||!b.carry||b.carry==='bucket'||b.carry==='baby'||b.help||!FREEW.includes(b.role))continue;const d=dst([o.x,o.y],s);if(d<bd){bd=d;best=o}}
@@ -7437,17 +7672,45 @@ function drawNightLife(c,now,si,dt,W,H){
     else{const tn=Math.sin(now/1700)*2;c.fillStyle='#5a4632';c.beginPath();c.ellipse(x,y,4.5,5.5,0,0,7);c.fill();c.strokeStyle='#1c130d';c.lineWidth=.8;c.stroke();c.fillStyle='#7a6248';c.beginPath();c.arc(x+tn*.4,y-5,4,0,7);c.fill();c.stroke();
       c.fillStyle='#ffd84a';c.beginPath();c.arc(x-1.6+tn,y-5.5,1.2,0,7);c.arc(x+1.6+tn,y-5.5,1.2,0,7);c.fill()}}
 }
-// holidays: a maypole when spring comes, a bonfire at the end of the harvest, candles in every window at midwinter
-function festSpot(){return snowmanAt()||[HX+.2,HY+2.3]}
+/* holidays: a maypole when spring comes, a bonfire at the end of the harvest, candles in every window at midwinter.
+   The maypole (redrawn 2026-12-24, his pick A, the flower crown): the pole is painted once (mayArt) and stands among the folk, those behind it
+   drawn first (mayPole, from drawMap); each dancer who has reached the ring holds a ribbon (mayRibbon), and the ribbons are plaited down the pole as they go */
+function festSpot(r){return greenSpot(r,9)||snowmanAt()||[HX+.2,HY+2.3]}
+// the maypole's ring is as wide as the hold has a lawn for, with fewer dancers in a small one
+function lawn(inn){for(const w of inn?[1,0]:[0])for(const [r,n] of [[1.3,13],[1.05,13],[.85,9]]){const at=greenSpot(r,n,w);if(at)return {at,r}}return null}// inn: inside the wall if any there will do
+function mayStart(){const L=lawn()||{at:festSpot(.85),r:.85};return {at:L.at,r:L.r,end:SCLK+36,d:G.day+12}}
+const MAYC=['#c8483f','#e3b23c','#4f7fae','#6d9a4c','#a98bc4','#e08e9c'],MAYH=94,MAYINK='#432c1b';
+const inked2=(c,f,w,col)=>{c.lineCap=c.lineJoin='round';for(const [k,q] of [[MAYINK,w+1.5],[col,w]]){c.strokeStyle=k;c.lineWidth=q;c.beginPath();f();c.stroke()}};
+// the pole and its crown, foot at 0,0
+function mayArt(c){
+  const t=-MAYH,w=4.4,rx=15,ry=4.4,cy=t+12,INK=MAYINK;
+  const flower=(x,y,r,col)=>{c.fillStyle=col;c.strokeStyle=INK;c.lineWidth=.45;c.beginPath();for(let i=0;i<5;i++){const a=i*1.257+x,X=x+Math.cos(a)*r*.62,Y=y+Math.sin(a)*r*.62;c.moveTo(X+r*.55,Y);c.arc(X,Y,r*.55,0,7)}c.stroke();c.fill();c.fillStyle='#f3cf5a';c.beginPath();c.arc(x,y,r*.38,0,7);c.fill()};
+  const leaf=(x,y,a,l,col)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle=col;c.strokeStyle=INK;c.lineWidth=.5;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(l*.5,-l*.42,l,0);c.quadraticCurveTo(l*.5,l*.42,0,0);c.fill();c.stroke();c.restore()};
+  const crown=(a0)=>{const N=17,at=i=>[Math.cos(a0+i/N*Math.PI)*rx,cy+Math.sin(a0+i/N*Math.PI)*ry];for(let i=0;i<=N;i++){const [x,y]=at(i);leaf(x,y,a0+i/N*Math.PI+1.2+hs(i,3)*1.4+(i%2?3.1:0),6,['#5f8a3c','#7aa64a','#4c7433'][i%3])}
+    for(let i=1;i<N;i+=2){const [x,y]=at(i+.5);flower(x,y-.4,2.6+hs(i,7)*.9,['#f6ead2','#e08e9c','#e3b23c','#c8483f','#f6ead2','#a98bc4'][Math.floor(hs(i,10)*6)])}};
+  // trodden earth and four stones hold the foot
+  c.fillStyle='#8d7146';c.beginPath();c.ellipse(0,1,11,4.2,0,0,7);c.fill();for(const [dx,dy,r,g] of [[-7,1,3.1,'#a7a294'],[-2.6,3,3.3,'#b8b3a4'],[2.6,3.1,2.9,'#9b9688'],[6.8,1.2,3.2,'#8a8578']]){c.fillStyle=g;c.strokeStyle=INK;c.lineWidth=.7;c.beginPath();c.ellipse(dx,dy,r,r*.72,0,0,7);c.fill();c.stroke()}
+  crown(Math.PI);inked2(c,()=>{c.moveTo(0,0);c.lineTo(0,t)},w,'#b98a52');
+  c.save();c.beginPath();c.rect(-w/2,t,w,-t);c.clip();c.strokeStyle='#f3ead6';c.lineWidth=3;for(let v=-3;v>t-6;v-=10){c.beginPath();c.moveTo(-4,v);c.lineTo(4,v-6);c.stroke()}c.fillStyle='rgba(50,28,40,.24)';c.fillRect(w*.12,t,w,-t);c.restore();
+  c.strokeStyle=INK;c.lineWidth=1;for(const q of [-1,1]){c.beginPath();c.moveTo(q*rx*.96,cy-1);c.lineTo(0,t+1);c.stroke()}
+  crown(0);for(const [dx,dy,r,k] of [[-3.6,1,3.4,'#f6ead2'],[3.8,.6,3.4,'#e08e9c'],[0,-3.4,3.9,'#c8483f']]){leaf(dx,t+dy,dx<0?2.7:.4,6.5,'#5f8a3c');flower(dx,t+dy,r,k)}
+}
+const mayXY=()=>[(MAYV.at[0]+.5)*TS,(MAYV.at[1]+.5)*TS+12];
+function mayPole(c){
+  const M=MAYV,[x,y]=mayXY(),W=48,H=MAYH+22,Z=3;if(!M.cv){const v=document.createElement('canvas');v.width=W*Z;v.height=H*Z;const g=v.getContext('2d');g.scale(Z,Z);g.translate(W/2,H-10);mayArt(g);M.cv=v}
+  c.fillStyle='rgba(28,30,50,.26)';c.beginPath();c.moveTo(x-2,y+1);c.lineTo(x+MAYH*.62,y-MAYH*.1);c.lineTo(x+MAYH*.62,y-MAYH*.1+3.2);c.lineTo(x+3,y+3);c.fill();
+  c.drawImage(M.cv,x-W/2,y-H+10,W,H);
+  const n=Math.min(.45,(M.wound||0)/60);if(n>.01){const a=y-MAYH+17,b=a+MAYH*n,w=3.6;c.save();c.beginPath();c.rect(x-w,a,w*2,b-a);c.clip();for(let i=0,v=a;v<b+4;v+=2.7,i++){const d=i%2?2.4:-2.4;c.strokeStyle=MAYC[i%6];c.lineWidth=2.5;c.beginPath();c.moveTo(x-5,v+d);c.lineTo(x+5,v-d);c.stroke()}c.restore();c.strokeStyle=MAYINK;c.lineWidth=.7;c.beginPath();c.moveTo(x-w,a);c.lineTo(x-w,b);c.moveTo(x+w,a);c.lineTo(x+w,b);c.stroke()}
+}
+// a dancer's ribbon, from under the crown to the hand that holds it (st.h, left by drawPerson), its end hanging free
+function mayRibbon(c,s,a,now){
+  const st=a&&a.q&&a.q[0];if(!st||!st.ring||!st.on)return;const [x,y]=mayXY(),tx=x,ty=y-MAYH+16,[hx,hy]=st.h||[(s.x+.5)*TS+(a.face||1)*10,(s.y+.5)*TS-16],L=Math.hypot(hx-tx,hy-ty),mx=(tx+hx)/2+Math.sin(now/600+s.id)*2.2,my=(ty+hy)/2+7+L*.05+Math.sin(now/430+s.id*2)*1.8,col=MAYC[st.c%6],w=Math.sin(now/260+s.id)*2;
+  inked2(c,()=>{c.moveTo(tx,ty);c.quadraticCurveTo(mx,my,hx,hy)},1.7,col);c.strokeStyle='rgba(255,244,214,.45)';c.lineWidth=.6;c.beginPath();c.moveTo(tx,ty-.4);c.quadraticCurveTo(mx,my-.5,hx,hy-.4);c.stroke();
+  inked2(c,()=>{c.moveTo(hx,hy);c.quadraticCurveTo(hx+w,hy+5,hx-w*.6,hy+9)},1.4,col)}
 // midwinter: a candle in every window (drawn with the windows, so flags hang over them)
 function drawCandles(c,now){const fl=Math.sin(now/120)*.3;for(const [r,g,w,h,col] of [[1.1,0,2.2,3.4,'#432c1b'],[.7,-.3,1.4,2.9,'#f8f0dc']]){c.fillStyle=col;for(const q of LITW){const e=q[q.length-1];c.fillRect((q[0][0]+e[0])/2-r,(q[0][1]+e[1])/2+g-h,w,h)}}
     c.fillStyle='#ff9d32';c.beginPath();for(const q of LITW){const e=q[q.length-1],x=(q[0][0]+e[0])/2,y=(q[0][1]+e[1])/2-4.6;c.moveTo(x+1.1,y);c.ellipse(x,y,1.1,1.9+fl,0,0,7)}c.fill();}
 function drawFestivals(c,now,dt){
-  if(MAYV){const p=MAYV.at,x=(p[0]+.5)*TS,y=(p[1]+.5)*TS+12,top=y-58,cols=['#e05a6a','#f2d76a','#5a9ad8','#7ac25a','#c9b6ec','#f4a9bd'];
-    shadow(c,x,y+1,6,2,.3);
-    G.settlers.forEach((s,i)=>{const a=AN.get(s.id);if(!a||a.role!=='maypole'||a.in)return;c.strokeStyle=cols[i%6];c.lineWidth=1.4;c.beginPath();c.moveTo(x,top+4);c.lineTo((s.x+.5)*TS+(a.face||1)*8,(s.y+.5)*TS+12-26);c.stroke()});
-    c.strokeStyle='#e8d8b0';c.lineWidth=3;c.beginPath();c.moveTo(x,y);c.lineTo(x,top);c.stroke();
-    c.fillStyle='#4f8a3a';c.beginPath();c.arc(x,top,5,0,7);c.fill();for(let i=0;i<5;i++){c.fillStyle=cols[i];c.beginPath();c.arc(x+Math.cos(i*1.26)*4.5,top+Math.sin(i*1.26)*4.5,1.6,0,7);c.fill()}}
   if(BONV){const p=BONV.at,x=(p[0]+.5)*TS,y=(p[1]+.5)*TS+12;shadow(c,x,y+1,16,5,.35);
     c.strokeStyle='#5a3a20';c.lineWidth=3.5;c.beginPath();c.moveTo(x-12,y);c.lineTo(x+6,y-14);c.moveTo(x+12,y);c.lineTo(x-6,y-14);c.moveTo(x,y+1);c.lineTo(x,y-16);c.stroke();
     for(const [n,w,h0,dy] of [[4,11,24,-4],[3,8,17,0]])for(let k=0;k<n;k++){const u=n>1?k/(n-1)*2-1:0,s=now/120+k*1.9+dy;KIT.flame(c,x+u*w,y+dy,5.4-Math.abs(u),(h0+Math.sin(s)*4)*(1.15-Math.abs(u)*.45),Math.sin(s*.7)*4-u*3)}
@@ -7541,11 +7804,13 @@ let BXK='',BX=[];
 const BXOPEN=['palisade','gwall','field','orchard','bridge','lists','harbour','statue','fishery','mine'],BXWIDE={hall:20,keep:28,palace:40,cathedral:-4,market:-6,pasture:-3};
 let BXH=[];
 function blocks(){
-  const k=G.seed+'|'+G.bld.map(b=>b.type[0]+b.x+','+b.y).join(';')+'|'+(G.yard||'')+'|'+G.trees.length+'|'+G.rocks.length+'|'+KIT.campKey();if(k===BXK)return BX;BXK=k;
+  const k=G.seed+'|'+G.bld.map(b=>b.type[0]+b.x+','+b.y).join(';')+'|'+(G.yard||'')+'|'+G.trees.length+'|'+G.rocks.length+'|'+KIT.campKey()+(MAYV?'|m'+MAYV.at:'')+(BONV?'|b'+BONV.at:'');if(k===BXK)return BX;BXK=k;
   BX=G.bld.filter(b=>!BXOPEN.includes(b.type)).map(b=>{const w=BXWIDE[b.type]!=null?-BXWIDE[b.type]:8;return {x0:b.x*TS+w,x1:b.x*TS+TS-w,y0:b.y*TS+(w<0?4:12),y1:b.y*TS+44,t:b.type,bx:b.x,by:b.y}});
   BXH=BX.filter(B=>B.t!=='pasture');
   if(G.yard)BX.push({x0:G.yard[0]*TS+4,x1:G.yard[0]*TS+TS-4,y0:G.yard[1]*TS+10,y1:G.yard[1]*TS+44,yard:1});
   {const a=KIT.campAt()||{},add=(p,w,e,n,s)=>{if(p)BX.push({x0:p[0]-w,x1:p[0]+e,y0:p[1]-n,y1:p[1]+s,camp:1})};add(a.tent,17,25,9,3);add(a.wagon,18,20,9,6);add(a.fire,11,11,6,6)}// the first camp
+  // nobody walks through the holiday fire or the maypole
+  for(const [V,w,h] of [[MAYV,11,5],[BONV,18,8]])if(V){const f=footOf(V.at);BX.push({x0:f[0]-w,x1:f[0]+w,y0:f[1]-h,y1:f[1]+h})}
   for(const t of G.trees)BX.push({x0:t[0]*TS+16,x1:t[0]*TS+40,y0:t[1]*TS+30,y1:t[1]*TS+52,soft:1});
   for(const t of G.rocks)BX.push({x0:t[0]*TS+10,x1:t[0]*TS+46,y0:t[1]*TS+30,y1:t[1]*TS+54,soft:1});
   return BX;
@@ -7681,9 +7946,9 @@ function roleOf(s){
   if(away(s))return MARCH&&MARCH.ids.includes(s.id)?'march':CRWOUT&&CRWOUT.ids.includes(s.id)?'crewout':'away';if(sick(s))return 'bed';
   const ch=isChild(s),gd=!ch&&s.job==='guard';
   if(SCENE&&SCENE.k==='alarm')return gd?'alarm':'hide';
-  if(SCENE&&SCENE.k==='fire')return ch?'hide':'fire';
+  if(SCENE&&SCENE.k==='fire'){if(ch)return 'hide';if(FIREB&&FIREB.ids.includes(s.id))return 'fire'}
   if(SCENE&&SCENE.k==='riot'){const T=SCENE.tr;if(T.rb.includes(s.id))return 'riot';if(s.ruler)return 'judge';if(T.gs.includes(s.id))return 'flank';return 'hide'}
-  if(SCENE&&SCENE.k==='trial'){const T=SCENE.tr;if(s.id===T.acc)return 'accused';if(s.ruler)return 'judge';if(T.gs.includes(s.id))return 'flank';return 'crowd'}
+  if(SCENE&&SCENE.k==='trial'){const T=SCENE.tr;if(s.id===T.acc)return 'accused';if(s.ruler)return 'judge';if(T.gs.includes(s.id))return 'flank';if(T.seat.has(s.id))return 'crowd'}
   if(PRISV&&!PRISV.done&&s.id===PRISV.g)return 'jailer';
   if(HUNTV&&HUNTV.ids.includes(s.id)&&!HUNTV.done.includes(s.id))return 'hunt';
   if(WEDV&&WEDV.ids.includes(s.id))return 'wed';
@@ -7695,7 +7960,7 @@ function roleOf(s){
   if(RANKV&&(s.id===RANKV.r||RANKV.ids.includes(s.id)))return 'rankday';
   if(OPENV&&(s.id===OPENV.r||OPENV.ids.includes(s.id)))return 'opening';
   if(TOURV&&TOURV.on!==-1&&!NIGHT&&(s.id===TOURV.g||s.id===TOURV.r||TOURV.ids.includes(s.id)))return s.id===TOURV.g?'joust':'tourney';
-  if((MAYV||BONV)&&!gd)return MAYV?'maypole':'bonfire';
+  if(MAYV&&!gd&&mayCast().has(s.id))return 'maypole';if(BONV&&!gd&&!MAYV)return 'bonfire';
   if(SCENE&&SCENE.k==='gather')return gd?'guard':'gather';
   const h=HOUR();
   if(BRAWL&&(s.id===BRAWL.a||s.id===BRAWL.b))return 'brawl';
@@ -7723,16 +7988,19 @@ function plan(s,a,r){
   if(r==='home'&&famHome(s,a))return;
   if(r==='home'&&a.prev==='tavern'&&(id+VDAY)%2===0){a.drunk=1;q.push({go:homeOf(s),pace:.55},{fin:()=>{a.drunk=0}},{hide:1,t:1e9});return}
   if(r==='home'||r==='bed'||r==='hide'){q.push({go:homeOf(s),fast:r==='hide'},{hide:1,t:1e9});return}
-  if(r==='fire'){const F=FIREB;if(F){const k=id%5,at=[F.x-.5+k*.25,F.y+.32+(k%2)*.16],wl=[F.w[0]+((id*3)%5-2)*.16,F.w[1]+((id*7)%3)*.12];
-    if(a.rn===1)q.push({act:'look',t:rnd()*1.6,faceTo:[F.x,F.y]});
-    q.push({go:wl,fast:1},{act:'drop',t:.5},{carry:'bucket'},{go:at,fast:1},{act:'throw',t:.45,faceTo:[F.x,F.y]},{fin:()=>puff((F.x+.5)*TS+(id%2?8:-8),F.y*TS+30,'#cfe6f5',7,90,40)},{carry:null});return}}
-  if(r==='accused'){q.push({go:[HX+.2,HY+1.6],fast:1},{act:'mourn',t:1e9,faceTo:[HX+.2,HY]});return}
-  if(r==='judge'){q.push({go:[HX+.2,HY+.78],fast:1},{act:'look',t:1e9,faceTo:[HX+.2,HY+2]});return}
-  if(r==='flank'){const T=SCENE.tr,i=Math.max(0,T.gs.indexOf(id));q.push({go:[HX+.2+(i?.5:-.5),HY+1.62],fast:1},{act:'brace',t:1e9,faceTo:[HX+.2,HY+1.6]});return}
-  if(r==='riot'){const T=SCENE.tr,i=Math.max(0,T.rb.indexOf(id)),n=Math.max(3,T.rb.length),an=.3+i/(n-1||1)*2.54;
-    q.push({go:[HX+.2+Math.cos(an)*1.25,HY+2.05+Math.sin(an)*.45],fast:1},{act:'argue',t:1e9,faceTo:[HX+.2,HY+1.2]});return}
-  if(r==='crowd'){const T=SCENE.tr,i=Math.max(0,T.cr.indexOf(id)),n=Math.max(3,T.cr.length),an=.25+i/(n-1||1)*2.64;
-    q.push({go:[HX+.2+Math.cos(an)*1.35,HY+2.15+Math.sin(an)*.5]},{act:'look',t:1e9,faceTo:[HX+.2,HY+1.6]});return}
+  if(r==='fire'){const F=FIREB,i=F?F.ids.indexOf(id):-1,splash=()=>puff((F.x+.5)*TS+(a.n%2?8:-8),F.y*TS+30,'#cfe6f5',7,90,40);
+    // in the line: each holds a bucket every other beat (PASS), one beat after the hand before, so the buckets travel to the fire
+    if(F&&F.at){const at=F.at[i],pv=F.at[i-1]||F.w,nx=F.at[i+1]||[F.x,F.y],last=i===F.at.length-1;if(Math.hypot(s.x-at[0],s.y-at[1])>.04){q.push({go:at,fast:1});return}
+      const t0=(i+2*Math.ceil((SCLK/PASS-i)/2-1e-6))*PASS;q.push({act:i?'look':'drop',at:t0,faceTo:pv},{carry:'bucket'});
+      if(last)q.push({act:'look',at:t0+PASS*.45,faceTo:nx},{act:'throw',at:t0+PASS,faceTo:nx},{fin:splash});else q.push({act:'look',at:t0+PASS,faceTo:nx});q.push({carry:null});return}
+    if(F){const at=[F.end[0]+(i%3-1)*.42,F.end[1]+(i%2)*.24],wl=[F.w[0]+((i*2)%3-1)*.4,F.w[1]+(i%2)*.22];
+      q.push({go:wl,fast:1},{act:'drop',t:.5},{carry:'bucket'},{go:at,fast:1},{act:'throw',t:.45,faceTo:[F.x,F.y]},{fin:splash},{carry:null});return}}
+  if(r==='accused'){const A=SCENE.tr.at;q.push({go:A,fast:1},{act:'mourn',t:1e9,faceTo:[A[0],A[1]-1]});return}
+  // a trial's ruler stands behind the accused; in a revolt they are at the hall door
+  if(r==='judge'){const A=SCENE.tr.seat?SCENE.tr.at:null,at=A?[A[0],A[1]-.72]:[HX+.2,HY+.78];q.push({go:at,fast:1},{act:'look',t:1e9,faceTo:[at[0],at[1]+1]});return}
+  if(r==='flank'){const T=SCENE.tr,i=Math.max(0,T.gs.indexOf(id)),A=T.seat?T.at:null;q.push({go:A?[A[0]+(i?.56:-.56),A[1]-.04]:[HX+.2+(i?.5:-.5),HY+1.62],fast:1},{act:A?'look':'brace',t:1e9,faceTo:A||[HX+.2,HY+1.6]});return}
+  if(r==='riot'){const T=SCENE.tr,i=Math.max(0,T.rb.indexOf(id));q.push({go:T.spots[i],fast:1},{act:'argue',t:1e9,faceTo:[HX+.2,HY+1.2]});return}
+  if(r==='crowd'){const T=SCENE.tr;q.push({go:T.seat.get(id)},{act:'look',t:1e9,faceTo:T.at});return}
   if(r==='jailer'){const P=PRISV;q.push({go:P.st,fast:1},{act:'look',t:1,faceTo:[P.x,P.y]},{fin:()=>{P.led=1}},{go:P.dest,tr:P.tr,pace:.55},{act:'look',t:1.2},{fin:()=>{P.done=1}});return}
   if(r==='hunt'){const L=HUNTV,i=Math.max(0,L.ids.indexOf(id)),rd=i===0&&s.ruler,at=[L.at[0]+(i%3-1)*.5,L.at[1]+Math.floor(i/3)*.4];
     q.push({go:[HX+.2+(i%2?.25:-.25),HY+1.5+Math.floor(i/2)*.4]},{act:'look',at:L.go+i*.5},{go:at,pace:rd?1.7:1.35},{act:'look',t:7+rnd()*2,faceTo:[at[0]+1,at[1]]},{go:[HX+.2+(i%2?.3:-.3),HY+1.5],pace:rd?1.4:1.2},{fin:()=>{if(!L.done.includes(id))L.done.push(id)}});return}
@@ -7748,16 +8016,14 @@ function plan(s,a,r){
     q.push({go:[hf[0]+Math.cos(an)*rd,HY+1.9+Math.sin(an)*(.5+row*.25)],fast:1},{act:'look',at:R.up+(i%3)*.15,faceTo:hf},{act:i%4===3?'dance':'cheer',t:1e9,hop:1,faceTo:hf});return}
   if(r==='joust'){const b=TOURV.b;q.push({go:[b[0]+.1,b[1]-.05],fast:1},{hide:1,t:1e9});return}
   if(r==='tourney'){const T=TOURV,ct=tourC(T);if(id===T.r){q.push({go:[ct[0],T.b[1]-.18],fast:1},{act:'look',at:T.go,faceTo:[ct[0],ct[1]+1]},{act:'cheer',t:1e9,faceTo:[ct[0],ct[1]+1]});return}
-    // people are nearly as tall as the field, so the crowd stands behind the far rail either side of the stand
-    // (the knights ride in front of them), two rows, children nearest; the last two watch from the ends of the tilt
-    const i=Math.max(0,T.ids.indexOf(id)),N=T.ids.length,ends=N>=6?2:0,cxp=T.b[0]*TS+TS/2,cyp=T.b[1]*TS+36;let X,Y;
-    if(i>=N-ends){const e=i-(N-ends);X=cxp+(e?44:-44);Y=cyp+7}
-    else{const m=N-ends,r0=Math.ceil(m/2),row=i<r0?0:1,k=row?i-r0:i,side=k%2?1:-1,step=Math.floor(k/2);X=cxp+side*(17+step*12+row*6);Y=cyp-11-row*8}
-    const at=[X/TS-.5,(Y-12)/TS-.5];
+    const i=Math.max(0,T.ids.indexOf(id)),at=T.at[i]||ct;
     q.push({go:at,fast:1},{act:'look',at:T.go,faceTo:ct},{act:i%5===4?'dance':'cheer',t:1e9,faceTo:ct});return}
-  if(r==='maypole'||r==='bonfire'){const F=r==='maypole'?MAYV:BONV,ids=G.settlers.filter(o=>{const b=AN.get(o.id);return b&&b.role===r}).map(o=>o.id).sort((x,y)=>x-y),i=Math.max(0,ids.indexOf(id)),n=Math.max(5,ids.length),a0=i/n*6.283;
-    if(r==='maypole')q.push({ring:F.at,r:.95,a0,w:.55});
-    else q.push({go:[F.at[0]+Math.cos(a0)*1.2,F.at[1]+.1+Math.sin(a0)*.55]},{act:i%3?'cheer':'dance',t:1e9,faceTo:F.at});return}
+  // the dancers walk to their own place in the ring and only then take a ribbon; the rest have a place to watch from
+  if(r==='maypole'){const F=MAYV.at,k=mayCast().get(id);if(!k)return;
+    if(k.at)q.push({go:k.at},{act:['cheer','dance','cheer','look'][Math.floor(hs(id,9)*4)],t:1e9,faceTo:F});
+    else{const a0=k.i/k.n*6.283,w=.5,an=a0+(SCLK+3)*w;q.push({go:[F[0]+Math.cos(an)*MAYV.r,F[1]+.05+Math.sin(an)*MAYV.r*.55]},{ring:F,r:MAYV.r,a0,w,c:k.i})}return}
+  if(r==='bonfire'){const F=BONV.at,L=G.settlers.filter(o=>o.job!=='guard'||isChild(o)).sort((x,y)=>x.id-y.id),i=Math.max(0,L.indexOf(s)),P=feastSpots(L.length,F);
+    q.push({go:P[i%P.length]||F},{act:i%3?'cheer':'dance',t:1e9,faceTo:F});return}
   if(r==='argue'||r==='chat'){const P=PAIR,me=id===P.a,o=me?P.b:P.a;q.push({go:[P.at[0]+(me?-.27:.27),P.at[1]]},{act:r,t:1e9,faceTo:[P.at[0]+(me?1:-1),P.at[1]]});return}
   if(r==='lamp'){const ls=lanterns().filter(l=>!l.lit);if(ls.length){const l=ls.sort((p,q2)=>Math.hypot(p.d[0]-s.x,p.d[1]-s.y)-Math.hypot(q2.d[0]-s.x,q2.d[1]-s.y))[0];
     q.push({go:l.d,pace:1.5},{act:'light',t:1.1,faceTo:[l.d[0]-1,l.d[1]]},{fin:()=>{l.lit=1;puff(l.x,l.y-2,'#ffe08a',3,40,10)}});return}}
@@ -7794,9 +8060,8 @@ function plan(s,a,r){
     q.push({carry:pk},{go:col},{fin:()=>think(s,'hammer',0,0,'Off with the crew')},{act:'stand',at:L.go+i*.5,face:1},{go:[fx,ROWS+.8],pace:.85},{carry:null},{hide:1,t:1e9});return;
   }
   if(r==='mourn'){
-    const L=FUN,i=Math.max(0,L.ids.indexOf(id)),n=L.ids.length,g=L.at,row=i<6?0:1,k=row?i-6:i,m=row?n-6:Math.min(6,n),
-      spot=[g[0]-(m-1)*.21+k*.42,g[1]+.72+row*.3];
-    q.push({go:[HX-.7+(i%4)*.45,HY+.95+Math.floor(i/4)*.3]},{act:'stand',at:L.go+i*.7,faceTo:[HX,HY+4]},{go:spot,pace:.55},{act:'mourn',t:1e9,faceTo:g});return;
+    const L=FUN,i=Math.max(0,L.ids.indexOf(id)),g=L.at,spot=(L.spots||(L.spots=mournSpots(L)))[i]||g;
+    q.push({go:[HX-.7+(i%4)*.45,HY+.95+Math.floor(i/4)*.3]},{act:'stand',at:L.go+i*.7,faceTo:[HX,HY+4]},{go:spot,pace:L.pace},{act:'mourn',t:1e9,faceTo:g});return;
   }
   if(r==='visit'){
     const L=BIRTHV,i=Math.max(0,L.ids.indexOf(id)),n=L.ids.length,h=L.home,hall=Math.abs(h[0]-HX)<.01&&Math.abs(h[1]-HY-.1)<.01,
@@ -7907,7 +8172,7 @@ const swing=(now,id,per,raise)=>{const c=((now/per)+id*.37)%1,r0=.14;let a;
    a feast stands in rows (feastSpots) and nobody stands in anyone else (keepRoom). Those with a place of their own to keep (NOROOM: a wedding, a
    march, a row at the graves) and those on the wall's steps are left alone. All of it is a stable hash (hs), never the game's dice */
 const hs=(a,b)=>{let x=Math.imul((a|0)+17,73856093)^Math.imul((b|0)+5,19349663);x=Math.imul(x^x>>>13,1274126177);return((x^x>>>16)>>>0)/4294967296};
-const NOROOM=new Set(['wed','march','homecome','mourn','joust','tourney','brawl','argue','chat','maypole','jailer','accused','judge','flank','hunt','opening','rankday','greet','crewout']),
+const NOROOM=new Set(['wed','march','homecome','mourn','joust','tourney','brawl','argue','chat','maypole','jailer','accused','judge','flank','hunt','opening','rankday','greet','crewout','fire','crowd','riot']),
   SETOFF=new Set(['church','home','play','farm','wood','stone','build','tavern','rest','market','firewood']);
 // may someone at s be moved to (x,y): not into a building, the river or the wall (BX: drawMap lays out blocks() before anyone moves)
 function roomAt(x,y,s){const f=footOf([x,y]);if(wetPx(f[0],f[1])&&!wetPx((s.x+.5)*TS,(s.y+.5)*TS+12))return false;if(G.built.palisade>0&&inWalls(x,y)!==inWalls(s.x,s.y))return false;for(let i=0;i<BX.length;i++)if(!BX[i].soft&&inBox(f,BX[i]))return false;return true}
@@ -7920,12 +8185,29 @@ function settleIn(){for(const s of G.settlers){const a=AN.get(s.id);if(!a||a.in|
 function setOff(s,a,r){if(SCENE||!a.prev||!SETOFF.has(r)||!a.q[0]||a.q[0].hide)return;const t=hs(s.id,VDAY*7+r.length)*3;a.q.unshift(a.was?{hide:1,t}:{act:'look',t})}
 // places for n at a feast: rings about the yard, each wider than the last, on open ground only (not in the beans)
 let FEASTK='',FEAST=[];
-function feastSpots(n){const k=HX+','+HY+'|'+G.bld.length+'|'+(G.built.palisade||0)+'|'+n;blocks();if(k+BXK===FEASTK)return FEAST;FEASTK=k+BXK;FEAST=[];
-  const c={x:HX,y:HY+1.55},beds=G.bld.filter(b=>b.type==='field'||b.type==='orchard');
+function feastSpots(n,at){const k=(at||[HX,HY])+'|'+G.bld.length+'|'+(G.built.palisade||0)+'|'+n;blocks();if(k+BXK===FEASTK)return FEAST;FEASTK=k+BXK;FEAST=[];
+  const c=at?{x:at[0],y:at[1]}:{x:HX,y:HY+1.55},beds=G.bld.filter(b=>b.type==='field'||b.type==='orchard');
   for(let j=0;j<12&&FEAST.length<n;j++){const rx=1.1+j*.5,ry=.5+j*.27,m=Math.max(4,Math.min(Math.floor((4.4+j*2.6)/.44),j?99:Math.max(5,n))),o=[];
     for(let i=0;i<m;i++){const an=(i+(j%2)*.5)/m*6.283+.4,x=c.x+Math.cos(an)*rx,y=c.y+Math.sin(an)*ry,f=footOf([x,y]);if(beds.some(b=>f[0]>b.x*TS-4&&f[0]<b.x*TS+TS+4&&f[1]>b.y*TS&&f[1]<b.y*TS+TS+4)||!roomAt(x,y,c))continue;o.push([x,y])}
     FEAST.push(...o)}
   return FEAST}
+// open green for a holiday: a map of where a person can stand in plain sight (GREEN: no crop, building, wall, tree or river, and nothing tall just
+// below to hide them; 1 outside the wall, 2 inside it, less than 0 the same but in the crops), then the spot whose ring (r tiles from its middle) has the most of it (at least so many of its 16 points), near the hall if it can be
+let GREEN=null,GREENK='';
+const GSTEP=.3,greenAt=(x,y)=>{const i=Math.round(x/GSTEP),j=Math.round(y/GSTEP);return j>=0&&j<GREEN.length&&i>=0&&i<GREEN[j].length?GREEN[j][i]:0};
+function greenMap(){blocks();const wall=G.built.palisade>0,W=wall?wallShape().pts:[],flat=['field','orchard','pasture'],key=BXK+'|'+(G.built.palisade||0)+(G.built.gwall||0);if(GREEN&&key===GREENK)return;GREENK=key;GREEN=[];const crop=G.bld.filter(b=>b.type==='field'||b.type==='orchard'),tall=G.bld.filter(b=>b.type!=='palisade'&&b.type!=='gwall'&&!crop.includes(b)),on=(b,px,py)=>px>b.x*TS-5&&px<b.x*TS+TS+5&&py>b.y*TS-(flat.includes(b.type)?0:8)&&py<b.y*TS+TS+4;
+  for(let y=0;y<ROWS;y+=GSTEP){const R=[];for(let x=0;x<COLS;x+=GSTEP){const [px,py]=footOf([x,y]);let ok=px>16&&px<COLS*TS-16&&py>50&&py<ROWS*TS-8&&!wetPx(px-10,py)&&!wetPx(px+10,py)&&roomAt(x,y,{x,y});
+    if(ok)ok=!tall.some(b=>on(b,px,py))&&!G.trees.some(t=>Math.abs(t[0]*TS+28-px)<40&&t[1]*TS+44-py>-16&&t[1]*TS+44-py<62)&&!G.rocks.some(t=>Math.abs(t[0]*TS+28-px)<30&&Math.abs(t[1]*TS+44-py)<24)&&!W.some(q=>Math.abs(q.x-px)<17&&q.y-py>-10&&q.y-py<34);
+    R.push(ok?(wall&&inWallPx(px,py)?2:1)*(crop.some(b=>on(b,px,py))?-1:1):0)}GREEN.push(R)}}
+function greenSpot(r,least,inn){greenMap();let best=null,bs=-1e9;for(let j=0;j<GREEN.length;j++)for(let i=0;i<GREEN[j].length;i++){const k=GREEN[j][i];if(!(k>0)||inn&&k!==2&&G.built.palisade>0)continue;const x=i*GSTEP,y=j*GSTEP;let n=0;for(let q=0;q<16;q++){const a=q/16*6.283;if(greenAt(x+Math.cos(a)*r,y+Math.sin(a)*r*.55)===k)n++}
+    let m=0;if(n<least)continue;for(let q=0;q<14;q++){const a=2.8+q/13*3.8;if(greenAt(x+Math.cos(a)*(r+1.1),y+Math.sin(a)*(r+1.1)*.62)===k)m++}// room to watch from, behind and to the sides
+    const v=n*1.6+m*.35-Math.hypot(x-HX,y-HY)*.8;if(v>bs){bs=v;best=[x,y]}}return best}
+// places to watch from: rows behind and to the sides of a spot, wider each time, never in front of it, all on open green
+function ringSpots(at,r,rows){greenMap();const [cx,cy]=at,side=greenAt(cx,cy),P=[];for(let j=0;j<rows;j++){const rx=r+.85+j*.5,m=Math.floor(rx*6.283/.62);for(let i=0;i<m;i++){const an=(i+j*.5)/m*6.283-1.57;if(Math.sin(an)>.35)continue;const x=cx+Math.cos(an)*rx+(hs(i,j)-.5)*.16,y=cy+Math.sin(an)*rx*.62+(hs(j,i)-.5)*.1;if(side>0&&greenAt(x,y)===side)P.push([x,y])}}return P}
+// who goes to the maypole, settled once: up to ten dance (as the ring has room), up to two dozen watch from the back and the sides (never in front of the pole), the ruler first; the rest get on with the day
+function mayCast(){const M=MAYV;if(M.cast)return M.cast;M.cast=new Map();const r=ruler(),all=G.settlers.filter(s=>!away(s)&&!sick(s)&&age(s)>=2&&(isChild(s)||s.job!=='guard')),few=all.length<7,
+    D=all.filter(s=>(few||s!==r)&&age(s)>=6&&age(s)<60).sort((a,b)=>hs(a.id,3)-hs(b.id,3)).slice(0,M.r>1.2?10:M.r>1?8:6),W=all.filter(s=>!D.includes(s)).sort((a,b)=>(b===r)-(a===r)||hs(a.id,4)-hs(b.id,4)).slice(0,24),P=ringSpots(M.at,M.r,3);
+  D.forEach((s,i)=>M.cast.set(s.id,{i,n:D.length}));W.slice(0,P.length).forEach((s,i)=>M.cast.set(s.id,{at:P[i]}));return M.cast}
 // going through the wall, or about to: straight on, one behind another (a push there and they would never get past the turn)
 function atGate(s,a){if(!(G.built.palisade>0))return false;const p=a.q[0]&&a.q[0].mv,n=p&&a.q[1]&&a.q[1].mv;if(!p||Math.hypot(p[0]-s.x,p[1]-s.y)>.5)return false;const i=inWalls(p[0],p[1]);return i!==inWalls(s.x,s.y)||!!n&&inWalls(n[0],n[1])!==i}
 // everyone keeps a body's width from the next: a push to the side for those on the move (never back the way they came), a step apart for those standing
@@ -7977,7 +8259,9 @@ function stepPerson(s,a,dt){
     if(st.wait){if(st.wait()){a.q.shift();continue}a.pose='look';const ft=st.faceTo;if(ft&&Math.abs(ft[0]-s.x)>.05)a.face=ft[0]>s.x?1:-1;return}
     if(st.hide){a.in=1;st.t-=dt;if(st.t<=0){a.in=0;a.q.shift();continue}return}
     if(st.ring){const [cx,cy]=st.ring,an=st.a0+SCLK*st.w,tx=cx+Math.cos(an)*st.r,ty=cy+.05+Math.sin(an)*st.r*.55,dx=tx-s.x,dy=ty-s.y,d=Math.hypot(dx,dy);
-      if(d>.02){const m=Math.min(d,WALK*1.7*dt);s.x+=dx/d*m;s.y+=dy/d*m;a.stride=(a.stride||0)+m*TS/8;if(Math.abs(dx)>.004)a.face=dx>0?1:-1;a.moving=1;a.fast=0}
+      if(d>.02){const m=Math.min(d,WALK*1.7*dt);s.x+=dx/d*m;s.y+=dy/d*m;a.stride=(a.stride||0)+m*TS/8;a.moving=1;a.fast=0}
+      // in the ring: a ribbon in the hand nearest the pole, so they turn to it as they go round
+      if(d<.35)st.on=1;st.h=null;if(st.on){MAYV&&(MAYV.wound=Math.max(MAYV.wound||0,SCLK-(MAYV.t0||(MAYV.t0=SCLK))));if(Math.abs(cx-s.x)>.12||!a.face)a.face=cx>s.x?1:-1}else if(Math.abs(dx)>.004)a.face=dx>0?1:-1;
       a.pose='dance';return}
     if(st.act){
       a.pose=st.act;if(st.face)a.face=st.face;const ft=st.foe?foePoint():st.faceTo;if(ft&&Math.abs(ft[0]-s.x)>.05)a.face=ft[0]>s.x?1:-1;
@@ -8010,7 +8294,7 @@ function animate(dt,now){
   if((BUBT-=dt)<=0){BUBT=2.2+th(VDAY,Math.floor(SCLK),881)*2.5;if(!NIGHT&&!SCENE)idleThought()}
   SCLK+=dt;MILLA+=dt*(.45+WXI*.6+(WX==='storm'?.7:0));
   if(CLK<lastCLK-.5)VDAY++;lastCLK=CLK;
-  if(SCENE&&SCENE.k==='fire'){if(!FIREB||FIREB.m!==SCENE.m){const p=fireSite();FIREB={m:SCENE.m,x:p[0],y:p[1],w:waterNear(p[0],p[1])}}}
+  if(SCENE&&SCENE.k==='fire'){if(!FIREB||FIREB.m!==SCENE.m){const p=fireSite();const w=waterNear(p[0],p[1]);FIREB=Object.assign({m:SCENE.m,x:p[0],y:p[1],w},bucketLine(p[0],p[1],w))}}
   else if(FIREB){SCORCH={x:FIREB.x,y:FIREB.y,until:G.day+3};const fb=G.bld.find(b=>b.x===FIREB.x&&b.y===FIREB.y);if(fb)fb.d=G.day+3;FIREB=null}// rebuilt fresh once the soot is gone
   if(SCORCH&&G.day>=SCORCH.until)SCORCH=null;
   if(G.modal&&G.modal.kind==='Hunt'&&/boar/.test(G.modal.title||'')&&(!HUNTV||HUNTV.m!==G.modal)){HUNTV=null;huntScene((G.modal.who||[]).map(w=>byId(w.id)));if(HUNTV)HUNTV.m=G.modal}
@@ -8065,11 +8349,13 @@ function animate(dt,now){
   if(PAIR&&(SCLK>PAIR.end||SCENE||NIGHT))PAIR=null;
   pairT-=dt;if(pairT<=0){pairT=10+rnd()*10;if(!PAIR&&!SCENE&&!NIGHT&&!MAYV&&!BONV)PAIR=pickPair()}
   // holidays last a few game days (and never longer than their seconds), so at any speed folk spend most of the year on everyday life
-  {const d=doy(),si2=seasonIdx();if(d!==holLast){if(holLast>=0){if(si2===0&&d%DPS===0)MAYV={at:festSpot(),end:SCLK+40,d:G.day+6};if(si2===2&&d%DPS===7)BONV={at:festSpot(),end:SCLK+35,d:G.day+5};if(si2===3&&d%DPS===4)CANDV={end:SCLK+70,d:G.day+8}}holLast=d}
+  {const d=doy(),si2=seasonIdx();if(d!==holLast){if(holLast>=0){if(si2===0&&d%DPS===0)MAYV=mayStart();if(si2===2&&d%DPS===7)BONV={at:festSpot(1.5),end:SCLK+35,d:G.day+5};if(si2===3&&d%DPS===4)CANDV={end:SCLK+70,d:G.day+8}}holLast=d}
    const off=v=>v&&(SCLK>v.end||G.day>=v.d);if(off(MAYV))MAYV=null;if(off(BONV))BONV=null;if(off(CANDV))CANDV=null;
    const h=HOUR();lanterns();if(h>6&&h<17)LANT.forEach(l=>{l.lit=0});
    LAMPER=h>=17&&h<21?((G.settlers.filter(s=>!isChild(s)&&!away(s)&&!sick(s)&&s.job!=='guard'&&!s.ruler).sort((a,b)=>age(b)-age(a))[0])||{id:0}).id:0}
-  if(FUN&&SCLK>FUN.end)FUN=null;if(BIRTHV&&SCLK>BIRTHV.end)BIRTHV=null;if(MARCH&&SCLK>MARCH.end)MARCH=null;if(CRWOUT&&SCLK>CRWOUT.end)CRWOUT=null;
+  // a funeral waits for its last mourner (a far graveyard was never reached), then a while at the grave
+  if(FUN&&!FUN.got&&FUN.ids.every(i=>{const s=byId(i),a=s&&AN.get(i);return !s||away(s)||sick(s)||!!a&&a.role==='mourn'&&a.pose==='mourn'&&!a.moving})){FUN.got=1;FUN.end=Math.max(FUN.end,SCLK+10)}
+  if(FUN&&SCLK>(FUN.got?FUN.end:FUN.end+40))FUN=null;if(BIRTHV&&SCLK>BIRTHV.end)BIRTHV=null;if(MARCH&&SCLK>MARCH.end)MARCH=null;if(CRWOUT&&SCLK>CRWOUT.end)CRWOUT=null;
   if(MARCHIN&&(G.day>MARCHIN.day+3||MARCHIN.done.length>=MARCHIN.ids.length&&SCLK>(MARCHIN.fin||(MARCHIN.fin=SCLK+6))))MARCHIN=null;
   SMITH=smithOf();
   const opened=!AN.size;
@@ -8249,12 +8535,12 @@ function drawRaiders(c,now){
 }
 // beasts come in from where they live before their card opens (slink, wade or fly) and go back after: [dx,dy] in tiles, ms to leave
 const MONIN={wolves:[7,.4,4200],troll:[-6,.6,5000],wyrm:[5,-5,3000]};
-function drawBeast(c,now){
+function drawBeast(c,now,eyes){
   const v=MONV;if(!v)return;const o=MONIN[v.type]||[0,0,1];
   const a=v.out?Math.min(1,(now-v.out)/o[2]):1-Math.min(1,(now-v.t0)/3800);if(v.out&&a>=1){MONV=null;return}
   const e=v.out?a*a:a*a;c.save();c.translate(o[0]*TS*e,o[1]*TS*e);
   if(v.out&&v.type==='wolves'){const cx=12.4*TS+monX().wolves;c.translate(2*cx,0);c.scale(-1,1)}// they slink off nose first
-  drawMonster(c,v.type,now);c.restore();
+  drawMonster(c,v.type,now,v.m,eyes);c.restore();
 }
 function drawCart(c,now,k){
   k=k||CART;if(!k)return;const ink='#3b2414',f=k.face,px=(k.x+.5)*TS,py=(k.y+.5)*TS+12,st=k.st,mv=k.moving||k.mv,lg=mv?Math.sin(st)*3:0,bob=mv?-Math.abs(Math.sin(st))*.9:0;
@@ -8470,8 +8756,10 @@ function drawMap(now){
   if(SCENE&&SCENE.k==='gather')drawBunting(ctx,now);
   drawWorks(ctx,now);
   const order=G.settlers.slice().sort((a,b)=>a.y-b.y);
-  for(const s of order){const a=AN.get(s.id);if(a&&a.in)continue;if(a&&a.el>0){drawUp(ctx,s,a,now);continue}const o=behind(s,BXH);if(o.length){ctx.save();clipBehind(ctx,o,s);drawPerson(ctx,s,now);ctx.restore()}else drawPerson(ctx,s,now);
-    frontOver(ctx,s)}
+  let may=MAYV;const pole=()=>{may=null;mayPole(ctx);frontOver(ctx,{x:MAYV.at[0],y:MAYV.at[1]})};
+  for(const s of order){if(may&&s.y>may.at[1])pole();const a=AN.get(s.id);if(a&&a.in)continue;if(a&&a.el>0){drawUp(ctx,s,a,now);continue}const o=behind(s,BXH);if(o.length){ctx.save();clipBehind(ctx,o,s);drawPerson(ctx,s,now);ctx.restore()}else drawPerson(ctx,s,now);
+    frontOver(ctx,s);if(MAYV)mayRibbon(ctx,s,a,now)}
+  if(may)pole();
   const hid=(p,f)=>{if(p)tuck(ctx,(p.x+.5)*TS,(p.y+.5)*TS+12,f)},mn=minstrelAt();
   drawPrisoner(ctx,now);hid(RIDER,()=>drawRider(ctx,now));drawJoust(ctx,now);hid(mn&&{x:mn[0],y:mn[1]},()=>drawMinstrel(ctx,now));
   // queued cosmetic bursts (sell goods coins, perk learned sparkle), played on the first frame the map is back in view
@@ -8510,10 +8798,10 @@ function drawMap(now){
     }
   }
   ctx.globalAlpha=1;KIT.clouds(ctx,now);
-  drawNight(ctx,now,W,H);
+  drawNight(ctx,now,W,H);if(DARK>.3)drawBeast(ctx,now,1);
   drawNightLife(ctx,now,si,dt,W,H);
   drawFlash(ctx,dt,W,H);
-  if(G.modal&&G.modal.monster==='wraith')drawMonster(ctx,'wraith',now);
+  if(G.modal&&G.modal.monster==='wraith')drawMonster(ctx,'wraith',now,G.modal);
   if(!VIGN){VIGN=document.createElement('canvas');VIGN.width=W;VIGN.height=H;const v=VIGN.getContext('2d'),vg=v.createRadialGradient(W/2,H/2,H*.38,W/2,H/2,W*.62);vg.addColorStop(0,'rgba(20,10,0,0)');vg.addColorStop(1,'rgba(20,10,0,.42)');v.fillStyle=vg;v.fillRect(0,0,W,H)}
   ctx.setTransform(bs,0,0,bs,0,0);ctx.drawImage(VIGN,0,0);
   if(JTQ.length)jobPic();else KIT.ahead(si);
@@ -8542,6 +8830,7 @@ function frame(now){
   const dt=Math.min(.1,((now-lastF)/1000)||0);lastF=now;
   if(G&&!G.over&&speed>0&&!G.modal&&$('#start').hidden)CLK=(CLK+dt*SPM[speed]/60)%1;
   lightState();updateTod();
+  if(G)hallTick(now);
   if(G&&mapOn()&&!mapHid()&&now-lastD>=mapGap()){lastD=now;drawMap(now)}
   // while the last page turns off a hold just opened, its map is already being painted, a few milliseconds a frame
   else if(G&&G.map&&$('#start').classList.contains('pt-exit'))KIT.opened(seasonIdx(),mapKey(seasonIdx()),5);
@@ -17133,26 +17422,27 @@ function spyHTML(){const sm=smOf(),r=ruler(),A=rivals().map((rv,i)=>[rv,i,agOf(i
   if(X.length)h+='<h3 class="mh">Secrets you hold</h3>'+X.map(([x,j])=>`<div class="secr"><span class="sseal"></span><div><b>${secName(x)}</b><small>${SECN[x.k]} · found ${yearOf(x.d)}</small></div><button class="btn sm" data-act="secret" data-j="${j}" ${G.modal||G.over?'disabled':''}>Use</button></div>`).join('');
   return h+'</div>'}
 /* Contents of 10-hall.js: the great hall and the person page (Folk moves part A1, 2026-12-12; looks only, no rule changes; A3 added the kind moves' seals).
-   - the room: hallSVG (Gemini's pass-3 art, a room for each rank, in the house's colours), hallLay (where the tables and benches go)
+   - the room: hallSVG (Gemini's pass-3 art, a room for each rank, in the house's colours), hallLay (where the tables and benches go; HAUD the audience floor, HSIT room for folk behind a table)
    - who sits where: HSEAT (memory only: fixed at the turn of a season, never while you look), HBENCH, hallTrouble, hallProm, hallSeats, hallNames (same first names get an initial)
-   - the Hall view (the Folk tab): FEELW, feelOf, hallFeel, hallFace, COURTT, courtNm, courtFaceHTML (the audience floor, HAUD: those who want a word, A2), hallMaud, hallHTML; the yard (everyone else, today's portrait wall with its filters): yardHTML
+   - the Hall view (the Folk tab): FEELW, feelOf, hallFeel, COURTT, courtNm, courtFolk (the audience floor: those who want a word, A2), hallMaud, hallHTML;
+   - the folk in it, whole (2026-12-24): HFIG, HKEEP, HLAST, hallMood, HCNP, HSUP, hallPose, hallFolk (a button over each), hallShot (one picture), hallDraw, hallTick, hallWarm; the yard (everyone else, today's portrait wall with its filters): yardHTML
    - the Hall / Work switch (two banners on a rod in the house colour): fvSwitch
    - the ruler's spouse's ribbon: consortW
    - the person page, in the pennant list's frame (#penl, PENO 'person'): PERS, openPerson, persRib, persSign, persSeat, persMaud, personHTML (the portrait in oils), its story view (folkDetail, 10-screen.js)
-   - the kind moves on the page (A3; the rules are 09-moves.js): KMSIDE (two seals, Kind and Cruel, his pick 2026-12-13), KMGRP, KMART (the banner's two painted panels, his pick I), kmFold, kmHead, kmLine (one row a move, Kind's sunlit page and Cruel's night page), persTalk, persGift, persHon, persProm, persKind, the cruel moves' fold (part B) CRROW, crPriceW (crPriceB, the price; crFamW, the spouse-or-heir warning), persDark, persPr, persMoves (the bench of honour in the hall: hallHTML)
+   - the kind moves on the page (A3; the rules are 09-moves.js): KMSIDE (two seals, Kind and Cruel, his pick 2026-12-13), KMGRP, KMART (the banner's two painted panels, his pick I), kmFold, kmHead, kmLine (one row a move, Kind's sunlit page and Cruel's night page), persTalk, persGift, persHon, persProm, persKind, the cruel moves' fold (part B) CRROW, crPriceW (crPriceB, the price; crFamW, the spouse-or-heir warning), persDark, persPr, persMoves (the honoured at the front table: hallHTML)
    - the hall's picture as a prepared image (A1b): HPLATE, HPFLK, HPTXT, hpKey, hallPic, hallFx, hallPlate
    - the zoom from the map into the hall (Folk moves part A1b, 2026-12-12): hallDoorW, hallDoorBtn, HZ, HZS, HZB, HZAN, HZT, HZX, hzA, hzRM, hzNow, hzDoor, hzOnSeat, hzOk, hzOrig, hzStep, hzFrames, hzDim, hzEnd, hzStart, hzHall, hzIn, hzOut, hzBand, hzBandEnd, hzSpring, the hall's own pinch
    More: docs/screens.md The great hall. Names: docs/where.md. */
 
 /* ---------- the room ---------- */
 // where things stand in the hall's picture (viewBox 400 wide): the audience floor under the dais (aY, A2: only while someone waits), the council table (cY, none before a council sits),
-// the bench of honour (hY), the benches (bY), the hearth (fY) and the height (H)
-const HAUD=92;
-function hallLay(rk,council,nb,aud){const A=aud?HAUD:0;
-  const aY=aud?224:null,cY=council?254+A:null,next=(council?300:236)+A,hY=next+40,b0=hY+92,bY=[];
-  for(let i=0;i<nb;i++)bY.push(b0+i*94);
-  const fY=(nb?bY[nb-1]+44:hY+44)+58;
-  return {rk,aY,cY,hY,bY,fY,H:fY+116}}// 40 more under the hearth (A1b): the yard button stands on the floor, the doorway below it leads out to the map
+// the supper benches (bY; the honoured at the front one, hon: room for their ribbons), the hearth (fY) and the height (H). Folk sit behind the tables, so each needs HSIT above it
+const HAUD=112,HSIT=66;
+function hallLay(rk,council,nb,aud,hon){const A=aud?HAUD:0;
+  const aY=aud?248:null,cY=council?(aud?248+A:238)+HSIT:null,b0=council?cY+100:(aud?248+A:238)+HSIT,bY=[];
+  for(let i=0;i<nb;i++)bY.push(b0+i*94+(i&&hon?8:0));
+  const fY=(nb?bY[nb-1]+58:council?cY+58:(aud?248+A:238)+14)+58;
+  return {rk,aY,cY,bY,fY,H:fY+116}}// 40 more under the hearth (A1b): the yard button stands on the floor, the doorway below it leads out to the map
 // the room by rank: hamlet longhouse, village hall, stone barony, earldom with stained glass, kingdom with throne (art: Gemini, mockups-folk-moves/hall-ranks.js); banners in the house's colours
 function hallSVG(L,hc,sh){
   const rk=L.rk,W=400,Hh=L.H,FB=Hh-38,p='gh';
@@ -17202,26 +17492,30 @@ function hallSVG(L,hc,sh){
   const side=rk<=1?'#4e2e16':rk===4?'#9a8a70':'#6c5c48';
   floor+=(rk===0?`<rect y="206" width="${W}" height="48" fill="url(#${p}gwsh)" opacity=".92"/><rect x="0" y="199" width="${W}" height="9" fill="#4f3016" stroke="#2d1c10" stroke-width="1.4"/><path d="M0 200.8H${W}" stroke="#8f6034" stroke-width="1.2" opacity=".68"/>`:`<rect y="206" width="${W}" height="18" fill="url(#${p}gwsh)"/>`)+`<rect x="0" y="206" width="7" height="${fh}" fill="${side}" stroke="#2d1c10" stroke-width="1.2"/><rect x="${W-7}" y="206" width="7" height="${fh}" fill="${side}" stroke="#2d1c10" stroke-width="1.2"/>`;
   if(rk===4)floor+=Array.from({length:Math.floor((fh-120)/102)},(_,i)=>{const y=320+i*102;return `<rect x="0" y="${y}" width="11" height="22" rx="1" fill="#b5a48a" stroke="#2d1c10" stroke-width="1.1"/><rect x="${W-11}" y="${y}" width="11" height="22" rx="1" fill="#b5a48a" stroke="#2d1c10" stroke-width="1.1"/><circle cx="8" cy="${y+11}" r="18" fill="url(#${p}gtorch)" opacity=".55"/><circle cx="${W-8}" cy="${y+11}" r="18" fill="url(#${p}gtorch)" opacity=".55"/>`}).join('');
-  // the dais and the high table
+  // the dais: a step up, and a seat each for the ruler, the spouse (L.sp) and the heir (L.he); in a kingdom the throne's tall back is part of the wall
   let dais='';
-  if(rk===0)dais=`<rect x="66" y="176" width="268" height="10" rx="4" fill="#1a0d05" opacity=".28"/><rect x="64" y="142" width="272" height="32" rx="3" fill="url(#${p}gwood)" stroke="#2d1c10" stroke-width="1.5"/><rect x="74" y="174" width="10" height="16" fill="#462810"/><rect x="316" y="174" width="10" height="16" fill="#462810"/><ellipse cx="86" cy="154" rx="10" ry="5" fill="#d9b26a" stroke="#2d1c10"/>`;
-  else if(rk===1)dais=`<rect x="34" y="206" width="332" height="8" fill="#1a0d05" opacity=".26"/><rect x="34" y="174" width="332" height="34" rx="2" fill="#6b4423" stroke="#2d1c10" stroke-width="1.4"/><rect x="34" y="174" width="332" height="5" fill="#8c5b30"/><rect x="60" y="142" width="280" height="14" rx="2" fill="url(#${p}gwood)" stroke="#2d1c10" stroke-width="1.4"/><rect x="60" y="154" width="280" height="30" fill="#efe2c4" stroke="#2d1c10" stroke-width="1.3"/>`;
+  if(rk===0)dais=`<rect x="42" y="208" width="316" height="8" rx="3" fill="#1a0d05" opacity=".28"/><rect x="40" y="184" width="320" height="26" rx="3" fill="url(#${p}gwood)" stroke="#2d1c10" stroke-width="1.5"/><path d="M42 194H358M120 184v10M206 194v16M290 184v10" stroke="#462810" stroke-width="1.1" opacity=".7"/>`;
+  else if(rk===1)dais=`<rect x="34" y="210" width="332" height="8" fill="#1a0d05" opacity=".26"/><rect x="34" y="178" width="332" height="34" rx="2" fill="#6b4423" stroke="#2d1c10" stroke-width="1.4"/><rect x="34" y="178" width="332" height="5" fill="#8c5b30"/>`;
   else{const dx=rk===4?18:24,dw=rk===4?364:352;
     dais=`<rect x="${dx}" y="214" width="${dw}" height="10" fill="#1a0d05" opacity=".32"/><rect x="${dx}" y="172" width="${dw}" height="44" rx="2" fill="${rk===4?'#968468':'#7c684d'}" stroke="#2d1c10" stroke-width="1.5"/><rect x="${dx}" y="172" width="${dw}" height="7" fill="${rk===4?'#d4c2a0':'#a28c6b'}"/>`
-      +`<rect x="54" y="142" width="292" height="14" rx="2" fill="url(#${p}gwood)" stroke="#2d1c10" stroke-width="1.4"/><rect x="54" y="154" width="292" height="34" fill="url(#${p}gcloth)" stroke="#2d1c10" stroke-width="1.4"/><path d="M54 158h292M54 182h292" stroke="${rk===4?'#f0cc6a':'#c99a2e'}" stroke-width="${rk===4?2.5:2}"/>`
-      +(rk>=3?`<path d="M170 154h60v36l-30-9-30 9z" fill="${hc}" stroke="#2d1c10" stroke-width="1.2"/><path d="M175 154v31l25-7.5 25 7.5v-31" fill="none" stroke="#f0cc6a" stroke-width="1.3"/>`:'')
       +(rk===4?[36,364].map(bx=>`<circle cx="${bx}" cy="196" r="26" fill="url(#${p}gtorch)"/><ellipse cx="${bx}" cy="202" rx="11" ry="5.5" fill="#462810" stroke="#f0cc6a" stroke-width="1.5"/><path class="flk" d="M${bx-6} 201q6-18 12 0z" fill="#e8621a"/><path d="M${bx-3} 201q3-11 6 0z" fill="#ffe68a"/>`).join(''):'')}
+  // a seat on it: x, how tall its back stands, half its width; plain boards in a longhouse, a cloth of the house's colour from a village up, gold and arms as the rank grows
+  const chair=(x,h,w,king)=>{const t=176-h,gd=rk>=3?'#f0cc6a':rk===2?'#c99a2e':'#8a6a44',wd=rk===0?'#6b4220':'#5a3216';
+    return `<ellipse cx="${x}" cy="204" rx="${w+13}" ry="5" fill="#1a0d05" opacity=".36"/>`
+      +(king&&rk===4?`<path d="M164 200V140h72v60z" fill="#4a2810" stroke="#2d1c10" stroke-width="1.8"/><path d="M172 172V130h56v42z" fill="${hc}"/><path d="M172 172V130M228 172V130" stroke="#f0cc6a" stroke-width="1.8"/>`
+        :rk===0?`<path d="M${x-w} 186V${t+4}h${2*w}V186z" fill="${wd}" stroke="#2d1c10" stroke-width="1.5"/><path d="M${x-w/3} 186V${t+4}M${x+w/3} 186V${t+4}" stroke="#462810" stroke-width="1.2"/><rect x="${x-w-3}" y="${t}" width="${2*w+6}" height="7" rx="3" fill="#8a5a30" stroke="#2d1c10" stroke-width="1.3"/>`
+        :`<path d="M${x-w} 186V${t+16}q0-13 ${w}-17q${w} 4 ${w} 17V186z" fill="${wd}" stroke="#2d1c10" stroke-width="1.6"/><path d="M${x-w+6} 178V${t+20}q0-8 ${w-6}-11q${w-6} 3 ${w-6} 11V178z" fill="${hc}" stroke="${gd}" stroke-width="1.3"/>`+(king?`<circle cx="${x}" cy="${t-3}" r="4" fill="${gd}" stroke="#2d1c10"/><circle cx="${x-w}" cy="${t+13}" r="3.4" fill="${gd}" stroke="#2d1c10"/><circle cx="${x+w}" cy="${t+13}" r="3.4" fill="${gd}" stroke="#2d1c10"/>`:''))
+      +(king?`<path d="M${x-w-10} 152h11v24h-11zM${x+w-1} 152h11v24h-11z" fill="#6b3f1c" stroke="#2d1c10" stroke-width="1.4"/>`+(rk>=2?`<circle cx="${x-w-4.5}" cy="151" r="4.4" fill="${gd}" stroke="#2d1c10"/><circle cx="${x+w+4.5}" cy="151" r="4.4" fill="${gd}" stroke="#2d1c10"/>`:''):'')
+      +`<rect x="${x-w-(king?8:3)}" y="172" width="${2*w+(king?16:6)}" height="9" rx="2" fill="#784c25" stroke="${king&&rk>=3?gd:'#2d1c10'}" stroke-width="1.3"/>`+(king&&rk===4?'':`<path d="M${x-w} 181v20h6v-20M${x+w-6} 181v20h6v-20" fill="#4a2810" stroke="#2d1c10" stroke-width="1.2"/>`)};
+  dais+=(L.sp?chair(100,rk===0?48:68,22):'')+(L.he?chair(300,rk===0?48:68,22):'')+chair(200,[62,78,88,94,94][rk],rk===4?31:rk===0?25:27,1);
   // a long table or bench at y, with its shadow and legs; a candle at one end from the barony up
   const plank=(y,h,i,cl)=>`<rect x="20" y="${y+h+2}" width="360" height="10" rx="4" fill="#1a0d05" opacity=".26"/><rect x="18" y="${y}" width="364" height="${h}" rx="3" fill="url(#${p}gwood)" stroke="#2d1c10" stroke-width="1.5"/><path d="M20 ${y+2}H380" stroke="${rk===4?'#f0cc6a':'#b57d47'}" opacity="${rk===4?.62:.4}"/><rect x="26" y="${y+h}" width="10" height="16" fill="#462a13"/><rect x="364" y="${y+h}" width="10" height="16" fill="#462a13"/>${cl||''}`
     +(rk>=2&&i!=null?`<circle cx="${i%2?26:374}" cy="${y+8}" r="22" fill="url(#${p}gtorch)"/><rect x="${(i%2?26:374)-2}" y="${y+4}" width="4" height="11" fill="#f6ead0" stroke="#2d1c10" stroke-width=".8"/><path class="flk" d="M${i%2?26:374} ${y-3}q3 4 0 7q-3-3 0-7z" fill="#ffb838"/>`:'');
   const council=L.cY?plank(L.cY,24,null,`<rect x="34" y="${L.cY+5}" width="12" height="6" rx="2" fill="#f4e6c2" stroke="#2d1c10" stroke-width=".9"/><circle cx="360" cy="${L.cY+8}" r="3.5" fill="#2d1c10"/>`):'';
-  // the bench of honour: cushioned in the house's colour, a cushion a seat (1 as a hamlet to 5 as a kingdom, A3: kmHonN), empty until you raise someone to it
-  const hn=L.hn||5,honour=plank(L.hY,24,null,Array.from({length:hn},(_,i)=>200+(i-(hn-1)/2)*70).map(x=>`<rect x="${x-24}" y="${L.hY-7}" width="48" height="10" rx="5" fill="${hc}" stroke="#2d1c10" stroke-width="1.1"/><path d="M${x-20} ${L.hY-4}h40" stroke="#f0cc6a" stroke-width=".9" opacity=".7"/>`).join(''))
-    +(L.hf?'':`<rect x="150" y="${L.hY+7}" width="100" height="13" rx="2" fill="#e8d6a2" stroke="#8a6420" stroke-width="1"/><text x="200" y="${L.hY+17}" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="8.5" font-weight="700" fill="#5a1910" letter-spacing=".5">SEATS OF HONOUR</text>`);// once anyone sits there, their ribbons say it instead
   const benches=L.bY.map((y,i)=>plank(y,26,i)).join('');
   // the audience floor (A2): a runner before the dais where those who want a word stand, and its plaque
   const aud=L.aY==null?'':`<rect x="60" y="${L.aY}" width="280" height="${HAUD-8}" rx="3" fill="#8e2b1d" opacity=".5"/><rect x="66" y="${L.aY+4}" width="268" height="${HAUD-16}" rx="2" fill="none" stroke="#f0cc6a" stroke-width="1.1" stroke-dasharray="5 3" opacity=".7"/>`
-    +`<rect x="150" y="${L.aY+HAUD-17}" width="100" height="13" rx="2" fill="#e8d6a2" stroke="#8a6420" stroke-width="1"/><text x="200" y="${L.aY+HAUD-7}" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="8.5" font-weight="700" fill="#5a1910" letter-spacing=".5">WANTS A WORD</text>`;
+    +`<rect x="150" y="${L.aY+HAUD-13}" width="100" height="13" rx="2" fill="#e8d6a2" stroke="#8a6420" stroke-width="1"/><text x="200" y="${L.aY+HAUD-3}" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="8.5" font-weight="700" fill="#5a1910" letter-spacing=".5">WANTS A WORD</text>`;
   // the sunken hearth, the hound asleep on its rug, the doorway out to the yard
   const f=L.fY;
   const hearth=rk===0?`<g transform="translate(62 ${f-12})"><ellipse cx="0" cy="14" rx="56" ry="26" fill="url(#${p}gtorch)" opacity=".72"/><ellipse cx="0" cy="14" rx="40" ry="20" fill="#6b5c49" stroke="#2d1c10" stroke-width="1.6"/><ellipse cx="0" cy="13" rx="31" ry="14" fill="#231208"/><path d="M-18 16l34-6M-16 10l32 8" stroke="#4a2810" stroke-width="5" stroke-linecap="round"/><path class="flk" d="M-14 14c-1-12 5-18 9-25c3 8 6 5 8-3c3 8 8 6 10 0c2 10 6 14 4 28z" fill="#e05818"/><path d="M-8 15c0-8 4-13 6-18c2 6 5 4 7-2c2 7 5 9 4 20z" fill="#f7a828"/><path d="M-3 15c0-5 2-8 4-11c2 4 3 6 2 11z" fill="#fff2a6"/></g>`
@@ -17250,7 +17544,7 @@ function hallSVG(L,hc,sh){
     +`<pattern id="${p}gst" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 18H36M18 0V9M0 9H36M36 9V18" stroke="#7c6240" stroke-opacity=".22"/></pattern>`
     +`<pattern id="${p}gflag" width="44" height="24" patternUnits="userSpaceOnUse"><path d="M0 24H44M22 0V12M0 12H44M44 12V24" stroke="#45311c" stroke-opacity=".35"/></pattern>`
     +`<pattern id="${p}gmarb" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#eee0c2" fill-opacity=".24"/><rect x="24" y="24" width="24" height="24" fill="#eee0c2" fill-opacity=".24"/><path d="M0 24H48M24 0V48M0 48H48M48 0V48" stroke="#7c6648" stroke-opacity=".26"/></pattern>`
-    +`</defs>${wall}${roof}${win}${ban}${torch}${throne}${floor}${dais}${aud}${council}${honour}${benches}${hearth}${hound}${door}<rect width="${W}" height="${Hh}" fill="url(#${p}gfire)"/><rect width="${W}" height="${Hh}" fill="url(#${p}gvig)" pointer-events="none"/></svg>`;
+    +`</defs>${wall}${roof}${win}${ban}${torch}${throne}${floor}${dais}${aud}${council}${benches}${hearth}${hound}${door}<rect width="${W}" height="${Hh}" fill="url(#${p}gfire)"/><rect width="${W}" height="${Hh}" fill="url(#${p}gvig)" pointer-events="none"/></svg>`;
 }
 
 /* ---------- who sits where ---------- */
@@ -17267,7 +17561,7 @@ function hallTop(){const r=ruler();if(!r)return {dais:[],cn:[]};const sp=byId(r.
   const cn=Object.keys(COUNCIL).map(k=>[k,councillor(k)]);return {dais,cn:cn.some(x=>x[1])?cn.map(([k,s])=>[k,s&&!away(s)?s:null]):[]}}
 function hallSeats(){const sn=Math.floor(G.day/DPS);
   if(HSEAT&&HSEAT.g===G&&HSEAT.n===sn&&HSEAT.rk===G.rank)return HSEAT;
-  const r=ruler(),T=hallTop(),up=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id).concat(kmS().h)),cap=HBENCH[Math.min(4,G.rank||0)]*HPER;
+  const r=ruler(),T=hallTop(),top=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id)),up=new Set([...top,...kmS().h]),cap=HBENCH[Math.min(4,G.rank||0)]*HPER-kmHon().filter(s=>!top.has(s.id)&&!away(s)).length;// the honoured take their places at the front table out of the same seats: the quiet make room, never a troublemaker
   const c=G.settlers.filter(s=>!isChild(s)&&!s.ruler&&!away(s)&&!up.has(s.id)),bad=r?c.filter(s=>hallTrouble(s,r)).sort((a,b)=>getOp(a,r)-getOp(b,r)):[];
   const good=c.filter(s=>!bad.includes(s)).sort((a,b)=>hallProm(b)-hallProm(a)||a.id-b.id),pick=[...bad,...good].slice(0,cap);
   // the prominent sit nearest the high table; the troublemakers glare from the back
@@ -17290,15 +17584,48 @@ const HHEART='M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8
 const HFEEL={fond:`<svg viewBox="0 0 24 24"><path d="${HHEART}" fill="#c0301c"/></svg>`,cool:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e8c766" stroke="#6b4a12" stroke-width="1.6"/><circle cx="9" cy="10" r="1.3" fill="#3b2410"/><circle cx="15" cy="10" r="1.3" fill="#3b2410"/><path d="M8.5 16.5q3.5-3 7 0" fill="none" stroke="#3b2410" stroke-width="1.6" stroke-linecap="round"/></svg>`,
   storm:`<svg viewBox="0 0 24 24"><path d="M6 15a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 17 6.5 4 4 0 0 1 18 15z" fill="#5a5a66"/><path d="M12 15l-2 4h3l-2 4" stroke="#e0b020" stroke-width="1.8" fill="none"/></svg>`};
 const hallFeel=(s,r)=>{if(!r||s===r)return '';const o=getOp(s,r);return o>=30?'fond':o<=-40?'storm':o<=-10?'cool':''};
-// a face in the hall: x, y in the picture's units, size in px; o.tt a ribbon (their seat), o.k the ruler's face
-function hallFace(s,x,y,sz,L,N,r,o){o=o||{};const f=hallFeel(s,r),pk=!isChild(s)&&s.perkPts>0;
-  return `<button class="gp${o.k?' king':''}${o.kid?' kid':''}${sick(s)?' sick':''}" style="left:${(x/4).toFixed(2)}%;top:${(y/L.H*100).toFixed(2)}%" data-act="open" data-id="${s.id}" aria-label="${s.name}${o.tt?', '+o.tt:''}"><span class="fc">${portrait(s,sz)}${f?`<span class="fe ${f}">${HFEEL[f]}</span>`:''}${pk?'<span class="pbadge">Perk</span>':''}</span><span class="nm">${N.get(s.id)||firstName(s)}</span>${o.tt?`<span class="tt">${o.tt}</span>`:''}</button>`}
-// a face on the audience floor (A2): your own with their first name, a visitor with theirs; the ribbon says what they come for
+/* ---------- the folk in the hall, whole (his pick 2026-12-24: seated on the dais, standing on the audience floor, waist up behind the tables; docs/screens.md) ----------
+   hallHTML lists who is where in HFIG and lays a button over each (hallFolk: name, ribbon, marks); hallDraw paints them on one canvas over the room, from pictures the hall keeps
+   itself (HKEEP), a few milliseconds a frame until all are there; hallTick, from frame (05-life.js), keeps them moving: a breath, a raised mug, a word */
+let HFIG=null,HFT=0;const HKEEP=new Map(),HLAST=new Map();// HLAST: each one's latest picture, shown while a new one (a new season's clothes) waits its turn; HFIG {L, F: the folk, left: pictures still to paint}
+// the face they wear is how they feel about the ruler, when they feel it strongly
+const hallMood=(s,r)=>{const f=hallFeel(s,r);return f==='storm'?8:f==='cool'?24:f==='fond'?Math.max(82,s.mood||0):s.mood==null?50:s.mood};
+// what they are up to: [at rest, now and then]. A council seat has its own habit; a troublemaker argues; the rest sup
+const HCNP={steward:[{hold:'read',thing:'book'}],chaplain:[{hold:'pray'}],spymaster:[{hood:1},{hood:1,hold:'chat',w:1}],marshal:[{mug:1},{hold:'sip',mug:1}]};
+const HSUP=[[{mug:1},{hold:'sip',mug:1}],[{hold:'eat',thing:'meat',w:1},{hold:'eat',thing:'meat',w:-1}],[{hold:'chat',w:1},{hold:'chat',w:-1}],[{}],[{mug:1},{hold:'sip',mug:1}],[{hold:'lap'}],[{},{hold:'chat',w:1}]];
+const hallPose=(s,r)=>hallFeel(s,r)==='storm'?[{hold:'argue',w:-1},{hold:'argue',w:1}]:HSUP[hasTr(s,'drunkard')?0:gh(s,71)%HSUP.length];
+// someone in the hall: x, y their feet and S the size (400 to the picture's width); o: P poses, clip the table they sit behind, ly where the name goes, tt a ribbon, k the ruler, kid, cush a cushion of honour, legs 'sit',
+// at another tap than their page, nm another name, dot a gold dot (waiting), col a visitor's cloak
+function hallFolk(s,x,y,S,L,N,r,o){const mine=!o.at,f=mine?hallFeel(s,r):'',pk=mine&&!isChild(s)&&s.perkPts>0,m=mine&&s!==r?hallMood(s,r):s.mood,R=FOLK.guise(s,m),k=R.k/.91*S,sit=o.legs?-6.5*k:0,low=o.legs?-FOLK.BUILDS[R.T][0]*.37*k:0;
+  HFIG.F.push({s,x,y,k,R,m,P:o.P||[{}],clip:o.clip,cush:o.cush,legs:o.legs,col:o.col,hop:o.kid});
+  const hy=y+R.hy*k+sit+low,top=hy-(R.hr+3)*k,h=Math.max(20,o.ly-top),w=o.kid?46:66,pc=v=>(v/h*100).toFixed(1)+'%';
+  return `<button class="gp${o.k?' king':''}${o.kid?' kid':''}${o.dot?' wait':''}" style="left:${(x/4).toFixed(2)}%;top:${(top/L.H*100).toFixed(2)}%;width:${w/4}%" ${o.at||`data-act="open" data-id="${s.id}"`} aria-label="${o.al||s.name+(o.tt?', '+o.tt:'')}"><span class="fs" style="padding-top:${(h/w*100).toFixed(1)}%">${f?`<span class="fe ${f}" style="top:${pc(hy-top)}">${HFEEL[f]}</span>`:''}${pk?'<span class="pbadge">Perk</span>':''}${o.dot?`<i class="cdot" style="top:${pc(hy-top-R.hr*k)}"></i>`:''}</span><span class="nm">${o.nm||N.get(s.id)||firstName(s)}</span>${o.tt?`<span class="tt">${o.tt}</span>`:''}</button>`}
+// one picture of them: body, and legs unless a table hides them. Painted when asked for the first time, unless this frame's time is spent
+function hallShot(f,i,sc,end){const p=f.P[i],z=Math.min(6,Math.round(f.k*sc*2)/2),key=f.s.id+'/'+z+'/'+(f.legs||'')+JSON.stringify(p)+f.R.sig+(f.col||'')+(f.clip!=null?'b':'');let q=HKEEP.get(key);if(q){q.u=HFIG;return q}
+  if(performance.now()>end)return null;
+  const o=Object.assign({pose:'idle',face:1,f:1,fr:true,st:null,sg:null,w:0,plain:1,legs:null,col:f.col,mood:f.m},p,{legs:f.legs||null,z,k:f.R.k});
+  try{q={b:FOLK.figure(f.s,o),l:f.clip!=null?null:FOLK.legsOf(f.s,Object.assign({},o,{legs:null}),f.R.T).paint(z),u:HFIG}}catch(e){if(typeof console!=='undefined')console.warn('hall art',e);q={u:HFIG}}HKEEP.set(key,q);if(!i)HLAST.set(f.s.id+(f.legs||'')+(f.clip!=null),q);return q}
+const hallCv=()=>{const c=document.querySelector('#v-folk .ghfolk');return c&&c.getContext&&c.clientWidth?c:null};
+function hallDraw(now){const cv=HFIG&&hallCv();if(!cv)return;const W=cv.clientWidth,D=clamp(typeof devicePixelRatio==='number'?devicePixelRatio:1,1,2),q=W/400*D,w=Math.round(W*D),h=Math.round(HFIG.L.H*q),still=hzRM(),t0=performance.now();
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.setTransform(q,0,0,q,0,0);HFIG.left=0;
+  const rest=HFIG.F.map(f=>hallShot(f,0,q,t0+14)),all=rest.every(Boolean);// everyone at rest first, then what they do now and then
+  for(const [i,f] of HFIG.F.entries()){const n=f.s.id,T=(now/(5200+n%7*430)+n*.37)%1,on=!still&&f.P[1]&&T<.26&&(f.P[1].hold!=='chat'&&f.P[1].hold!=='argue'||(T*24|0)%2===0);// now and then: a mug goes up and stays a while, a talker's hand keeps time
+    const p0=rest[i],p1=f.P[1]?all?hallShot(f,1,q,t0+7):null:p0;if(!p0||!p1)HFIG.left++;const p=on&&p1||p0||HLAST.get(n+(f.legs||'')+(f.clip!=null));if(!p||!p.b)continue;
+    const k=f.k,br=still?1:1+Math.sin(now/900+n)*.008,dx=still||f.legs?0:Math.sin(now/2300+n*1.7)*.5,hop=f.hop&&!still&&T<.08?-Math.abs(Math.sin(T/.08*6.2832))*4:0;
+    c.save();if(f.clip!=null){c.beginPath();c.rect(0,0,400,f.clip);c.clip()}else{c.fillStyle='rgba(20,10,4,.32)';c.beginPath();c.ellipse(f.x+1.5,f.y+1,11*k,3.2*k,0,0,7);c.fill()}
+    c.translate(f.x+dx,f.y+hop);if(p.l)c.drawImage(p.l.cv,p.l.x*k,p.l.y*k,p.l.w*k,p.l.h*k);c.drawImage(p.b.cv,p.b.x*k,p.b.y*k*br+(f.legs?-6.5*k:0),p.b.w*k,p.b.h*k*br);c.restore();
+    if(f.cush){const Y=f.clip-4,b=(k,w)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(f.x-19.5,Y);c.lineTo(f.x+19.5,Y);c.stroke()};b('#2d1c10',11);b(houseCol(G.house),8.6);b('#f0cc6a',1);for(const e of [-24,24]){c.fillStyle='#f0cc6a';c.strokeStyle='#2d1c10';c.lineWidth=.8;c.beginPath();c.arc(f.x+e,Y,2.6,0,7);c.fill();c.stroke()}}}
+  if(!HFIG.left&&HKEEP.size>HFIG.F.length*3)for(const [k,p] of HKEEP)if(p.u!==HFIG)HKEEP.delete(k);if(HLAST.size>200)HLAST.clear()}
+// from frame: every frame while pictures are still being painted, else about nine times a second
+function hallTick(now){if(view!=='folk'||FV!=='hall'||!HFIG||!HFIG.left&&(hzRM()||now-HFT<110))return;HFT=now;hallDraw(now)}
+// the pictures ahead of time, a few at a time while the player looks at the map, so the first look at the hall finds everyone there
+function hallWarm(){const g=G,m=$('#main'),W=m&&m.clientWidth;if(!W||!HFIG)return;const H=HFIG,D=clamp(typeof devicePixelRatio==='number'?devicePixelRatio:1,1,2),q=(W-8)/400*D,step=()=>{if(G!==g||G.over||HFIG!==H||view==='folk')return;const end=performance.now()+7;let left=0;for(const f of H.F)for(let i=0;i<f.P.length;i++)if(!hallShot(f,i,q,end))left++;if(left)setTimeout(step,90)};step()}
+// someone on the audience floor (A2): your own with their first name, a visitor with theirs; the ribbon says what they come for
 // a visitor's name on the floor: short ones whole (Madge, Old Wat), a pedlar by first name (Orrin the tinker: Orrin), a stranger by what they are (an envoy: Envoy)
 const courtNm=ev=>{const c=String(ev.ct);return c.length<=14&&/^[A-Z]/.test(c)?c:/^[A-Z]/.test(c)?c.split(/ the | of /)[0]:({Trade:'Merchant',Craft:'Craftsman',Court:'Envoy',Neighbour:'Riders',Faith:'Friar'})[ev.kind]||'A visitor'};
 const COURTT={Whisper:'A whisper',Gift:'A gift',Word:'A word',Favour:'A favour',Promise:'A promise',Quarrel:'A quarrel',Courtship:'A match',Elder:'Advice',Court:'An offer',Council:'A law',Trade:'Wares',Craft:'Wares',Faith:'A sermon',Neighbour:'A plea'};
-function courtFaceHTML(ev,i,x,y,L,N){const s=courtFace(ev),own=ev.ct===1,tt=own&&ev.kind==='Court'?'A quest':COURTT[ev.kind]||'A word',nm=own?(N.get(s.id)||firstName(s)):courtNm(ev);
-  return `<button class="gp wait" style="left:${(x/4).toFixed(2)}%;top:${(y/L.H*100).toFixed(2)}%" data-act="court" data-i="${i}" aria-label="${own?s.name:s.name} wants a word: ${tt.toLowerCase()}"><span class="fc">${portrait(s,40)}<i class="cdot"></i></span><span class="nm">${nm}</span><span class="tt">${tt}</span></button>`}
+function courtFolk(ev,i,x,L,N,r){const s=courtFace(ev),own=ev.ct===1,tt=own&&ev.kind==='Court'?'A quest':COURTT[ev.kind]||'A word',nm=own?(N.get(s.id)||firstName(s)):courtNm(ev),y=L.aY+56;
+  return hallFolk(s,x,y,1.55,L,N,r,{at:`data-act="court" data-i="${i}"`,al:`${s.name} wants a word: ${tt.toLowerCase()}`,nm,tt,dot:1,ly:y+3,col:own?null:s.col,P:[[{hold:'mourn'},{hold:'chat',w:1}],[{hold:'cap',thing:'cap'}],[{},{hold:'chat',w:1}]][s.sex==='m'?1+gh(s,72)%2:0]})}
 function hallMaud(T,bench,r){const bad=bench.filter(s=>hallTrouble(s,r)),cold=bad.sort((a,b)=>getOp(a,r)-getOp(b,r))[0],C=courtList();
   if(C.length){const ev=C[0][0],n=ev.ct===1?ev.cw[0].name:courtFace(ev).name,more=AUD.length-1;return `${n} waits to have a word with you${more?`, and ${more>1?numW(more)+' more':'one more'} after`:''}. Folk will wait a year, but not gladly.`}
   // the line fits why they are trouble: cold to you (the frown or storm mark), else a feud, else muttering (hunt-21 #2)
@@ -17308,33 +17635,38 @@ function hallMaud(T,bench,r){const bad=bench.filter(s=>hallTrouble(s,r)),cold=ba
     return gx(`${n} sits at the back and mutters into ${hisW(cold)} cup about who sits where. I would keep an eye on ${himW(cold)}.`,cold)}
   const fond=bench.filter(s=>getOp(s,r)>=30).length;
   if(T.cn.length&&T.cn.some(x=>!x[1]))return 'A seat at the council table stands empty. People notice an empty chair.';
+  // every other season, while nobody holds a seat of honour, she brings it up (the empty cushions used to)
+  if(bench.length>=4&&!kmHon().length&&Math.floor(G.day/DPS)%2)return 'I keep a good cushion by for the front table. Name someone you would honour and I will fetch it out of the linen chest.';
   if(bench.length&&fond>=bench.length/2)return 'A warm hall tonight. Most of these faces are glad to see you.';
   return bench.length?'Supper in the hall. The great and the grumbling sit nearest; the rest eat in the yard.':'A quiet hall. The benches will fill as the hold grows.'}
 function hallHTML(){const r=ruler(),rk=Math.min(4,G.rank||0),T=hallTop(),S=hallSeats();
   const here=s=>s&&!away(s)&&G.settlers.includes(s),hon=kmHon().filter(s=>here(s)&&!T.dais.includes(s)&&!T.cn.some(x=>x[1]===s)),up=new Set([...T.dais,...T.cn.map(x=>x[1]),...hon].filter(Boolean).map(s=>s.id));
-  const bench=S.ids.map(byId).filter(s=>here(s)&&!isChild(s)&&!s.ruler&&!up.has(s.id)),kids=S.kids.map(byId).filter(s=>here(s)&&isChild(s)&&!up.has(s.id));
-  const C=courtList(),nb=Math.ceil(bench.length/HPER),L=hallLay(rk,T.cn.length>0,nb,C.length>0),shown=[...new Set([...T.dais.filter(Boolean),...T.cn.map(x=>x[1]).filter(Boolean),...hon,...bench,...kids])],N=hallNames(shown);
-  let f='';
-  // the dais: spouse, ruler, heir
+  const sup=S.ids.map(byId).filter(s=>here(s)&&!isChild(s)&&!s.ruler&&!up.has(s.id)),kids=S.kids.map(byId).filter(s=>here(s)&&isChild(s)&&!up.has(s.id));
+  // the honoured have the middle of the front table (his pick 2026-12-24: no bench of their own)
+  const a=Math.max(0,Math.floor((Math.min(HPER,sup.length+hon.length)-hon.length)/2)),bench=[...sup.slice(0,a),...hon,...sup.slice(a)];
+  const C=courtList(),nb=Math.ceil(bench.length/HPER),L=hallLay(rk,T.cn.length>0,nb,C.length>0,hon.length>0),shown=[...new Set([...T.dais.filter(Boolean),...T.cn.map(x=>x[1]).filter(Boolean),...bench,...kids])],N=hallNames(shown);
+  let f='';HFIG={L,F:[],left:1};
+  // the dais: spouse, ruler, heir, each on their seat
   // a spouse or heir on the council sits on the dais once, both ribbons in one; their council chair points up to them (hunt-21 #1)
-  const [sp,ru,he]=T.dais,cnOf=s=>{const x=T.cn.find(c=>c[1]===s);return x?' · '+COUNCIL[x[0]].n:''};
-  if(ru)f+=hallFace(ru,200,124,54,L,N,r,{k:1,tt:titleOf(ru)});
-  if(sp)f+=hallFace(sp,108,132,44,L,N,r,{tt:consortW(sp)+cnOf(sp)});
-  if(he)f+=hallFace(he,292,132,44,L,N,r,{tt:'Heir'+cnOf(he)});
+  const [sp,ru,he]=T.dais,cnOf=s=>{const x=T.cn.find(c=>c[1]===s);return x?' · '+COUNCIL[x[0]].n:''},dais=(s,x,y,S,o)=>{f+=hallFolk(s,x,y,S,L,N,r,Object.assign({legs:'sit',P:[{hold:'lap'}],ly:y+4},o))};L.sp=!!sp;L.he=!!he;
+  if(sp)dais(sp,100,203,1.75,{tt:consortW(sp)+cnOf(sp)});
+  if(he)dais(he,300,203,1.75,{tt:'Heir'+cnOf(he)});
+  if(ru)dais(ru,200,204,2.1,{k:1,tt:titleOf(ru)});
   // those who want a word (A2), on the audience floor: a gold dot each; a tap opens their card
-  C.forEach((x,i)=>{f+=courtFaceHTML(x[0],i,200+(i-(C.length-1)/2)*104,L.aY+6,L,N)});
+  C.forEach((x,i)=>{f+=courtFolk(x[0],i,200+(i-(C.length-1)/2)*104,L,N,r)});
+  // behind a table at Y: seen from the waist up, the name on the table's edge
+  const seat=(s,x,Y,o)=>hallFolk(s,x,Y+1+9.5*1.95,1.95,L,N,r,Object.assign({clip:Y+1,ly:Y+6},o));
   // the council row: each seat with its ribbon, an empty chair where no one sits (a tap: choose who sits, A2)
-  T.cn.forEach(([k,s],i)=>{const x=56+i*96;f+=s&&T.dais.includes(s)?`<button class="gp empty up" data-act="open" data-id="${s.id}" style="left:${x/4}%;top:${((L.cY-12)/L.H*100).toFixed(2)}%" aria-label="The ${COUNCIL[k].n.toLowerCase()}, ${s.name}, sits at the high table"><span class="fc"><i class="upar" aria-hidden="true">⌃</i></span><span class="tt">${COUNCIL[k].n}</span></button>`:s?hallFace(s,x,L.cY-12,40,L,N,r,{tt:COUNCIL[k].n}):`<button class="gp empty" data-act="seatpick" data-k="${k}" style="left:${x/4}%;top:${((L.cY-12)/L.H*100).toFixed(2)}%" aria-label="The ${COUNCIL[k].n.toLowerCase()}'s seat is empty: choose who sits"><span class="fc"><i class="cdot${seatLong(k)?' red':''}"></i></span><span class="tt">${COUNCIL[k].n}</span></button>`});
-  // the bench of honour (A3): those you raised, in the order seated
-  L.hn=kmHonN();L.hf=hon.length;hon.forEach((s,i)=>{f+=hallFace(s,200+(i-(L.hn-1)/2)*70,L.hY-4,38,L,N,r,{tt:'Honoured'})});
+  const chair=x=>`style="left:${x/4}%;top:${((L.cY-44)/L.H*100).toFixed(2)}%"`;
+  T.cn.forEach(([k,s],i)=>{const x=56+i*96;f+=s&&T.dais.includes(s)?`<button class="gp empty up" data-act="open" data-id="${s.id}" ${chair(x)} aria-label="The ${COUNCIL[k].n.toLowerCase()}, ${s.name}, sits at the high table"><span class="fc"><i class="upar" aria-hidden="true">⌃</i></span><span class="tt">${COUNCIL[k].n}</span></button>`:s?seat(s,x,L.cY,{tt:COUNCIL[k].n,P:HCNP[k]}):`<button class="gp empty" data-act="seatpick" data-k="${k}" ${chair(x)} aria-label="The ${COUNCIL[k].n.toLowerCase()}'s seat is empty: choose who sits"><span class="fc"><i class="cdot${seatLong(k)?' red':''}"></i></span><span class="tt">${COUNCIL[k].n}</span></button>`});
   // the benches, five a bench, filled from the front
-  bench.forEach((s,i)=>{const b=Math.floor(i/HPER),c=i%HPER,n=Math.min(HPER,bench.length-b*HPER),x=200+(c-(n-1)/2)*72;f+=hallFace(s,x,L.bY[b]-8,36,L,N,r)});
+  bench.forEach((s,i)=>{const b=Math.floor(i/HPER),c=i%HPER,n=Math.min(HPER,bench.length-b*HPER),x=200+(c-(n-1)/2)*72,h=hon.includes(s);f+=seat(s,x,L.bY[b],{P:hallPose(s,r),cush:h,tt:h?'Honoured':''})});
   // the children by the hearth
-  kids.forEach((s,i)=>{f+=hallFace(s,200+i*50,L.fY-34+(i%2)*14,32,L,N,r,{kid:1})});// tight by the hound, staggered so names clear each other and the yard button (hunt-A1 #2)
+  kids.forEach((s,i)=>{const y=L.fY-12+(i%2)*14;f+=hallFolk(s,200+i*50,y,1.6,L,N,r,{kid:1,ly:y+3})});// tight by the hound, staggered so names clear each other and the yard button (hunt-A1 #2)
   const yard=G.settlers.filter(s=>!shown.includes(s)).length;
   const key=`<div class="ghk"><span>${HFEEL.fond}fond of you</span><span>${HFEEL.cool}cool</span><span>${HFEEL.storm}hates you</span></div>`;
-  return `<div class="gh r${rk}">${hallPic(L,hallSVG(L,houseCol(G.house),shield(G.house,30)))}${f}<button class="gyard" data-act="yard" style="bottom:${(46/L.H*100).toFixed(2)}%">${yard?`${yard} more in the yard`:'The yard'} ›</button>${hallDoorBtn(L)}</div>`
-    +`<div class="plmaud ghm">${penMaud(bench.some(s=>hallTrouble(s,r))?'sigh':'smile')}<span><b>${MAUD}:</b> <i>${hallMaud(T,bench,r)}</i></span></div>`+key}
+  return `<div class="gh r${rk}">${hallPic(L,hallSVG(L,houseCol(G.house),shield(G.house,30)))}<canvas class="ghfolk" aria-hidden="true"></canvas>${f}<button class="gyard" data-act="yard" style="bottom:${(46/L.H*100).toFixed(2)}%">${yard?`${yard} more in the yard`:'The yard'} ›</button>${hallDoorBtn(L)}</div>`
+    +`<div class="plmaud ghm">${penMaud(sup.some(s=>hallTrouble(s,r))?'sigh':'smile')}<span><b>${MAUD}:</b> <i>${hallMaud(T,sup,r)}</i></span></div>`+key}
 // the yard: everyone not seated in the hall, as today's portrait wall (the Unhappy and Muttering filters land here)
 function yardHTML(common){const T=hallTop(),S=hallSeats(),inHall=new Set([...T.dais,...T.cn.map(x=>x[1])].filter(Boolean).map(s=>s.id).concat(S.ids,S.kids,kmS().h)),ord=(a,b)=>FSNAP.o.get(a.id)-FSNAP.o.get(b.id);
   const grown=G.settlers.filter(s=>!isChild(s)&&!inHall.has(s.id)).sort(ord),kids=G.settlers.filter(isChild).sort((a,b)=>age(b)-age(a));
@@ -18554,7 +18886,7 @@ function renderFolk(){
   if(FV==='yard'&&(UI.f==='unhappy'||UI.f==='hint')){const f=FFIL.find(x=>x[0]===UI.f)[2],l=G.settlers.filter(f);
     h+=`<div class="parch card asked"><button class="x" data-act="ffil" data-k="all" aria-label="Close">×</button><h3 class="sh">${UI.f==='unhappy'?'Unhappy':'Muttering about the seat'} (${l.length})</h3>${l.length?l.map(s=>`<button class="cgo" data-act="whoat" data-id="${s.id}">${s.name} ›</button>`).join(''):'<div class="sub">No one, for now.</div>'}${UI.f==='unhappy'?`<div class="moodacts">${actTiles(ACTMOOD)}<button class="btn" data-act="gofix" data-k="law:work">Or ease the laws</button></div>`:''}</div>`}
   h+=FV==='hall'?hallHTML():FV==='yard'?yardHTML(common):workHTML(common,goTo);
-  $('#v-folk').innerHTML=h;
+  $('#v-folk').innerHTML=h;if(FV==='hall')hallDraw(performance.now());
   // holding court (A2): opening the tab with folk waiting, a short screen (the itch.io box) scrolls just far enough to show them, once per visit
   if(HAUDS){HAUDS=0;const w=FV==='hall'&&document.querySelector('#v-folk .gp.wait'),m=$('#main');if(w&&m&&w.getBoundingClientRect&&m.getBoundingClientRect){const d=w.getBoundingClientRect().bottom+34-m.getBoundingClientRect().bottom;if(d>0)m.scrollTop+=d}}
   if(goTo)jumpTo(()=>goTo==='kids'?document.querySelector('#v-folk .pwhead[data-s="kids"]')||document.querySelector('#v-folk .pwhead[data-s="house"]'):document.querySelector(`#v-folk .fgrp[data-g="${goTo}"] .ghead`));
@@ -19521,7 +19853,7 @@ function setSpeed(n){
 function begin(fresh){
   const ptS=ptExitSheet(),ptC=ptS?ptSnap(ptS):null;// the last page turn (ptExit): copy the start page before the game takes over
   if(HZ)hzEnd();HZS=null;HZB=null;
-  setTimeout(()=>{const f=()=>{if(G&&!G.over&&!HPLATE)try{hallHTML()}catch(e){}};if(typeof requestIdleCallback==='function')requestIdleCallback(f,{timeout:4000});else f()},2500);// the hall's prepared picture, made while the player looks at the map (10-hall.js HPLATE)
+  setTimeout(()=>{const f=()=>{if(G&&!G.over&&!HPLATE&&view!=='folk')try{hallHTML();hallWarm()}catch(e){}};if(typeof requestIdleCallback==='function')requestIdleCallback(f,{timeout:4000});else f()},2500);// the hall's prepared picture, made while the player looks at the map (10-hall.js HPLATE)
   FSNAP=null;FV='hall';HSEAT=null;JP=null;MWO=WKO=CHO=false;PENDS={};for(const k in PS)delete PS[k];if(fresh)PLAYSEEN=0;
   TUTF={};TUTGO=-1;HO={law:null,rv:-1,les:0};if(fresh){G.tut=G.diff===2?-1:0;G.tutD=G.day;G.gd=G.tut>=0?1:0}else if(G.tut>=0)G.tut=-1;
   if(BI){BI=null;$('#binfo').hidden=true}
