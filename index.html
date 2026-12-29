@@ -183,8 +183,11 @@ body.penon #tip{visibility:hidden}/* Maud's tip waits behind an open list, so it
 .card .sub{color:var(--ink2)}
 
 /* map frame */
-/* a page border from a book of hours: a blue band with gold and red edges, dots along top and foot, vines curling in the corners (.vn) */
-#mapwrap,.bookb{padding:9px;border-radius:5px;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(246,236,208,.75) 14px 15.5px,transparent 15.5px 30px,rgba(192,57,43,.9) 30px 31.5px) 0 3px/100% 2px no-repeat,repeating-linear-gradient(90deg,transparent 0 14px,rgba(246,236,208,.75) 14px 15.5px,transparent 15.5px 30px,rgba(192,57,43,.9) 30px 31.5px) 0 calc(100% - 3px)/100% 2px no-repeat,#23386a;box-shadow:0 0 0 2px #e0b954,0 0 0 4px #7a1e14,0 5px 12px 4px rgba(0,0,0,.55),inset 0 0 0 1px #e0b954;margin:4px}
+/* the border round the map, the pages and the big cards: a plain blue band with gold and red edges, 15px in all, with the painted one (--edge, --edgemap: BORDER, 10-border.js) laid exactly over it.
+   A picture inside a page (.bookb) wears only a thin gold line, so a page has one heavy border */
+#mapwrap{padding:9px;border-radius:5px;background:#23386a;box-shadow:0 0 0 2px #e0b954,0 0 0 4px #7a1e14,0 5px 12px 4px rgba(0,0,0,.55),inset 0 0 0 1px #e0b954;margin:4px;--catx:calc(100% - 34px)}
+#mapwrap::after{content:"";position:absolute;inset:-18px -7px -7px;z-index:1;pointer-events:none;background:var(--edgecat,none) var(--catx) 0/38px 28px no-repeat,var(--edgemap,none)}
+.bookb{margin:4px;border-radius:3px;box-shadow:0 0 0 1.4px #2d1c10,0 0 0 2.6px #c9973c,0 0 0 3.4px #2d1c10,0 3px 7px rgba(60,30,10,.35)}
 canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100%;border:2px solid #e0b954;border-radius:2px;background:#e6d5ab;box-shadow:0 0 0 1px #7a1e14}
 
 .stack{display:grid;gap:6px}
@@ -606,8 +609,6 @@ h2.hh::after{content:"";flex:1;min-width:16px;height:1px;background:linear-gradi
 #mapwrap:has(#map.in)::before{content:'';position:absolute;inset:11px;background:#e6d5ab;pointer-events:none;animation:mapIn .45s ease-out both}@keyframes mapIn{to{opacity:0}}
 canvas#map{touch-action:pan-x pan-y}canvas#map.zoomed{touch-action:none}
 #mapzoom{position:absolute;top:14px;right:14px;z-index:2;min-width:38px;height:38px;padding:0 9px;border-radius:19px;background:rgba(30,18,8,.82);border:1.5px solid var(--gold);color:#f6dc86;font-weight:700;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-.vn{position:absolute;z-index:1;width:56px;height:56px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2060%2060'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23e9c766'%20stroke-width%3D'1.6'%20stroke-linecap%3D'round'%3E%3Cpath%20d%3D'M4%2056C8%2044%204%2036%2012%2030S12%2016%208%2010'%2F%3E%3Cpath%20d%3D'M12%2030c4%201%206-2%204-5s-5%200-3%202'%2F%3E%3Cpath%20d%3D'M4%2056C16%2052%2024%2056%2030%2048S44%2048%2050%2052'%2F%3E%3Cpath%20d%3D'M30%2048c-1-4%202-6%205-4s0%205-2%203'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%235d8a3a'%20stroke%3D'%232c4a1c'%20stroke-width%3D'.5'%3E%3Cpath%20d%3D'M8%2010c-4-2-5-6-3-8%203%201%204%205%203%208z'%2F%3E%3Cpath%20d%3D'M12%2030c-4%200-6-3-5-6%203%200%205%203%205%206z'%2F%3E%3Cpath%20d%3D'M50%2052c2%203%206%204%208%202-1-3-5-4-8-2z'%2F%3E%3Cpath%20d%3D'M30%2048c0%204-3%206-6%205%200-3%203-5%206-5z'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23c0392b'%3E%3Ccircle%20cx%3D'18'%20cy%3D'44'%20r%3D'1.8'%2F%3E%3Ccircle%20cx%3D'6'%20cy%3D'22'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20fill%3D'%23f6ecd0'%3E%3Ccircle%20cx%3D'14'%20cy%3D'40'%20r%3D'1'%2F%3E%3Ccircle%20cx%3D'40'%20cy%3D'54'%20r%3D'1'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
-.vn.vbl{left:-6px;bottom:-6px}.vn.vbr{right:-6px;bottom:-6px;transform:scaleX(-1)}.vn.vtl{left:-6px;top:-6px;transform:scaleY(-1)}.vn.vtr{right:-6px;top:-6px;transform:scale(-1,-1)}
 .bar i{position:relative}
 .bar i::after{content:"";position:absolute;left:2px;right:2px;top:1px;height:35%;border-radius:3px;background:rgba(255,240,200,.35)}
 .view.enter{animation:viewIn .3s cubic-bezier(.2,.8,.2,1)}
@@ -1055,7 +1056,7 @@ body{padding-inline:20px}
 #res::before{content:none}
 #res{padding-top:0;border-left:1px solid rgba(90,66,40,.45);padding-left:10px}
 #stage{display:block;grid-column:1;grid-row:2/5;min-height:0;container-type:size;padding:18px 0 4px}
-#stage #mapwrap{width:min(100%,(100vh - 210px)*15/11);width:min(100cqw - 10px,(100cqh - 30px)*15/11);margin:4px auto}/* the first width is for browsers without container units */
+#stage #mapwrap{--catx:34px;width:min(100%,(100vh - 210px)*15/11);width:min(100cqw - 10px,(100cqh - 30px)*15/11);margin:4px auto}/* the first width is for browsers without container units */
 #main{grid-column:2;grid-row:2}
 .troller{grid-column:2;grid-row:3}
 #tabs{grid-column:2;grid-row:4}
@@ -1132,9 +1133,10 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
    illuminated drop letter and sit on a pen flourish with green leaves; section headings get a red gem each side; chips are blue and gold */
 :root{--illum:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' preserveAspectRatio='none'%3E%3Cpath d='M1.2 1.6 58.6 1 59 58.7 1 58.9Z' fill='%237a1e14'/%3E%3Cpath d='M3.4 3.6 56.5 3.2 56.8 56.6 3.1 56.9Z' fill='%23e0b954'/%3E%3Cpath d='M5.6 5.8 54.4 5.5 54.5 54.4 5.4 54.6Z' fill='%2323386a'/%3E%3Cg fill='none' stroke='%23e9c766' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M8 52C11 44 7 37 13 31S12 18 9 14C13 15 15 11 13 8'/%3E%3Cpath d='M13 31c4 1 6-2 4-5s-5 0-3 2'/%3E%3Cpath d='M52 8C49 16 53 23 47 29S48 42 51 46C47 45 45 49 47 52'/%3E%3Cpath d='M47 29c-4-1-6 2-4 5s5 0 3-2'/%3E%3Cpath d='M10 9c4-2 9 0 12-3'/%3E%3Cpath d='M50 51c-4 2-9 0-12 3'/%3E%3Cpath d='M22 52c3-3 7-2 9-5'/%3E%3Cpath d='M38 8c-3 3-7 2-9 5'/%3E%3C/g%3E%3Cg fill='%235d8a3a' stroke='%232c4a1c' stroke-width='.5'%3E%3Cpath d='M9 14c-4-2-5-6-3-8 3 1 4 5 3 8z'/%3E%3Cpath d='M13 31c-4 0-6-3-5-6 3 0 5 3 5 6z'/%3E%3Cpath d='M8 52c-3-3-2-7 1-8 1 3 1 6-1 8z'/%3E%3Cpath d='M51 46c4 2 5 6 3 8-3-1-4-5-3-8z'/%3E%3Cpath d='M47 29c4 0 6 3 5 6-3 0-5-3-5-6z'/%3E%3Cpath d='M52 8c3 3 2 7-1 8-1-3-1-6 1-8z'/%3E%3Cpath d='M22 6c2-3 6-3 7-1-2 2-5 2-7 1z'/%3E%3Cpath d='M38 54c-2 3-6 3-7 1 2-2 5-2 7-1z'/%3E%3C/g%3E%3Cg fill='%23c0392b'%3E%3Ccircle cx='17' cy='44' r='1.4'/%3E%3Ccircle cx='43' cy='16' r='1.4'/%3E%3Ccircle cx='30' cy='50' r='1.1'/%3E%3Ccircle cx='30' cy='10' r='1.1'/%3E%3C/g%3E%3Cg fill='%23f6ecd0'%3E%3Ccircle cx='15' cy='20' r='.8'/%3E%3Ccircle cx='45' cy='40' r='.8'/%3E%3Ccircle cx='20' cy='9' r='.7'/%3E%3Ccircle cx='40' cy='51' r='.7'/%3E%3Ccircle cx='11' cy='40' r='.7'/%3E%3Ccircle cx='49' cy='20' r='.7'/%3E%3C/g%3E%3C/svg%3E");--flour:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27230%27 height=%2716%27 viewBox=%270 0 230 16%27%3E%3Cg fill=%27none%27 stroke=%27%23b8862a%27 stroke-width=%271.3%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M2 9C30 4 52 13 80 9S130 4 160 9S196 12 208 8c6-2 8-7 3-8c-4 0-5 4-2 5%27/%3E%3Cpath d=%27M58 10c3 3 9 4 11 1c1-3-3-4-4-2%27/%3E%3Cpath d=%27M128 6c-2-3-1-5 2-5%27/%3E%3C/g%3E%3Cg fill=%27%235d8a3a%27 stroke=%27%238a6418%27 stroke-width=%27.5%27%3E%3Cpath d=%27M34 6.5c4-4 9-4 11-2c-3 3-7 4-11 2z%27/%3E%3Cpath d=%27M96 9.5c4 3 9 4 11 2c-3-3-7-4-11-2z%27/%3E%3Cpath d=%27M150 7c3-4 8-5 10-3c-3 3-7 4-10 3z%27/%3E%3Cpath d=%27M180 10c3 2 7 3 9 1c-2-2-6-3-9-1z%27/%3E%3C/g%3E%3C/svg%3E");--gemR:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 22%27%3E%3Crect x=%273.6%27 y=%273.6%27 width=%2714.8%27 height=%2714.8%27 rx=%272.5%27 fill=%27%23d4a43a%27 stroke=%27%238a6418%27 stroke-width=%271.2%27 transform=%27rotate(45 11 11)%27/%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%274.4%27 fill=%27%23c0392b%27 stroke=%27%238a6418%27/%3E%3Ccircle cx=%279.5%27 cy=%279.5%27 r=%271.3%27 fill=%27%23fff%27 opacity=%27.85%27/%3E%3C/svg%3E")}
 .view .parch.card:not(.btile,.ucard,.goal,.ghead,.fixnote,.ppick,.asked,.hnote,.rrow,.bicons,.hpage *),.illumf{border:9px solid #23386a;border-image:linear-gradient(#23386a,#23386a) 1;margin:4px;box-shadow:0 0 0 2px #e0b954,0 0 0 4px #7a1e14,0 5px 12px 4px rgba(0,0,0,.55),inset 0 0 0 2px #e0b954,inset 0 0 26px rgba(120,80,30,.5),inset 0 0 2px rgba(60,35,10,.7)}
-/* the four corner vines, shared by the big cards and the event cards */
+/* the four small corner vines of the pennant lists, the naming card and the end screen */
 :root{--vines:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 60%27%3E%3Cg transform=%27translate(0 60) scale(1 -1)%27%3E%3Cg fill=%27none%27 stroke=%27%23e9c766%27 stroke-width=%271.6%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M4 56C8 44 4 36 12 30S12 16 8 10%27/%3E%3Cpath d=%27M12 30c4 1 6-2 4-5s-5 0-3 2%27/%3E%3Cpath d=%27M4 56C16 52 24 56 30 48S44 48 50 52%27/%3E%3Cpath d=%27M30 48c-1-4 2-6 5-4s0 5-2 3%27/%3E%3C/g%3E%3Cg fill=%27%235d8a3a%27 stroke=%27%232c4a1c%27 stroke-width=%27.5%27%3E%3Cpath d=%27M8 10c-4-2-5-6-3-8 3 1 4 5 3 8z%27/%3E%3Cpath d=%27M12 30c-4 0-6-3-5-6 3 0 5 3 5 6z%27/%3E%3Cpath d=%27M50 52c2 3 6 4 8 2-1-3-5-4-8-2z%27/%3E%3Cpath d=%27M30 48c0 4-3 6-6 5 0-3 3-5 6-5z%27/%3E%3C/g%3E%3Cg fill=%27%23c0392b%27%3E%3Ccircle cx=%2718%27 cy=%2744%27 r=%271.8%27/%3E%3Ccircle cx=%276%27 cy=%2722%27 r=%271.4%27/%3E%3C/g%3E%3Cg fill=%27%23f6ecd0%27%3E%3Ccircle cx=%2714%27 cy=%2740%27 r=%271%27/%3E%3Ccircle cx=%2740%27 cy=%2754%27 r=%271%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/40px 40px no-repeat,url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 60%27%3E%3Cg transform=%27translate(60 60) scale(-1 -1)%27%3E%3Cg fill=%27none%27 stroke=%27%23e9c766%27 stroke-width=%271.6%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M4 56C8 44 4 36 12 30S12 16 8 10%27/%3E%3Cpath d=%27M12 30c4 1 6-2 4-5s-5 0-3 2%27/%3E%3Cpath d=%27M4 56C16 52 24 56 30 48S44 48 50 52%27/%3E%3Cpath d=%27M30 48c-1-4 2-6 5-4s0 5-2 3%27/%3E%3C/g%3E%3Cg fill=%27%235d8a3a%27 stroke=%27%232c4a1c%27 stroke-width=%27.5%27%3E%3Cpath d=%27M8 10c-4-2-5-6-3-8 3 1 4 5 3 8z%27/%3E%3Cpath d=%27M12 30c-4 0-6-3-5-6 3 0 5 3 5 6z%27/%3E%3Cpath d=%27M50 52c2 3 6 4 8 2-1-3-5-4-8-2z%27/%3E%3Cpath d=%27M30 48c0 4-3 6-6 5 0-3 3-5 6-5z%27/%3E%3C/g%3E%3Cg fill=%27%23c0392b%27%3E%3Ccircle cx=%2718%27 cy=%2744%27 r=%271.8%27/%3E%3Ccircle cx=%276%27 cy=%2722%27 r=%271.4%27/%3E%3C/g%3E%3Cg fill=%27%23f6ecd0%27%3E%3Ccircle cx=%2714%27 cy=%2740%27 r=%271%27/%3E%3Ccircle cx=%2740%27 cy=%2754%27 r=%271%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 100% 0/40px 40px no-repeat,url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 60%27%3E%3Cg transform=%27%27%3E%3Cg fill=%27none%27 stroke=%27%23e9c766%27 stroke-width=%271.6%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M4 56C8 44 4 36 12 30S12 16 8 10%27/%3E%3Cpath d=%27M12 30c4 1 6-2 4-5s-5 0-3 2%27/%3E%3Cpath d=%27M4 56C16 52 24 56 30 48S44 48 50 52%27/%3E%3Cpath d=%27M30 48c-1-4 2-6 5-4s0 5-2 3%27/%3E%3C/g%3E%3Cg fill=%27%235d8a3a%27 stroke=%27%232c4a1c%27 stroke-width=%27.5%27%3E%3Cpath d=%27M8 10c-4-2-5-6-3-8 3 1 4 5 3 8z%27/%3E%3Cpath d=%27M12 30c-4 0-6-3-5-6 3 0 5 3 5 6z%27/%3E%3Cpath d=%27M50 52c2 3 6 4 8 2-1-3-5-4-8-2z%27/%3E%3Cpath d=%27M30 48c0 4-3 6-6 5 0-3 3-5 6-5z%27/%3E%3C/g%3E%3Cg fill=%27%23c0392b%27%3E%3Ccircle cx=%2718%27 cy=%2744%27 r=%271.8%27/%3E%3Ccircle cx=%276%27 cy=%2722%27 r=%271.4%27/%3E%3C/g%3E%3Cg fill=%27%23f6ecd0%27%3E%3Ccircle cx=%2714%27 cy=%2740%27 r=%271%27/%3E%3Ccircle cx=%2740%27 cy=%2754%27 r=%271%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 100%/40px 40px no-repeat,url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 60 60%27%3E%3Cg transform=%27translate(60 0) scale(-1 1)%27%3E%3Cg fill=%27none%27 stroke=%27%23e9c766%27 stroke-width=%271.6%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M4 56C8 44 4 36 12 30S12 16 8 10%27/%3E%3Cpath d=%27M12 30c4 1 6-2 4-5s-5 0-3 2%27/%3E%3Cpath d=%27M4 56C16 52 24 56 30 48S44 48 50 52%27/%3E%3Cpath d=%27M30 48c-1-4 2-6 5-4s0 5-2 3%27/%3E%3C/g%3E%3Cg fill=%27%235d8a3a%27 stroke=%27%232c4a1c%27 stroke-width=%27.5%27%3E%3Cpath d=%27M8 10c-4-2-5-6-3-8 3 1 4 5 3 8z%27/%3E%3Cpath d=%27M12 30c-4 0-6-3-5-6 3 0 5 3 5 6z%27/%3E%3Cpath d=%27M50 52c2 3 6 4 8 2-1-3-5-4-8-2z%27/%3E%3Cpath d=%27M30 48c0 4-3 6-6 5 0-3 3-5 6-5z%27/%3E%3C/g%3E%3Cg fill=%27%23c0392b%27%3E%3Ccircle cx=%2718%27 cy=%2744%27 r=%271.8%27/%3E%3Ccircle cx=%276%27 cy=%2722%27 r=%271.4%27/%3E%3C/g%3E%3Cg fill=%27%23f6ecd0%27%3E%3Ccircle cx=%2714%27 cy=%2740%27 r=%271%27/%3E%3Ccircle cx=%2740%27 cy=%2754%27 r=%271%27/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 100% 100%/40px 40px no-repeat}
-.view .parch.card:not(.btile,.ucard,.goal,.ghead,.fixnote,.ppick,.asked,.hnote,.rrow,.bicons,.hpage *)::after,.illumf::after{content:"";position:absolute;inset:-15px;z-index:1;pointer-events:none;background:var(--vines),repeating-linear-gradient(90deg,transparent 0 14px,rgba(246,236,208,.75) 14px 15.5px,transparent 15.5px 30px,rgba(192,57,43,.9) 30px 31.5px) 6px 9px/calc(100% - 12px) 2px no-repeat,repeating-linear-gradient(90deg,transparent 0 14px,rgba(246,236,208,.75) 14px 15.5px,transparent 15.5px 30px,rgba(192,57,43,.9) 30px 31.5px) 6px calc(100% - 9px)/calc(100% - 12px) 2px no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.view .parch.card:not(.btile,.ucard,.goal,.ghead,.fixnote,.ppick,.asked,.hnote,.rrow,.bicons,.hpage *)::after,.illumf::after{content:"";position:absolute;inset:-16px;z-index:1;pointer-events:none;background:var(--edge,none)}
+.view .parch.card:not(.btile,.ucard,.goal,.ghead,.fixnote,.ppick,.asked,.hnote,.rrow,.bicons,.hpage *)::before{display:none}
 .view .bhead h3::first-letter,.illum .bhead h3::first-letter,.view .rp .rfold>span:first-child::first-letter{float:left;font-family:var(--f-title);font-weight:700;font-size:1.25em;line-height:1;margin:-.06em .12em 0 0;padding:.1em .2em .04em;color:#f8ecc6;background:var(--illum) center/100% 100% no-repeat;text-shadow:0 0 2px #7a1e14,1px 1px 0 #7a1e14,-1px -1px 0 #7a1e14;box-shadow:1px 2px 3px rgba(40,20,5,.35)}
 .view .rp .rfold:not(.open)>span:first-child::first-letter{float:none;margin-right:.08em}
 .view .rp .rfold>span:first-child{display:block}
@@ -1180,15 +1182,15 @@ figcaption .role{display:block;font-size:13px;font-style:italic;color:var(--ink2
 .seals .lean{display:block;white-space:nowrap;font-size:11px;font-style:italic;color:var(--ink2);text-transform:none;letter-spacing:0}
 
 /* THE PAGE TEMPLATE (illumPage in 10-screen.js, 2026-11-20, his ask: "a design template so going forward it's part of the design").
-   Every pop-up page (a sheet in #binfo) built with illumPage wears the card look: the book-of-hours border with vines, the title's
-   illuminated drop letter on the gold divider, a painted picture in the map's frame (bookb + vine corners), red-gem section headings
+   Every pop-up page (a sheet in #binfo) built with illumPage wears the card look: the painted border (10-border.js), the title's
+   illuminated drop letter on the gold divider, a painted picture in a thin gold line (bookb), red-gem section headings
    (h2.hh), and Maud's word at the foot (vend). Cards inside the page stay plain. */
 .sheet.illum{gap:12px}
 /* the page template's corner close (illumPage): above the corner ornaments, clear of the title's seal */
 .sheet.illum{position:relative}.sheet.illum>.ix{position:absolute;top:2px;right:2px;z-index:3;width:40px;height:40px;padding:0;border:0;background:none;box-shadow:none;font:26px/1 var(--f-body);color:#7a5a32;cursor:pointer}.illumf{position:relative;width:auto;max-width:520px}
 .sheet.illum .bhead h3{font-family:var(--f-display);font-weight:400;font-size:24px;margin:0;flex:1;min-width:0;text-align:left}
 .sheet.illum .kind{margin-bottom:-6px}
-.ihead{padding:7px;width:min(100%,400px);box-sizing:border-box;justify-self:center}.ihead>svg{display:block;width:100%;height:auto;border-radius:2px}
+.ihead{width:min(100%,400px);box-sizing:border-box;justify-self:center}.ihead>svg{display:block;width:100%;height:auto;border-radius:2px}
 .illum h2.hh{margin:6px 0 0;font-size:18px}
 /* the Crusade Roll (crusRollHTML): a road of cards, a shield at each stop */
 .croad{position:relative;margin:2px 0 0;padding-left:34px}
@@ -1423,7 +1425,7 @@ button.vwn{padding-top:20cqw;margin-top:-20cqw;min-width:21cqw}
 /* a short computer window (the itch.io box, 940x620): the poster picture smaller and the Maud line and dividers left out, so Found the hold shows */
 @media (min-width:900px) and (min-height:500px) and (orientation:landscape) and (max-height:760px){#start .stf .stpic .stsky{height:122px}#startMaud,.stsky .tt .dv{display:none}.stsky .tt .title{font-size:38px}#start .illumf.stf{margin-block:4px}}
 /* short windows (a small phone, the itch.io box): the painted header smaller and the extras left out, so Next and Take the high seat stay in view as before */
-@media (max-height:700px){#start .stf .ihead{width:min(100%,230px);padding:5px}#start .stf>.sheet.illum{padding-block:8px;gap:5px}#start .stf .spage{gap:5px}#start .stf .vend:not(#startMaud),#start .stf .sigtip,#start .stf .kind{display:none}#start .stf .fpt .pt{width:84px;height:84px}#start .stf .bhead h3{font-size:21px}#start .stf h2.hh{margin-top:2px;font-size:16px}}
+@media (max-height:700px){#start .stf .ihead{width:min(100%,230px)}#start .stf>.sheet.illum{padding-block:8px;gap:5px}#start .stf .spage{gap:5px}#start .stf .vend:not(#startMaud),#start .stf .sigtip,#start .stf .kind{display:none}#start .stf .fpt .pt{width:84px;height:84px}#start .stf .bhead h3{font-size:21px}#start .stf h2.hh{margin-top:2px;font-size:16px}}
 @media (max-height:700px){#start .stf .stpic .stsky{height:122px}#startMaud{display:none}.stsky .tt .title{font-size:38px}}
 .stsky .tt .eyebrow{white-space:nowrap}@media (max-width:380px){.stsky .tt .eyebrow{font-size:12.5px;letter-spacing:.08em}}
 
@@ -1512,7 +1514,7 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 /* the hall's picture as a prepared image (HPLATE, 10-hall.js): the image, and over it the picture's flames and lettering alone (hallFx) */
 .gh .ghimg{display:block;width:100%;height:auto}
 .gh svg.ghfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-#mapwrap.hzon{overflow:hidden;overflow:clip;overflow-clip-margin:7px}/* the corner vines hang 6px outside */
+#mapwrap.hzon{--edgecat:none;overflow:hidden;overflow:clip;overflow-clip-margin:7px}/* the border and its snow stand 7px outside; the cat leaves for the length of the glide */
 .gh{touch-action:pan-y}
 .gdoor{position:absolute;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:0 0 2px;border:0;background:none;color:#fbeecb;font:400 12px var(--f-display);letter-spacing:.06em;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.9);-webkit-tap-highlight-color:transparent}
 /* ---------- the person page (in the pennant list's frame, #penl; 10-hall.js) ---------- */
@@ -1840,7 +1842,7 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
   body:has(#modal .sheet.halfsheet) .roller.troller{visibility:hidden}
 }
 /* Living Dynasty Tapestry (08-story.js tapestryHTML, 08-dynasty-art.js DYNBG/DYNPT) */
-.ihead:has(.dyntap){width:min(100%,440px)!important;padding:6px}
+.ihead:has(.dyntap){width:min(100%,440px)!important}
 .bookwrap{max-width:416px!important}
 .sheet.tree-sheet.booktap{display:block!important;width:100%!important;background:linear-gradient(180deg,#f3e8ce 0%,#e7d6b2 100%)!important;border:2px solid #9c793a!important;border-radius:10px!important;padding:0!important;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.6)!important;color:#2a1b10}
 .bthead{width:100%;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:linear-gradient(180deg,#efe0bd,#e1cba0);border-bottom:1.5px solid #b59252}
@@ -2013,7 +2015,7 @@ img.dyn-pt.dyn-wait{background:radial-gradient(circle,#f3e5c2,#dcc594);opacity:.
   <div id="stage"></div>
   <main id="main">
     <section id="v-hold" class="view">
-      <div id="mapwrap"><canvas id="map" width="840" height="616" aria-label="Map of the hold"></canvas><i class="vn vtl"></i><i class="vn vtr"></i><i class="vn vbl"></i><i class="vn vbr"></i><button id="mapzoom" hidden aria-label="Zoom out">1×</button></div>
+      <div id="mapwrap"><canvas id="map" width="840" height="616" aria-label="Map of the hold"></canvas><button id="mapzoom" hidden aria-label="Zoom out">1×</button></div>
       <style id="jtpics"></style>
       <div id="mwarn"></div>
       <div id="wrow"></div>
@@ -2307,7 +2309,7 @@ function dateStr(){return `${SEASONS[seasonIdx()]} ${doy()%DPS+1}, ${yearNum()}`
 // 2026-12-18; its counts start with app- so the two stay apart), so never in tests, the phone link or a local copy; a lost ping is fine
 const CNT=typeof location==='undefined'?'':/(^|[.])itch[.](zone|io)$/.test(location.hostname||'')?'itch':/^emberholt[.]github[.]io$/.test(location.hostname||'')?'app':'';
 // the version being made, stamped by build.js (newest in docs/versions.md + 1); sent as each count's referrer, so goat.js --by-version splits counts by version
-const GAMEV='119';
+const GAMEV='120';
 // b: send as a beacon, which still goes out while the page is being hidden or closed
 function tally(p,b){if(!CNT)return;try{const c=window.screen||{},u='https://seratur.goatcounter.com/count?e=true&p='+encodeURIComponent((CNT==='app'?'app-':'')+p)+'&r='+encodeURIComponent('v'+GAMEV)+'&s='+encodeURIComponent([c.width|0,c.height|0,window.devicePixelRatio||1].join(','))+'&rnd='+Math.random();if(b&&navigator.sendBeacon&&navigator.sendBeacon(u))return;new Image().src=u}catch(e){}}
 // once per hold (kept in the save as G.tl): the first time a tab is opened, the hold starves or freezes, or a kind of event card shows
@@ -10340,7 +10342,7 @@ EVENTS.push(
    - how a war ends (part 3): the victory card evPwWin (vassal, take the seat: seatOk, seatKin, seatFam, evPwSeat with a Rising family's pick (famSeatPicks); burn: burnSp, evPwBurn; gold), defeats (pwCrush, pwKnee, CRUSHW, evPwLose: gold, your knee, or on Hard the end, cqConquered), cqWin, cqSeat (the exiles rv.ex), cqBurn (ashes rv.burnt), rwarStop
    - vassals both ways (part 3): loyWord, trbAmt, ovTrb, rvWild and rvFree (every neighbour picker), loyDrift, loyWhy, cqSeason, vasSeason, cqYear (tribute), vasFree, ovTake, ovFree, the oath that dies with a ruler (ovKey, oathSeason, evOathEnd), pwMarch, cqCard (rv.pend: evVasRise a rising, evDwDeclare a war on you, dwSeason), cqResume (from tick); the exiles' letters EXLET, exLetter, exSeason; newcomers in the ashes NEWLET, vNew (rv.gen)
    - the full vassal game (part 4): the tribute dial (TRBK, TRBN, trbLv), spears (vasSpear, vasHelpers, vasHelp, pwVas), wards (folkN, wardOf, wardRow, wardAge, wardKin, REL,
-     wardTake, wardHome, wardLost, wardSeason), the warning card (WARNIN, evVasWarn), your overlord's call (ovWar, ovCallSeason, vasRide, evOvCall, ovSend), the exiles'
+     wardTake, wardHome, wardLost, wardStay, wardSeason), the warning card (WARNIN, evVasWarn), your overlord's call (ovWar, ovCallSeason, vasRide, evOvCall, ovSend), the exiles'
      return (rvExWho, rvExSeason, rvExThem, rvExSeat, evRvExBack, EXB1, EXB2, EXB2G, EXB3, rvExFight, evRvExFight, rvExHold, rvExWin), your kin's seat breaking away
      (heldAim, heldSeason, KINHN, kinHouse, evHeldBreak, BRKLET, heldBreak); a free farmstead moving into the ashes (LANDNEW, in vNew)
    - the valley as a whole (part 5): neighbours conquering each other (NBYR, NBOUT, nbOv, nbHd, nbPick, nbWin, nbSeat, nbBurn, nbLoose, nbFree, nbYear, nbVasSeason,
@@ -11875,7 +11877,7 @@ function vFreshHouse(i){const rs=rivals(),rv=rs[i],used=[G.house].concat(rs.map(
 // the row becomes another house (ashes settled; a coup or a break-away from valley scheming part 2): new name and banner, gen up (agents and valley ties end),
 // its deeds and old lords forgotten, fresh numbers (vInit), its families gone; keep: the keys a coup or break-away carries over (ov loy trb ovd ovr nov nloy novd ex peace fm)
 const VREN=['burnt','nwd','ov','loy','trb','held','ex','peace','lr','ldm','lsp','vl','pend','dfs','ovd','ovr','tpn','wn','trbc','rdd','exb','bkn','kin','wid','nov','nloy','novd','nhb','bbh','cause','hush','trc','trh','lass','fm','lcl','ncl'];
-function vRename(i,house,sig,keep){const rv=rivals()[i];(rv.oh||(rv.oh=[])).push(rv.house);rv.house=house;rv.sig=sig;rv.gen=(rv.gen||0)+1;rv.hx={};rv.past=[];rv.intel=0;rv.gift=0;rv.dem=0;
+function vRename(i,house,sig,keep){const rv=rivals()[i],wd=wardOf(rv);if(wd)wardStay(wd,rv);(rv.oh||(rv.oh=[])).push(rv.house);rv.house=house;rv.sig=sig;rv.gen=(rv.gen||0)+1;rv.hx={};rv.past=[];rv.intel=0;rv.gift=0;rv.dem=0;
   for(const k of VREN)if(!(keep||[]).includes(k))delete rv[k];
   rv.vh=null;vInit(rv,i);G.mem=mems().filter(m=>m.ri!==i);if(G.vr&&G.vr.p)for(const k in G.vr.p)if(G.vr.p[k])delete G.vr.p[k]['r'+rv.id];valGone(rv)}
 function vNew(i){const rs=rivals(),rv=rs[i],old=rv.house,{house,sig,fl}=vFreshHouse(i);
@@ -11947,9 +11949,11 @@ function wardLost(s,how){const rv=wardRow(s);s.wardOut=1;if(!rv)return;const i=r
     if(rv.ov==='p'&&!G.pw&&!rs1()){rv.pend='rise';rv.dfs=0;queueEvent(cqCard(i))}else if(rv.ov==='p')rv.dfs=2}
   else{if(rv.ov==='p')rv.loy=clamp((rv.loy||0)-30,0,100);moveAtt(rv,-25);annal(`${s.name}, ward of House ${rv.house}, dies in the care of House ${G.house}.`,'bad');
     log(`House ${rv.house} is told that ${s.name}, their heir and your ward, is dead. ${lordOf(rv)} does not answer the letter.`,'bad',true)}}
+// a ward whose own house is gone (ashes, held by another, or its seat taken by a new house: vRename) stays on as one of your folk
+function wardStay(s,rv){if(rv&&rv.wid===s.id)delete rv.wid;delete s.ward;life(s,'Stays on in the hall of House '+G.house+', having no other home now.')}
 // each season: wards turn sixteen, or the oath that brought them is over
 function wardSeason(){for(const s of G.settlers.slice()){if(s.ward==null||s.wardOut)continue;const rv=wardRow(s);
-  if(!rv||rv.burnt||rv.held){delete s.ward;life(s,'Stays on in the hall of House '+G.house+', having no other home now.');continue}
+  if(!rv||rv.burnt||rv.held||rv.wid!==s.id){wardStay(s,rv);continue}
   if((G.day-s.born)/DPY>=16-DPS/DPY)wardHome(rv,s,'grown');else if(rv.ov!=='p')wardHome(rv,s,'free')}}// grown: sixteen by the next season
 // the warning card: a vassal turns Defiant. Its rising waits a season (vasSeason)
 const WARNIN=[rv=>`A pedlar from House ${rv.house} lets slip that ${lordOf(rv)} has been counting spears, and counting them again, and humming.`,
@@ -17869,6 +17873,73 @@ const hang=(v,f,si)=>{try{$('#top').style.setProperty(v,'url('+f(si)+')')}catch(
 // one after the other and a moment later, so the turn of the season (when the map changes too) does not stutter
 const dress=si=>{if(typeof Path2D==='undefined')return;setTimeout(()=>{hang('--bvine',vine,si);setTimeout(()=>hang('--bcorn',corners,si),60)},60)};
 return {pic,dress,SEA,leaf,stem,names:Object.keys(A)}})();
+/* Contents of 10-border.js: the border round the map, the pages and the big cards (his picks 2026-12-29: today's blue, gold and red redrawn by hand, "animals on the map only", a rose at each corner elsewhere)
+   - BORDER: side (red edge, gold, plain blue, gold), bend (a corner: two sides cut on the slant so the lines turn, and the vine), rose, BEAST (fox, hare, owl, badger in gold rings) and cat, both on the map only
+   - dress(si) paints it for the season (called where the top bar's vine is, 10-screen.js) and hangs it as two lists of pictures, --edge and --edgemap, and the cat, --edgecat, that style.css lays over the plain band
+   - Looks only: its own dice (R), never the game's. The band is 15px and lies on the plain blue band of style.css, so nothing moves when it is painted.
+   - More: docs/screens.md (The border). Names: docs/where.md. Keep this list true when a section is added or moved. */
+const BORDER=(()=>{
+const B=15,C=66,E=3,L=200,Z=3,CAT=14,INK='#2d1c10',GOLD='#e9b949',LIT='#fff0b0';// the band, a corner's picture, room outside it (snow), a side's length before it is stretched, pixels to a unit, the cat's height over the edge
+const sm=(...a)=>FOLK.sm(...a),el=(...a)=>FOLK.el(...a);
+let sd=1;const R=()=>{sd=(sd+0x6D2B79F5)|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},J=a=>(R()-.5)*2*a;
+const sheet=(w,h)=>{const cv=document.createElement('canvas');cv.width=w*Z;cv.height=h*Z;const c=cv.getContext('2d',{willReadFrequently:true});c.setTransform(Z,0,0,Z,0,0);return [cv,c]};
+const ln=(c,p,w,k)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.stroke(sm(p,1,.2))},dot=(c,x,y,r,k,s)=>{c.fillStyle=k;c.fill(el(x,y,r,s||r))};
+const pc=(c,P,k,q)=>{c.strokeStyle=INK;c.lineWidth=1.7;c.lineJoin=c.lineCap='round';c.stroke(P);FOLK.brush(c,Z,1,-40,8,[-90,-90,400,400]).piece(P,k,{sh:0,e:.1,...q})};// inked round, then painted
+/* ---- one side, n long: u along it, v from the outer edge in. The lines shake a little and close true at both ends, so sides and corners meet ---- */
+function side(c,n){const e=(v,k,w)=>{const P=[[-4,v],[0,v]];for(let u=11;u<n-6;u+=11)P.push([u,v+J(.1)]);P.push([n,v],[n+4,v]);ln(c,P,w,k)};
+  c.fillStyle=INK;c.fillRect(-4,-.2,n+8,B+.4);c.fillStyle='#243d78';c.fillRect(-4,3,n+8,B-4);
+  for(let i=0;i<n/9;i++)dot(c,12+R()*(n-24),5+R()*(B-9),6+R()*6,R()<.5?'rgba(84,122,196,.07)':'rgba(12,20,60,.08)',1+R()*1.4);
+  c.fillStyle='rgba(8,14,46,.42)';c.fillRect(-4,4,n+8,1.7);
+  e(1.1,'#a32c1e',1.7);e(.75,'#cf5a41',.4);
+  for(const v of [3.1,B-1.3]){e(v,INK,2.45);e(v,GOLD,1.65);e(v-.4,LIT,.55);e(v+.7,'#a8742a',.4)}}
+const snow=(c,x0,x1)=>{const P=[[x0,1.4,1],[x0+3,-1]];for(let x=x0+10;x<x1-5;x+=8)P.push([x,-1.6+J(.8)]);P.push([x1,-1.6,1],[x1,1.6,1]);for(let x=x1-8;x>x0+6;x-=8)P.push([x,1.6+J(1.2)]);c.fillStyle='#f1f5f8';c.fill(sm(P))};
+/* ---- the vine: gold, heavy at the corner and gone within a few inches ---- */
+function gold(c,P,w0,w1){const n=P.length*10,Q=[],at=(t,k)=>{const q=t*(P.length-1),i=Math.min(P.length-2,q|0),u=q-i,a=P[Math.max(0,i-1)][k],b=P[i][k],d=P[i+1][k],e=P[Math.min(P.length-1,i+2)][k];return .5*(2*b+(d-a)*u+(2*a-5*b+4*d-e)*u*u+(3*b-a-3*d+e)*u*u*u)};
+  for(let i=0;i<=n;i++)Q.push([at(i/n,0),at(i/n,1)]);c.lineCap='round';
+  for(const [k,f,d] of [[INK,w=>w+1.5,0],[GOLD,w=>w,0],[LIT,w=>w*.3,-.3]]){c.strokeStyle=k;for(let i=0;i<n;i++){c.lineWidth=f(w0+(w1-w0)*i/n);c.beginPath();c.moveTo(Q[i][0],Q[i][1]+d);c.lineTo(Q[i+1][0],Q[i+1][1]+d);c.stroke()}}}
+function vine(c,si,low){const m=B/2+.9,[p,q]=AIMART.SEA[si],b={c,...FOLK.brush(c,Z,1,-6,8,[-60,-60,130,130])},both=f=>{for(const t of [0,1]){c.save();if(t)c.transform(0,1,1,0,0,0);f(t);c.restore()}};
+  both(()=>{gold(c,[[m,m],[19,m+2],[30,m-2],[42,m+1.6],[54,m-1.2],[62,m+.6]],2.1,.7);if(!low)gold(c,[[21,m+2],[25,m+8],[31,m+11.4],[35.6,m+9.4],[34,m+6.8]],1.5,.8)});// a curl comes in over the page, but not at the foot, where words scroll by
+  both(()=>{AIMART.leaf(b,31,m-1.6,-.42,11,q);AIMART.leaf(b,44,m+1.4,.5,10,p);AIMART.leaf(b,55,m-.8,-.3,8.5,q);if(!low){dot(c,35.4,m+8.6,1.75,INK);dot(c,35.4,m+8.6,1.2,si===3?'#eef3f6':'#d2412c');dot(c,35,m+8.2,.4,'rgba(255,240,220,.8)')}})}
+function rose(c,si){const X=B/2+1.5,b={c,...FOLK.brush(c,Z,1,-6,8,[-60,-60,130,130])};AIMART.leaf(b,X+3,X+3,.785,12,AIMART.SEA[si][0]);
+  for(const [d,r,k,h,a0] of [[4.3,3.2,'#c23a28','#dc6048',.3],[2.1,1.6,'#f4e6c0','#fffaea',.93]]){const at=f=>{for(let a=0;a<5;a++){const t=a/5*Math.PI*2+a0;f(X+Math.cos(t)*d,X+Math.sin(t)*d)}};
+    at((x,y)=>dot(c,x,y,r+.85,INK));at((x,y)=>{dot(c,x,y,r,k);dot(c,x-.4,y-.5,r*.55,h,r*.5)})}
+  dot(c,X,X,1.7,INK);dot(c,X,X,1.2,'#f0bc3c')}
+/* ---- who sits in the corners of the map: a face each, about 18 across, looking at you ---- */
+const eyes=(c,d,y,r)=>{for(const x of [-d,d]){dot(c,x,y,r,INK,r*1.1);dot(c,x-r*.3,y-r*.35,r*.32,'#fff')}},nose=(c,y,k,w)=>{c.fillStyle=k;c.fill(sm([[-w,y-w*.5],[0,y-w*.7],[w,y-w*.5],[0,y+w*.8]]))};
+const BEAST=[
+c=>{const f='#d9722c';for(const m of [-1,1]){pc(c,sm([[m*2,-6,1],[m*8.4,-11.8,1],[m*8.8,-2,1]]),f,{x:0,w:12});c.fillStyle='#4a2a1c';c.fill(sm([[m*5.4,-7,1],[m*7.6,-9.8,1],[m*7.6,-5,1]]))}// the fox
+  pc(c,sm([[-8.8,-3],[-5,-7.2],[5,-7.2],[8.8,-3],[7,2.6],[0,8.6],[-7,2.6]]),f,{x:0,w:11,in:()=>{c.fillStyle='#f8ead0';for(const m of [-1,1])c.fill(sm([[m*9,-1],[m*4.6,.6],[0,5],[m*2,9],[m*9,6]]))}});eyes(c,3.7,-1.6,1.2);nose(c,6.6,INK,1.8)},
+c=>{const f='#b0885c';c.translate(0,2.2);c.scale(.94,.94);for(const m of [-1,1]){pc(c,sm([[m*.6,-4],[m*1.6,-12],[m*4.4,-14.4],[m*6.2,-10],[m*4.8,-3]]),f,{x:0,w:10});c.fillStyle='#e8b49a';c.fill(sm([[m*2.4,-5],[m*3,-11],[m*4.4,-12],[m*4.8,-9],[m*3.8,-5]]))}// the hare
+  pc(c,sm([[-7.4,0],[-5.4,-5.4],[0,-6.8],[5.4,-5.4],[7.4,0],[6,5.6],[0,8],[-6,5.6]]),f,{x:0,w:10,in:()=>dot(c,0,5,4.6,'#f3e4c6',3.6)});eyes(c,3.9,-.6,1.4);nose(c,2.7,'#c4584a',1.4);ln(c,[[0,3.6],[0,5]],.7,INK);c.fillStyle='#fffbe8';c.fillRect(-1.1,5,2.2,2.2);ln(c,[[-1.1,5],[-1.1,7.2],[1.1,7.2],[1.1,5]],.5,INK)},
+c=>{pc(c,sm([[-7.4,-9.4,1],[-3,-7.8],[3,-7.8],[7.4,-9.4,1],[8.8,0],[5.4,7.6],[-5.4,7.6],[-8.8,0]]),'#9a6e40',{x:0,w:11,in:()=>dot(c,0,7,5.4,'#ead6ab',4)});// the owl
+  for(const x of [-3.6,3.6]){dot(c,x,-1.2,4.2,INK);dot(c,x,-1.2,3.5,'#f6e8c2');dot(c,x*.9,-1,1.9,INK);dot(c,x*.9-.6,-1.7,.6,'#fff')}pc(c,sm([[-1.5,1,1],[1.5,1,1],[0,4.8,1]]),'#e6a52e',{x:0,w:3})},
+c=>{for(const m of [-1,1])pc(c,el(m*6.6,-5.4,2.6,2.6),'#4a4640',{x:0,w:12});// the badger
+  pc(c,sm([[-8.4,-1],[-5.6,-6.6],[0,-8],[5.6,-6.6],[8.4,-1],[5,5],[0,8.4],[-5,5]]),'#f2ead6',{x:0,w:11,in:()=>{c.fillStyle='#3f3a36';for(const m of [-1,1])c.fill(sm([[m*2,-9],[m*6.4,-7],[m*6.6,-.6],[m*3.2,5.4],[m*1.8,.4]]))}});for(const x of [-3.9,3.9]){dot(c,x,-1,1.7,'#fff');dot(c,x,-.8,1.15,INK)}nose(c,6.3,INK,2)}];
+function ring(c,i){const r=12;dot(c,0,0,r+.9,INK);dot(c,0,0,r,'#e6b549');c.fillStyle='#b67f2c';c.fill(sm([[r*.72,-r*.72],[r,0],[r*.7,r*.72],[0,r],[-r*.72,r*.7],[0,r*.55],[r*.55,0]]));c.strokeStyle='#fbe6a0';c.lineWidth=.8;c.beginPath();c.arc(0,0,r-.9,3.3,4.9);c.stroke();
+  dot(c,0,0,r-2.6,INK);dot(c,0,0,r-3.2,i===1||i===2?'#3f6b3c':'#96301f');for(let a=0;a<8;a++){const t=a/8*Math.PI*2+.39;dot(c,Math.cos(t)*(r-1.3),Math.sin(t)*(r-1.3),.6,'#8a5a1e')}
+  c.save();c.translate(0,.7);c.scale(.9,.9);BEAST[i](c);c.restore()}
+/* ---- the cat, asleep on the map's upper edge with its tail over the side ---- */
+function cat(){const [cv,c]=sheet(38,28),f='#d98a3d',d='#a85c22',w='#f6e3c0';c.translate(20,CAT+.6);
+  pc(c,sm([[-13,-3],[-17,0],[-18,6],[-15.4,10],[-12.6,8.4],[-14.6,5.6],[-13.4,2.4],[-9,1]]),f,{x:-15,w:6,in:()=>{for(const y of [2.4,5.6])ln(c,[[-20,y],[-10,y+1]],1.3,d)}});
+  pc(c,sm([[-14,0],[-13.4,-6],[-7,-10.4],[1,-10.6],[8,-7],[10,-1],[6,.8],[-8,1]]),f,{x:-2,w:15,in:()=>{for(const x of [-9,-5,-1])ln(c,[[x,-12],[x+1.6,-8],[x+1,-5]],1.5,d)}});
+  pc(c,sm([[2.4,-3],[1.8,-8],[2.4,-12.4,1],[5.8,-9.6],[9.2,-9.7],[12.6,-12.2,1],[13.2,-7],[12.4,-2],[8,.6],[4,0]]),f,{x:8,w:8,in:()=>{for(const x of [6,7.8,9.6])ln(c,[[x,-10],[x,-7.8]],1,d);dot(c,7.9,-1.4,3.2,w,2.4)}});
+  for(const x of [5.2,10.6])ln(c,[[x-1.2,-4.8],[x,-4],[x+1.2,-4.8]],.9,INK);dot(c,7.9,-3.1,.95,'#b4493a',.7);pc(c,sm([[1,-1],[5,-2],[6,.6],[2,1.4]]),w,{x:3,w:4});return cv.toDataURL()}
+/* ---- the pictures: a corner (0 to 3: top left, top right, foot left, foot right), a side (top, foot, left, right) ---- */
+function bend(i,si,map){const [cv,c]=sheet(C+E,C+E),x=i&1,y=i>1;c.save();if(x){c.translate(C+E,0);c.scale(-1,1)}if(y){c.translate(0,C+E);c.scale(1,-1)}c.translate(E,E);
+  c.save();c.beginPath();c.rect(-.2,-.2,C+E,C+E);c.clip();side(c,C);c.save();c.beginPath();c.moveTo(-E,-E);c.lineTo(C+E,C+E);c.lineTo(-E,C+E);c.clip();c.transform(0,1,1,0,0,0);side(c,C);c.restore();c.restore();
+  vine(c,si,y&&!map);if(!map)rose(c,si);c.restore();
+  if(si===3&&!y){c.save();if(x){c.translate(C+E,0);c.scale(-1,1)}c.translate(E,E);snow(c,map?27:5,C);c.restore()}
+  if(map){c.translate(x?C+E-E-11.6:E+11.6,y?C-11.6:E+11.6);ring(c,i)}return cv.toDataURL()}
+function strip(i,si){const v=i>1,[cv,c]=v?sheet(B+E,L):sheet(L,B+E);if(v)c.transform(0,1,1,0,0,0);if(i&1){c.translate(0,B+E);c.scale(1,-1)}c.translate(0,E);side(c,L);
+  if(!i&&si===3){c.fillStyle='#f1f5f8';const P=[[-4,-1.6]];for(let x=0;x<=L;x+=10)P.push([x,-1.6+(x&&x<L?J(.7):0)]);P.push([L+4,-1.6,1],[L+4,1.6,1]);for(let x=L;x>=0;x-=10)P.push([x,1.6+(x&&x<L?J(.9):0)]);P.push([-4,1.6,1]);c.fill(sm(P))}return cv.toDataURL()}
+// one list of pictures for a background: t is the room kept over the upper edge
+const hang=(cs,ss,t)=>{const k=C+E,b=B+E,s=`calc(100% - ${2*k-2}px)`,h=`calc(100% - ${2*k-2+t}px)`;return [...[`0 ${t}px`,`100% ${t}px`,'0 100%','100% 100%'].map((p,i)=>`url(${cs[i]}) ${p}/${k}px ${k}px no-repeat`),
+  ...[`50% ${t}px/${s} ${b}px`,`50% 100%/${s} ${b}px`,`0 ${t+k-1}px/${b}px ${h}`,`100% ${t+k-1}px/${b}px ${h}`].map((p,i)=>`url(${ss[i]}) ${p} no-repeat`)].join(',')};
+// one picture a step, a moment apart, so the turn of the season does not stutter; hung only when all are ready, and a newer season stops an older one
+function* season(si){sd=11+si;const four=function*(f){const a=[];for(let i=0;i<4;i++){a.push(f(i));yield}return a},ss=yield* four(i=>strip(i,si)),page=yield* four(i=>bend(i,si,0)),map=yield* four(i=>bend(i,si,1));return {edge:hang(page,ss,0),edgemap:hang(map,ss,CAT-E),edgecat:`url(${cat()})`}}
+let RUN=null;
+const dress=si=>{if(typeof Path2D==='undefined'||!document.documentElement)return;const g=RUN=season(si),go=()=>{if(RUN!==g)return;try{const n=g.next();if(!n.done)return void setTimeout(go,16);for(const k in n.value)document.documentElement.style.setProperty('--'+k,n.value[k])}catch(e){if(typeof console!=='undefined')console.warn('border art',e)}};setTimeout(go,180)};
+return {dress,paint:season}})();
 /* Contents of 10-cards.js: the picture on top of an event card and the badges on its choices (his pick W, 2026-12-24; looks only: nothing here throws the game's dice or changes a card).
    - CARDART: the painter's helpers (sheet, inked, folk), what stands about (sky, hills, turf, road, rails, sheep, gateArt, chestAt, cage, pots, mare, boar, fern, crownAt, candle), indoors (room, casement, cloth), PLACES (the backdrops, kept once painted: yard, field, gate, market, chamber, hall),
      SCENES (a card's own scene, by its `scn`: quarrel, wolves, cousin, tinker, shelter, waif, cradle, sickbed, thrown, gift, favour, family, counsel, council, regent, ofage, boar, and for old debts supper, oath, cart, lender, haycart, emptybed, offhome, strong; what they need: crops, crib, bedBack, bedFront, seat, board, scroll, sheetAt, quill, hay, straws, strongbox, signpost, passer, homeFolk), PLACEOF and simple (every other card: a backdrop by its kind with its people in front), cast (who stands big in front, and where a tap finds them),
@@ -19258,7 +19329,7 @@ function ssnClock(){const si=seasonIdx(),d=G.day%DPY,w=si===3,n=w?DPY-d:3*DPS-d,
     r=Math.min(fneed>0?f/fneed:9,wn>0?wd/wn:9);
   return [t,r>=1?'':r<.5||!w&&n<=4?'red':'amber']}
 function renderTop(){
-  {const si=String(seasonIdx()),fx=$('#sfx');if(fx&&fx.dataset.s!==si){fx.dataset.s=si;fx.className='sfx s'+si;fx.innerHTML='<i></i>'.repeat(6);$('#top').dataset.season=si;AIMART.dress(+si)}}
+  {const si=String(seasonIdx()),fx=$('#sfx');if(fx&&fx.dataset.s!==si){fx.dataset.s=si;fx.className='sfx s'+si;fx.innerHTML='<i></i>'.repeat(6);$('#top').dataset.season=si;AIMART.dress(+si);BORDER.dress(+si)}}
   if(!G.modal){CARDART.ahead();holdAhead()}
   const rb=$('#ribbon'),rbk=G.house+JSON.stringify(sigOf());if(rb&&rb.dataset.h!==rbk){rb.dataset.h=rbk;rb.style.setProperty('--rc',houseCol(G.house));rb.innerHTML='<span class="cloth">'+shield(G.house,16)+'</span>';delete rb.dataset.pd}
   // the house's title (calmer 1, his pick 2026-12-24): "Kingdom of", the name, and the aim (aimNow) under it; the whole of it is one button, #rank, and opens the rank page
@@ -20309,7 +20380,7 @@ function setHTML(){
 // one page of the House tab: the page template in the tab, the line above its title is the way back, with an arrow (no Close: it is not a pop-up)
 function hpPageHTML(p){const pic=p.pic2?p.pic2():'';
   return `<div class="illumf hpwrap"><div class="sheet parch illum hpage"><button class="kind hpback" data-act="hpo" data-k="" aria-label="Back to House ${G.house}"><svg viewBox="0 0 18 14" width="20" height="16" aria-hidden="true"><path d="M17 7H2M7.5 1.5 2 7l5.5 5.5" fill="none" stroke="#7a5a32" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>House ${G.house}</button><div class="bhead"><h3>${p.title}</h3><span class="iseal">${shield(G.house,40)}</span></div>`
-    +(pic?`<div class="bookb ihead">${pic}${VNS}</div>`:'')+(p.foot?p.foot():'')+illumHs(p.body()).replace(new RegExp('^((?:<div class="parch card hnote">[\\s\\S]*?</button></div>)?)<h2 class="hh">'+p.title.replace(/[’']/g,".")+'</h2>','i'),'$1')+(p.maud?`<div class="vend">${maudPic(32,p.maud[0])}<i>${p.maud[1]}</i></div>`:'')+'</div></div>'}
+    +(pic?`<div class="bookb ihead">${pic}</div>`:'')+(p.foot?p.foot():'')+illumHs(p.body()).replace(new RegExp('^((?:<div class="parch card hnote">[\\s\\S]*?</button></div>)?)<h2 class="hh">'+p.title.replace(/[’']/g,".")+'</h2>','i'),'$1')+(p.maud?`<div class="vend">${maudPic(32,p.maud[0])}<i>${p.maud[1]}</i></div>`:'')+'</div></div>'}
 function renderHouse(){
   const r=ruler();if(!r){$('#v-house').innerHTML='';return}
   const p=UI.hp&&hpOf(UI.hp);
@@ -20641,7 +20712,7 @@ function nbPageHTML(i){if(rivals()[i].burnt)return ashPageHTML(i);const rv=rival
   const nbk=rv.held?(rv.held.st?'Your title':'Held by you'):rv.ov==='p'?'Your vassal':G.ov===i?'Your overlord':nbOv(rv)?'Vassal of House '+nbOv(rv).house:nbHd(rv)?'Held by House '+nbHd(rv).house:'';
   const md=!!G.modal,ag=agOf(i),[mc,mw]=nbMood(i);
   // the place first: the hold, the lord standing in front of it, saying something
-  const scene=`<div class="nbscene"><div class="bookb ihead">${holdPic(p).replace('viewBox="0 0 300 120"','viewBox="0 0 300 120" preserveAspectRatio="xMidYMax slice"')}${VNS}</div><div class="nbwho">${rportrait(rv,74)}<span class="${mc}">${mw}</span></div>`
+  const scene=`<div class="nbscene"><div class="bookb ihead">${holdPic(p).replace('viewBox="0 0 300 120"','viewBox="0 0 300 120" preserveAspectRatio="xMidYMax slice"')}</div><div class="nbwho">${rportrait(rv,74)}<span class="${mc}">${mw}</span></div>`
     +`<div class="nbsay">"${nbSay(i)}"<b>${lordOf(rv)}, ${rage(rv)}${rv.held?'':' · '+RTRAIT[rv.trait].n}</b></div></div>`;
   // the moves, as pictures
   let tiles='',facts=[];
@@ -20803,7 +20874,7 @@ function stSig(){if(!STSIG)STSIG=sigOk(UI.sig)?{c:UI.sig.c,e:UI.sig.e,p:UI.sig.p
 function renderSigMaker(){
   const h=sanitize($('#houseInput').value)||'Nameless',g=stSig(),b=(k,v,inner,lab,cls)=>`<button class="${cls||''}${g[k]===v?' on':''}" data-act="sig" data-k="${k}" data-v="${v}" aria-label="${lab}" aria-pressed="${g[k]===v}"${k==='c'?` style="background:${SIGC[v].c}"`:''}>${inner}</button>`;
   $('#startC').innerHTML=`<div class="kind">The arms of House ${h}</div><div class="bhead"><h3>Your sigil</h3><span class="iseal">${shield(g,40)}</span></div>
-  <div class="bookb ihead">${hpScene('startHall',SIGC[g.c].c,shield(g,44))}<button class="dice" data-act="sroll" aria-label="Roll a sigil" title="Roll a sigil">${DICE}</button>${VNS}</div>
+  <div class="bookb ihead">${hpScene('startHall',SIGC[g.c].c,shield(g,44))}<button class="dice" data-act="sroll" aria-label="Roll a sigil" title="Roll a sigil">${DICE}</button></div>
   <p class="sigtip">It flies over your hall and marks everything of your house.</p>
   <h2 class="hh">Colour</h2>
   <div class="sigrow c">${SIGC.map((x,i)=>b('c',i,'',x.n,'cs')).join('')}</div>
@@ -20831,7 +20902,7 @@ function renderFounder(){
   const who={id:0,sex:f.sex,lk:fndLk(f),born:(G?G.day:0)-FAGE[f.ag].a*DPY,ruler:true,mood:70,col:SIGC[stSig().c].c,traits:f.traits};
   const arrows=(k,lab,col)=>`<span class="small">${lab}</span><div class="lkrow"><button data-act="flk" data-k="${k}" data-v="-1" aria-label="Previous ${lab.toLowerCase()}">&#9664;</button><span class="sw" style="background:${col}"></span><button data-act="flk" data-k="${k}" data-v="1" aria-label="Next ${lab.toLowerCase()}">&#9654;</button></div>`;
   $('#startB').innerHTML=`<div class="kind">The first of House ${h}</div><div class="bhead"><h3>Your founder</h3><span class="iseal">${shield(stSig(),40)}</span></div>
-  <div class="bookb ihead">${hpScene('crown',SIGC[stSig().c].c,{sk:SKIN[f.sk],hr:HAIR[f.hr],f:f.sex==='f',bd:f.sex==='m'&&f.bd,sex:f.sex})}${VNS}</div>
+  <div class="bookb ihead">${hpScene('crown',SIGC[stSig().c].c,{sk:SKIN[f.sk],hr:HAIR[f.hr],f:f.sex==='f',bd:f.sex==='m'&&f.bd,sex:f.sex})}</div>
   <div class="fpt">${portrait(who,116)}<button class="dice" data-act="fdice" aria-label="New looks" title="New looks">${DICE}</button></div>
   <h2 class="hh"><label for="fndName">Their name</label></h2>
   <div class="inrow"><input id="fndName" maxlength="14" autocomplete="off" spellcheck="false" value="${f.name}"><button class="btn" data-act="fname">Roll</button></div>
@@ -21240,9 +21311,8 @@ function relicHTML(){const n=G.relics||0;
 /* ---------- THE PAGE TEMPLATE (his ask, 2026-11-20: "standardize that ... so going forward it's part of the design") ----------
    Every new pop-up page is built with illumPage, so it wears the game's look without thinking about it: the book-of-hours border with
    vines (.sheet.illum), the title opening with the illuminated drop letter on the gold divider, a painted picture in the map's frame
-   with vine corners (pic: an svg), sections headed with red gems (illumH), and Maud's word at the foot (maud: [face, text]).
+   in a thin gold line (pic: an svg), sections headed with red gems (illumH), and Maud's word at the foot (maud: [face, text]).
    o = {kind: small line above the title, title, seal (a wax seal or shield beside the title), cls (extra sheet class), pic, body (html), maud, noClose}. Cards inside stay plain. Rules: docs/screens.md. */
-const VNS='<i class="vn vtl"></i><i class="vn vtr"></i><i class="vn vbl"></i><i class="vn vbr"></i>';
 // headings written the old way (h3) turned into the template's red-gem headings
 const illumHs=x=>x.replace(/<h3 class="sh">/g,'<h2 class="hh">').replace(/<h3>/g,'<h2 class="hh">').replace(/<\/h3>/g,'</h2>');
 // a building's picture for its page: the building as on the Build tab, big, on a strip of sky and grass in the season
@@ -21250,7 +21320,7 @@ const bldScene=(t,L)=>{const bt=t==='chapel'&&G.built.cathedral?'cathedral':t,u=
 const illumH=t=>`<h2 class="hh">${t}</h2>`;
 // a corner close too (playtest 2026-11-30: on a short phone the Close button sat below the fold and a tap beside the box did nothing; now both close it)
 function illumPage(o){return `<div class="scroll illumf"><div class="sheet parch illum${o.cls?' '+o.cls:''}">${o.noClose?'':'<button class="ix" data-act="biclose" aria-label="Close">&times;</button>'}${o.kind?`<div class="kind">${o.kind}</div>`:''}<div class="bhead"><h3>${o.title}</h3>${o.seal?`<span class="iseal">${o.seal}</span>`:''}</div>`
-  +(o.pic?`<div class="bookb ihead">${o.pic}${VNS}</div>`:'')+(o.body||'')+(o.maud?`<div class="vend">${maudPic(32,o.maud[0])}<i>${o.maud[1]}</i></div>`:'')
+  +(o.pic?`<div class="bookb ihead">${o.pic}</div>`:'')+(o.body||'')+(o.maud?`<div class="vend">${maudPic(32,o.maud[0])}<i>${o.maud[1]}</i></div>`:'')
   +(o.noClose||o.noBtn?'':'<button class="btn wax" data-act="biclose">Close</button>')+'</div></div>'}
 /* ---------- Families of the Hold (Notable families part B, his picks A plus B, 2026-11-22) ----------
    famListHTML: from Village, on the page template; each family a row with the head's face, the name, the power word on its own line
