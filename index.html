@@ -398,31 +398,7 @@ canvas#map{display:block;width:100%;height:auto;aspect-ratio:15/11;max-width:100
 .spage[hidden]{display:none}
 .diffs.two{grid-template-columns:repeat(2,1fr)}
 .diffs button.sm{min-height:46px}
-.fpt{position:relative}
-.fpt .pt{width:116px;height:116px}
-.fpt .dice{position:absolute;right:-50px;bottom:4px;width:46px;height:46px;padding:0;border-radius:8px;display:grid;place-items:center;background:linear-gradient(180deg,#6a4426,#43291a);border:1px solid #2a190c;box-shadow:0 2px 3px rgba(0,0,0,.35)}
-.fmore{background:none;border:0;color:var(--rubric);font-family:var(--f-display);font-size:17px;letter-spacing:.06em;padding:6px 10px;text-decoration:underline;text-underline-offset:3px}
-.looks{display:grid;grid-template-columns:auto auto;justify-content:center;gap:8px 14px;align-items:center}
-.looks .small{text-align:right}
-.lkrow{display:flex;align-items:center;gap:8px}
-.lkrow button{width:44px;height:40px;border-radius:5px;color:var(--ink);background:rgba(255,255,255,.3);border:1px solid var(--edge);font-size:18px}
-.lkrow .sw{width:32px;height:32px;border-radius:50%;border:2px solid #6a4a22;box-shadow:inset 0 -3px 4px rgba(0,0,0,.18)}
-.lkrow .bdt{min-width:104px;width:auto;font-family:var(--f-display);font-size:17px}
-.trs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:100%}
-.trs button{min-height:42px;border-radius:5px;color:var(--ink);background:rgba(255,255,255,.3);border:1px solid var(--edge);font-family:var(--f-display);font-size:17px}
-.trs button.on{background:linear-gradient(180deg,#c24a34,#7d2418);color:#f6e6b8;border-color:#4a120b}
-.trs button.no{opacity:.4}
-.trd{font-size:16px;line-height:1.3;color:var(--ink2);min-height:2.6em}
 .sigmk{display:grid;gap:7px;width:100%;justify-items:center}
-.sigrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.sigrow button{width:40px;height:44px;padding:0;border-radius:5px;border:1px solid var(--edge);background:rgba(255,255,255,.3);display:grid;place-items:center}
-.sigrow button.on{box-shadow:0 0 0 3px #b8322a}
-.sigrow button.cs{width:34px;height:34px;border-radius:50%;border:2px solid #6a4a22}
-.sigrow svg{display:block}
-.sigrow.e{max-width:276px}.sigrow.p{display:grid;grid-template-columns:repeat(4,40px);justify-content:center}
-.sigtip{font-size:16px!important;line-height:1.3;color:var(--ink2);margin-top:-4px}
-.sigrow.c{display:grid;grid-template-columns:repeat(8,minmax(0,34px));gap:5px;width:100%}
-.sigrow.c button.cs{width:100%;height:auto;aspect-ratio:1}
 .sighd{display:flex;align-items:center;gap:10px}
 .sighd .btn{width:auto;padding:4px 14px;font-size:16px}
 .hsig{display:flex;justify-content:center}
@@ -1396,15 +1372,12 @@ button.vwn{padding-top:20cqw;margin-top:-20cqw;min-width:21cqw}
  background:linear-gradient(#b98a2c,#b98a2c) 5px 5px/9px 1.5px no-repeat,linear-gradient(#b98a2c,#b98a2c) 5px 5px/1.5px 9px no-repeat,linear-gradient(#b98a2c,#b98a2c) calc(100% - 5px) calc(100% - 5px)/9px 1.5px no-repeat,linear-gradient(#b98a2c,#b98a2c) calc(100% - 5px) calc(100% - 5px)/1.5px 9px no-repeat,linear-gradient(180deg,#f6ebcb,#e2cd96)}
 .sheet.illum .btn:not(.wax):not(.warb) small{color:#5a4028;opacity:1}
 /* THE START PAGES IN THE PAGE TEMPLATE (his picks 2026-11-26 from mock-ups: the title as a poster, T3; the founder and sigil pages look C). One book-of-hours frame (.illumf.stf) holds all three pages between the scroll rods; the outer parchment sheet goes clear so only the frame shows.
-   Title: the lettering sits over the sky (.tt) with clouds, birds and a lantern drifting (.cl, .bd, .lant; the global reduced-motion rule stills them). Founder: the throne room with the founder seated on the throne (hpScene crown). Sigil: the great hall, your shield on the swaying middle banner (.bsway). */
+   Title: the lettering sits over the sky (.tt) with clouds, birds and a lantern drifting (.cl, .bd, .lant; the global reduced-motion rule stills them). The founder and sigil pages: see .stlv below. */
 #start .unroll>.sheet{background:none;box-shadow:none;border:0;padding:0}
 #start .illumf.stf{margin:10px 8px;width:auto;max-width:none}
 #start .stf>.sheet.illum{padding:12px 14px 12px;gap:8px;justify-items:center}
 #start .stf .spage{gap:8px}
-#start .stf .bhead,#start .stf .ihead,#start .stf h2.hh,#start .stf .kind{width:100%}
-#start .stf .ihead{position:relative;box-sizing:border-box}
-#start .stf .ihead .dice{position:absolute;right:16px;bottom:16px;width:40px;height:40px;padding:0;border-radius:8px;display:grid;place-items:center;background:linear-gradient(180deg,#6a4426,#43291a);border:1px solid #2a190c;box-shadow:0 2px 3px rgba(0,0,0,.35);z-index:2}
-#start .stf .ihead .dice svg{width:26px;height:26px}
+#start .stf h2.hh{width:100%}
 #start .stf .stpic{margin:0;width:100%}
 #start .stf .stpic .stsky{position:relative;height:min(218px,27vh)}
 .dv{display:block;width:100%;height:14px;background:var(--divider) center/min(300px,100%) 14px no-repeat}
@@ -1420,12 +1393,10 @@ button.vwn{padding-top:20cqw;margin-top:-20cqw;min-width:21cqw}
 @keyframes stbd{from{transform:translate(-30px,0)}to{transform:translate(470px,-26px)}}
 .stsky .lant{position:absolute;left:0;bottom:16%;width:5px;height:5px;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px 4px rgba(255,200,90,.7);animation:stlw 20s linear infinite alternate}
 @keyframes stlw{from{transform:translate(120px,0)}to{transform:translate(250px,-6px)}}
-.bsway{transform-box:fill-box;transform-origin:50% 0;animation:bsw 3.6s ease-in-out infinite}
-@keyframes bsw{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
 /* a short computer window (the itch.io box, 940x620): the poster picture smaller and the Maud line and dividers left out, so Found the hold shows */
 @media (min-width:900px) and (min-height:500px) and (orientation:landscape) and (max-height:760px){#start .stf .stpic .stsky{height:122px}#startMaud,.stsky .tt .dv{display:none}.stsky .tt .title{font-size:38px}#start .illumf.stf{margin-block:4px}}
 /* short windows (a small phone, the itch.io box): the painted header smaller and the extras left out, so Next and Take the high seat stay in view as before */
-@media (max-height:700px){#start .stf .ihead{width:min(100%,230px)}#start .stf>.sheet.illum{padding-block:8px;gap:5px}#start .stf .spage{gap:5px}#start .stf .vend:not(#startMaud),#start .stf .sigtip,#start .stf .kind{display:none}#start .stf .fpt .pt{width:84px;height:84px}#start .stf .bhead h3{font-size:21px}#start .stf h2.hh{margin-top:2px;font-size:16px}}
+@media (max-height:700px){#start .stf>.sheet.illum{padding-block:8px;gap:5px}#start .stf .spage{gap:5px}#start .stf .vend:not(#startMaud){display:none}#start .stf h2.hh{margin-top:2px;font-size:16px}}
 @media (max-height:700px){#start .stf .stpic .stsky{height:122px}#startMaud{display:none}.stsky .tt .title{font-size:38px}}
 .stsky .tt .eyebrow{white-space:nowrap}@media (max-width:380px){.stsky .tt .eyebrow{font-size:12.5px;letter-spacing:.08em}}
 
@@ -1715,39 +1686,37 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 @keyframes fMote{0%{opacity:0;transform:translate(0,0) scale(.7)}25%{opacity:.9}75%{opacity:.7}100%{opacity:0;transform:translate(12px,-110px) scale(1.1)}}
 @keyframes fGold{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18) drop-shadow(0 0 6px rgba(240,207,116,.7))}}
 @media (prefers-reduced-motion:reduce){#start.folio-on .f-rays,#start.folio-on .f-sun,#start.folio-on .f-smk,#start.folio-on .f-bd,#start.folio-on .f-riv,#start.folio-on .f-mote,#start.folio-on .f-title .ecap{animation:none}}
-/* the founder and sigil pages: no box of their own, the painted rule is their frame; Maud's word sits just above the painted Maud, and the page's
-   buttons (.stgo) stay in view at the foot while the rest scrolls */
-#start.folio-on #startB,#start.folio-on #startC{padding:4px 6px 0;gap:clamp(3px,1cqh,12px);display:flex;flex-direction:column;align-items:center;background:none;border:0;box-shadow:none}
-#start.folio-on #startB>*,#start.folio-on #startC>*{max-width:100%;box-sizing:border-box;flex:none}
-#start.folio-on .spage .kind{margin:0;font-size:10.5px;text-align:center}
-#start.folio-on .spage .bhead{width:100%;margin:0}
-#start.folio-on .spage .bhead h3{font-size:19px}
-#start.folio-on .spage .iseal svg{width:30px;height:30px}
-#start.folio-on .spage .ihead{width:100%;height:clamp(52px,13cqh,118px);margin:0;padding:0;overflow:hidden}
-#start.folio-on .spage .ihead svg{width:100%;height:100%;display:block}
-#start.folio-on #startC .ihead{height:clamp(56px,9.5cqh,90px)}
-#start.folio-on .spage .ihead .dice{right:6px;bottom:6px;width:32px;height:32px}
-#start.folio-on .spage .hh{margin:1px 0 0;font-size:11px}
+/* the founder and sigil pages (his pick C, Founding day, 2026-12-29): a picture edge to edge where the title page has its valley (.stlv, painted by STARTART in
+   10-start.js; it takes whatever height the choices leave), a line naming the house, then every choice in view: .fstep a step back and on (founder), .sigcol the
+   colours and .sigstrip a strip that slides (sigil). Maud's word sits just above the painted Maud, the page's buttons (.stgo) at the foot */
+#start.folio-on #startB,#start.folio-on #startC{top:calc(137*var(--k));padding:0;gap:5px;display:flex;flex-direction:column;align-items:center;background:none;border:0;box-shadow:none}
+#start.folio-on #startB>*,#start.folio-on #startC>*{box-sizing:border-box;flex:none}
+#start.folio-on #startB>.stlv,#start.folio-on #startC>.stlv{position:relative;flex:1 1 0;min-height:110px;width:calc(100% + 2px);margin:-1px -1px 0;overflow:hidden;background:#cfe0dd;border-bottom:3px solid #b98a2e;box-shadow:0 3px 0 #26407c}
+.stlv>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stlv .starms{position:absolute;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(30,15,5,.45))}.stlv .starms svg{display:block;width:100%;height:auto}
+#start .stlv .f-bd{bottom:auto;top:26%}#start .stlv .f-bd.b2{top:20%}
+.stlv .dice,.stsex{position:absolute;top:8px;z-index:2;box-shadow:0 2px 3px rgba(30,15,5,.4)}
+.stlv .dice{right:7px;width:42px;height:42px;padding:0;border-radius:8px;display:grid;place-items:center;background:linear-gradient(180deg,#6a4426,#43291a);border:1px solid #2a190c}
+.stsex{left:7px;display:flex;border:2px solid #a87a26;border-radius:7px;overflow:hidden;background:#f7ead0}.stsex button{border:0;background:none;min-height:38px;padding:0 10px;font:15px var(--f-display);color:var(--ink)}
+.stsex button.on{background:linear-gradient(180deg,#c24a34,#7d2418);color:#f6e6b8}
+.sth{white-space:nowrap;width:100%;margin:0;padding:5px 6px 0;text-align:center;font:400 18px/1.1 var(--f-display);color:#3a1a0e}.sth b{font-weight:400;color:var(--rubric)}
+.stpick{width:100%;padding:0 7px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.stpick .inrow{width:100%;gap:5px}#start.folio-on .stpick .inrow input{min-width:0;min-height:38px;padding:4px 7px;font-size:16px}#start.folio-on .stpick .inrow .btn{width:auto;min-height:38px;padding:4px 9px;font-size:13px}
+.fsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.fstep{display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;border:1px solid var(--edge);border-radius:6px;background:rgba(255,255,255,.35)}.fstep.wide{grid-column:1/-1}
+.fstep button{border:0;background:none;padding:0;min-height:42px;font-size:15px;color:#8e2b1d}.fstep button:active{background:rgba(142,43,29,.14)}
+.fstep span{text-align:center;white-space:nowrap;margin-inline:-8px;pointer-events:none;font:13px/1.15 var(--f-display);color:var(--ink)}.fstep .lg{font-weight:400;font-size:11.5px;letter-spacing:-.04em}.fstep em{display:block;font:italic 11.5px/1.05 var(--f-body);color:#7a4a22}
+.fstep i{display:inline-block;vertical-align:-2px;width:13px;height:13px;border-radius:50%;border:1.5px solid #6a4a22;box-sizing:border-box}.fstep i.sk{width:30px;height:16px;border-radius:8px;vertical-align:top;margin-top:1px}
+#start .stnote{margin:0;height:32px;display:grid;place-items:center;text-align:center;font:italic 13px/16px var(--f-body);color:var(--ink2)}
+.sigcol{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.sigcol button{border:0;background:none;padding:0;min-height:38px;display:grid;align-items:center}
+.sigcol i{display:block;width:100%;aspect-ratio:1;border-radius:50%;border:2px solid #6a4a22;box-sizing:border-box}.sigcol .on i{box-shadow:0 0 0 2px #f5e5cb,0 0 0 4.5px #b8322a}
+.sigstrip{position:relative;display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:3px 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}.sigstrip::-webkit-scrollbar{display:none}
+.sigstrip button{flex:none;width:44px;min-height:44px;padding:0;border:1px solid var(--edge);border-radius:6px;background:rgba(255,255,255,.35);display:grid;place-items:center}.sigstrip button.on{box-shadow:0 0 0 2.5px #b8322a}
+@media (hover:hover) and (pointer:fine){.sigstrip{scrollbar-width:thin;scrollbar-color:#a87a26 transparent}.sigstrip::-webkit-scrollbar{display:block;height:6px}}
+@container (max-height:740px){.sth{display:none}.spage .stpick{gap:4px;padding-top:4px}.fsteps{gap:4px}.fstep button{min-height:36px}#start .stnote{font-size:12.5px;line-height:15px;height:30px}.stlv .dice{width:36px;height:36px}.stsex button{min-height:32px;padding:0 8px;font-size:14px}}
 #start.folio-on .spage .btn{min-height:36px;padding-block:5px;font-size:14px}
-#start.folio-on #startB .fpt{margin:2px 0 0}
-#start.folio-on #startB .fpt .pt{width:clamp(64px,13cqh,116px);height:clamp(64px,13cqh,116px)}
-#start.folio-on #startB .fpt .dice{right:-42px;width:36px;height:36px}
-#start.folio-on #startB .inrow{width:100%;gap:5px}
-#start.folio-on #startB .inrow input{font-size:15px;padding:5px 7px;min-height:34px}
-#start.folio-on #startB .inrow .btn{width:auto;min-height:34px;padding:4px 9px;font-size:12.5px}
-#start.folio-on #startB .diffs.two{width:100%}
-#start.folio-on #startB .diffs.two button{min-height:34px;padding-block:4px}
-#start.folio-on #startB .fmore{font-size:12.5px;min-height:28px}
-#start.folio-on #startC .sigtip{font-size:12.5px!important;margin:0;text-align:center}
-#start.folio-on #startC .sigrow{gap:4px;width:100%}
-#start.folio-on #startC .sigrow.c{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
-#start.folio-on #startC .sigrow button.cs{width:auto;height:auto;aspect-ratio:1;max-width:28px;justify-self:center;width:100%}
-#start.folio-on #startC .sigrow.e{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:none}
-#start.folio-on #startC .sigrow.p{grid-template-columns:repeat(4,minmax(0,1fr))}
-#start.folio-on #startC .sigrow.e button,#start.folio-on #startC .sigrow.p button{width:100%;height:auto;aspect-ratio:9/10;max-height:40px}
-#start.folio-on #startC .sigrow.e svg,#start.folio-on #startC .sigrow.p svg{width:78%;height:auto;max-width:30px}
 .stgo{display:contents}
-#start.folio-on .stgo{position:sticky;bottom:0;z-index:3;margin-top:auto;width:calc(100% + 12px);margin-inline:-6px;padding:14px 6px 6px;display:grid;grid-template-columns:auto 1fr;gap:4px 6px;background:linear-gradient(rgba(245,229,203,0),#f5e5cb 12px)}
+#start.folio-on .stgo{margin-top:auto;width:100%;padding:2px 7px 6px;display:grid;grid-template-columns:auto 1fr;gap:4px 6px}
 #start.folio-on .stgo .vend{grid-column:1/-1;margin:0;padding:0 2px 0 0;background:none;border:0;box-shadow:none;justify-content:flex-end;text-align:right;font-size:11.5px;line-height:1.2;color:#5a3a1a}
 #start.folio-on .stgo .vend svg{display:none}
 #start.folio-on .stgo .vend i:after{content:' \2198';font-style:normal;color:#7a241b}
@@ -1774,8 +1743,8 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
 /* short pages (the itch.io box, small phones): fewer pictures, the buttons always in view */
 /* short pages only (the itch.io box): difficulty and hold code squeezed onto one small line; phones keep the big Difficulty line and Have a hold code? under it */
 @container (max-height:720px){#start.folio-on .stnewbox>.dfold,#start.folio-on .stnewbox>.hcfold{margin:0;min-height:26px!important;gap:4px;align-items:baseline;justify-content:center}#start.folio-on .stnewbox>.dfold .k{font-size:10.5px}#start.folio-on .stnewbox>.dfold b{font-size:13.5px}#start.folio-on .stnewbox>.dfold .ar{font-size:13px;color:var(--rubric)}#start.folio-on .stnewbox>.hcfold{font-size:0!important;color:var(--ink2)}#start.folio-on .stnewbox>.hcfold:after{content:'Hold code?';font:italic 11.5px var(--f-body);text-decoration:underline;text-underline-offset:2px}}
-@container (max-height:720px){#start.folio-on #startC .ihead{height:56px}#start.folio-on #startA .folio-in{padding-block:3px 0;gap:2px}#start.folio-on .stnewbox{row-gap:3px}#start.folio-on .spage .ihead{height:52px}#start.folio-on #startC .sigtip{display:none}#start.folio-on #startA .lead{display:none}}
-@container (max-height:620px){#start.folio-on #startC .sigrow.e button,#start.folio-on #startC .sigrow.p button{max-height:36px}#start.folio-on .spage .ihead{display:none}#start.folio-on .stgo .vend{display:none}}
+@container (max-height:720px){#start.folio-on #startA .folio-in{padding-block:3px 0;gap:2px}#start.folio-on .stnewbox{row-gap:3px}#start.folio-on #startA .lead{display:none}}
+@container (max-height:740px){#start.folio-on .stgo .vend{display:none}}
 @container (max-width:380px){#start.folio-on .stgo .btn.wax{font-size:13px!important;letter-spacing:0}#start.folio-on .stgo .btn:not(.wax){font-size:12px;padding-inline:7px}}
 /* the page turn (ptTurn in 10-screen.js), drawn only with moves the graphics chip does on its own (transform, opacity): the fold is a big square (.pt-m)
    turned to lie along the fold line, cutting off what is past it; inside it, the page copy (.pt-pg) and the paper's back (.pt-back, mirrored over the fold)
@@ -1941,7 +1910,7 @@ img.dyn-pt.dyn-wait{background:radial-gradient(circle,#f3e5c2,#dcc594);opacity:.
 .cpic::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:linear-gradient(rgba(50,28,8,.5),rgba(50,28,8,0));z-index:1;pointer-events:none}
 .cpic:not(.art){aspect-ratio:368/160;max-height:210px;width:calc(100% + 48px)}
 .cpic canvas,.cpic>img,.cpic>svg.hp{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.cpic.art{height:160px;overflow:visible}.cpic.ban>img{object-position:50% 55%}#modal .ib-wager .cpic>img{object-position:50% 0}/* the wager's ox stands at the very top of its picture: cut from the top instead */
+.cpic.art{height:160px;overflow:visible}.cpic.ban>img{object-position:50% 55%}
 .cpic .sp{position:absolute;top:0;left:-1px;width:62px;height:74px;background:var(--sp) 0 0/100% 100% no-repeat;z-index:1;pointer-events:none}.cpic .sp.r{left:auto;right:-1px;transform:scaleX(-1)}
 .cpic .lv{position:absolute;left:8px;right:8px;bottom:-19px;height:40px;background:var(--lv) 50% 50%/100% auto repeat-x;z-index:2;pointer-events:none}
 .cpic>:is(.waxseal,.wseal){position:absolute;right:12px;bottom:-20px;z-index:3;width:50px;height:50px}.cpic>.wseal{display:grid;place-items:center;line-height:0;filter:drop-shadow(0 3px 4px rgba(28,16,8,.45))}
@@ -1963,10 +1932,24 @@ img.dyn-pt.dyn-wait{background:radial-gradient(circle,#f3e5c2,#dcc594);opacity:.
 /* a choice you can not make: greyed, but its reason stays easy to read */
 #modal .chs .choice:disabled{opacity:1;background:linear-gradient(90deg,#77706a 0 var(--bw,41px),#a39a88 0 calc(var(--bw,41px) + 2px),#e2d8bf 0,#d8ccae);box-shadow:0 0 0 1px #a39a88}#modal .chs .choice:disabled .bd{filter:grayscale(1);opacity:.75}#modal .chs .choice:disabled b{color:#6d5c50}#modal .chs .choice:disabled span{color:#7a2114}
 /* a short phone (bars showing): a lower picture, so the choices keep their place */
-@media (orientation:portrait) and (max-height:720px){.cpic:not(.art){aspect-ratio:368/132}.cpic.art{height:118px}#modal .evc .shead{padding:7px 0 17px}#modal .evc .ev-text{font-size:16.5px;line-height:1.34}
-  /* the opening card has the most to say: a lower picture still, so its second choice shows */
-  #modal .evc.inhc{gap:4px}#modal .inhc .cpic.art{height:92px}#modal .evc.inhc .shead{padding:3px 0 15px}#modal .evc.inhc .ev-text{font-size:16px;line-height:1.28}#modal .inhc .lgh{margin:-3px 0 -5px}}
+@media (orientation:portrait) and (max-height:720px){.cpic:not(.art){aspect-ratio:368/132}.cpic.art{height:118px}#modal .evc .shead{padding:7px 0 17px}#modal .evc .ev-text{font-size:16.5px;line-height:1.34}}
 @media (max-width:600px){#modal .sheet.inhc .lgl{margin:0 2px;font-size:13px;gap:1px 5px}#modal .sheet.inhc .lgb i{width:38px;height:38px}#modal .sheet.inhc .lgb i svg{width:30px;height:30px}#modal .sheet.inhc .lgb i img{width:45px;height:36px}#modal .sheet.inhc .lgb b{font-size:13px}}
+/* the inheritance paintings keep their heads (his note, 2026-12-29): --hd is where the tallest head starts, in hundredths of the painting's height, and a low strip starts just above it, so the cut comes off the feet.
+   A painting is 16 by 9, so its height is 56.25% of the card's width (cqw); max(100%,..) never slides it past its own foot */
+#modal .scroll:has(.inhc){container-type:inline-size}
+#modal .inhc .cpic.ban>img{object-position:50% min(0px,max(100%,calc(var(--hd,13)*-.5625cqw + 16px)))}
+.ib-dice{--hd:17}.ib-war{--hd:16}.ib-bridge{--hd:31}.ib-feast{--hd:22}.ib-dowry{--hd:24}.ib-abbey{--hd:28}.ib-feud{--hd:15}
+/* the wager has the ox at the top and the men's faces halfway down: painted smaller when the strip is low, so both show, its sides fading into the paper */
+#modal .ib-wager .cpic{background:#f1e4c4;container-type:size;z-index:1}#modal .ib-wager .cpic>img{position:absolute;top:14px;left:50%;width:auto;height:calc((100% - 28px)/.53);max-height:56.25cqw;aspect-ratio:16/9;transform:translate(-50%,-5%);clip-path:inset(0 0 max(0px,calc(95% + 14px - 100cqh)) 0);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+/* end heads */
+/* the opening card on a phone: it has the most to say, so its lines sit closer and its picture gives up only the room this roll's words need; all three choices show */
+@media (orientation:portrait) and (max-width:600px){#modal .evc.inhc{display:flex;flex-direction:column;gap:4px;padding:0 16px 13px}#modal .evc.inhc>*{flex:none}
+  #modal .inhc .cpic.art{flex:0 1 160px;height:auto;min-height:64px;margin:0 -16px 2px}
+  #modal .evc.inhc .shead{padding:2px 0 14px}#modal .evc.inhc .ev-text{font-size:16px;line-height:1.25}
+  #modal .sheet.inhc .lgl .inhq{font-size:15px;line-height:1.15;margin:0}
+  #modal .inhc .chs{margin-top:0;gap:4px}#modal .inhc .chs .choice{gap:0;padding:2px 5px 3px 47px}#modal .inhc .chs .choice b{font-size:16.5px}#modal .inhc .chs .choice span{font-size:14px;line-height:1.1}}
+@media (orientation:portrait) and (max-width:600px) and (max-height:700px){#modal .evc.inhc .ev-text{font-size:15px;line-height:1.22}#modal .sheet.inhc .lgl{line-height:1.2}#modal .evc.inhc{gap:2px;padding:0 13px 10px}#modal .inhc .cpic.art{margin:0 -13px 2px}#modal .evc.inhc .shead{padding:1px 0 13px}#modal .inhc .chs{gap:3px}#modal .inhc .chs .choice{padding:1px 4px 2px 46px}#modal .inhc .chs .choice span{font-size:13.5px}#modal .inhc .chs .choice b{font-size:16px}}
+/* end opening card */
 /* the card in a short wide box, such as itch.io's 940x620 before Full screen: it takes the whole height over the top bar, the picture runs over the full width (cardWide, 10-cards.js), the story on the left and the choices in their own column on the right */
 @media (orientation:landscape) and (min-width:760px) and (max-height:760px){
   #modal{padding-top:8px}
@@ -1975,7 +1958,7 @@ img.dyn-pt.dyn-wait{background:radial-gradient(circle,#f3e5c2,#dcc594);opacity:.
   #modal .scroll:has(.chs){width:min(880px,96vw);max-width:none}
   #modal .sheet:has(.chs){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:repeat(8,max-content) 1fr;column-gap:22px;row-gap:0;align-content:start}
   #modal .sheet:has(.chs)>:not(.chs){grid-column:1;margin-bottom:10px}
-  #modal .sheet:has(.chs)>.cpic{grid-column:1/-1;margin-bottom:12px;height:196px;aspect-ratio:auto}
+  #modal .sheet:has(.chs)>.cpic{grid-column:1/-1;margin-bottom:12px;height:196px;aspect-ratio:auto}#modal .sheet.ib-wager:has(.chs)>.cpic{height:240px}
   .cpic.heads>img{object-position:50% 25%}/* so wide a strip of a painting with people high in it: keep their heads */
   #modal .sheet:has(.chs)>.cpic .lv{background-size:33.34% auto;height:34px;bottom:-17px}#modal .sheet:has(.chs)>.cpic>:is(.waxseal,.wseal){right:22px}
   #modal .chs{grid-column:2;grid-row:2/-1;margin:0;padding-top:8px;align-content:start}
@@ -2308,7 +2291,7 @@ function dateStr(){return `${SEASONS[seasonIdx()]} ${doy()%DPS+1}, ${yearNum()}`
 // 2026-12-18; its counts start with app- so the two stay apart), so never in tests, the phone link or a local copy; a lost ping is fine
 const CNT=typeof location==='undefined'?'':/(^|[.])itch[.](zone|io)$/.test(location.hostname||'')?'itch':/^emberholt[.]github[.]io$/.test(location.hostname||'')?'app':'';
 // the version being made, stamped by build.js (newest in docs/versions.md + 1); sent as each count's referrer, so goat.js --by-version splits counts by version
-const GAMEV='122';
+const GAMEV='123';
 // b: send as a beacon, which still goes out while the page is being hidden or closed
 function tally(p,b){if(!CNT)return;try{const c=window.screen||{},u='https://seratur.goatcounter.com/count?e=true&p='+encodeURIComponent((CNT==='app'?'app-':'')+p)+'&r='+encodeURIComponent('v'+GAMEV)+'&s='+encodeURIComponent([c.width|0,c.height|0,window.devicePixelRatio||1].join(','))+'&rnd='+Math.random();if(b&&navigator.sendBeacon&&navigator.sendBeacon(u))return;new Image().src=u}catch(e){}}
 // once per hold (kept in the save as G.tl): the first time a tab is opened, the hold starves or freezes, or a kind of event card shows
@@ -19349,8 +19332,8 @@ return {J,CAPN,lay,spots,html,mount,step,ahead,poses,dusk,light,seat,crewOf,outW
    - the House tab (his pick B, 2026-11-25): a picture board, HPT (one entry per tile and its page), hpTile, hpPageHTML (the page in the tab, UI.hp; act hpo; an entry's foot goes under its picture), rulerCard, cellarHTML, bloodHTML, legacyHTML, setHTML, hpArt, hpNoteK, lawsW, renderHouse
    - the hold up close (painted by HOLDART, 04-valley.js): what stood and who (holdSnap, snapOf, snapFolk), a neighbour's (nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap, nbPageSnap without the lord), holdPic (the painting and what moves over it: smoke, hpSnow, windows at dusk; dusk p.dk, style p.st, seat p.se, life p.lf, war p.war), holdAhead (made ready while nothing happens); nbPageHTML as picture tiles (NBART, nbTile, nbSay, nbMedals) with Declare war among them and, from valley scheming part 1, the titles line (nbTitles), allies by wedding (nbAllies) and one card per great family (nbFamsHTML, vFamCard, vFeel, VAGL); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
    - the share card (after legacy): shareSVG, shareBlob, openShare (the picture with the hold code, for itch.io comments)
-   - the start screen, its three pages in the page template (frame in body.html; hpHall and the founder-look hpThrone give the sigil and founder headers): the title page (prepHold paints the saved hold's map ahead; renderStartPic, stCardHTML, stIconsHTML, stWarnHTML: a browser that will not keep the hold, the houses that were: pastAdd, achPastHTML: a section of the Feats page), the sigil maker, the founder page, startPage, renderDiffs, showStart
-   - the House tab's windows on its pictures (HPFOC, hpWinS, hpWinT; painted in 10-house.js); the start screen's header pictures (hpFolk, HPC, hpTorch, hpWin, hpFloor, hpChand, hpRug, hpBan, hpHall, hpBricks, hpThrone, HPDEF, HPSC, hpScene), after landPic
+   - the start screen, its three pages in the page template (frame in body.html; the founder and sigil pages' pictures are STARTART's, 10-start.js): the title page (prepHold paints the saved hold's map ahead; renderStartPic, stCardHTML, stIconsHTML, stWarnHTML: a browser that will not keep the hold, the houses that were: pastAdd, achPastHTML: a section of the Feats page), the sigil maker (renderSigMaker, stHead), the founder page (renderFounder, fStep, fTrait, HAIRN, STLIFE), startPage, renderDiffs, showStart
+   - the House tab's windows on its pictures (HPFOC, hpWinS, hpWinT; painted in 10-house.js)
    - colonies part 1: the drawn place and the Send a crew page (CLS, CLMAP, clArt, clWall, landPic, painted in 10-house.js, CRW, crewFix, crewSwap, crewPageHTML; acts crewpg, crewsw, crewgo; BI.crew)
    - Families of the Hold (Notable families part B): FAMALL, FAMCOL, famPic, famHomePic (FHPIC), famCol, FAMPW, FAMFL, famChip, famLine, famRowHTML, FAMMAUD2, famListHTML, famTree, famPageHTML, FAMPG, famDemHTML, famRaiseHTML (part D: a waiting demand, Raise them up), famCardLine (the person card's "of the Brannocks")
    - a look back at each season: seasonSnap, levelGains, silverLine, skillGains, SSNQ, seasonReport
@@ -19468,8 +19451,6 @@ function pBeard(hy,hrad,sk,hr,lb){const bq=` Q${30+hrad-2} ${hy+5.4} 35.5 ${hy+5
   lip=`<ellipse cx="30" cy="${hy+8.7}" rx="3.9" ry="2.1" fill="${mixHex(sk,'#7a3a2a',.25)}"/>`;
   return (lb?`<path d="${PBEARD[lb][0]}${bq}" fill="${hr}"/><path d="${PBEARD[lb][1]}" stroke="rgba(0,0,0,.18)" stroke-width=".8" fill="none" stroke-linecap="round"/>`
     :`<path d="M${30-hrad+1} ${hy+3} C${30-hrad+1} ${hy+hrad+6} ${30+hrad-1} ${hy+hrad+6} ${30+hrad-1} ${hy+3}${bq}" fill="${hr}"/>`)+lip}
-// the same beard on a small picture head at x,y of radius r; smile: the portrait's little mouth, for heads that have eyes
-const picBeard=(x,y,r,sk,hr,lb,smile)=>`<g transform="translate(${x} ${y}) scale(${(r/11.5).toFixed(3)}) translate(-30 -28)">${pBeard(28,11.5,sk,hr,lb)}${smile?`<path d="M24.5 35.5q5.5 4.5 11 0" transform="translate(30 36.7) scale(.55) translate(-30 -36.5)" stroke="#2a1b10" stroke-width="1.4" fill="none" stroke-linecap="round"/>`:''}</g>`;
 // clothes on the portrait's body (from garb): patches with stitched edges, a gold trim at the neck, the ruler's ermine or plain fur collar
 const PPATCH=[[36,47,-8],[20,46,10],[13,50,-6],[39,52,7],[26,53,-4],[44,46,12]]; // inside the frame's circle
 function gBody(gb){
@@ -21213,21 +21194,21 @@ let STSIG=null;
 const sigOk=u=>u&&u.c>=0&&u.c<SIGC.length&&u.e>=0&&u.e<SIGE.length&&u.p>=0&&u.p<SIGP.length;
 const sigRoll=()=>({c:R(SIGC.length),e:R(SIGE.length),p:R(SIGP.length)});
 function stSig(){if(!STSIG)STSIG=sigOk(UI.sig)?{c:UI.sig.c,e:UI.sig.e,p:UI.sig.p}:sigRoll();return STSIG}
+// the line under the picture, one line however long the house's name (up to 18 letters)
+const stHead=(w,h)=>`<h3 class="sth" style="font-size:${Math.min(18,480/(w.length+7+h.length)).toFixed(1)}px">${w} <b>House ${h}</b></h3>`;
 function renderSigMaker(){
-  const h=sanitize($('#houseInput').value)||'Nameless',g=stSig(),b=(k,v,inner,lab,cls)=>`<button class="${cls||''}${g[k]===v?' on':''}" data-act="sig" data-k="${k}" data-v="${v}" aria-label="${lab}" aria-pressed="${g[k]===v}"${k==='c'?` style="background:${SIGC[v].c}"`:''}>${inner}</button>`;
-  $('#startC').innerHTML=`<div class="kind">The arms of House ${h}</div><div class="bhead"><h3>Your sigil</h3><span class="iseal">${shield(g,40)}</span></div>
-  <div class="bookb ihead">${hpScene('startHall',SIGC[g.c].c,shield(g,44))}<button class="dice" data-act="sroll" aria-label="Roll a sigil" title="Roll a sigil">${DICE}</button></div>
-  <p class="sigtip">It flies over your hall and marks everything of your house.</p>
-  <h2 class="hh">Colour</h2>
-  <div class="sigrow c">${SIGC.map((x,i)=>b('c',i,'',x.n,'cs')).join('')}</div>
-  <h2 class="hh">Emblem</h2>
-  <div class="sigrow e">${SIGE.map((x,i)=>b('e',i,shield({c:g.c,e:i,p:0},30),x.n)).join('')}</div>
-  <h2 class="hh">Pattern</h2>
-  <div class="sigrow p">${SIGP.map((x,i)=>b('p',i,shield({c:g.c,e:g.e,p:i},30),x.n)).join('')}</div>
+  const h=sanitize($('#houseInput').value)||'Nameless',g=stSig(),keep=['e','p'].map(k=>{const e=document.querySelector('#startC .sigstrip.'+k);return e?e.scrollLeft:null}),b=(k,v,inner,lab)=>`<button class="${g[k]===v?'on':''}" data-act="sig" data-k="${k}" data-v="${v}" aria-label="${lab}" aria-pressed="${g[k]===v}">${inner}</button>`;
+  $('#startC').innerHTML=`<div class="stlv">${STLIFE}<button class="dice" data-act="sroll" aria-label="Roll a sigil" title="Roll a sigil">${DICE}</button></div>
+  ${stHead('The arms of',h)}
+  <div class="stpick"><div class="sigcol" role="group" aria-label="Colour">${SIGC.map((x,i)=>b('c',i,`<i style="background:${x.c}"></i>`,x.n)).join('')}</div>
+  <div class="sigstrip e" role="group" aria-label="Emblem">${SIGE.map((x,i)=>b('e',i,shield({c:g.c,e:i,p:0},30),x.n)).join('')}</div>
+  <div class="sigstrip p" role="group" aria-label="Pattern">${SIGP.map((x,i)=>b('p',i,shield({c:g.c,e:g.e,p:i},30),x.n)).join('')}</div></div>
   <div class="stgo"><div class="vend">${maudPic(32,'smug')}<i>Make it a bold one. It will be stitched on everything, mostly crooked.</i></div>
-  <button class="btn wax" data-act="fbegin" style="font-size:20px;padding-block:12px">Take the high seat</button>
+  <button class="btn wax" data-act="fbegin">Raise the banner</button>
   <button class="btn" data-act="sback">Back</button></div>`;
-  stBanFill('#startC');
+  // each strip stays where it was slid to; the picked one is brought into view when it is out of it (a roll, or the page opening)
+  ['e','p'].forEach((k,i)=>{const e=document.querySelector('#startC .sigstrip.'+k),o=e&&e.querySelector('.on');if(!o)return;if(keep[i]!=null)e.scrollLeft=keep[i];const x=o.offsetLeft-e.offsetLeft-e.scrollLeft;if(keep[i]==null||x<14||x+o.offsetWidth>e.clientWidth-14)e.scrollLeft+=x-e.clientWidth/2+o.offsetWidth/2});
+  STARTART.showPic('sigil','#startC');
 }
 function sigAct(a,t){const g=stSig();if(a==='sroll')STSIG=sigRoll();else g[t.dataset.k]=+t.dataset.v;uiSet('sig',Object.assign({},STSIG));renderSigMaker()}
 // the founder page: the first ruler, picked before the game starts (FND, memory only until newGame)
@@ -21239,30 +21220,27 @@ function fndName(sex,not){const pool=(sex==='m'?MALE:FEMALE).filter(n=>n!==not);
 function fndRoll(){const sex=chance(.5)?'m':'f';FND={sex,name:fndName(sex),rolled:1,ag:R(3),sk:R(5),hr:R(5),bd:chance(.5),traits:pickTraits(2)}}
 const fndLk=f=>f.sk+5*f.hr+30*(f.sex==='m'&&f.bd?1:0);
 const oppOf=(a,b)=>OPP.some(p=>(p[0]===a&&p[1]===b)||(p[1]===a&&p[0]===b));
+// one choice on the founder page: a step back, what is picked now, a step on. d: [back, on], the attributes of the two buttons
+const fStep=(lab,v,d,cls)=>`<div class="fstep${cls||''}" role="group" aria-label="${lab}"><button ${d[0]} aria-label="Previous: ${lab}">&#9664;</button><span><em>${lab}</em>${v}</span><button ${d[1]} aria-label="Next: ${lab}">&#9654;</button></div>`;
+const HAIRN=['Black','Umber','Brown','Fair','Red','Golden'];
+// what drifts over the start pictures: two birds (the title page's own, .f-bd)
+const STLIFE='<div class="folio-fx" aria-hidden="true"><span class="f-bd b1">⌄ ⌄</span><span class="f-bd b2">⌄</span></div>';
+// the next trait for slot i, d steps along: every trait that is not the other slot's nor its opposite, then none at all
+function fTrait(f,i,d){const o=f.tr[1-i],L=[...Object.keys(TRAITS).filter(t=>t!==o&&!(o&&oppOf(t,o))),null],n=L.indexOf(f.tr[i]);return L[((n+d)%L.length+L.length)%L.length]}
 function renderFounder(){
-  const f=FND,h=sanitize($('#houseInput').value)||'Nameless';
-  const who={id:0,sex:f.sex,lk:fndLk(f),born:(G?G.day:0)-FAGE[f.ag].a*DPY,ruler:true,mood:70,col:SIGC[stSig().c].c,traits:f.traits};
-  const arrows=(k,lab,col)=>`<span class="small">${lab}</span><div class="lkrow"><button data-act="flk" data-k="${k}" data-v="-1" aria-label="Previous ${lab.toLowerCase()}">&#9664;</button><span class="sw" style="background:${col}"></span><button data-act="flk" data-k="${k}" data-v="1" aria-label="Next ${lab.toLowerCase()}">&#9654;</button></div>`;
-  $('#startB').innerHTML=`<div class="kind">The first of House ${h}</div><div class="bhead"><h3>Your founder</h3><span class="iseal">${shield(stSig(),40)}</span></div>
-  <div class="bookb ihead">${hpScene('crown',SIGC[stSig().c].c,{sk:SKIN[f.sk],hr:HAIR[f.hr],f:f.sex==='f',bd:f.sex==='m'&&f.bd,sex:f.sex})}</div>
-  <div class="fpt">${portrait(who,116)}<button class="dice" data-act="fdice" aria-label="New looks" title="New looks">${DICE}</button></div>
-  <h2 class="hh"><label for="fndName">Their name</label></h2>
-  <div class="inrow"><input id="fndName" maxlength="14" autocomplete="off" spellcheck="false" value="${f.name}"><button class="btn" data-act="fname">Roll</button></div>
-  <div class="diffs two">${['m','f'].map(x=>`<button class="sm${f.sex===x?' on':''}" data-act="fsex" data-v="${x}" aria-pressed="${f.sex===x}">${x==='m'?'Lord':'Lady'}</button>`).join('')}</div>
-  <button class="fmore" data-act="fmore" aria-expanded="${!!UI.fm}">More about them ${UI.fm?'&#9652;':'&#9662;'}</button>
-  ${UI.fm?`<div class="looks">${arrows('sk','Skin',SKIN[f.sk])}${arrows('hr','Hair',HAIR[f.hr])}${f.sex==='m'?`<span class="small">Beard</span><div class="lkrow"><button class="bdt" data-act="fbd">${f.bd?'Bearded':'Clean-shaven'}</button></div>`:''}</div>
-  <h2 class="hh">Age</h2>
-  <div class="diffs">${FAGE.map((a,i)=>`<button class="${f.ag===i?'on':''}" data-act="fage" data-v="${i}" aria-pressed="${f.ag===i}">${a.n}<small>${a.a}. ${a.q}</small></button>`).join('')}</div>
-  <h2 class="hh">Pick two traits</h2>
-  <div class="trs">${Object.keys(TRAITS).map(t=>{const on=f.traits.includes(t),no=!on&&f.traits.some(o=>oppOf(t,o));return `<button class="${on?'on':no?'no':''}" data-act="ftr" data-v="${t}" aria-pressed="${on}">${TRAITS[t].n}</button>`}).join('')}</div>
-  <div class="trd">${f.traits.length?f.traits.map(t=>`<b>${TRAITS[t].n}:</b> ${TDESC[t]}`).join('<br>'):'No traits at all. A blank page of a person.'}</div>`:''}
+  const f=FND,h=sanitize($('#houseInput').value)||'Nameless',m=f.sex==='m';if(!f.tr)f.tr=[f.traits[0]||null,f.traits[1]||null];
+  const lk=k=>[-1,1].map(v=>`data-act="flk" data-k="${k}" data-v="${v}"`),ag=[-1,1].map(v=>`data-act="fage" data-v="${(f.ag+v+3)%3}"`),tr=i=>[-1,1].map(v=>`data-act="ftr" data-k="${i}" data-v="${v}"`),tn=i=>{const n=f.tr[i]?TRAITS[f.tr[i]].n:'None';return n.length>8?`<b class="lg">${n}</b>`:n},nt=f.tr[f.tl|0]||f.tr[0]||f.tr[1];
+  // skin has no name, only its swatch (his call 2026-12-29)
+  $('#startB').innerHTML=`<div class="stlv">${STLIFE}<div class="stsex" role="group" aria-label="Lord or lady">${['m','f'].map(x=>`<button class="${f.sex===x?'on':''}" data-act="fsex" data-v="${x}" aria-pressed="${f.sex===x}">${x==='m'?'Lord':'Lady'}</button>`).join('')}</div><button class="dice" data-act="fdice" aria-label="New looks" title="New looks">${DICE}</button></div>
+  ${stHead('The first of',h)}
+  <div class="stpick"><div class="inrow"><input id="fndName" aria-label="Their name" maxlength="14" autocomplete="off" spellcheck="false" value="${f.name}"><button class="btn" data-act="fname">Roll</button></div>
+  <div class="fsteps">${fStep('Hair',`<i style="background:${HAIR[f.hr]}"></i> ${HAIRN[f.hr]}`,lk('hr'))}${fStep('Skin',`<i class="sk" style="background:${SKIN[f.sk]}" role="img" aria-label="Skin tone ${f.sk+1} of ${SKIN.length}"></i>`,lk('sk'))}${m?fStep('Beard',f.bd?'Bearded':'Clean',['data-act="fbd"','data-act="fbd"']):''}${fStep('Age',`${FAGE[f.ag].n}, ${FAGE[f.ag].a}`,ag,m?'':' wide')}${fStep('Nature',tn(0),tr(0))}${fStep('And',tn(1),tr(1))}</div>
+  <p class="stnote">${nt?`${TRAITS[nt].n}: ${TDESC[nt]}`:'No traits at all. A blank page of a person.'}</p></div>
   <div class="stgo"><div class="vend">${maudPic(32,'smug')}<i>Pick a good one. They will be blamed for everything, and credited with some of it.</i></div>
-  <button class="btn wax" data-act="fnext" style="font-size:20px;padding-block:12px">Next: your sigil</button>
+  <button class="btn wax" data-act="fnext">Next: your sigil</button>
   <button class="btn" data-act="fback">Back</button></div>`;
-  stBanFill('#startB');
+  STARTART.showPic('founder','#startB');
 }
-// the founder and sigil banners fill their box on the folio page (cut top and bottom, never side bars of the box showing)
-function stBanFill(id){try{const v=document.querySelector(id+' .ihead>svg');if(v&&v.setAttribute)v.setAttribute('preserveAspectRatio','xMidYMid slice')}catch(e){}}
 // start pages: 0 title, 1 founder, 2 sigil. FOPEN: when a page opened, so a quick double tap does not also hit the big button beneath it on the next page
 let FOPEN=0;
 function startPage(p){p=+p;FOPEN=Date.now();const ids=['#startA','#startB','#startC'],o=ids.findIndex(id=>!$(id).hidden),pg=o>=0&&o!==p?ptSheet():null,old=pg?ptSnap(pg):null;
@@ -21279,6 +21257,7 @@ function ptSheet(){try{const st=$('#start');if(!st||!st.classList||!st.classList
 function ptSnap(s){const c=s.cloneNode(true),r=s.getBoundingClientRect();c.classList.add('pt-pg');if(c.id==='start')c.classList.add('pt-room');c.setAttribute('aria-hidden','true');c.querySelectorAll('.pt-ov').forEach(e=>e.remove());
   c.style.width=r.width+'px';c.style.height=r.height+'px';
   // copy the scroll of each scrolling part, so the copy looks exactly like the page did
+  const pc=c.querySelectorAll('.stlv>canvas');s.querySelectorAll('.stlv>canvas').forEach((e,i)=>{const o=pc[i];o.width=e.width;o.height=e.height;if(e.width&&e.height)o.getContext('2d').drawImage(e,0,0)});// a copied canvas comes out blank
   const src=s.querySelectorAll('.spage,.folio-in'),dst=c.querySelectorAll('.spage,.folio-in');c._sc=[...src].map(e=>e.scrollTop);c._dst=[...dst];return c}
 function ptTurn(s,old,fwd,after){try{
   if(PTX)PTX();const r=s.getBoundingClientRect(),W=r.width,H=r.height,D=Math.hypot(W,H),S=2*D+4,ov=document.createElement('div');ov.className='pt-ov'+(s.id==='start'?' pt-full':'');
@@ -21318,9 +21297,8 @@ function founderAct(a,t){
   else if(a==='fage')f.ag=+t.dataset.v;
   else if(a==='flk'){const k=t.dataset.k,n=k==='sk'?5:6;f[k]=(f[k]+ +t.dataset.v+n)%n}
   else if(a==='fbd')f.bd=!f.bd;
-  else if(a==='ftr'){const v=t.dataset.v,i=f.traits.indexOf(v);if(i>=0)f.traits.splice(i,1);else{if(f.traits.some(o=>oppOf(v,o)))return;if(f.traits.length>=2)f.traits.shift();f.traits.push(v)}}
+  else if(a==='ftr'){const i=+t.dataset.k;f.tr[i]=fTrait(f,i,+t.dataset.v);f.tl=i;f.traits=f.tr.filter(Boolean)}
   else if(a==='fdice'){const was=fndLk(f);let g=0;do{f.sk=R(5);f.hr=R(5);f.bd=chance(.5)}while(fndLk(f)===was&&g++<9)}
-  else if(a==='fmore')uiSet('fm',!UI.fm);
   renderFounder();
 }
 // the hold code typed on the title page (#codeInput): its number, null when empty, false when it is not a code
@@ -21356,7 +21334,7 @@ let VISS=0,SITSENT=0,TBG=0;
 if(CNT&&typeof document!=='undefined'){setInterval(()=>{if(!document.hidden)VISS++},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden||SITSENT)return;SITSENT=1;const m=VISS/60;
   tally('sitlen-'+(m<2?'0-2':m<10?'2-10':m<30?'10-30':'30+')+'m',1);const a=$('#startA');if(!TBG&&!G&&!$('#start').hidden&&a&&!a.hidden)tally('tleave-'+(VISS<10?'0-10':VISS<30?'10-30':'30+')+'s',1)})}
 // the title book's buttons, each counted once a visit (tb-<act>): which ones strangers try before founding, whether they re-roll the founder or change the sigil, turn back
-const TBACT=['found','reroll','dfold','diff','hcfold','xferin','ach','snd','fs','stcont','stnewtog','shared','fname','fsex','fage','flk','fbd','ftr','fdice','fmore','fback','fnext','sig','sroll','sback','fbegin'],TBS={};
+const TBACT=['found','reroll','dfold','diff','hcfold','xferin','ach','snd','fs','stcont','stnewtog','shared','fname','fsex','fage','flk','fbd','ftr','fdice','fback','fnext','sig','sroll','sback','fbegin'],TBS={};
 function tbTap(a){if(!CNT||TBS[a]||!TBACT.includes(a))return;const s=$('#start');if(!s||s.hidden)return;TBS[a]=1;if(a!=='ach'&&a!=='snd'&&a!=='fs'&&a!=='xferin')TBG=1;tally('tb-'+a)}
 let TLT=0;// the title page counted once per visit (itch.io only), so visitors who never start show up
 function showStart(){
@@ -21376,7 +21354,7 @@ closePen();e.stopPropagation();e.preventDefault()},true);
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t){if(BI&&e.target.closest&&e.target.closest('#binfo')&&!e.target.closest('#binfo .sheet'))closeBinfo();return}// a tap beside a building box closes it (never an event card: those wait for a choice)
   const a=t.dataset.act;psn('taps');tbTap(a);if(speed===0)psn('ptaps');if(a==='tab')psn('tabs');else if(a==='speed')psn('speeds');
-  if(['tab','jpick','ffo','fview','open','speed','reroll','jobgo','bedgo','hpgo','medal','mwmore','wkmode','chold','fname','fsex','fage','flk','fbd','ftr','fdice','fmore','fback','sback'].includes(a))auPlay('tap');
+  if(['tab','jpick','ffo','fview','open','speed','reroll','jobgo','bedgo','hpgo','medal','mwmore','wkmode','chold','fname','fsex','fage','flk','fbd','ftr','fdice','fback','sback'].includes(a))auPlay('tap');
   if(a==='tab')setView(t.dataset.tab);
   else if(a==='pen'){auPlay('tap');openPen(t.dataset.k)}
   else if(a==='penx'){auPlay('tap');closePen()}
@@ -21692,54 +21670,9 @@ const clWall=(x,y,h,op)=>{const k=h/46,st=[];for(let i=-6;i<=6;i++){if(Math.abs(
     +[-13,13].map(gx=>`<rect x="${gx-5}" y="-42" width="10" height="42" fill="#5a3a20" stroke="#2a190c" stroke-width="1.4"/><circle cx="${gx}" cy="-44" r="3" fill="#e0b954"/>`).join('')+'</g>'};
 const clArt=(k,w)=>{if(k==='clpal')return `<svg viewBox="-62 -50 124 58" width="${w}" height="${Math.round(w*.8)}" aria-hidden="true" style="display:block">${clWall(0,0,46)}</svg>`;const h=Math.round(w*.8),u=bPic(CLMAP[k],0,w,h,1);return u?`<img src="${u}" alt="" width="${w}" height="${h}" style="display:block">`:ic('build',w*.6)};
 const landPic=(l,bare)=>HOUSEART.landSvg(l,bare);
-/* ---------- the start screen's header pictures (hpScene: the sigil page's hall, the founder's throne; no hold in memory). The House tab's own are in 10-house.js since 2026-12-29 ---------- */
-// a small person on the start screen (no hold yet, so a stranger): x,y the feet; c the tunic; up: arms raised (cheering); i which stranger; s the size
-const hpFolk=(x,y,c,up,i,s)=>{const k=s||1,sk=SKIN[i%5],hr=HAIR[(i*3+1)%6],lh=i%3===1;const ln='rgba(50,30,15,.55)',arm=up?['M-3.6 -9.4 Q-6 -13 -6.8 -17.5','M3.6 -9.4 Q6 -13 6.8 -17.5']:['M-3.8 -9.2 Q-5.2 -6 -4.8 -3.6','M3.8 -9.2 Q5.2 -6 4.8 -3.6'],hd=up?[[-6.8,-17.8],[6.8,-17.8]]:[[-4.8,-3.3],[4.8,-3.3]];
-  return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="5.5" ry="1.6" fill="rgba(18,28,10,.3)"/><path d="M-2.4 -.4 V-3 M2.4 -.4 V-3" stroke="#3b2a1e" stroke-width="1.9" stroke-linecap="round"/>`
-    +arm.map(p=>`<path d="${p}" stroke="${c}" stroke-width="2.3" stroke-linecap="round" fill="none"/>`).join('')+hd.map(([hx,hy])=>`<circle cx="${hx}" cy="${hy}" r="1.1" fill="${sk}"/>`).join('')
-    +`<path d="M-4.6 -2 Q-5 -7 -4.2 -9.5 Q-2.5 -11.2 0 -11.2 Q2.5 -11.2 4.2 -9.5 Q5 -7 4.6 -2 Q0 -.6 -4.6 -2Z" fill="${c}" stroke="${ln}" stroke-width=".45"/><path d="M0 -11.2 Q2.5 -11.2 4.2 -9.5 Q5 -7 4.6 -2 Q2 -1.2 0 -1.3Z" fill="rgba(0,0,0,.16)"/><path d="M-4.7 -5.2 Q0 -4.4 4.7 -5.2" stroke="rgba(40,25,10,.55)" stroke-width=".9" fill="none"/>`
-    +(lh?`<path d="M-3.5 -13.5 Q-4.4 -9.5 -2.4 -8.8 L-2.2 -12Z M3.5 -13.5 Q4.4 -9.5 2.4 -8.8 L2.2 -12Z" fill="${hr}"/>`:'')
-    +`<circle cx="0" cy="-13.6" r="3.2" fill="${sk}" stroke="${ln}" stroke-width=".4"/><path d="M1 -11 A3.2 3.2 0 0 0 3.1 -14.4 Q2.2 -12 1 -11Z" fill="rgba(0,0,0,.1)"/><path d="M-3.4 -14 Q-3 -17.6 0 -17.4 Q3 -17.6 3.4 -14 Q1.6 -15.8 -3.4 -14Z" fill="${hr}"/>`+'<path d="M-1.15 -13.5h.01M1.15 -13.5h.01" stroke="#2a1b10" stroke-width=".95" stroke-linecap="round"/>'+'</g>'};
-const HPC=['#5f7f3a','#8a5a2a','#2b4a8a','#8e2b1d','#c9a24a','#6c7a80','#7a4a8a'];
 // the house sigil on a painted banner (his rule 2026-12-19: a banner of your hold always carries your sigil, never a stock emblem): a shield sz wide
 // centred on x,y; sg a sigil object (the start screen's, before the house exists) or a house name, else your own house
 const banSig=(x,y,sz,sg)=>shield(sg==null?(G?G.house:null):sg,sz).replace('<svg ',`<svg x="${+(x-sz/2).toFixed(1)}" y="${+(y-sz*.575).toFixed(1)}" `);
-const HPSC={crown:(hc,x)=>hpThrone(hc,x),startHall:(hc,x)=>hpHall(hc,x)};
-// a stone or timber back wall, a flagstone floor, light from tall windows, torches (hpWall, hpTorch)
-const hpTorch=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-1.5" y="0" width="3" height="10" fill="#5a3a20"/><path d="M-3 0 H3 L2 -2 H-2Z" fill="#3b2614"/><path d="M0 -12 Q5 -5 2 -2 H-2 Q-5 -5 0 -12Z" fill="#f4a43a"/><path d="M0 -8 Q2 -4 1 -2 H-1 Q-2 -4 0 -8Z" fill="#fbe08a"/><circle cx="0" cy="-5" r="34" fill="url(#hptg)"/></g>`;
-const hpWin=(x,y,w,h)=>`<path d="M${x} ${y+h} V${y+w/2} A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2} V${y+h}Z" fill="#cfe2ee" stroke="#5a5048" stroke-width="2"/><path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h*.6} H${x+w}" stroke="#5a5048" stroke-width="1.2"/>`;
-// the floor: flagstones going back to the wall at y0
-const hpFloor=(y0,c1,c2)=>`<rect x="0" y="${y0}" width="360" height="${150-y0}" fill="${c1}"/>`+[0,1,2,3].map(i=>{const y=y0+(150-y0)*(i*i+1)/17;return `<path d="M0 ${y} H360" stroke="${c2}" stroke-width=".8"/>`}).join('')+[-4,-3,-2,-1,0,1,2,3,4].map(i=>`<path d="M${180+i*34} ${y0} L${180+i*70} 150" stroke="${c2}" stroke-width=".8"/>`).join('');
-// a hanging chandelier (after the CK3 courts he shared): a chain, an iron ring, candles with their glow; x,y the ring, w its half-width
-const hpChand=(x,y,w)=>`<path d="M${x} 0 V${y-6} M${x} ${y-6} L${x-w} ${y} M${x} ${y-6} L${x+w} ${y}" stroke="#3a3028" stroke-width="1"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.28}" fill="none" stroke="#3a3028" stroke-width="2"/>`
-  +[-1,-.5,0,.5,1].map(t=>{const cx=x+t*w*.9,cy=y+(1-Math.abs(t))*w*.2;return `<rect x="${cx-1.2}" y="${cy-6}" width="2.4" height="6" fill="#f4efe2"/><path d="M${cx} ${cy-11} Q${cx+2.4} ${cy-8} ${cx} ${cy-6} Q${cx-2.4} ${cy-8} ${cx} ${cy-11}Z" fill="#fbd06a"/>`}).join('')+`<circle cx="${x}" cy="${y-6}" r="${w*2}" fill="url(#hptg)"/>`;
-// a rug in perspective down the middle of a hall (after the CK3 courts): red with a gold border and a row of diamonds; y0 its far end
-const hpRug=(y0)=>{const P=t=>[180-16-t*30,y0+t*(150-y0)];let v=`<path d="M164 ${y0} H196 L226 150 H134Z" fill="#9a2a22"/><path d="M167 ${y0+3} H193 L220 148 H140Z" fill="none" stroke="#d9b24a" stroke-width="1.2"/><path d="M170 ${y0+6} H190 L214 146 H146Z" fill="none" stroke="#5a1410" stroke-width=".8"/>`;
-  for(const t of [.12,.34,.6,.86]){const y=y0+t*(150-y0),h=4+t*7,w=3+t*6;v+=`<path d="M180 ${y-h} L${180+w} ${y} L180 ${y+h} L${180-w} ${y}Z" fill="#d9b24a" opacity=".85"/><path d="M180 ${y-h/2} L${180+w/2} ${y} L180 ${y+h/2} L${180-w/2} ${y}Z" fill="#5a1410"/>`}return v};
-// hpHall(hc,sh): a stone hall, a banner each side and a big one in the middle, in the house colour; sh is a shield svg for the middle one, which sways (.bsway)
-const hpBan=(x,y,w,h,c)=>`<path d="M${x-w/2} ${y} H${x+w/2} V${y+h} L${x} ${y+h-12} L${x-w/2} ${y+h}Z" fill="${c}" stroke="#3b2614"/><rect x="${x-w/2-3}" y="${y-4}" width="${w+6}" height="4" fill="#6a4525"/><rect x="${x-w/2+3}" y="${y+3}" width="${w-6}" height="2.5" fill="#d9b24a"/>`;
-function hpHall(hc,sh){return hpBricks()+hpWin(30,16,26,56)+hpWin(304,16,26,56)+hpTorch(82,52)+hpTorch(278,52)+hpFloor(100,'#a89c88','#8c806c')+hpBan(110,14,40,70,hc)+hpBan(250,14,40,70,hc)
-  +`<g class="bsway">${hpBan(180,10,70,104,hc)}${(sh||'').replace('<svg','<svg x="158" y="38"')}</g>`}
-// hpBricks: the throne room's and the great hall's stone wall. hpThrone(hc,fd): fd is a founder's look ({sk,hr,f,bd,sex}) for the start screen, where no game is in memory
-const hpBricks=()=>`<rect width="360" height="150" fill="#8c8478"/>`+[...Array(9)].map((_,j)=>[...Array(12)].map((_,i)=>`<rect x="${i*32-(j%2)*16}" y="${j*12}" width="32" height="12" fill="none" stroke="#7a7266" stroke-width=".8"/>`).join('')).join('');
-function hpThrone(hc,fd){const n=2,rc=fd.sex==='f'?'#7a3a8a':'#8e2b1d';
-  let v=hpBricks()
-    +hpWin(36,14,26,56)+hpWin(298,14,26,56)+`<path d="M36 70 L10 150 H90 L62 70Z M298 70 L270 150 H350 L324 70Z" fill="url(#hpsh)"/>`
-    +[110,250].map(x=>`<rect x="${x-14}" y="8" width="28" height="62" fill="${hc}" stroke="#3b2614"/><path d="M${x-14} 70 L${x} 80 L${x+14} 70" fill="${hc}" stroke="#3b2614"/><rect x="${x-14}" y="8" width="28" height="4" fill="#d9b24a"/>${banSig(x,38,20,stSig())}`).join('')
-    +hpTorch(82,52)+hpTorch(278,52)
-    +hpFloor(96,'#a89c88','#8c806c')+hpRug(96)
-    +hpChand(180,22,26)+`<circle cx="180" cy="54" r="30" fill="url(#hptg)"/>`
-    // the dais and the throne
-    +`<path d="M132 96 H228 V88 H132Z" fill="#7a6e5e" stroke="#4a4238"/><path d="M144 88 H216 V80 H144Z" fill="#8a7e6c" stroke="#4a4238"/>`
-    +`<path d="M164 80 V34 Q180 22 196 34 V80Z" fill="#6a3418" stroke="#3b2614"/><path d="M168 76 V38 Q180 30 192 38 V76Z" fill="${hc}"/><circle cx="180" cy="30" r="3" fill="#d9b24a"/><rect x="160" y="64" width="40" height="8" fill="#5a3a20"/><rect x="158" y="56" width="6" height="18" fill="#6a3418"/><rect x="196" y="56" width="6" height="18" fill="#6a3418"/>`
-    +`<g transform="translate(180 78)"><path d="M-9 0 L-7 -22 H7 L9 0Z" fill="${rc}" stroke="${CLS}" stroke-width=".6"/><path d="M-7 -22 H7 L5 -14 H-5Z" fill="#f2ecdc"/>${(()=>{const L=fd;return `${L.f?`<path d="M-5.6 -29 Q-7 -20 -4 -19 L-3 -27Z M5.6 -29 Q7 -20 4 -19 L3 -27Z" fill="${L.hr}"/>`:''}<circle cx="0" cy="-27" r="5" fill="${L.sk}" stroke="${CLS}" stroke-width=".5"/><path d="M-5 -28 Q-5 -33 0 -33 Q5 -33 5 -28 Q2 -30.5 -5 -28Z" fill="${L.hr}"/><path d="M-1.8 -26.7h.01M1.8 -26.7h.01" stroke="#2a1b10" stroke-width="1.45" stroke-linecap="round"/>${L.bd?picBeard(0,-27,5,L.sk,L.hr,L.lb|0,1):''}`})()}<path d="M-5 -31 L-5 -37 L-2.5 -33 L0 -38 L2.5 -33 L5 -37 L5 -31Z" fill="#e8c24a" stroke="#8a6a1a" stroke-width=".6"/><rect x="5" y="-20" width="2" height="18" fill="#d9b24a"/><circle cx="6" cy="-21" r="2.5" fill="#d9b24a"/></g>`
-    +[[118,124],[96,138],[136,140],[242,124],[264,138],[224,140],[74,146],[286,146]].map(([x,y],i)=>hpFolk(x,y,HPC[i%7],i<n+1&&n>1,i,1.35)).join('')
-  return v}
-// the finish (his note 2026-11-25: "clean them up so they're not cheap looking"): gradients for torchlight, window light, a darker foreground and a vignette
-const HPDEF=`<radialGradient id="hptg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="hpsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".32"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient><linearGradient id="hpmn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f0" stop-opacity=".3"/><stop offset="1" stop-color="#cfe0f0" stop-opacity="0"/></linearGradient><radialGradient id="hpvi" cx=".5" cy=".45" r=".72"><stop offset=".5" stop-color="#1a120a" stop-opacity="0"/><stop offset="1" stop-color="#1a120a" stop-opacity=".6"/></radialGradient><radialGradient id="hpvo" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#2a1a0a" stop-opacity="0"/><stop offset="1" stop-color="#2a1a0a" stop-opacity=".28"/></radialGradient><linearGradient id="hphz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="hpfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a10" stop-opacity="0"/><stop offset="1" stop-color="#1a2a10" stop-opacity=".22"/></linearGradient><radialGradient id="hpsg"><stop offset="0" stop-color="#fff4c0" stop-opacity=".7"/><stop offset="1" stop-color="#fff4c0" stop-opacity="0"/></radialGradient>`;
-// each copy gets its own gradient ids: the same picture shows as a page header and a tile, and a first copy in a hidden tab left the sky unpainted (navy; hunt 19)
-var HPSN=0;function hpScene(k,hcol,x){const n=++HPSN;return hpScene0(k,hcol,x).replace(/id="(hp[a-z]+)"/g,`id="$1${n}"`).replace(/url\(#(hp[a-z]+)\)/g,`url(#$1${n})`)};
-function hpScene0(k,hcol,x){return `<svg viewBox="0 0 360 150" width="100%" role="img" aria-hidden="true"><defs>${HPDEF}</defs>${HPSC[k](hcol,x)}<rect y="98" width="360" height="14" fill="url(#hpfg)" opacity=".8"/><rect width="360" height="150" fill="url(#hpvi)"/></svg>`}
 // Send a crew (his pick "C with list"): what is left to raise, each with its picture, kind and cost; Maud's crew with a Change each; Not now.
 // CRW {lid, ids, no}: the crew on the page (no: those swapped out, so a second Change brings someone new); checked again on Send (crewSend)
 let CRW=null;
@@ -22103,5 +22036,51 @@ try{const setTop=()=>document.documentElement.style.setProperty('--toph',Math.ro
 
 // a small ink blot where a finger presses a choice or button (a fixed layer, so it outlives the card's redraw)
 document.addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('.choice:not(:disabled),.btn:not(:disabled)');if(!b)return;const d=document.createElement('i');d.className='inkblot';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),650)},{passive:true});
+/* Contents of 10-start.js: the pictures on the founder and sigil pages (his pick C, Founding day, 2026-12-29; looks only: nothing here throws the game's dice).
+   - STARTART: the first day, before there is a hold: a meadow, one cottage, a cart and the first folk, painted with the event cards' kit (CARDART.kit, 10-cards.js)
+     - as: paints with a stand-in for G, because the painters read the day, the season and the house's colour from it; the real G (a hold being left, or none) is put back at once
+     - meadow (the backdrop, kept for its size), cart, fire, PIC (founder: they stand before their folk; sigil: they raise the banner), showPic (into the page's .stlv box, kept while nothing in it changed), refit (a turned phone, a new window size), early (the first one made while the title page is read)
+   - The pages themselves are renderFounder and renderSigMaker (10-screen.js), their looks .stlv, .fstep, .sigstrip (style.css). More: docs/screens.md Start Screen. Names: docs/where.md. */
+const STARTART=(()=>{
+const DAY0=()=>({day:0,seed:77,rank:0,house:'',sig:stSig(),settlers:[],bld:[],map:[],built:{},lv:{},rivals:[],kin:{}});
+const as=f=>{const was=G;G=DAY0();try{return f()}finally{G=was}};
+const X=CARDART.kit,{sm,el,box,sheet,inkOn,sky,hills,turf,road,homeAt,tree,cloth,passer}=X;
+// the founder as picked on the page, and the first folk (strangers, always the same few)
+const founder=f=>({...passer(-950,{sex:f.sex,lk:fndLk(f),age:FAGE[f.ag].a},84),ruler:true,traits:f.traits.slice()});
+const first=i=>passer(-960-i,{sex:i%2?'f':'m',lk:(i*7+2)%30,age:24+i*9%40},88);
+const stand=(q,s,x,feet,k,o)=>CARDART.folk(q,x,feet,k,s,{hold:'stand',f:1,fr:false,mood:86,...o});
+const tall=s=>{const R=FOLK.guise(s,86);return (R.hr+7-R.hy)*R.k/.91};// feet to crown at size 1
+const glow=({g,W,H},x,y,r)=>{const l=g.createRadialGradient(x,y,4,x,y,r);l.addColorStop(0,'rgba(255,232,170,.38)');l.addColorStop(1,'rgba(255,232,170,0)');g.fillStyle=l;g.fillRect(0,0,W,H)};
+const cart=(q,x,y,s)=>inkOn(q,({c,piece,soft})=>{c.save();c.translate(x,y);c.scale(s,s);piece(sm([[-24,-24],[-10,-31],[4,-27],[16,-30],[23,-20,1],[-26,-20,1]]),'#d8c79c',{w:24,x:0});piece(el(-12,-27,7,6),'#b98650',{w:7,x:-12});piece(box(-28,-21,26,-10),'#a5794a',{w:26,x:0});piece(sm([[24,-16,1],[44,-8,1],[44,-5.6,1],[24,-12,1]]),'#8d5c32',{w:9,x:34});
+  for(const a of [-16,14]){piece(el(a,-8,9),'#7a4a28',{w:9,x:a});piece(el(a,-8,6),'#d9c79a',{w:6,x:a,sh:0});for(let i=0;i<4;i++){const t=i*Math.PI/4;soft([[a-Math.cos(t)*7,-8-Math.sin(t)*7],[a+Math.cos(t)*7,-8+Math.sin(t)*7]],'#7a4a28',1.6,1)}piece(el(a,-8,2),'#6b4426',{w:2,x:a})}c.restore()});
+const fire=(q,x,y,s)=>inkOn(q,({piece})=>{for(const d of [-1,1])piece(sm([[x-11*s,y-1+d,1],[x+11*s*d,y-5*s,1],[x+12*s*d,y-2*s,1],[x-10*s,y+2,1]]),'#6b4426',{w:11*s,x});piece(sm([[x-6*s,y-3*s],[x-7*s,y-10*s],[x-2*s,y-14*s],[x,y-23*s,1],[x+4*s,y-14*s],[x+7*s,y-9*s],[x+5*s,y-3*s]]),'#e8792c',{w:8*s,x});piece(sm([[x-3*s,y-3*s],[x-3*s,y-8*s],[x,y-14*s,1],[x+3.600*s,y-8*s],[x+3*s,y-3*s]]),'#fbd06a',{w:4*s,x,sh:0,e:0})});
+// the meadow, the cottage and the cart: the same whatever is picked, so kept for its size. where: [skyline, cottage x, y, size, cart x, y, size]
+const WHERE={founder:(W,H)=>[.44,W*.8,H*.62,Math.min(H/215,W/230),W*.17,H*.6,H/260],sigil:(W,H)=>[.52,W*.84,H*.72,H/235,W*.13,H*.78,H/235]},LAND={};
+const frame=(cv,W,H,Z,hz)=>{cv.width=Math.round(W*Z);cv.height=Math.round(H*Z);const g=cv.getContext('2d');g.scale(Z,Z);return {g,W,H,Z,k:4,w:0,hz:H*hz,cx:W/2,by:H+20,b0:H*hz+16,si:0}};
+function meadow(k,W,H,Z){const key=[W,H,Z].join(),o=LAND[k];if(o&&o.key===key)return o.cv;const [hz,hx,hy,hs,cx,cy,cs]=WHERE[k](W,H),cv=document.createElement('canvas'),q=frame(cv,W,H,Z,hz);
+  sky(q);hills(q);for(const [t,x,h] of [['spruce',.03,.36],['oak',.16,.3],['birch',.95,.34],['fir',.83,.26]])tree(q,t,W*x,q.hz+9,H*h);turf(q,q.hz+3);road(q,q.hz+3,W*.56,W*.42,5,34);homeAt(q,'hut',hx,hy,hs);cart(q,cx,cy,cs);LAND[k]={key,cv};return cv}
+// each picture: q the frame, s the founder. The sigil's gives back where the arms go on the cloth: [middle x, middle y, width]
+const PIC={
+  founder(q,s){const {W,H}=q,k=Math.min(H*.74/tall(s),W*.105);glow(q,W*.5,H*.4,W*.6);
+    stand(q,first(4),W*.85,H*.86,k*.62,{hold:'shoulder',thing:'plank',f:-1});stand(q,first(3),W*.15,H*.86,k*.62,{hold:'item',thing:'basket'});fire(q,W*.79,H*.93,H/300);stand(q,s,W*.5,H*.955,k,{fr:true})},
+  sigil(q,s){const {W,H}=q,x=W*.42,w=Math.min(W*.5,H*.54),k=Math.min(H*.5/tall(s),W*.085);glow(q,x+w/2,H*.3,W*.5);
+    inkOn(q,({piece,soft})=>{piece(box(x-3,H*.03,x+3,H*.95),'#8d5c32',{w:3,x});piece(el(x,H*.03,5),'#e0b24a',{w:5,x});
+      piece(sm([[x+3,H*.06,1],[x+w*.5,H*.075],[x+w,H*.05,1],[x+w*.86,H*.29,1],[x+w,H*.53,1],[x+w*.5,H*.56],[x+3,H*.54,1]]),houseCol(),{w:w*.7,x:x+w*.5,in:()=>soft([[x+7,H*.085],[x+w*.5,H*.1],[x+w*.92,H*.08],[x+w*.8,H*.29],[x+w*.92,H*.505],[x+w*.5,H*.535],[x+7,H*.515]],'#e8c262',1.6,.95)})});
+    stand(q,s,W*.28,H*.965,k,{hold:'argue',mood:92});stand(q,first(1),W*.62,H*.97,k*.8,{hold:'cheer',f:-1});stand(q,first(4),W*.88,H*.98,k*.8,{hold:'wave',f:-1});return [x+w*.44,H*.305,w*.82]}};
+const LAST={};
+// the picture into its box (.stlv in page id): painted to the box's own size, and only when what it shows has changed
+function showPic(k,id){try{const b=document.querySelector(id+' .stlv');if(!b||!FND)return;const W=Math.round(b.clientWidth),H=Math.round(b.clientHeight);if(!(W>0&&H>0))return;
+  const Z=clamp(window.devicePixelRatio||1,1.5,3),f=FND,g=stSig(),key=[W,H,Z,f.sex,fndLk(f),f.ag,f.traits.join(),g.c].join('|');let o=LAST[k];
+  if(!o||o.key!==key){const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');const at=as(()=>{const bg=meadow(k,W,H,Z),q=frame(cv,W,H,Z,WHERE[k](W,H)[0]);q.g.drawImage(bg,0,0,W,H);const r=PIC[k](q,founder(f)),c=q.g,v=c.createRadialGradient(W/2,H*.45,H*.45,W/2,H*.45,Math.hypot(W,H)*.62);v.addColorStop(0,'rgba(40,20,8,0)');v.addColorStop(1,'rgba(40,20,8,.3)');c.fillStyle=v;c.fillRect(0,0,W,H);return r});o=LAST[k]={key,cv,at,W,H}}
+  for(const e of b.querySelectorAll('canvas,.starms'))e.remove();b.prepend(o.cv);
+  if(o.at){const e=document.createElement('div'),[x,y,w]=o.at;e.className='starms';e.style.cssText=`left:${x/W*100}%;top:${y/H*100}%;width:${w/W*100}%`;e.innerHTML=shield(g,120);o.cv.after(e)}
+}catch(e){if(typeof console!=='undefined')console.warn('start art',e)}}
+const refit=()=>{const st=$('#start');if(!st||st.hidden)return;if(!$('#startB').hidden)showPic('founder','#startB');else if(!$('#startC').hidden)showPic('sigil','#startC')};
+// the founder's picture, made while the title page is read, so the first page turn does not wait for it (0.67 s on a phone-slow machine): the hidden page is laid
+// out for a moment to learn the picture's size, and hidden again before anything is drawn. First the cottage and the trees (small), then the picture
+const early=n=>{const a=$('#startA'),b=$('#startB');if(document.hidden!==false||$('#start').hidden||a.hidden||PTX)return;try{if(n){as(()=>meadow('founder',60,60,1));delete LAND.founder;setTimeout(early,400);return}
+  if(!FND)fndRoll();b.style.visibility='hidden';b.hidden=false;renderFounder()}catch(e){}finally{b.hidden=true;b.style.visibility=''}};
+return {showPic,refit,early}})();
+try{let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(STARTART.refit,150)});setTimeout(()=>STARTART.early(1),1200)}catch(e){}
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
