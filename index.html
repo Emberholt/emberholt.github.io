@@ -105,10 +105,9 @@ ol,ul{list-style:none}
 .penl::after{content:'';position:absolute;inset:-2px;pointer-events:none;background:var(--vines);z-index:2}
 .penl::before{content:'';position:absolute;top:-6px;left:calc(14px + var(--si,0)*40px + 6px);width:12px;height:12px;transform:rotate(45deg);background:#efe0bb;border-left:1px solid #b98a2c;border-top:1px solid #b98a2c;z-index:1}
 .plin{position:relative;margin:7px;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 12px 9px;border:1px solid #b98a2c;box-shadow:inset 0 0 0 2px #f1e3bb,inset 0 0 0 3px #8e2b1d,0 0 0 1px rgba(122,30,20,.25)}
-.plstrip{position:relative;margin:0 -12px;height:72px;overflow:hidden;border-bottom:2px solid #b98a2c;background:#cfe3ea}
-.plstrip svg{position:absolute;left:0;top:calc(var(--sy,.5)*100%);transform:translateY(calc(var(--sy,.5)*-100%));width:100%;height:auto;display:block}/* each scene's own crop point (sy in PENS): its subject stays in the slice at any height */
-.penl.thin .plstrip{height:40px}.penl.mid .plstrip{height:58px}
-.penl .plstrip.fit{height:auto}.penl .plstrip.fit svg{position:static;transform:none}.penl.thin .plstrip.fit,.penl.mid .plstrip.fit{height:auto}/* War, Stores and Folk: the whole subject, never sliced */
+.plstrip{position:relative;margin:0 -12px;overflow:hidden;border-bottom:2px solid #b98a2c;background:#cfe3ea}
+.plstrip svg{width:100%;height:auto;display:block}/* the whole picture, never sliced */
+@media (max-height:760px) and (max-width:899px){.penl.k-house .plstrip{max-height:clamp(48px,100vh - 660px,190px)}}.penl.k-house.mid .plstrip{max-height:clamp(69px,100vh - 551px,190px)}/* but the House list is the long one: on a short screen its tree gives up the grass, never the family on the bough, so the words fit */
 .plttl{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
 .plttl .waxseal{width:40px;height:40px}
 .plttl h3{margin:0;flex:1;min-width:0;display:flex;align-items:center;gap:8px;font:400 19px/1.1 var(--f-display);color:var(--rubric)}
@@ -1070,7 +1069,6 @@ body.tipon .toast{bottom:calc(50px + var(--tiph,112px))}body.tipon #main{padding
 /* at the map's top right corner (his pick B, 2026-12-11; --pr set by penSide): the house banner first, then the five; the list hangs from its pennant over the map, the size of a phone list */
 .ribbon{left:auto;right:calc(var(--pr,0px) + 214px)}.pens .pen{left:auto;right:calc(var(--pr,0px) + 14px + (5 - var(--i))*40px)}
 .penl{left:auto;right:calc(var(--pr,0px) + 8px);width:min(clamp(440px,32vw,560px),calc(100vw - var(--pw) - 90px))}.penl::before{left:auto;right:calc(20px + (5 - var(--si,0))*40px)}
-.plstrip{height:clamp(72px,100vh - 700px,190px)}/* more of the scene on a tall window; the itch.io box keeps the phone strip */
 }
 /* a smaller computer window or the itch.io page box (960 wide): the stores drop to a second line of the top bar */
 @media (min-width:900px) and (min-height:500px) and (orientation:landscape) and (max-width:1199px){.paper-in{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}#res{grid-column:1/-1;border-left:0;padding-left:0;padding-top:12px}#res::before{content:""}}
@@ -1368,7 +1366,7 @@ button.vwn{padding-top:20cqw;margin-top:-20cqw;min-width:21cqw}
 .crewc .crt b{font-weight:400}
 
 /* the House board's tiles: every picture a little window on its page's scene (hpWinS, his pick A 2026-11-25) */
-.hpwin{display:block;width:100%;aspect-ratio:2.37;border-radius:5px;overflow:hidden;border:2px solid #6a4a22;box-shadow:0 2px 5px rgba(60,40,10,.3);background:#cfe3ea;box-sizing:border-box}.hpwin svg{display:block;width:100%;height:100%}
+.hpwin{display:block;width:100%;aspect-ratio:2.37;border-radius:5px;overflow:hidden;border:2px solid #6a4a22;box-shadow:0 2px 5px rgba(60,40,10,.3);background:#cfe3ea;box-sizing:border-box}.hpwin svg{display:block;width:100%;height:100%}.ht .hpwin{height:100%;aspect-ratio:auto}
 
 /* the naming card and the end screen (his pick A1 + A2, 2026-12-04): a gold and red rule inside the scroll with the corner vines, the title on the gold divider, the wax seal in a gold ring, gilded buttons, the outcome in a framed box.
    Event cards wore this too until 2026-12-24; theirs is THE EVENT CARD, near the end of this file */
@@ -2309,7 +2307,7 @@ function dateStr(){return `${SEASONS[seasonIdx()]} ${doy()%DPS+1}, ${yearNum()}`
 // 2026-12-18; its counts start with app- so the two stay apart), so never in tests, the phone link or a local copy; a lost ping is fine
 const CNT=typeof location==='undefined'?'':/(^|[.])itch[.](zone|io)$/.test(location.hostname||'')?'itch':/^emberholt[.]github[.]io$/.test(location.hostname||'')?'app':'';
 // the version being made, stamped by build.js (newest in docs/versions.md + 1); sent as each count's referrer, so goat.js --by-version splits counts by version
-const GAMEV='120';
+const GAMEV='121';
 // b: send as a beacon, which still goes out while the page is being hidden or closed
 function tally(p,b){if(!CNT)return;try{const c=window.screen||{},u='https://seratur.goatcounter.com/count?e=true&p='+encodeURIComponent((CNT==='app'?'app-':'')+p)+'&r='+encodeURIComponent('v'+GAMEV)+'&s='+encodeURIComponent([c.width|0,c.height|0,window.devicePixelRatio||1].join(','))+'&rnd='+Math.random();if(b&&navigator.sendBeacon&&navigator.sendBeacon(u))return;new Image().src=u}catch(e){}}
 // once per hold (kept in the save as G.tl): the first time a tab is opened, the hold starves or freezes, or a kind of event card shows
@@ -6500,20 +6498,21 @@ const steps=(c,p)=>{const si=p.si,sn=si===3,ld=p.se.ld,lk=ld==='river',k=TREE[ld
   Q.push(()=>{c.save();c.globalCompositeOperation='multiply';c.fillStyle=p.dk?'rgba(112,96,168,.6)':p.war?'rgba(246,205,170,.55)':p.g?'rgba(255,232,170,.45)':sn?'rgba(236,238,244,.4)':'rgba(253,246,228,.3)';c.fillRect(0,0,W,H);
     if(p.dk&&!p.ash){c.globalCompositeOperation='screen';for(const [x,y,r] of [[300,176,62],[478,176,34],[122,176,34]]){const g=c.createRadialGradient(x,y,2,x,y,r);g.addColorStop(0,'rgba(255,190,90,.6)');g.addColorStop(1,'rgba(255,170,70,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}}c.restore()});
   return Q}
-const KEPT=new Map(),CAP=24;let JOBS=[],RUN=0;
+const KEPT=new Map(),CAP=40;let JOBS=[],RUN=0;
 const can=()=>typeof Path2D!=='undefined'&&typeof document!=='undefined';
 // everything the picture shows, in one line: the same line, the same picture
 const keyOf=p=>{const h=JSON.stringify([p.si,p.h,p.c?p.c>1?2:1:0,p.cl,p.ch,p.m,p.t,p.r,p.st,p.sg,p.g?1:0,p.dk?1:0,p.war?1:0,p.ash?1:0,p.pg,p.se,p.f,G&&G.seed]);return hhash(h).toString(36)+h.length.toString(36)};
-function begun(p,key){const v=document.createElement('canvas');v.width=W*Z;v.height=H*Z;const c=v.getContext('2d',{willReadFrequently:true});c._s=Z;c.scale(Z,Z);c.imageSmoothingQuality='high';return {v,key,i:0,Q:as(p,()=>steps(c,p)),p}}
-const paint=j=>{as(j.p,g=>VALE.with(77+j.i*31,()=>j.Q[j.i](g)));if(++j.i<j.Q.length)return false;VALE.rest();const u=j.v.toDataURL('image/jpeg',.9);j.v.width=j.v.height=0;KEPT.set(j.key,u);while(KEPT.size>CAP)KEPT.delete(KEPT.keys().next().value);return true}
+function begun(p,key){if(p.mk){const [v,it]=p.mk();return {v,key,it,p}}const v=document.createElement('canvas');v.width=W*Z;v.height=H*Z;const c=v.getContext('2d',{willReadFrequently:true});c._s=Z;c.scale(Z,Z);c.imageSmoothingQuality='high';return {v,key,i:0,Q:as(p,()=>steps(c,p)),p}}
+const paint=j=>{if(j.it){if(!j.it.next().done)return false}else{as(j.p,g=>VALE.with(77+j.i*31,()=>j.Q[j.i](g)));if(++j.i<j.Q.length)return false;VALE.rest()}const u=j.v.toDataURL('image/jpeg',.9);j.v.width=j.v.height=0;KEPT.set(j.key,u);while(KEPT.size>CAP)KEPT.delete(KEPT.keys().next().value);return true}
 const shown=k=>document.querySelectorAll('image[data-hp="'+k+'"]');
 // the queue: what a page asked for comes before what is only made ready (a piece at a time, eight a second, so play never stutters); a picture nobody shows any more is dropped
 function go(){RUN=0;const t=performance.now();try{while(JOBS.length&&performance.now()-t<9){let j=JOBS[0];if(!j.v){if(!j.ahead&&!shown(j.key).length){JOBS.shift();continue}j=JOBS[0]=Object.assign(begun(j.p,j.key),{ahead:j.ahead})}
     if(paint(j)){JOBS.shift();const u=KEPT.get(j.key);for(const e of shown(j.key))e.setAttribute('href',u)}if(calm())break}}catch(e){JOBS.shift();if(typeof console!=='undefined')console.warn('hold picture',e)}
   if(JOBS.length)RUN=setTimeout(go,calm()?120:4)||1}
 const calm=()=>JOBS.every(j=>j.ahead);
+// p: a hold's note, or another picture that waits its turn here, {key, mk: gives its canvas and a generator that paints it} (HOUSEART, 10-house.js)
 // the picture's address if it is painted, else '' and it is on its way. o.now: paint it here and now (the share picture); o.ahead: only make it ready
-function url(p,o){if(!can())return ['',''];const k=keyOf(p),u=KEPT.get(k);if(u){KEPT.delete(k);KEPT.set(k,u);return [u,k]}
+function url(p,o){if(!can())return ['',''];const k=p.key||keyOf(p),u=KEPT.get(k);if(u){KEPT.delete(k);KEPT.set(k,u);return [u,k]}
   if(o&&o.now){const j=begun(p,k);while(!paint(j));return [KEPT.get(k),k]}
   const a=!!(o&&o.ahead),q=JOBS.find(j=>j.key===k);if(q){if(!a&&q.ahead){q.ahead=false;if(!q.v){JOBS=JOBS.filter(j=>j!==q);add(q)}}}else add({p,key:k,ahead:a});if(RUN&&!a)clearTimeout(RUN);if(!RUN||!a)RUN=setTimeout(go,0)||1;return ['',k]}
 function add(j){let i=JOBS.length;if(!j.ahead){i=JOBS.findIndex(q=>q.ahead&&!q.v);if(i<0)i=JOBS.length}JOBS.splice(i,0,j);while(JOBS.length>CAP)JOBS.splice(JOBS[0].v?1:0,1)}
@@ -9706,6 +9705,7 @@ function tourney(){
   log(w+' (+10 renown)','good',true);
   if(g)life(g,won?`Rides for the house at the summer tourney and unhorses ${k}.`:`Unhorsed by ${k} at the summer tourney. Says the horse slipped.`);
   try{tourneyScene(g,won)}catch(e){}
+  if(G.tut<0&&!G.over&&typeof evBlackKnight==='function'&&!mems().some(x=>x.k==='bknight'&&!x.used)&&chance(.25))queueEvent(evBlackKnight(1));
   return w;
 }
 function riseRank(ni){
@@ -12945,7 +12945,7 @@ function ptTier(s,dead){
   return 'folk';
 }
 /* Contents of 08-story.js: The hold's long memory: echoes, life stories, crusades, the family tree, achievements, naming.
-   - choices that come back: REM, remember, memPass, evEcho, ECHO; life stories: life, lifeHints; the House tab's folded rows (HO) and neighbours card (rivalsHTML: one line per house, a tap opens its page, nbPageHTML in 10; your own war on top, pwCardHTML; one badge per row, rvBadge: at war, your vassal, held by you, your overlord, ashes); Your lands (the House tab's lands page: landsHTML, crewCard, landTile, landStat, LANDO; farmsteads from G.lands in 09); ECHO.warfoe, the grudge from joining a war next door; ECHO.rp, a big deed of the house repute come back (rpEcho in 09-repute.js; long memories, m.long, kept 16 years)
+   - choices that come back: REM, remember, memPass, evEcho, ECHO; life stories: life, lifeHints; the House tab's folded rows (HO) and neighbours card (rivalsHTML: one line per house, a tap opens its page, nbPageHTML in 10; your own war on top, pwCardHTML; one badge per row, rvBadge: at war, your vassal, held by you, your overlord, ashes); Your lands (the House tab's lands page: landsHTML, crewCard, landTile, landStat, LANDO; farmsteads from G.lands in 09); ECHO.warfoe, the grudge from joining a war next door; ECHO.rp, a big deed of the house repute come back (rpEcho in 09-repute.js; long memories, m.long, kept 16 years); the horned knight (BKNIGHTO, evBlackKnight, ECHO.bknight)
    - crusades: CRUSO, evCrusade, crusSeason, crusEnd, crusAct
    - succession and the family tree: syncKin, takeSeat, evSuccession, BADEP, dynPortraitSpec, dynPortraitHTML, hydrateDyn, tapestryHTML, dynPlaqueHTML, dynFit, treeHTML
    - achievements: ACH, gainAch, checkAch
@@ -12963,7 +12963,7 @@ const REM=" They'll remember this.";
 const ECHOHOLD=['mocked','seized','jailed','murdered','spared','flogged','orphan','cousin','cheated','executed','welcomed','banished','drudged','overruled','nursed','barn','kept','oath','stripped'];// banished, like executed, only through kin// executed and welcomed are only ever carried on by kin or friends// the person still lives in the hold
 const mems=()=>G.mem||(G.mem=[]);
 // waiting memories: three per kind (one stranger), 16 in all. Played and quiet ones (used) stay with their person, up to 30, so kin can take them up later
-function memPush(r){const m=mems(),drop=x=>m.splice(m.indexOf(x),1);const same=m.filter(x=>x.k===r.k&&!x.used);if(same.length>=(r.k==='snub'?1:3))drop(same[0]);m.push(r);let w=m.filter(x=>!x.used&&!x.long);if(w.length>16)drop(w[0]);const u=m.filter(x=>x.used);if(u.length>30)drop(u[0])}
+function memPush(r){const m=mems(),drop=x=>m.splice(m.indexOf(x),1);const same=m.filter(x=>x.k===r.k&&!x.used);if(same.length>=(r.k==='snub'||r.k==='bknight'?1:3))drop(same[0]);m.push(r);let w=m.filter(x=>!x.used&&!x.long);if(w.length>16)drop(w[0]);const u=m.filter(x=>x.used);if(u.length>30)drop(u[0])}
 function remember(k,s,x){if(s&&LIFEMEM[k])life(s,pick(LIFEMEM[k]));if(s)memPush(Object.assign({k,sid:s.id,lk:s.lk,name:s.name,sex:s.sex,born:s.born,traits:(s.traits||[]).slice(),skills:Object.assign({},s.skills),d:G.day},x||{}));famMem(k,s)}// and the person's family line keeps its own note (09-family.js)
 /* life stories: each person keeps a short diary in s.life ([day,text], oldest first; the first line, born or arrived, always stays; 10 in all).
    Kin of the ruling line keep up to 6 lines in the kin book (kr.life) once they die or leave, read from the family tree.
@@ -13414,6 +13414,22 @@ const ECHO={
         {t:'Do it again',d:'The hall laughs. They will not forget.',fn(){OPTAG='cruel';bump(s,r,-15);OPTAG=null;addBuff(s,'Mocked',-6,DPS);rc('rd');return `You do the voice again. It is still a good likeness. ${s.name} leaves the hall early.`}}
       ]};
   },
+  // the horned knight from the gate or the summer tourney, a year or more on
+  bknight(m,s,good,r,yr){
+    const ch=adults().filter(x=>!x.ruler).sort((a,b)=>b.skills.fight-a.skills.fight||a.id-b.id)[0]||r;
+    const where=m.from==='tourney'?'at the summer tourney':'at the gate';
+    if(good)return {who:ch?[ch]:[],kind:'Old debts',scn:'bknight',title:'The horned knight returns',text:`Remember the knight in dark iron who came ${where} in ${yr}? He rides back up the lane at a trot, one great horn bent sideways from a low oak bough, and asks whether your smith might hammer it straight.`,
+      choices:[
+        {t:'Mend his horn at the smithy',d:'+4 renown, +5 gold. The hold enjoys the sight.',rp:0,fn(){G.renown+=4;G.gold+=5;allBuff('Mended the horned helm',3,6);return 'The smith bangs the horn true while the knight holds his own chin still. He leaves five gold on the anvil and rides off looking pleased with his silhouette.'}},
+        {t:'Share a round of stories',d:`+2 renown. ${ch?`${ch.name} learns a trick or two.`:'A lively afternoon.'}`,rp:0,fn(){G.renown+=2;if(ch){addXp(ch,6);addBuff(ch,'Drank with the horned knight',5,8)}return `He sits on the horse-block with his visor propped up on a twig and explains how to keep spiked pauldrons out of doorways.`}}
+      ]};
+    const p=ch?clamp(.4+ch.skills.fight*.055+(ch.traits.includes('brave')?.08:0),.25,.85):.5;
+    return {who:ch?[ch]:[],kind:'Old debts',scn:'bknight',title:'Bigger horns than before',text:`Remember the knight in dark iron who came ${where} in ${yr}? He is back with a pair of gilded horns twice the old size bolted onto his helm, demanding a rematch before the whole hold.`,
+      choices:[
+        {t:ch?`Send ${ch.name} to fight him`:'Fight the rematch',d:`About ${Math.round(p*100)}% to win (+6 renown, +8 gold). Risk of a wound.`,rp:0,fn(){if(chance(p)){G.renown+=6;G.gold+=8;if(ch){addXp(ch,8);addBuff(ch,'Bested the horned knight',8,12);life(ch,'Bested the horned knight in his return match.')}allBuff('Horned knight bested',3,6);annal(`House ${G.house} bests the horned knight in a rematch.`,'good');return `${ch?ch.name:'Your champion'} hooks a spear behind the taller horn and tips him clean into the ditch. He pays his eight-gold wager through the visor and vows to come back with brass next time.`}if(ch)injure(ch,4+R(4),'the horned knight');G.renown=Math.max(0,G.renown-2);return `${ch?ch.name:'Your champion'} takes a ringing blow across the ribs. The knight bows so low his new horns scrape the gravel and rides off triumphant (-2 renown).`}},
+        {t:'Praise the new horns and buy him off',d:'6 gold. He rides off to show the next valley.',rp:0,get dis(){return G.gold<6},why:'Not enough gold',fn(){G.gold-=6;return 'You admire the gilding at length and press six gold into his gauntlet for the road. He leaves in high spirits to frighten the parish over the hill.'}}
+      ]};
+  },
   seized(m,s,good,r,yr){
     const He=HeW(s),was=`Remember ${yr}, when your men emptied ${s.name}'s chest?`;
     if(good)return {who:[s],kind:'Old debts',title:`${s.name} has filled the chest again`,text:`${was} ${He} has filled it again, coin by coin, and keeps it somewhere you will never find. ${He} seems to think that settles it.`,
@@ -13490,6 +13506,29 @@ const ECHO={
 };
 EVENTS.push({id:'echo',w:1,cd:24,ok:()=>mems().some(echoRipe),make:evEcho});
 EVENTS.push({id:'council',w:6,cd:12,ok:()=>G.day>=DPY/2&&((G.cd&&G.cd.court)||0)+6<=G.day&&councilAsks().length>0,make:()=>evCouncil()});// the council lives in a later part; no lone adviser in the days right after Hold court
+const BKNIGHTO=[
+  [()=>1,()=>`A stranger in dark iron reins up at the gate, two curved horns bolted to his helm and spikes along his shoulders. He bangs his pommel on the gatepost and demands your best sword.`],
+  [()=>1,()=>`Horns first, a knight in blackened plate rides up the lane to your gate, coal-orange eyes glaring through the visor slits. He tosses a gauntlet into the mud and asks who dares meet him.`],
+  [()=>1,()=>`Down the main road comes a towering figure in spiked iron and a horned helm. He halts outside the gate and announces, in a voice muffled by steel, that no champion in three valleys has stood before him.`]
+];
+function evBlackKnight(fromTourney){
+  const r=ruler(),ch=adults().filter(x=>!x.ruler).sort((a,b)=>b.skills.fight-a.skills.fight||a.id-b.id)[0]||r;
+  const p=ch?clamp(.4+ch.skills.fight*.055+(ch.traits.includes('brave')?.08:0),.25,.85):.5;
+  const field=G.gwn&&G.gwn.lists?G.gwn.lists:'the lists';
+  const text=fromTourney?`Midway through the summer tourney on ${field}, a stranger in blackened plate and a great horned helm rides onto the sand uninvited. He throws down an iron gauntlet and challenges the finest fighter of House ${G.house}.`:pickLine(BKNIGHTO,'bknight');
+  const note=(how,won)=>memPush({k:'bknight',d:G.day,how,won,from:fromTourney?'tourney':'gate'});
+  return {who:ch?[ch]:[],kind:'Court',scn:'bknight',title:fromTourney?'The horned knight crashes the lists':'The horned knight at the gate',text,
+    choices:[
+      {t:ch?`Send ${ch.name} to fight him`:'Fight his challenge',d:`About ${Math.round(p*100)}% to win (+5 renown). Risk of a wound.`+REM,rp:0,fn(){
+        if(chance(p)){G.renown+=5;if(ch){addXp(ch,6);addBuff(ch,'Bested the horned knight',8,12);life(ch,`Unhorsed the horned knight ${fromTourney?'at the summer tourney':'outside the gate'}.`)}allBuff('Horned knight bested',3,6);annal(`${ch?ch.name:'Your champion'} bests the horned knight ${fromTourney?'at the summer tourney':'at the gate'}.`,'good');note('duel',1);return `${ch?ch.name:'Your champion'} catches his blade on the crossguard and puts him flat in the dirt (+5 renown). He gets up brushing off his spikes and promises you have not seen the last of him.`}
+        if(ch)injure(ch,4+R(4),'the horned knight');G.renown+=1;note('duel',0);return `${ch?ch.name:'Your champion'} takes a bruise to remember, though the crowd cheers the nerve (+1 renown). The horned knight salutes with his pommel and rides off into the dusk.`}},
+      {t:fromTourney?'Offer him the guest cup':'Flatter his horns over ale',d:'4 gold. +2 renown. No blood spilt.'+REM,rp:0,get dis(){return G.gold<4},why:'Not enough gold',fn(){
+        G.gold-=4;G.renown+=2;allBuff('Entertained the horned knight',2,5);note('ale',1);return 'He is pleased anyone noticed the smithwork on his helm. He drains two tankards through his visor, leaves you two renown in tall tales, and rides off humming.'}},
+      {t:fromTourney?'Have the heralds turn him out':'Bar the gate',d:'Safe. -1 renown.'+REM,rp:0,fn(){
+        G.renown=Math.max(0,G.renown-1);note('bar',0);return fromTourney?'The heralds wave him off the sand for lack of a coat of arms. He rattles his sword against the rail and swears he will return with better papers (-1 renown).':'You bolt the oak and wait him out. He rattles his pommel on the timber, shouts something muffled about cowards, and rides back down the lane (-1 renown).'}}
+    ]};
+}
+EVENTS.push({id:'bknight',w:.9,cd:96,ok:()=>G.rank>=1&&G.day>=DPY&&adults().length>=3&&!mems().some(x=>x.k==='bknight'&&!x.used),make:()=>evBlackKnight(0)});
 function warHTML(){
   const w=G.rwar;if(!w)return '';const rs=rivals(),a=rs[w.a],b=rs[w.b];
   const lead=w.sc>0?`House ${a.house} is winning`:w.sc<0?`House ${b.house} is winning`:'Neither side has the upper hand';
@@ -17942,7 +17981,7 @@ const dress=si=>{if(typeof Path2D==='undefined'||!document.documentElement)retur
 return {dress,paint:season}})();
 /* Contents of 10-cards.js: the picture on top of an event card and the badges on its choices (his pick W, 2026-12-24; looks only: nothing here throws the game's dice or changes a card).
    - CARDART: the painter's helpers (sheet, inked, folk), what stands about (sky, hills, turf, road, rails, sheep, gateArt, chestAt, cage, pots, mare, boar, fern, crownAt, candle), indoors (room, casement, cloth), PLACES (the backdrops, kept once painted: yard, field, gate, market, chamber, hall),
-     SCENES (a card's own scene, by its `scn`: quarrel, wolves, cousin, tinker, shelter, waif, cradle, sickbed, thrown, gift, favour, family, counsel, council, regent, ofage, boar, and for old debts supper, oath, cart, lender, haycart, emptybed, offhome, strong; what they need: crops, crib, bedBack, bedFront, seat, board, scroll, sheetAt, quill, hay, straws, strongbox, signpost, passer, homeFolk), PLACEOF and simple (every other card: a backdrop by its kind with its people in front), cast (who stands big in front, and where a tap finds them),
+     SCENES (a card's own scene, by its `scn`: quarrel, wolves, cousin, tinker, shelter, waif, cradle, sickbed, thrown, gift, favour, family, counsel, council, regent, ofage, boar, bknight, and for old debts supper, oath, cart, lender, haycart, emptybed, offhome, strong; what they need: crops, crib, bedBack, bedFront, seat, board, scroll, sheetAt, quill, hay, straws, strongbox, signpost, passer, homeFolk), PLACEOF and simple (every other card: a backdrop by its kind with its people in front), cast (who stands big in front, and where a tap finds them),
      BG, BADGE, RULES, badgeOf, badge (the painted badge of what a choice does), vine and sprig (the season's vine on the picture's lower edge and in its top corners),
      topOf (the picture's box; html from outside, or a big moment's own painting in it), hang (paints it, a little at a time), ahead (backdrops painted while nothing is happening)
      war (the War list's two knights, 10-screen's PENS; warKnight, warSword, warSteps, WARP the one kept)
@@ -18021,8 +18060,8 @@ function room(q,fl){const {g,W,H}=q,rk=G.rank|0,w=g.createLinearGradient(0,0,0,f
 // a window with the season outside, its middle at x, its sill at y
 function casement(q,x,y,w,h){const {g,si}=q,X=x-w/2,Y=y-h,s=g.createLinearGradient(0,Y,0,y);s.addColorStop(0,SKY[si][0]);s.addColorStop(1,SKY[si][1]);g.fillStyle=s;g.fillRect(X,Y,w,h);g.fillStyle=GR[si][0];g.beginPath();g.ellipse(x,y+h*.1,w*.8,h*.34,0,0,7);g.save();g.clip();g.fillRect(X,Y,w,h);g.restore();tree(q,'spruce',x-w*.24,y-h*.08,h*.5);tree(q,'oak',x+w*.26,y-h*.06,h*.46);
   inkOn(q,b=>{for(const X of [x-w/2,x+w/2])b.piece(box(X-3,Y-3,X+3,y+3),'#8d5c32',{w:3,x:X});b.piece(box(x-w/2-4,Y-5,x+w/2+4,Y+1),'#8d5c32',{w,x});b.piece(box(x-w/2-6,y-1,x+w/2+6,y+4),'#a5794a',{w,x});b.piece(box(x-1.4,Y,x+1.4,y),'#8d5c32',{w:2,x});b.piece(box(x-w/2,y-h*.5-1.3,x+w/2,y-h*.5+1.3),'#8d5c32',{w,x})})}
-// a long cloth in the house's colour, its rod's middle at x,y
-const cloth=({piece,soft},x,y,w,h)=>{const k=houseCol();piece(sm([[x-w/2,y,1],[x+w/2,y,1],[x+w/2,y+h,1],[x,y+h*.82,1],[x-w/2,y+h,1]]),k,{w:w/2,x,in:()=>{soft([[x-w/2+3,y],[x-w/2+3,y+h-5],[x,y+h*.76],[x+w/2-3,y+h-5],[x+w/2-3,y]],'#e8c262',1.4,.95)}});soft([[x,y+h*.2],[x,y+h*.58]],'#f0dcae',3,.95);soft([[x-w*.18,y+h*.33],[x+w*.18,y+h*.33]],'#f0dcae',3,.95);piece(box(x-w/2-4,y-3,x+w/2+4,y+1.4),'#6b4426',{w,x})};
+// a long cloth in the house's colour, its rod's middle at x,y; plain: no cross, for the house's own shield to go on
+const cloth=({piece,soft},x,y,w,h,plain)=>{const k=houseCol();piece(sm([[x-w/2,y,1],[x+w/2,y,1],[x+w/2,y+h,1],[x,y+h*.82,1],[x-w/2,y+h,1]]),k,{w:w/2,x,in:()=>{soft([[x-w/2+3,y],[x-w/2+3,y+h-5],[x,y+h*.76],[x+w/2-3,y+h-5],[x+w/2-3,y]],'#e8c262',1.4,.95)}});if(!plain){soft([[x,y+h*.2],[x,y+h*.58]],'#f0dcae',3,.95);soft([[x-w*.18,y+h*.33],[x+w*.18,y+h*.33]],'#f0dcae',3,.95)}piece(box(x-w/2-4,y-3,x+w/2+4,y+1.4),'#6b4426',{w,x})};
 
 /* ---- the backdrops: each a list of small steps, so the painting can be spread out. No people in them, so one does for many cards ---- */
 const rows=(q,L,y)=>L.map(([t,x,h])=>()=>tree(q,t,x,y,h)),homes=(q,L)=>L.map(([t,x,y,s])=>()=>homeAt(q,t,x,q.b0+y,s));
@@ -18148,6 +18187,10 @@ const SCENES={
   // a boar as big as a cart, up to its ears in the oats and in no hurry, and the ones who offer to have a word with it
   boar:{at:'field',big:(q,ev,who)=>{const n=who.length,X=q.w?(n>1?[250,390]:[340]):(n>1?[52,132]:[96]);return who.slice(0,2).map((s,i)=>[s,X[i],{hold:'pole',tool:'guard',f:1,fr:false,mood:i?22:48},.94])},
     mid:(q,ev)=>[haze(q,WARM,.26),ink(q,b=>{const X=q.w?650:286,Y=q.H-(q.w?20:15),s=q.w?4.6:3.7;boar(b,X,Y,s,-1);for(const [d,e] of [[-7,-3],[-9,1],[-6,4]])b.soft([[X-18*s,Y-5.4*s],[X+(d-15)*s*.98,Y+(e-5)*s*.8]],['#7fa046','#e0bb55','#c89a3c','#b39a70'][q.si],2.2,1)}),crops(q)]},
+  // the horned knight in dark iron, reuses warKnight/warSword from the War banner
+  bknight:{at:'gate',big:(q,ev,who)=>{const c=who[0]||ruler();return c?[[c,q.w?305:94,{hold:'pole',tool:'guard',f:1,fr:false,mood:55},.98]]:[]},
+    mid:(q,ev)=>[...onlook(q,ev,q.w?[[3,130,.85,1.9,'chat',1],[5,164,.9,1.95,'stand',1]]:[],45),haze(q,'rgba(180,70,40,.14)',.35),
+      ink(q,b=>{const s=q.w?1.55:1.25,X=q.w?585:264,Y=q.w?106:86,hx=X-52*s,hy=Y-2*s;warKnight(b,X,Y,s,-1,'#3a1218',1,hx,hy);warSword(b,hx,hy,-.82,78*s,1.15*s,'#4b4650','#8a3a26')})]},
   /* old debts come due: nine or ten different stories share some of these, so nothing here is told that only one of them says */
   // on their feet at supper, pointing at the high seat, and everybody else has stopped chewing. ev.glad: they are enjoying it
   supper:{need:()=>!!ruler(),at:'hall',big:(q,ev,who)=>{const O=homeFolk(ev,4),g=ev.glad;return [[ruler(),q.w?270:62,{hold:'lap',f:1,fr:false,mood:g?70:45,hc:q.w?80:73}],...[[O[1],q.w?420:158,1],[O[3],q.w?530:0,-1]].filter(d=>d[0]&&d[1]).map(([s,x,f])=>[s,x,{hold:'eat',thing:'meat',f,mood:g?88:50,hc:q.w?88:80},.8]),[who[0],q.w?680:268,{hold:'throw',f:-1,fr:false,mood:g?90:12,hc:q.w?78:68}]]},
@@ -18314,7 +18357,7 @@ const WARP=new Map();function warSteps(){const col=houseCol();if(WARP.has(col))r
     ()=>{spark(180,29,.95);embers(30);WARP.clear();WARP.set(col,cv.toDataURL('image/jpeg',.92))}]}
 // as a pennant's strip; '' where nothing can be drawn
 function war(){if(!can())return '';for(const f of warSteps())f();return `<svg viewBox="0 0 360 150" aria-hidden="true"><image href="${WARP.get(houseCol())}" y="38" width="360" height="112"/>${banSig(89,137,19)}</svg>`}
-return {html:topOf,hang,ahead,war,folk,badgeOf,badge,BG,PLACES,SCENES,BADGE,sceneOf,placeOf}})();
+return {html:topOf,kit:{sm,el,mix,sheet,inkOn,sky,hills,turf,road,homeAt,tree,rails,sheep,thing,box,mare,candle,room,casement,cloth,board,scroll,sheetAt,quill,signpost,passer},hang,ahead,war,folk,badgeOf,badge,BG,PLACES,SCENES,BADGE,sceneOf,placeOf}})();
 // two short choices share a row only when that is shorter than one under the other (his rule, 2026-12-24), by enough to see (10px); the order never changes
 function fitSlips(w){const L=[...w.querySelectorAll('.chs .choice')];if(L.length<2||!(L[0].offsetHeight>0))return;const GAP=5,short=c=>c.querySelector('b').textContent.length<=26&&c.querySelector('span').textContent.length<=44;
   const S=L.map(short),n=L.length,can=S.map((s,i)=>s&&(S[i-1]||S[i+1]));if(!can.some(Boolean))return;const full=L.map(c=>c.offsetHeight);L.forEach((c,i)=>can[i]&&c.classList.add('half'));const half=L.map(c=>c.offsetHeight),best=Array(n+1).fill(0),two=Array(n).fill(false);
@@ -18791,6 +18834,282 @@ function hzSpring(el){if(!el||!el.style)return;const t=el.style.transform;el.sty
 
 // the ruler's spouse's ribbon: a wife takes the rank's title from a barony up (Baroness, Countess, Queen), a husband is Lord, or Prince in a kingdom (hunt-A1 #8)
 function consortW(s){return s.sex==='f'?(G.rank>=2?RANKS[G.rank].tf:'Lady'):(G.rank>=4?'Prince':'Lord')}
+/* Contents of 10-house.js: the House pictures (his D, 2026-12-29: "get these in the same art style"; looks only: nothing here throws the game's dice).
+   The scene on a House tile, at the head of its page and on a pennant's list, painted with the event cards' kit (CARDART.kit, 10-cards.js) and the hold's real folk, a little at a time (HOLDART's queue, 04-valley.js) and kept.
+   - HOUSEART: who is in it (cast, look, asAt, founder, inCell), what a scene shows (NEEDS: read once, and its key), the parts (P someone with their head at a height, glow, badge, cask, goose, relic, caparison),
+     SCENES (crown, laws, council, heir, crus, cellar, land0, legacy, set for the House tab; the pennants' own, named p..., come from 10-pens.js), OVER (the shields on the banners)
+   - your lands: LPOS (where each building stands), lanes, FAR (the backdrop by the land's kind), land (the painter)
+   - svg (a scene's picture), landSvg (a place's), ready (made before it is asked for: holdAhead, 10-screen.js)
+   A new scene: a painter in SCENES (yield between its pieces), what it shows in NEEDS, and its crop in HPFOC (10-screen.js) if a tile shows it. More: docs/screens.md The House tab. Names: docs/where.md. */
+const HOUSEART=(()=>{
+const S={W:360,H:150,Z:2.6,k:4,w:0},high=k=>k[0]==='p'?112:150,X=CARDART.kit,{sm,el,mix,box,sheet,inkOn,sky,hills,turf,road,homeAt,tree,rails,sheep,thing,mare,candle,room,casement,cloth,board,scroll,sheetAt,quill,signpost,passer}=X;
+/* ---- who is in it ---- */
+// the hold's grown folk in a set order for the year (as hpCast), strangers where the hold is small
+const cast=n=>{const y=Math.floor(G.day/DPY),h=s=>((s.id*2654435761+y*97)>>>0)%1009,r=ruler(),hr=r&&heirOf(r),L=G.settlers.filter(s=>!s.ruler&&s!==hr&&!isChild(s)&&!away(s)).sort((a,b)=>h(a)-h(b)).slice(0,n);
+  for(let i=L.length;i<n;i++)L.push(passer(-960-i,{sex:i%2?'f':'m',lk:(i*7+2)%30,age:24+i*9%40},80));return L};
+const look=s=>s?[s.id,s.lk,s.sex,age(s)<14||age(s)>=42?age(s):0,s.job,s.ruler?1:0,s.sick?1:0,s.scar,s.eye,(s.traits||[]).join('')].join(','):'';
+// someone known only from a note (the kin book, the cellar), as a person who can be drawn
+const asAt=(p,a,o)=>({traits:[],buffs:[],skills:{},parents:[],children:[],job:'rest',mood:50,...p,id:p.id!=null?p.id:p.sid!=null?p.sid:77,born:G.day-a*DPY-1,sick:0,...o});
+// the first of the house to rule (the Founder's Statue is theirs, founderK 06-day.js), read without touching the kin book; while they still rule, the ruler
+const founder=()=>{const k=Object.values(G.kin||{}).filter(k=>k.rf!=null).sort((a,b)=>a.rf-b.rf)[0]||ruler();return k&&asAt({id:k.id,lk:k.lk,sex:k.sex},38,{ruler:true})};
+const inCell=()=>(G.prison||[]).slice(0,3).map(p=>asAt(p,p.born!=null?age(p):34));
+/* ---- what each scene shows: read before it is painted, so its key says everything that can change it ---- */
+const NEEDS={
+  crown:()=>({r:ruler(),L:cast(4),n:RPS.reduce((a,k)=>a+rpBand(k,rp()),0),rel:Math.min(4,G.relics||0)}),
+  laws:()=>({r:ruler(),L:inCell().slice(0,1)}),
+  council:()=>{const L=['steward','marshal','spymaster','chaplain'].map(k=>[k,councillor(k)]).filter(c=>c[1]);return {L:L.length?L:cast(2).map((s,i)=>[i?'spymaster':'steward',s])}},// no council yet (the Plots pennant): two of the folk with their heads together
+  heir:()=>{const r=ruler(),h=heirOf(r)||bloodHeir(r),sp=h&&!isChild(h)&&byId(h.spouse);return {r,h,m:h&&!isChild(h)?sp||passer(-971,{sex:h.sex==='m'?'f':'m',lk:5,age:Math.max(18,age(h))},85):null}},
+  crus:()=>({L:cast(3)}),
+  cellar:()=>({L:inCell(),j:councillor('marshal')||cast(3)[2]}),
+  land0:()=>({L:cast(2)}),
+  legacy:()=>({f:founder(),L:cast(2),kd:G.settlers.find(s=>isChild(s)&&age(s)>4&&!away(s))}),
+  set:()=>({})};
+const flat=v=>Array.isArray(v)?v.map(flat).join(';'):v&&typeof v==='object'?look(v):String(v);
+const keyOf=(k,d)=>'h'+k+hhash(JSON.stringify([seasonIdx(),G.rank|0,houseCol(),G.seed,lv('hut'),lv('chapel'),Object.values(d).map(flat)])).toString(36);
+/* ---- the parts ---- */
+// someone with the middle of their head at hc, k pixels to a unit
+const P=(q,s,x,hc,k,o)=>{if(!s)return;const R=FOLK.guise(s,50),kid=isChild(s),r=R.k/.91,kk=k*(kid?Math.max(r,.8):r);CARDART.folk(q,x,hc-R.hy*kk,k,s,{hold:'stand',f:1,fr:false,mood:75,...o,...(kid?{kid:Math.max(r,.8)}:{})})};
+const glow=({g,W,H},x,y,r,a)=>{const l=g.createRadialGradient(x,y,4,x,y,r);l.addColorStop(0,`rgba(255,236,180,${a})`);l.addColorStop(1,'rgba(255,236,180,0)');g.fillStyle=l;g.fillRect(0,0,W,H)};
+const badge=(b,n,x,y,k)=>{b.c.save();b.c.translate(x,y);b.c.scale(k,k);b.c.translate(-22,-22);CARDART.BADGE[n][1](b);b.c.restore()};
+const cask=({piece,soft},x,y,r)=>{piece(el(x,y,r),'#8a5a32',{w:r,x});piece(el(x,y,r*.8),'#b98650',{w:r,x,sh:0,in:()=>{for(const t of [-.45,-.15,.15,.45])soft([[x+t*r,y-r],[x+t*r,y+r]],'#7a4a28',.9,.6)}});soft(el(x,y,r*.91),'#6d706c',1.6,.9);piece(el(x,y+r*.4,r*.13),'#4a2c16',{w:2,x,sh:0})};
+// a relic brought home from a crusade on its stand: a gold casket, a jewelled cross, a chalice, a saint's knucklebone under glass
+const relic=(b,x,y,i)=>{const {piece,soft}=b;piece(box(x-9,y-26,x+9,y),'#b9ae99',{w:9,x});piece(box(x-12,y-30,x+12,y-25),'#cfc6b2',{w:12,x});piece(box(x-12,y-4,x+12,y+1),'#cfc6b2',{w:12,x});const Y=y-30,au='#ecc04a';
+  if(i===0){piece(box(x-9,Y-10,x+9,Y),au,{w:9,x});piece(sm([[x-10,Y-10,1],[x,Y-17,1],[x+10,Y-10,1]]),'#d8a63c',{w:10,x});soft([[x,Y-8],[x,Y-2]],'#b3261e',1.8,1);soft([[x-3,Y-5.6],[x+3,Y-5.6]],'#b3261e',1.8,1)}
+  else if(i===1){piece(box(x-1.8,Y-22,x+1.8,Y),au,{w:2,x});piece(box(x-7,Y-17,x+7,Y-13.4),au,{w:7,x});piece(el(x,Y-15.2,2.2),'#3c61a8',{w:2,x,sh:0})}
+  else if(i===2){piece(sm([[x-7,Y-18,1],[x+7,Y-18,1],[x+5,Y-10],[x+1.6,Y-7],[x+1.6,Y-3],[x+6,Y,1],[x-6,Y,1],[x-1.6,Y-3],[x-1.6,Y-7],[x-5,Y-10]]),au,{w:7,x})}
+  else{piece(sm([[x-4,Y-3],[x-2,Y-8],[x+3,Y-7],[x+4,Y-3]]),'#f3e6c8',{w:4,x});b.c.save();b.c.globalAlpha=.45;piece(sm([[x-8,Y,1],[x-8,Y-12],[x,Y-18],[x+8,Y-12],[x+8,Y,1]]),'#dfeef4',{w:8,x,sh:0});b.c.restore();soft([[x-5,Y-3],[x-5,Y-11]],'#fff',1.2,.8)}};
+// the crusader's horse, in white with red crosses (his ask 2026-11-25), over the mare where she stands
+const caparison=({c,piece,soft},x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);piece(sm([[-23,-32],[-18,-41.6],[-6,-42.4],[8,-41.6],[17,-45],[25,-44],[25,-33],[21,-25],[22,-11,1],[15.6,-14],[9.4,-10,1],[3.2,-14],[-3,-10,1],[-9.2,-14],[-15.4,-10,1],[-21,-14],[-27,-11,1]]),'#fbf4e2',{w:26,x:-1,in:()=>{for(const [a,e] of [[-14,-27],[13,-31]]){soft([[a,e-6],[a,e+6]],'#b3261e',3,1);soft([[a-5,e-1],[a+5,e-1]],'#b3261e',3,1)}
+  soft([[-27,-12],[-21,-15],[-15.4,-11],[-9.2,-15],[-3,-11],[3.2,-15],[9.4,-11],[15.6,-15],[22,-12]],'#b3261e',2.4,1);for(const a of [-20,-7,5])soft([[a,-38],[a-1.4,-16]],'#a99c84',.8,.5)}});c.restore()};
+const goose=({piece,soft},x,y,k)=>{for(const d of [-2,2])soft([[x+d*k,y-4*k],[x+d*k,y]],'#d8862c',1.3*k,1);piece(sm([[x-11*k,y-10*k,1],[x-5*k,y-11*k],[x+3*k,y-10*k],[x+5*k,y-19*k],[x+9*k,y-20*k],[x+9*k,y-14*k],[x+7*k,y-5*k],[x,y-3*k],[x-7*k,y-5*k]]),'#fbf6ea',{w:10*k,x});piece(sm([[x+9*k,y-19*k],[x+14*k,y-17*k,1],[x+9*k,y-16*k]]),'#e08a2a',{w:3*k,x:x+11*k});soft(el(x+7.4*k,y-17.6*k,.5*k),'#2a1b10',1*k,1)};
+/* ---- the scenes, 360 x 150 (the pennants' own, 10-pens.js, 360 x 112): d what NEEDS read. A yield between pieces, so nothing holds the game up ---- */
+const line=(q,L,y)=>{for(const [t,x,h] of L)tree(q,t,x,y,h)};
+const SCENES={
+  // the ruler enthroned, two courtiers either side who cheer as hard as the house's name is good, and the relics
+  *crown(q,{r,L,n,rel}){room(q,104);yield;inkOn(q,b=>{for(const x of [64,296])cloth(b,x,12,40,84,1)});glow(q,180,60,150,.5);yield;
+    inkOn(q,b=>{b.piece(sm([[136,154,1],[136,30],[150,18],[165,24],[180,6],[195,24],[210,18],[224,30],[224,154,1]]),'#7a4a28',{w:46,x:180,in:()=>b.soft([[143,154],[143,34],[166,31],[180,16],[194,31],[217,34],[217,154]],'#e0b24a',2,.95)});
+      b.piece(sm([[150,154,1],[150,44],[180,32],[210,44],[210,154,1]]),'#a5302c',{w:32,x:180});for(const x of [136,224])b.piece(el(x,28,6),'#e0b24a',{w:6,x})});yield;
+    P(q,r,180,60,3.5,{hold:'lap',fr:true,mood:82});yield;
+    inkOn(q,b=>{for(const d of [-1,1]){b.piece(box(180+d*44-6,112,180+d*44+6,156),'#7a4a28',{w:6,x:180+d*44});b.piece(box(180+d*44-9,104,180+d*44+9,113),'#c8922f',{w:9,x:180+d*44})}});yield;
+    const C=['cheer','toast','wave','cheer'],F=[[92,86,2.7,1],[268,86,2.7,-1],[42,96,2.9,1],[318,96,2.9,-1]];for(let i=0;i<4;i++){const [x,h,k,f]=F[i],up=n>1&&i<=n;P(q,L[i],x,h,k,{hold:up?C[i]:i%2?'chat':'stand',f,mood:up?90:n>1?70:45});yield}
+    if(rel)inkOn(q,b=>{[[116,152],[244,152],[14,152],[346,152]].slice(0,rel).forEach(([x,y],i)=>relic(b,x,y,i))})},
+  // the ruler at the high table with the scales, whoever sits in the cellar brought up to answer for it
+  *laws(q,{r,L}){room(q,104);yield;casement(q,300,86,62,52);yield;inkOn(q,b=>cloth(b,L.length?98:58,12,38,74,1));glow(q,180,60,150,.4);yield;P(q,r,168,54,3.7,{hold:'chat',mood:55});yield;
+    if(L[0]){P(q,L[0],30,82,3,{hold:'bound',f:1,mood:22});yield;inkOn(q,b=>{b.piece(box(-6,122,62,129),'#a5794a',{w:34,x:28});for(const x of [4,28,54])b.piece(box(x-3,128,x+3,156),'#8d5c32',{w:3,x})});yield}
+    inkOn(q,b=>{board(b,q,L.length?82:60,310,44);badge(b,'scales',246,74,1.9);scroll(b,136,108,38,170,1.05);sheetAt(b,186,112,1);quill(b,196,108,.9);candle(b,104,110,1.2)})},
+  // the councillors at their table under the valley's map; the spymaster keeps the hood up
+  *council(q,{L}){room(q,104);yield;inkOn(q,b=>{for(const x of [36,324])cloth(b,x,12,34,72,1);b.piece(box(132,14,228,58),'#f0dfb4',{w:48,x:180});b.soft([[142,46],[158,32],[170,40],[186,24],[204,36],[220,28]],'#7a8f4a',2,.9);b.soft([[148,20],[160,34],[180,44],[214,52]],'#5b8fa8',2.4,.9);for(const x of [132,228])b.piece(box(x-3,10,x+3,62),'#8d5c32',{w:3,x})});glow(q,180,60,160,.4);yield;
+    const n=L.length,g=n>3?62:78,at=i=>180+(i-(n-1)/2)*g;for(let i=0;i<n;i++){const [k,s]=L[i];P(q,s,at(i),66,n>3?2.9:3.3,{hold:k==='spymaster'?'stand':['argue','chat','argue','chat'][i],hood:k==='spymaster'?1:0,f:i<n/2-.1?1:-1,fr:n>2&&i===1,mood:[62,78,50,70][i],w:[.6,.2,-.6,.3][i]});yield}
+    inkOn(q,b=>{board(b,q,34,326,38);for(let i=0;i<n;i++)sheetAt(b,at(i),117,1.05);for(let i=1;i<n;i++)candle(b,at(i)-g/2,122,.95);candle(b,52,120,1.1);b.piece(sm([[298,108,1],[310,108,1],[313,121],[295,121]]),'#3a4a5c',{w:8,x:304});quill(b,304,110,.85)})},
+  // under the rose arch: the grown heir and their match, or the ruler with the child who comes next
+  *heir(q,{r,h,m}){sky(q);hills(q);line(q,[['spruce',18,70],['oak',60,58],['birch',330,64]],q.hz+8);turf(q,q.hz+3);yield;homeAt(q,'hut',318,112,1.2);yield;
+    inkOn(q,b=>{for(const x of [122,238])b.piece(box(x-4,44,x+4,146),'#8d5c32',{w:4,x});b.piece(sm([[116,50],[130,22],[180,8],[230,22],[244,50],[234,52],[222,32],[180,20],[138,32],[126,52]]),'#8d5c32',{w:64,x:180});
+      for(let i=0;i<46;i++){const t=i/45,a=Math.PI*(1-t),x=180+Math.cos(a)*(60+(i%3)*4-3),y=t<.12||t>.88?46+(i%9)*9:52-Math.sin(a)*(38+(i%2)*4);b.piece(el(x+((i*7)%5-2),y,5.4,3.8),q.si===3?'#dfe6e6':q.si===2?['#b5772c','#97894a'][i%2]:['#6d9a4c','#86ad58'][i%2],{w:5,x,sh:0,e:.35})}
+      if(q.si!==3)for(let i=0;i<17;i++){const a=Math.PI*(1-i/16),x=180+Math.cos(a)*61,y=i===0||i===16?70:51-Math.sin(a)*40;b.piece(el(x,y,4),['#e2655c','#f3e6c4','#e58fa6'][i%3],{w:4,x,e:.4});b.soft(el(x,y,1),'#c98f2c',1,.9)}});glow(q,180,80,110,.4);yield;
+    if(m){P(q,h,154,72,3.3,{hold:'posy',thing:'posy',mood:88});yield;P(q,m,208,72,3.3,{hold:'chat',f:-1,mood:88})}
+    else if(h){P(q,r,152,66,3.4,{hold:'chat',mood:80});yield;P(q,h,208,92,3.4,{hold:'cheer',f:-1,mood:92})}else P(q,r,180,68,3.5,{hold:'chat',mood:40})},
+  // off to the crusade at sunset: a knight on a horse in white and red, two more on foot, the tents ahead
+  *crus(q,{L}){sky(q,1);hills(q,1);line(q,[['tallpine',14,70],['spruce',44,60],['fir',344,62]],q.hz+8);turf(q,q.hz+3);road(q,q.hz+4,250,120,10,120);glow(q,250,60,140,.5);yield;
+    inkOn(q,b=>{for(const [x,s,k] of [[300,1,'#f0e4c8'],[262,.72,'#e4d5b2']]){b.piece(sm([[x-30*s,104,1],[x-22*s,78],[x,52+(1-s)*30,1],[x+22*s,78],[x+30*s,104,1]]),k,{w:30*s,x,in:()=>b.soft([[x,56],[x,104]],'#a5302c',5*s,.8)});b.piece(sm([[x-7*s,104,1],[x,80,1],[x+7*s,104,1]]),'#4a3626',{w:7*s,x})}});yield;
+    P(q,L[1],50,74,2.5,{hold:'pole',cru:1,mood:80});yield;P(q,L[2],84,80,2.5,{hold:'cheer',cru:1,mood:90});yield;inkOn(q,b=>{mare(b,172,150,1.75,1);caparison(b,172,150,1.75)});yield;P(q,L[0],168,40,2.9,{hold:'rein',cru:1,legs:'ride',mood:75});yield;
+    inkOn(q,b=>{b.piece(sm([[205,4,1],[208.5,4,1],[204,112,1],[200.500,112,1]]),'#a5794a',{w:3,x:204});b.piece(sm([[208,8,1],[232,6],[262,14,1],[246,24],[262,36,1],[230,38],[207,40,1]]),'#fbf4e2',{w:28,x:232});b.piece(box(229,9,235,37),'#b3261e',{w:3,x:232,sh:0});b.piece(box(217,20,250,26),'#b3261e',{w:16,x:232,sh:0})})},
+  // whoever is down there behind the bars, a face in each gap, and the jailer asleep over the keys
+  *cellar(q,{L,j}){const {g}=q,rk=G.rank;G.rank=4;try{room(q,112)}finally{G.rank=rk}g.fillStyle='rgba(34,24,48,.42)';g.fillRect(0,0,q.W,q.H);g.fillStyle='#2b2230';g.fillRect(30,16,176,134);glow(q,300,54,150,.55);yield;
+    const n=L.length,[X0,k,B]=[[[],3,[36,64,92,118,144,172,200]],[[118],3.4,[36,64,92,144,172,200]],[[78,158],3,[36,52,104,118,132,184,200]],[[63,118,173],2.5,[36,90,146,200]]][n];for(let i=0;i<n;i++){P(q,L[i],X0[i],n>2?74:66,k,{hold:i%2?'bound':'mourn',fr:true,mood:[18,30,8][i]});yield}
+    inkOn(q,b=>{for(const x of B){b.soft([[x,14],[x,152]],'#2a2622',6.4,1);b.soft([[x,14],[x,152]],'#6d7278',4.2,1);b.soft([[x-1,14],[x-1,152]],'#b7bfc4',1.1,.8)}for(const y of [22,128])b.piece(box(26,y-4,210,y+4),'#6d7278',{w:92,x:118});b.piece(box(196,68,214,94),'#c8922f',{w:9,x:205});b.c.fillStyle='#2a160e';b.c.fill(el(205,79,3));b.soft([[205,79],[205,87]],'#2a160e',2.4,1)});yield;
+    P(q,j,286,72,3.3,{hold:'sleep',legs:null,fr:true,mood:60,f:-1});yield;
+    inkOn(q,b=>{b.piece(box(236,128,344,136),'#b98650',{w:54,x:290});for(const x of [248,332])b.piece(box(x-4,136,x+4,152),'#8d5c32',{w:4,x});candle(b,322,128,1.3);b.soft(el(252,122,7,5),'#c8922f',2.2,1);for(const [x,y] of [[262,125],[266,121]])b.soft([[257,122],[x+8,y]],'#d8a63c',2.2,1)})},
+  // open country, before the first family goes: a signpost, a full cart, two who cannot wait
+  *land0(q,{L}){sky(q);hills(q);line(q,[['tallpine',12,82],['spruce',40,70],['oak',74,60],['birch',312,58],['fir',342,72]],q.hz+9);turf(q,q.hz+4);road(q,q.hz+5,214,250,8,60);yield;
+    inkOn(q,b=>{rails(b,-8,64,108);thing(b,q.Z,'sack',284,82,2.7);thing(b,q.Z,'sack',306,84,2.6);thing(b,q.Z,'basket',262,72,2.6);thing(b,q.Z,'cart',286,134,4.6,{})});yield;P(q,L[1],92,70,3.1,{hold:'hug',thing:'basket',mood:84});yield;P(q,L[0],158,66,3.3,{hold:'wave',mood:92});yield;inkOn(q,b=>{signpost(b,218,150,1.5);sheep(b,34,134,2.2,1)})},
+  // the founder in bronze gone green, as the statue on the map, with folk come to look
+  *legacy(q,{f,L,kd}){sky(q);hills(q);line(q,[['spruce',22,76],['oak',64,66],['oak',300,68],['fir',340,78]],q.hz+8);turf(q,q.hz+3);road(q,q.hz+4,180,180,10,90);yield;homeAt(q,'chapel',318,108,.95);glow(q,180,50,120,.5);yield;
+    const {W,H,Z}=q,[cv,g]=sheet(W,H,Z),[cp,g2]=sheet(W,H,Z);P({...q,g},f,180,42,2.2,{hold:'vow',fr:true,mood:60});g2.drawImage(cv,0,0,W,H);
+    for(const [m,k] of [['color','#5d8a74'],['screen','#14241e'],['destination-in',0]]){g.globalCompositeOperation=m;if(k){g.fillStyle=k;g.fillRect(0,0,W,H)}else g.drawImage(cp,0,0,W,H)}yield;
+    inkOn(q,b=>{b.piece(box(142,104,218,112),'#cfc6b2',{w:38,x:180});b.piece(box(148,111,212,142),'#b9ae99',{w:32,x:180});b.piece(box(138,140,222,152),'#cfc6b2',{w:42,x:180});b.piece(box(160,118,200,134),'#e0b24a',{w:20,x:180});for(const [y,w] of [[124,15],[129,11]])b.soft([[180-w,y],[180+w,y]],'#6b4a1a',1.3,.9)});q.g.drawImage(cv,0,0,W,H);cv.width=cp.width=0;yield;
+    P(q,L[0],104,80,3,{hold:'chat',mood:85});yield;P(q,L[1],258,82,3,{hold:'cap',thing:'cap',f:-1,mood:80,hatl:[]});yield;if(kd)P(q,kd,68,104,3,{hold:'cheer',mood:92})},
+  // a scribe's desk: the book of your saves, a lute for the sound
+  *set(q){room(q,100);yield;casement(q,250,74,72,54);yield;inkOn(q,b=>{b.piece(box(30,16,130,96),'#8d5c32',{w:50,x:80});b.piece(box(37,22,123,90),'#4a2e1a',{w:50,x:80});for(const y of [54,88]){let x=39;for(let i=0;x<116;i++){const w=7+(i*5+y)%5,h=20+(i*7+y)%9;b.piece(box(x,y-h,x+w,y),['#a5302c','#3c61a8','#5f7f3a','#c8922f','#6b4a7a'][(i+(y>60?2:0))%5],{w,x:x+w/2});b.soft([[x+1.4,y-h+5],[x+w-1.4,y-h+5]],'#f0d49a',1.1,.9);x+=w+1}b.piece(box(35,y,125,y+4),'#a5794a',{w:50,x:80})}});glow(q,180,80,120,.35);yield;
+    inkOn(q,b=>{b.piece(box(-6,108,366,122),'#b98650',{w:900,x:180});b.piece(box(-6,121,366,156),'#8d5c32',{w:900,x:180});b.soft([[0,112],[180,113],[360,112]],'#dcae72',1.4,.8);for(const y of [130,141])b.soft([[0,y],[150,y+1.4],[360,y]],'#5f3b20',1,.55);thing(b,q.Z,'open',180,104,6.4);b.piece(sm([[228,98,1],[246,98,1],[250,114],[224,114]]),'#3a4a5c',{w:12,x:237});quill(b,238,100,1.25);candle(b,122,114,2);b.c.save();b.c.translate(304,92);b.c.rotate(-.9);thing(b,q.Z,'lute',0,0,3.3);b.c.restore()})}};
+// o: HOLDART.url's (now: painted on the spot)
+// the house's shield on its banners (his rule: never a stock emblem), laid over the picture
+const OVER={crown:[[64,44,24],[296,44,24]],laws:[[58,40,22]],council:[[36,38,20],[324,38,20]]};
+/* ---- your lands: a place as it stands (the cottage, its six buildings or the plots staked for them, the crew), its land behind ---- */
+// [x middle, y foot, height]: the back row small, the front row big
+const LPOS={clchapel:[42,108,48],clmill:[306,106,50],clhall:[124,134,66],clmarket:[150,164,56],clpal:[52,166,40],clmuster:[312,164,58]};
+// the main lane from the front up to the cottage door, bent its own way for each place, a branch to everything that stands or is going up: [path, width]
+function lanes(l,c){const r=n=>(l.id*n+7)%97/97,x0=120+Math.round(r(37)*150),bx=Math.round((r(53)-.5)*50),jx=Math.round(x0*.4+206*.6),jy=152+Math.round(r(71)*6),ln=[[`M${x0} 174 Q${(x0+jx)/2+bx} ${(174+jy)/2} ${jx} ${jy} T206 136`,10]];if(l.hold)ln.push([`M${jx} ${jy} Q238 ${jy-2} 252 142`,7]);
+  for(const k of CLKS){if(!clHas(l,k)&&k!==c)continue;const [x,y]=LPOS[k],far=y<120,ex=k==='clpal'?x+14:x,[ox,oy]=y<150?[206+(ex>206?14:-14),137]:[jx,jy];ln.push([`M${ox} ${oy} Q${Math.round((ox+ex)/2+(r(k.length*11)-.5)*24)} ${Math.round((oy+y)/2+(far?6:3))} ${ex} ${y+1}`,far?4:5])}return ln}
+function ridge({g,W,H},k,y,a,p){g.fillStyle=k;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+6;x+=6)g.lineTo(x,y-Math.sin(x*.017+p)*a-Math.sin(x*.043+p*2)*a*.35);g.lineTo(W,H);g.fill();g.strokeStyle='rgba(67,44,27,.35)';g.lineWidth=.8;g.stroke()}
+const LG=['#8a9f52','#7f9849','#97894a','#dbe2e4'];
+const FAR={
+  hills(q){inkOn(q,b=>{for(const [x,y,w] of [[120,44,44],[206,30,58],[262,20,66]]){b.piece(sm([[x-w,92,1],[x-w*.4,y+22],[x,y,1],[x+w*.45,y+26],[x+w,92,1]]),'#8b98a8',{w,x});b.piece(sm([[x-w*.24,y+15,1],[x,y,1],[x+w*.26,y+16,1],[x+w*.08,y+11],[x-w*.06,y+18]]),'#f1f3f2',{w:w*.3,x,sh:0,e:.3})}});ridge(q,['#a3b684','#9ab078','#b0a06a','#dbe2e4'][q.si],78,7,1);ridge(q,['#93a86a','#8aa35e','#a69657','#cfd8dc'][q.si],90,5,3)},
+  shore(q){const {g,W,H}=q,w=g.createLinearGradient(0,56,0,92);w.addColorStop(0,'#5f93ad');w.addColorStop(1,'#8fc0cd');g.fillStyle=w;g.fillRect(0,56,W,40);const b0=FOLK.brush(g,q.Z,1,0,8,[-20,-20,W+40,H+40]);for(let i=0;i<16;i++)b0.soft([[(i*61)%W,62+(i*13)%26],[(i*61)%W+13,62+(i*13)%26]],'#e8f2f4',1.3,.75);
+    inkOn(q,b=>{b.piece(sm([[196,68,1],[232,68,1],[226,76],[202,76]]),'#7a4a28',{w:17,x:214});b.piece(box(212.6,40,215,69),'#5b381b',{w:2,x:214});b.piece(sm([[216,41,1],[234,64,1],[216,64,1]]),'#f3e6c4',{w:9,x:224});b.piece(sm([[-8,72,1],[-8,52],[40,50],[92,66],[104,72,1]]),LG[q.si],{w:50,x:40});b.piece(sm([[270,72,1],[300,54],[368,48],[368,72,1]]),LG[q.si],{w:50,x:320})});
+    g.fillStyle='#e2cd92';g.beginPath();g.moveTo(0,92);for(let x=0;x<=W+6;x+=6)g.lineTo(x,90+Math.sin(x*.03)*3);g.lineTo(W,120);g.lineTo(0,120);g.fill()},
+  moor(q){ridge(q,q.si===3?'#cfd3dc':'#a287a4',72,8,2);inkOn(q,b=>{for(const x of [78,258])b.piece(sm([[x-22,96,1],[x-14,70],[x-2,60,1],[x+12,64],[x+20,96,1]]),'#9a968c',{w:20,x})});ridge(q,q.si===3?'#dbe2e4':'#8a6a86',86,5,4)},
+  forest(q){hills(q);for(let i=0;i<22;i++)tree(q,['fir','spruce','tallpine'][i%3],i*17+(i%3)*3,q.hz+16+(i%2)*4,46+(i*7)%22)},
+  river(q){hills(q)}};
+function *land(q,l,c,L){const {g,si}=q,kd=FAR[landKind(l)]?landKind(l):'river';sky(q);yield;FAR[kd](q);yield;turf(q,kd==='shore'?98:92);
+  if(kd==='river'){const p=(k,w)=>{g.strokeStyle=k;g.lineWidth=w;g.beginPath();g.moveTo(-6,96);g.bezierCurveTo(90,86,150,106,230,95);g.bezierCurveTo(280,90,320,98,368,96);g.stroke()};p('rgba(67,44,27,.4)',15);p('#6fa6bd',13);g.setLineDash([12,34]);p('#cfe4ee',1.2);g.setLineDash([])}
+  const W=lanes(l,c).map(([d,w])=>[new Path2D(d),w]);g.lineCap='round';for(const [k,o] of [['rgba(90,60,30,.35)',2],[si===3?'#cbbfa6':'#cdb17c',0]])for(const [p,w] of W){g.strokeStyle=k;g.lineWidth=w+o;g.stroke(p)}yield;
+  // a building as the map has it before any upgrade, h tall, its foot at x,y; o: how faded (the one going up)
+  const at=(t,x,y,h,o)=>{const old=G.lv[t];G.lv[t]=0;try{const f=KIT.frame(t);g.globalAlpha=o||1;homeAt(q,t,x,y+3,h*1.12/(f[3]-f[1]))}finally{G.lv[t]=old;g.globalAlpha=1}};
+  const plot=(x,y,s)=>inkOn(q,b=>{b.piece(sm([[x-15*s,y-2],[x-8*s,y-6*s],[x+7*s,y-6*s],[x+15*s,y-2],[x+6*s,y+1.5*s],[x-8*s,y+1.5*s]]),si===3?'#cfc8b8':'#a99056',{w:60*s,x,sh:0,e:.25,d:.1});for(const [a,e] of [[-8,-6],[8,-6],[-14,-1],[14,-1]])b.piece(box(x+a*s-1,y+e*s-6*s,x+a*s+1,y+e*s),'#8d5c32',{w:2,x:x+a*s});for(const [u,v] of [[[-14,-6],[-8,-11]],[[-8,-11],[8,-11]],[[8,-11],[14,-6]],[[14,-6],[-14,-6]]])b.soft([[x+u[0]*s,y+u[1]*s],[x+v[0]*s,y+v[1]*s]],'#e6d3a4',.8,.95)});
+  const pal=(x,y,o)=>{g.globalAlpha=o||1;inkOn(q,b=>{for(let i=-6;i<7;i++)if(Math.abs(i)>1)b.piece(sm([[x+i*7-3.7,y,1],[x+i*7-3.7,y-22],[x+i*7,y-29,1],[x+i*7+3.7,y-22],[x+i*7+3.7,y,1]]),'#8d6238',{w:4,x:x+i*7});for(const d of [-1,1]){b.piece(box(x+d*10-4,y-38,x+d*10+4,y+1),'#6b4426',{w:4,x:x+d*10});b.piece(el(x+d*10,y-40,3),'#e0b24a',{w:3,x:x+d*10})}});g.globalAlpha=1};
+  // going up: faded, in scaffolding, two of the crew at it
+  const rise=(x,y,h)=>{inkOn(q,b=>{for(const d of [-1,1])b.piece(box(x+d*h*.55-1.300,y-h*.85,x+d*h*.55+1.300,y),'#a5794a',{w:2,x:x+d*h*.55});for(const e of [.35,.72])b.piece(box(x-h*.64,y-h*e-1.300,x+h*.64,y-h*e+1.300),'#a5794a',{w:h*.6,x})});const Y=Math.min(y+8,168);[-.42,.36].forEach((d,i)=>CARDART.folk(q,x+d*h,Y,1.05,L[i],{hold:i?'shoulder':'argue',...(i?{thing:'plank'}:{}),f:i?-1:1,mood:80}))};
+  const it=[[134,()=>at('hut',206,134,56)]];if(l.hold)it.push([140,()=>at('hut',254,142,56)]);if(c==='found')it.push([140,()=>{at('hut',254,142,56,.5);rise(254,142,56)}]);
+  for(const [t,x,y,h] of kd==='forest'?[['fir',8,150,62],['spruce',354,146,66]]:kd==='shore'?[]:[['oak',8,124,48],['birch',352,126,46]])it.push([y,()=>tree(q,t,x,y,h)]);
+  for(const k of CLKS){const [x,y,h]=LPOS[k],put=o=>k==='clpal'?pal(x,y,o):at(CLMAP[k],x,y,h,o);it.push([y,()=>clHas(l,k)?put():k===c?(put(.5),rise(x,y,h)):plot(x,y,h/44)])}
+  // who lives there: a couple of its own, by the door
+  const own=(i,o)=>passer(-990-l.id*2-i,o,85);it.push([148,()=>{CARDART.folk(q,184,149,1.12,own(0,{sex:'f',lk:(l.id*3+1)%30,age:31}),{hold:'item',thing:'basket',f:1,mood:85});CARDART.folk(q,232,150,1.15,own(1,{sex:'m',lk:(l.id*5+7)%30,age:34}),{hold:'wave',f:-1,mood:88})}]);
+  if(kd!=='forest')it.push([158,()=>inkOn(q,b=>sheep(b,264,160,1.1,-1))]);
+  it.sort((a,b)=>a[0]-b[0]);for(const [,f] of it){f();yield}
+  if(l.ttl)inkOn(q,b=>{b.piece(box(224.500,70,227.500,142),'#6b4426',{w:2,x:226});cloth(b,240,76,24,30,1)})}
+/* ---- on the page ---- */
+const mk=(H,f)=>()=>{const cv=document.createElement('canvas');cv.width=S.W*S.Z;cv.height=H*S.Z;const g=cv.getContext('2d',{willReadFrequently:true});g.scale(S.Z,S.Z);const q={g,...S,H,hz:H===170?78:H*.47,cx:S.W/2,by:H+20,b0:H*.47+16,si:seasonIdx()};return [cv,f(q)]};
+const img=(k,u,H)=>`<rect width="360" height="${H}" fill="#d9c79c"/><image data-hp="${k}"${u?` href="${u}"`:''} width="360" height="${H}"/>`;
+function ask(k,o){const d=NEEDS[k](),H=high(k);return [...HOLDART.url({key:keyOf(k,d),mk:mk(H,q=>SCENES[k](q,d))},o),H]}
+function svg(k,o){const [u,key,H]=ask(k,o);return `<svg viewBox="0 0 360 ${H}" aria-hidden="true">${img(key,u,H)}${(OVER[k]||[]).map(([x,y,z])=>banSig(k==='laws'&&(G.prison||[]).length?98:x,y,z)).join('')}</svg>`}
+function askLand(l,o){const c=G.crew&&G.crew.lid===l.id?G.crew.k:null,L=c?cast(2):[],key='hl'+hhash(JSON.stringify([l.id,landKind(l),l.hold?1:0,l.ttl?1:0,CLKS.map(k=>clHas(l,k)?1:0),c,L.map(look),seasonIdx(),G.seed,G.rank|0,houseCol()])).toString(36);return HOLDART.url({key,mk:mk(170,q=>land(q,l,c,L))},o)}
+// a finished place flies the house's banner and wears its title on a ribbon across the sky
+function landSvg(l,bare,o){const [u,k]=askLand(l,o),T=l.ttl&&clTown(l);return `<svg class="${bare?'':'lpicb'}" viewBox="0 0 360 170" role="img" aria-label="${l.nm}">${img(k,u,170)}${T?banSig(240,88,14)+`<g transform="translate(180 17)"><path d="M-118 -11 H118 L110 0 L118 11 H-118 L-110 0Z" fill="#f3e6c4" stroke="#8a6a3a"/><text y="4" text-anchor="middle" font-size="12" font-family="serif" font-style="italic" fill="#5a3a20">${T[0].toUpperCase()+T.slice(1)}</text></g>`:''}</svg>`}
+// the pictures the House tab opens with, made while nothing is happening
+const ready=l=>{if(!ruler())return;for(const k of ['crown','laws','heir','legacy','set',...(councillor('steward')||councillor('marshal')||councillor('chaplain')||councillor('spymaster')?['council']:[]),...((G.prison||[]).length?['cellar']:[]),...(G.crus?['crus']:[]),'phouse','pcru','pplot','pstore','pfolk'])ask(k,{ahead:1});if(l)askLand(l,{ahead:1})};
+return {svg,landSvg,ready,SCENES,NEEDS,OVER,cast,goose,cask,founder}})();
+/* Contents of 10-pens.js: the pennant lists' own pictures (his picks 2026-12-29, one at a time after War's: "should the pennant banner images be more unique like the war one is now?"; looks only: nothing here throws the game's dice).
+   One bold idea each, 360 x 112 as War's (CARDART.war, 10-cards.js), painted in HOUSEART's way (10-house.js) and added to its SCENES, NEEDS and OVER:
+   - pcru the crusader's banner over the host, pplot the long shadow, pstore the steward on top of the heap, pfolk everybody in, phouse the family in its own tree
+   - parts: ink (the brush, reaching above a big head), lit, tint, foot, rain; the food (cheese, apple, loaf, ham, turnip, jug, mouse, crate, logEnd)
+   His rule for them: people are the hold's own folk (CARDART.folk), whole figures, and no two of the pictures alike. The sneak in pplot is nobody you know: a face from the hold would point at someone innocent.
+   PENS (10-screen.js) says which list shows which. More: docs/screens.md The pennants. */
+(()=>{const {cast,goose,cask,SCENES,NEEDS,OVER}=HOUSEART,X=CARDART.kit,{sm,el,mix,box,sheet,room,casement,sky,hills,turf,homeAt,passer}=X,W=360,H=112,Z=2.6;
+const ink=(q,f)=>X.inkOn(q,b=>f({c:b.c,...FOLK.brush(b.c,q.Z,1,0,W/2,[-90,-90,540,320])}));
+// the same scatter every time, never the game's dice
+const R=n=>{const v=Math.sin(n*127.1+31.7)*43758.5;return v-Math.floor(v)};
+const lit=(g,x,y,r,c,a)=>{const w=g.createRadialGradient(x,y,0,x,y,r);w.addColorStop(0,`rgba(${c},${a})`);w.addColorStop(1,`rgba(${c},0)`);g.fillStyle=w;g.fillRect(x-r,y-r,2*r,2*r)};
+const tint=(g,c,a)=>{g.save();g.globalCompositeOperation='multiply';g.globalAlpha=a;g.fillStyle=c;g.fillRect(0,0,W,H);g.restore()};
+// where a thing meets the floor
+const foot=(g,x,y,r)=>{g.fillStyle='rgba(40,20,16,.32)';g.beginPath();g.ellipse(x+2,y,r,r*.16+1,0,0,7);g.fill()};
+const rain=(g,snow)=>{g.save();g.strokeStyle='rgba(226,236,248,.5)';g.fillStyle='rgba(255,255,255,.85)';g.lineWidth=.7;g.lineCap='round';for(let i=0;i<110;i++){const x=R(i)*(W+20),y=R(i+80)*H,l=5+R(i+9)*6;g.beginPath();if(snow){g.arc(x,y,.6+R(i+9)*.8,0,7);g.fill()}else{g.moveTo(x,y);g.lineTo(x-l*.3,y+l);g.stroke()}}g.restore()};
+const folk=(q,s,x,y,k,o)=>s&&CARDART.folk(q,x,y,k,s,{f:1,fr:false,hold:'stand',mood:75,...o});
+const T=(b,n,x,y,k)=>X.thing(b,Z,n,x,y,k);
+const at=(b,x,y,s,f,a)=>{b.c.save();b.c.translate(x,y);if(a)b.c.rotate(a);b.c.scale(s,s);f(b);b.c.restore()};
+/* ---- the food: each about its own middle, its foot at y ---- */
+const cheese=(b,x,y,s,cut)=>at(b,x,y,s,({c,piece,soft})=>{piece(sm([[-17,-9,1],[17,-9,1],[17,-1],[0,4],[-17,-1]]),'#e2a02e',{w:18,x:0});piece(el(0,-9,17,5),'#f6cf5e',{w:18,x:0});if(cut){piece(sm([[0,-9,1],[14,-12,1],[17.4,-8,1],[17.4,1,1],[0,4.4,1]]),'#fbe08a',{w:10,x:8,in:()=>{for(const [a,e,r] of [[5,-3,1.7],[11,-5,2.1],[13,0,1.3],[7,1.6,1.1]]){c.fillStyle='#d99a2c';c.fill(el(a,e,r))}}})}});
+const apple=(b,x,y,s,g2)=>at(b,x,y,s,({c,piece,soft})=>{piece(sm([[0,-10.4],[4.6,-11.6],[7,-7],[4,-.6],[0,0],[-4,-.6],[-7,-7],[-4.6,-11.6]]),g2?'#9db53e':'#c8322a',{w:7,x:0});soft([[-3.8,-9],[-4.4,-5.6]],'#fff',1.4,.6);soft([[0,-10.4],[1,-14]],'#5a3c22',1.2,1);piece(sm([[1,-12.4,1],[4,-15],[7,-13.6,1],[4,-11.6]]),'#5f8f3a',{w:3,x:4,sh:0})});
+const loaf=(b,x,y,s,a)=>at(b,x,y,s,({piece,soft})=>{piece(sm([[-16,-1],[-15,-8],[-6,-12],[6,-12],[15,-8],[16,-1],[0,1]]),'#c98236',{w:16,x:0});for(const e of [-7,0,7])soft([[e-3,-4],[e+2,-10.6]],'#f3d08e',2.2,.95)},a);
+const ham=(b,x,y,s,a)=>at(b,x,y,s,({piece,soft})=>{piece(sm([[-2,-2],[-9,7],[-10,18],[-3,25],[6,23],[10,14],[6,4],[2,-2]]),'#b5523c',{w:10,x:0,in:()=>{soft([[-5,8],[-6,17]],'#f0b49a',2,.6)}});piece(sm([[-1.6,-9,1],[1.6,-9,1],[2,0,1],[-2,0,1]]),'#f3e6cc',{w:2,x:0});piece(el(0,-9.6,2.8,2),'#f3e6cc',{w:3,x:0})},a);
+const turnip=(b,x,y,s)=>at(b,x,y,s,({piece,soft})=>{piece(sm([[0,0,1],[-3,-3],[-7,-8],[-5,-13],[0,-14],[5,-13],[7,-8],[3,-3]]),'#f0e3ea',{w:7,x:0,in:()=>{soft([[-8,-12],[0,-13],[8,-12]],'#9c4f8c',5,.85)}});for(const d of [-1,0,1])piece(sm([[d,-13,1],[d*4-1.6,-19],[d*6,-24,1],[d*4+1.8,-19]]),'#5f8f3a',{w:3,x:d*3,sh:0})});
+const jug=(b,x,y,s)=>at(b,x,y,s,({piece,soft})=>{soft(el(9,-12,5,6),'#7a4a28',2.6,1);piece(sm([[-5,-24,1],[5,-24,1],[5,-19],[10,-11],[8,0,1],[-8,0,1],[-10,-11],[-5,-19]]),'#a8643a',{w:10,x:0});soft([[-8.6,-11],[8.6,-11]],'#e8c98a',1.6,.8)});
+const mouse=(b,x,y,s,f,o={})=>{b.c.save();b.c.translate(x,y);b.c.rotate(o.a||0);b.c.scale(s*f,s);const {c,piece,soft}=b,k=o.k||'#a08a78';soft([[-11,-3],[-19,-1],[-23,-8],[-29,-6]],'#432c1b',3,1);soft([[-11,-3],[-19,-1],[-23,-8],[-29,-6]],'#dda493',1.8,1);
+  piece(sm([[-13,-3],[-11,-12],[-2,-15],[8,-13],[18,-6,1],[12,-1],[0,0],[-10,0]]),k,{w:15,x:0});piece(sm([[-6,-1],[0,-6],[8,-4],[8,0],[0,1]]),mix(k,'#ffffff',.45),{w:7,x:1,sh:0,e:0});for(const [X,r] of [[7,4],[1,5]]){piece(el(X,-15,r),k,{w:5,x:X});piece(el(X+.3,-14.6,r*.62),'#e6a79a',{w:4,x:X,sh:0,e:0})}
+  c.fillStyle='#fffaf0';c.fill(el(10,-9.6,2.5));c.fillStyle='#1c120a';c.fill(el(10.8,-9.4,1.7));c.fillStyle='#fff';c.fill(el(11.3,-10,.6));if(o.sad)soft([[7,-13],[12,-14.4]],'#4a3428',1.1,1);piece(el(18,-6,1.8),'#d8776a',{w:2,x:18,sh:0});soft(o.sad?[[11,-3],[13,-4.2],[15,-3.4]]:[[11,-4.4],[13.4,-3],[16,-4]],'#5a2c22',1,1);for(const e of [-1.6,.6])soft([[14,-5.4+e],[20,-9+e*3]],'#5a4a40',.5,.7);for(const X of [-5,7])soft([[X,0],[X+4,.4]],'#dda493',2.2,1);c.restore()};
+// an open crate from x0 to x1 standing on y, h high; fill draws what is heaped in it, before its front
+const crate=(b,x0,x1,y,h,fill)=>{const {piece,soft}=b,M=(x0+x1)/2,w=(x1-x0)/2;piece(box(x0+1,y-h-2,x1-1,y-2),'#5b381b',{w,x:M});fill();for(const e of [0,1])piece(box(x0,y-h+e*h/2,x1,y-h/2+e*h/2-.6),'#b98650',{w,x:M,in:()=>soft([[x0+4,y-h*.72+e*h/2],[x1-4,y-h*.74+e*h/2]],'#8a5e34',.7,.7)});for(const x of [x0+2,x1-2])piece(box(x-2.4,y-h-1,x+2.4,y),'#96683a',{w:3,x})};
+const logEnd=(b,x,y,r)=>{b.piece(el(x,y,r),'#8a5e36',{w:r,x});b.piece(el(x,y,r*.78),'#e0b87c',{w:r,x,sh:0,e:.3});b.soft(el(x,y,r*.48),'#b98a52',.8,.9);b.soft(el(x,y,r*.18),'#a97a42',.8,.9)};
+/* ---- Crusade: the crusader's banner, the host behind, the walled city ahead. Closed helms: nobody in particular, so it holds with no crusade called ---- */
+const RED='#c22a20',LIN='#f6ecd6',LD='#cdb994',ST='#c3ccd2',SD='#6f7a86',AU='#e8b944';
+const dawn=(g,sx,sy,r)=>{let w=g.createLinearGradient(0,0,0,84);for(const [a,c] of [[0,'#17647f'],[.3,'#4fa3a6'],[.62,'#f3cf80'],[1,'#fff0bd']])w.addColorStop(a,c);g.fillStyle=w;g.fillRect(0,0,W,H);g.save();g.translate(sx,sy);
+  for(let i=0;i<24;i++){const a=i/24*6.283+.05,d=.05+R(i)*.03;g.fillStyle='rgba(255,240,170,.24)';g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a-d)*420,Math.sin(a-d)*420);g.lineTo(Math.cos(a+d)*420,Math.sin(a+d)*420);g.fill()}
+  w=g.createRadialGradient(0,0,r*.5,0,0,r*2.6);w.addColorStop(0,'rgba(255,250,205,.95)');w.addColorStop(1,'rgba(255,225,130,0)');g.fillStyle=w;g.beginPath();g.arc(0,0,r*2.6,0,7);g.fill();g.fillStyle='#fffbe0';g.beginPath();g.arc(0,0,r,0,7);g.fill();g.restore()};
+const dune=(g,y,h,ph,a,z)=>{const w=g.createLinearGradient(0,y-h,0,H);w.addColorStop(0,a);w.addColorStop(1,z);g.fillStyle=w;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=4)g.lineTo(x,y-Math.sin(x*.016+ph)*h-Math.sin(x*.041+ph)*h*.3);g.lineTo(W,H);g.fill();g.strokeStyle='rgba(255,246,205,.7)';g.lineWidth=1.1;g.beginPath();for(let x=0;x<=W;x+=4)g.lineTo(x,y-Math.sin(x*.016+ph)*h-Math.sin(x*.041+ph)*h*.3);g.stroke()};
+const cross=(b,x,y,r,k)=>{const w=r*.3,e=r*.52;b.piece(sm([[x-w*.7,y-w,1],[x-e,y-r,1],[x+e,y-r,1],[x+w*.7,y-w,1],[x+r*.86,y-e,1],[x+r*.86,y+e,1],[x+w*.7,y+w,1],[x+e,y+r*1.35,1],[x-e,y+r*1.35,1],[x-w*.7,y+w,1],[x-r*.86,y+e,1],[x-r*.86,y-e,1]]),k||RED,{w:r,x,sh:0})};
+// the walled city, its middle at x, foot at y
+const city=(q,x,y,s)=>ink(q,b=>{const {c,piece,soft}=b;c.save();c.translate(x,y);c.scale(s,s);const wall='#e0b877',hz='#e9c78d',t=(X,w,h,k,dome,dk)=>{piece(box(X-w,-h,X+w,4),k,{w,x:X});if(dome){piece(sm([[X-w*1.02,-h,1],[X-w*1.12,-h-w*.7],[X,-h-w*2,1],[X+w*1.12,-h-w*.7],[X+w*1.02,-h,1]]),dk,{w,x:X});soft([[X,-h-w*2],[X,-h-w*2-5]],AU,1.3,1)}else for(const e of [-1,0,1])piece(box(X+e*w*.8-w*.24,-h-3.4,X+e*w*.8+w*.24,-h+1),k,{w,x:X,sh:0});c.fillStyle='#7a4a2c';c.fill(el(X,-h*.62,1.3,2.4))};
+  t(-30,6,30,hz,0);t(-12,9,33,hz,1,'#3f9a98');t(12,14,32,hz,1,AU);t(34,5,42,hz,1,'#3f9a98');t(-46,4,38,hz,1,'#d2673c');
+  piece(box(-66,-16,64,5),wall,{w:65,x:0});for(let i=-64;i<62;i+=8)piece(box(i,-20,i+4.4,-15),wall,{w:3,x:i+2,sh:0});for(const X of [-66,-26,24,64])t(X,6.4,24,wall,0);piece(sm([[-7,5,1],[-7,-6],[-1,-12],[5,-6],[5,5,1]]),'#5a3320',{w:7,x:0});for(let i=0;i<14;i++)soft([[-58+R(i)*112,-12+R(i+20)*14],[-54+R(i)*112,-12+R(i+20)*14]],'#a8763e',.8,.6);c.restore()});
+const palm=(q,x,y,s)=>ink(q,b=>{const {c,piece}=b;c.save();c.translate(x,y);c.scale(s,s);piece(sm([[-2.6,2,1],[-1,-16],[2,-30,1],[4.4,-30,1],[2.4,-14],[2.4,2,1]]),'#8a5a34',{w:3,x:0});for(const [dx,dy] of [[-17,-26],[-14,-38],[3,-46],[18,-39],[22,-26]])piece(sm([[3,-31,1],[(dx+3)*.5+1,Math.min(dy,-32)-5],[dx,dy,1],[(dx+3)*.5,Math.min(dy,-30)+2]]),dx<0?'#4f8a48':'#3d7540',{w:12,x:3});c.restore()});
+// a pole and a flag in the wind; d: the way it flies, L long, h high
+const flag=(b,x,y0,y1,d,L,h,k,mark,lean)=>{const {piece,soft}=b,tx=x+(lean||0),t=y1;piece(sm([[x-1.6,y0,1],[tx-1.4,t-3,1],[tx+1.4,t-3,1],[x+1.6,y0,1]]),'#7d4c28',{w:3,x});piece(sm([[tx-2.8,t-3],[tx,t-12,1],[tx+2.8,t-3]]),AU,{w:3,x:tx});
+  piece(sm([[tx,t,1],[tx+d*L*.28,t-4],[tx+d*L*.6,t+3],[tx+d*L,t-2,1],[tx+d*L*.86,t+h*.46,1],[tx+d*L*.98,t+h*.96,1],[tx+d*L*.6,t+h+4],[tx+d*L*.28,t+h-3],[tx,t+h,1]]),k,{w:L*.6,x:tx+d*L*.5,in:()=>{soft([[tx+d*L*.2,t-2],[tx+d*L*.18,t+h]],mix(k,'#2a160e',.4),2.6,.2);soft([[tx+d*L*.66,t+2],[tx+d*L*.62,t+h+3]],mix(k,'#2a160e',.4),3,.22)}});mark(tx+d*L*.4,t+h*.44)};
+// the crusader, chest up, head at x,y: a flat-topped great helm, white surcoat, red cross
+const crusader=(b,x,y,s,f,o={})=>{const {c,piece,soft}=b;c.save();c.translate(x,y);c.scale(s*f,s);
+  if(o.cloak!==0)piece(sm([[-8,20],[-30,28],[-48,50],[-66,74],[-60,92,1],[30,92,1],[22,40]]),LIN,{w:50,x:-14,in:()=>{for(const a of [0,10,22])soft([[-22-a*.4,32],[-34-a,58],[-38-a,90]],LD,2,.8)}});
+  piece(sm([[-23,27,1],[21,27,1],[30,50],[26,92,1],[-30,92,1],[-33,50]]),LIN,{w:30,x:0,in:()=>{soft([[-14,34],[-18,90]],LD,1.8,.7);soft([[16,34],[20,90]],LD,1.8,.7)}});cross(b,1,49,13);
+  for(const [px,py] of [[-26,36],[25,36]])piece(sm([[px-14,py+13,1],[px-13,py-3],[px-1,py-11],[px+11,py-4],[px+13,py+13,1]]),ST,{w:14,x:px,in:()=>{for(let r=0;r<5;r++)for(let i=0;i<8;i++){c.strokeStyle=SD;c.lineWidth=.9;c.globalAlpha=.75;c.beginPath();c.arc(px-13+i*4+(r%2)*2,py-7+r*4.4,1.9,.2,2.9);c.stroke()}c.globalAlpha=1}});
+  piece(sm([[-19,14],[-23,26],[-12,32],[4,34],[17,31],[24,25],[20,12]]),SD,{w:23,x:0,in:()=>{for(let i=0;i<11;i++)for(const r of [20,25,30]){c.strokeStyle='#dfe6ea';c.lineWidth=.8;c.beginPath();c.arc(-22+i*4.4+(r%2)*2,r,1.8,.2,2.9);c.stroke()}}});
+  piece(sm([[-20,-22,1],[-14,-27,1],[14,-28,1],[21,-23,1],[24,0],[21,20,1],[7,28,1],[-9,26,1],[-20,18,1],[-22,-2]]),ST,{w:23,x:0,d:.34,in:()=>{soft([[-15,-19],[-16,14]],'#fbffff',3,.75);soft([[-20,-21],[2,-23],[21,-22]],SD,1.4,.9);c.fillStyle='#1c1216';c.beginPath();c.moveTo(-15,-4);c.lineTo(24,-6);c.lineTo(24,1);c.lineTo(-15,3);c.fill();for(let r=0;r<4;r++)for(const a of [-7,-2,14,19]){c.beginPath();c.arc(a,9+r*4,1.05,0,7);c.fill()}}});
+  soft([[-16,-6.6],[24,-8.8]],AU,2.8,1);soft([[7,-23],[7,-8]],AU,4.4,1);soft([[7,1],[7,26]],AU,4,1);soft([[6,-22],[6,-10]],'#fff3bd',1,.9);c.fillStyle='#fff3bd';for(const [a,e] of [[-12,-6.8],[18,-8.5],[7,-19],[7,20]]){c.beginPath();c.arc(a,e,1,0,7);c.fill()}
+  c.restore()};
+const host=(b,x0,x1,y,k,n)=>{for(let i=0;i<n;i++){const x=x0+(x1-x0)*(i+.5)/n,Y=y+R(i+x0)*5,s=k*(.92+R(i+7)*.2),{c,piece,soft}=b;c.save();c.translate(x,Y);c.scale(s,s);soft([[9,30],[11,-34-R(i)*8]],'#6b4426',1.8,1);piece(sm([[8.4,-33],[11,-45-R(i)*4,1],[13.4,-33]]),ST,{w:3,x:11});piece(sm([[-11,34,1],[-12,14],[-5,8],[6,8],[13,14],[12,34,1]]),LIN,{w:12,x:0});cross(b,0,20,5);
+  if(i%2)piece(sm([[-8,-8,1],[8,-8,1],[8.6,8,1],[0,11],[-8.4,8,1]]),ST,{w:9,x:0});else piece(sm([[-8.6,8,1],[-9,-4],[0,-12,1],[9,-4],[8.6,8,1],[0,11]]),ST,{w:9,x:0});c.fillStyle='#1c1216';c.fillRect(-5,-1.4,13,2.6);soft([[2,-7],[2,8]],AU,1.6,1);c.restore()}};
+/* ---- Plots: a small sneak by moonlight, their shadow huge over the ruler asleep ---- */
+const dagger=(b,x,y,a,s)=>{const {c,piece,soft}=b;c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);piece(sm([[-2.6,-4,1],[-2.2,-17,1],[0,-24,1],[2.2,-17,1],[2.6,-4,1]]),'#d3dbe0',{w:3,x:0});soft([[-1,-18],[-1.2,-5]],'#fff',1,.9);piece(sm([[-7,-5,1],[7,-5,1],[7,-2.4,1],[-7,-2.4,1]]),'#e0b24a',{w:7,x:0});piece(box(-1.5,-2.6,1.5,5),'#6a3420',{w:2,x:0});piece(el(0,6,2.2),'#e0b24a',{w:2,x:0});c.restore()};
+// a stranger, of a plain build so the shadow stands tall (a body goes by the birthday, so it is another one each season)
+const sneak=()=>{for(let i=0;;i++){const s=passer(-977-i,{sex:'m',lk:2,age:46},10);if(i>40||FOLK.buildOf(s,46,lifeOf(s))==='plain')return s}},CREEP={hood:1,hold:'throw',mood:10,col:'#7a2a2e'};
+const creep=(q,x,y,k,z)=>{const s=sneak();folk(q,s,x,y,k,CREEP);const h=q.at[s.id][0];ink(q,b=>dagger(b,h[0],h[1]-1.500,.35,z))};
+/* ---- House: a clump of leaves as the map's oaks have them, a dark mass, then small leaves lighter toward the top left; blossom in spring, bare in winter ---- */
+const LEAF=[['#3d7034','#8cc05c','#6aa84a','#52913f','#437d38'],['#35662f','#7db552','#5f9c43','#4a873a','#3c7333'],['#94501f','#f0b84a','#de8f34','#c86f2a','#a9552a']];
+const leaves=(b,si,n,cx,cy,rx,ry,seed)=>{const k=LEAF[si];if(!k)return;for(let i=0;i<n/3;i++){const a=R(i+seed)*6.283,d=Math.sqrt(R(i+seed+50));b.piece(el(cx+Math.cos(a)*d*rx,cy+Math.sin(a)*d*ry,13,10),k[0],{sh:0,e:0,d:.01,w:400})}
+  for(let i=0;i<n*4;i++){const a=R(i*1.7+seed)*6.283,d=Math.sqrt(R(i*2.3+seed+50))*1.08,x=cx+Math.cos(a)*d*rx,y=cy+Math.sin(a)*d*ry,h=(y-cy)/ry+(x-cx)/rx*.35+R(i+seed+5)*.9-.45;b.c.fillStyle=si===0&&i%9===4?'#f7d3dc':h<-.45?k[1]:h<.1?k[2]:h<.6?k[3]:k[4];b.c.save();b.c.translate(x,y);b.c.rotate(R(i+seed+9)*3);b.c.fill(el(0,0,3.6+R(i+3)*1.6,2.3));b.c.restore()}};
+// a bare branch from x,y to X,Y, forking n times more, thinner each time, snow along its top
+const limb=(b,x,y,X,Y,w,n,sd)=>{const mx=(x+X)/2+(R(sd)-.5)*5,my=(y+Y)/2;b.soft([[x,y],[mx,my],[X,Y]],'#5d4130',w,1);b.soft([[x-w*.2,y],[mx-w*.25,my-.4],[X-w*.2,Y]],n>1?'#8a6748':'#f4f8fa',w*.34,.9);if(n)for(const d of [-1,1]){const a=Math.atan2(Y-y,X-x)+d*(.42+R(sd+d)*.3),l=Math.hypot(X-x,Y-y)*(.62+R(sd+d*2)*.16);limb(b,X,Y,X+Math.cos(a)*l,Y+Math.sin(a)*l,w*.62,n-1,sd+d*3+7)}};
+// the boughs' seats, middle first: [x, y]; the swing for the youngest
+const SEATS=[[122,51],[232,51],[84,56],[276,56],[48,56],[314,55]],SWING=[248,82];
+/* ---- what each shows ---- */
+const mood=()=>{const L=G.settlers.filter(s=>!isChild(s)&&!away(s));return L.length?L.reduce((a,s)=>a+s.mood,0)/L.length:50};// how the hold feels, all of it
+const hsh=s=>((s.id*2654435761)>>>0)%1009,byH=(a,b)=>hsh(a)-hsh(b);
+Object.assign(NEEDS,{
+  pcru:()=>({}),
+  pplot:()=>({r:ruler()}),
+  // n: 0 the cupboard is bare, 1 a fair store, 2 a season's food put by; w: the firewood rick
+  pstore:()=>{const nd=Math.max(1,foodNeed());return {s:councillor('steward')||cast(1)[0],n:G.food<nd*5?0:G.food<nd*DPS?1:2,w:G.wood<20?0:G.wood<150?3:6}},
+  // m: 0 unhappy, 1 so-so, 2 happy, as the mood colours have it (moodCol). In a hold of a handful the ruler stands with them
+  pfolk:()=>{const A=G.settlers.filter(s=>!isChild(s)&&!away(s)&&!s.ruler).sort(byH).slice(0,19),r=ruler(),v=mood();return {L:A.length<6&&r&&!isChild(r)?[r,...A]:A,K:G.settlers.filter(s=>isChild(s)&&age(s)>3&&!away(s)&&!s.ruler).sort(byH).slice(0,5),m:v<35?0:v<60?1:2}},
+  // the ruler and whom they wed, their children (the heir first), then brothers, sisters and parents while a bough is free; the youngest child has the swing
+  phouse:()=>{const r=ruler(),sp=r&&r.spouse&&byId(r.spouse),h=r&&heirOf(r),ok=s=>s&&s!==r&&s!==sp&&!away(s),A=r?[...new Set([h,...livingKids(r),...G.settlers.filter(s=>isKin(r,s))])].filter(ok).slice(0,7):[],c=A.filter(isChild).sort((a,b)=>b.born-a.born)[0];return {r,sp:sp&&!away(sp)?sp:null,c,L:A.filter(s=>s!==c).slice(0,6)}}});
+Object.assign(SCENES,{
+  *pcru(q){const {g}=q;dawn(g,236,42,20);city(q,262,84,.96);yield;dune(g,92,4,2.6,'#f0c877','#d79a4c');palm(q,330,97,.7);yield;ink(q,b=>host(b,-6,66,74,1,4));yield;ink(q,b=>host(b,172,214,88,.72,3));
+  yield;ink(q,b=>{const {c,piece,soft}=b;flag(b,146,118,12,1,92,44,LIN,(x,y)=>cross(b,x,y,15),6);crusader(b,104,47,1.04,1);
+   for(const [k,w] of [['#432c1b',1.8],[ST,0]]){soft([[128,86],[143,101]],k,16+w,1);soft([[143,101],[148,74]],k,13+w,1)}soft([[139,97],[144,78]],'#fbffff',2,.7);piece(el(143,101,7.4),ST,{w:8,x:143});soft([[138,102],[143,98],[148,101]],SD,1.4,.9);{const px=130,py=84.5;piece(sm([[px-14,py+13,1],[px-13,py-3],[px-1,py-11],[px+11,py-4],[px+13,py+13,1]]),ST,{w:14,x:px,in:()=>{for(let r=0;r<5;r++)for(let i=0;i<8;i++){c.strokeStyle=SD;c.lineWidth=.9;c.globalAlpha=.75;c.beginPath();c.arc(px-13+i*4+(r%2)*2,py-7+r*4.4,1.9,.2,2.9);c.stroke()}c.globalAlpha=1}})}piece(sm([[140,63],[148,60],[156,63],[156,73],[148,76],[140,73]]),'#8a4b2a',{w:8,x:148,in:()=>{for(const e of [66,69.6])soft([[141,e],[155,e]],'#4a2414',.9,.8)}})});for(let i=0;i<26;i++){g.fillStyle='#fff3c4';g.globalAlpha=.35+R(i+9)*.5;g.beginPath();g.arc(R(i+200)*W,40+R(i+300)*70,.5+R(i+400)*1.1,0,7);g.fill()}g.globalAlpha=1},
+  *pplot(q,{r}){const {g}=q;room(q,92);casement(q,40,62,40,48);tint(g,'#3e4e96',.86);lit(g,40,44,95,'190,215,255',.45);yield;
+    // moonlight on the wall, and the same sneak drawn again as a shape, huge in it
+    const m=g.createLinearGradient(104,0,292,0);for(const [a,o] of [[0,0],[.16,.7],[.5,.85],[.84,.7],[1,0]])m.addColorStop(a,`rgba(${a===.5?'190,210,246':'132,160,220'},${o})`);g.fillStyle=m;g.fillRect(104,0,188,91);yield;
+    const [cv,t]=sheet(W,H,Z);creep({...q,g:t,at:{}},150,108,2.45,1.7);t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-in';t.fillStyle='#120d2e';t.fillRect(0,0,cv.width,cv.height);yield;
+    g.save();g.beginPath();g.rect(0,0,W,91);g.clip();g.globalAlpha=.86;g.translate(188,100);g.transform(1.06,0,-.1,1,0,0);g.drawImage(cv,-150,-108,W,H);g.restore();yield;
+    ink(q,b=>{b.piece(sm([[336,112,1],[336,44],[346,34],[356,44],[356,112,1]]),'#7a4a28',{w:10,x:346});b.piece(sm([[236,84,1],[338,82,1],[338,106,1],[236,106,1]]),'#8d5c32',{w:50,x:288});b.piece(sm([[290,66],[318,61],[338,66],[338,84,1],[290,84]]),'#f6ecd6',{w:24,x:314})});
+    // the head on the pillow, however tall: a long sleeper lies further down the bed
+    if(r){const R0=FOLK.guise(r,80);g.save();g.beginPath();g.rect(284,0,80,H);g.clip();folk(q,r,290,79,1.75,{legs:'nap',hold:'sleep',f:-1,face:1,mood:80,glad:1,lie:[16+R0.hy*1.75*R0.k/.91,-4,Math.PI/2]});g.restore()}yield;
+    ink(q,b=>{b.piece(sm([[232,78,1],[246,66],[270,57],[291,58],[298,74],[295,98,1],[232,100,1]]),clothCol(),{w:34,x:264,in:()=>{b.soft([[291,59],[297,76],[294,98]],'#f3ead6',6,1);for(const x of [246,262,278])b.soft([[x,72],[x-3,96]],'#1a1020',1.4,.35)}});b.piece(box(228,68,236,112),'#7a4a28',{w:4,x:232});b.piece(el(232,66,5),'#e0b24a',{w:5,x:232});
+      for(const [x,y,z] of [[300,46,5],[306,33,7]])b.soft([[x,y-z],[x+z,y-z],[x,y],[x+z,y]].map(p=>[...p,1]),'#dfe8ff',1.8,.95)});yield;
+    creep(q,106,108,1.6,.85)},
+  *pstore(q,{s,n,w}){const {g}=q;room(q,88);lit(g,180,40,150,'255,226,150',.55);yield;
+    ink(q,b=>{[22,58,96,262,300].forEach((x,i)=>{b.soft([[x,-2],[x,8]],'#6b4a2a',1.4,1);if(n>1||n&&i%2)ham(b,x,16,.86,i%2?.08:-.08)})});yield;
+    if(n){for(const [x,r] of [[33,38],[327,38],[180,92],[84,20],...(w?[[279,25]]:[])])foot(g,x,109,r);
+      ink(q,b=>{for(const X of [33,327])for(const [d,y] of n>1?[[-15,94],[15,94],[0,68]]:[[-15,94],[15,94]])cask(b,X+d,y,15);
+        // a course of sacks, and on a good year another in its gaps
+        for(let i=0;i<6;i++)T(b,'sack',107+i*29.4,86,2.4);if(n>1)for(let i=0;i<5;i++)T(b,'sack',121.7+i*29.4,62,2.4)});yield;
+      folk(q,s,n>1?181:180,n>1?54:78,n>1?1.62:1.8,{legs:'sit',hold:n>1?'cheer':'lap',fr:true,mood:n>1?95:68,glad:1});yield;
+      ink(q,b=>{cheese(b,84,106,1.12);if(n>1)cheese(b,84,94,1);cheese(b,84,n>1?83:94,.86,1);[[263,102],[279,102],[295,102],[271,88.4],[287,88.4],[279,74.8]].slice(0,w).forEach(([x,y])=>logEnd(b,x,y,7.8));
+        crate(b,111,151,110,14,()=>{for(const [x,y,a] of [[122,97,-.5],[140,97,.45],[131,94,0]])loaf(b,x,y+4,.78,a)});
+        crate(b,158,206,111,15,()=>{for(const [x,y] of [[168,99],[180,99],[192,99],[198,101],...(n>1?[[174,91],[186,91]]:[])])apple(b,x,y+2,.95,(x+y)%4===0)});
+        crate(b,213,249,110,14,()=>{for(const [x,y] of [[222,99],[240,99],[231,97]])turnip(b,x,y+3,.82)})});foot(g,207,111,10);ink(q,b=>mouse(b,209,111,.62,-1))}
+    else{for(const [x,y,r] of [[96,104,17],[142,108,15],[225,107,9],[258,109,16],...(w?[[316,109,24]]:[])])foot(g,x,y,r);folk(q,s,180,104,2.1,{legs:'sit',hold:'lap',fr:true,mood:8});yield;
+      ink(q,b=>{at(b,108,96,1,b=>jug(b,0,0,1),-1.571);at(b,258,98,1,b=>T(b,'sack',0,0,1.9),1.35);at(b,232,103,1,b=>turnip(b,0,0,.85),-1.25);mouse(b,142,108,1,1,{sad:1});[[300,102],[316,102],[332,102],[308,88.4],[324,88.4],[316,74.8]].slice(0,w).forEach(([x,y])=>logEnd(b,x,y,7.8));
+        const A=[[34,0],[31,14],[22,24],[11,30],[0,32]],x=30,y=8;for(const [a,e] of A)b.soft([[x,y],[x+a,y+e]],'#f4f0e4',.8,.9);for(const t of [.35,.62,.9])b.soft(A.flatMap(([a,e],i)=>i<4?[[x+a*t,y+e*t],[x+(a+A[i+1][0])/2*t*.86,y+(e+A[i+1][1])/2*t*.86]]:[[x+a*t,y+e*t]]),'#f4f0e4',.7,.9);
+        for(let i=0;i<9;i++){const x=276+R(i)*18,y=108+R(i+9)*2.5;b.soft([[x,y],[x+2.4,y-.3]],'#d8b56a',1.2,.95)}})}},
+  *pfolk(q,{L,K,m}){const {g,si}=q,Q=q;Q.hz=46;sky(Q);hills(Q);if(m)lit(g,180,10,170,'255,244,180',m>1?.7:.35);turf(Q,62);homeAt(Q,'hut',22,70,.8);homeAt(Q,'chapel',338,72,.8);yield;
+    const F=[['wave','cheer','stand','mug','chat','cheer','wave'],['stand','chat','stand','mug','stand','chat','stand'],['stand','argue','stand','mourn','argue','stand','argue']][m>1?0:m?1:2],o=(i,n,s)=>{const h=F[(i*2+(n>9?1:0))%7];return {f:i<n/2?1:-1,fr:i%3===0,hold:h,mug:h==='mug'?1:0,w:R(i+5),mood:[10,62,90][m],glad:m>1}};
+    // a handful stand big in one row; from ten up a second row looks over their shoulders
+    const n=L.length,a=Math.min(n,9),back=L.slice(a),k=a<6?2.25:a<8?2:1.8,sp=a<6?52:a<8?42:34,bs=Math.min(32,300/Math.max(1,back.length));
+    for(let i=0;i<back.length;i++){folk(Q,back[i],180+(i-(back.length-1)/2)*bs,82+Math.abs(i-(back.length-1)/2)*.6,1.55,{...o(i,back.length+9),fr:i%3===1,hold:o(i,19).hold==='mug'?'stand':o(i,19).hold,mug:0});if(i%2)yield}
+    for(let i=0;i<a;i++){folk(Q,L[i],180+(i-(a-1)/2)*sp,a<6?106:103,k,o(i,a));if(i%2)yield}
+    for(let i=0;i<K.length;i++){folk(Q,K[i],180+(i-(K.length-1)/2)*(a<6?sp:59)+(K.length%2===a%2?sp/2:0),111,1.75,{...o(i,K.length),mug:0,hold:m>1?i%2?'cheer':'wave':'stand'});yield}
+    ink(Q,b=>goose(b,a<6?180+a*sp/2+18:341,108,.9));if(!m){tint(g,'#8c93a8',.75);rain(g,si===3)}},
+  *phouse(q,{r,sp,c,L}){const {g,si}=q;q.hz=62;sky(q);hills(q);lit(g,180,30,170,'255,244,190',.7);turf(q,64);yield;
+    ink(q,b=>{leaves(b,si,120,180,18,182,32,1);if(si===3)for(const [x,d,h] of [[30,-1,50],[66,1,58],[104,-1,60],[142,1,64],[216,-1,64],[256,1,60],[296,-1,58],[332,1,50]])limb(b,x,50,x+d*9,50-h*.5,4,3,x)});yield;
+    ink(q,b=>{b.piece(sm([[158,114,1],[166,92],[163,66],[120,58],[64,62],[18,52,1],[20,47,1],[66,54],[122,47],[160,44],[168,20],[178,-6,1],[190,-6,1],[192,20],[202,44],[240,47],[296,54],[340,47,1],[342,52,1],[296,62],[240,58],[197,66],[194,92],[204,114,1]]),'#7a4f2c',{w:44,x:180,in:()=>{for(const e of [-8,0,9])b.soft([[180+e,112],[180+e*.7,80],[180+e*.8,46]],'#4a2c16',1.6,.6);for(const d of [-1,1])b.soft([[180+d*24,55],[180+d*70,53],[180+d*120,57]],'#4a2c16',1.3,.6)}});
+      if(si===3)for(const d of [-1,1])b.soft([[180+d*26,44],[180+d*60,46.5],[180+d*114,53],[180+d*158,47.5]],'#f4f8fa',3.4,.95);
+      b.soft([[234,58],[234,84]],'#d8c08a',1.4,1);b.soft([[262,58],[262,84]],'#d8c08a',1.4,1);b.piece(box(229,83,267,86.5),'#a5794a',{w:19,x:248})});yield;
+    folk(q,r,sp?166:176,48,1.35,{legs:'sit',hold:'wave',fr:true,mood:88,glad:1});folk(q,sp,199,48,1.3,{legs:'sit',f:-1,hold:'toast',mug:1,mood:88,glad:1});yield;
+    for(let i=0;i<L.length;i++){const [x,y]=SEATS[i];folk(q,L[i],x,y,1.45,{legs:'sit',f:x<180?1:-1,fr:i%2===0,hold:['cheer','wave','stand'][i%3],mood:86,glad:1});yield}
+    if(c)folk(q,c,...SWING,1.45,{legs:'sit',f:-1,fr:true,hold:'cheer',mood:92,glad:1});
+    ink(q,b=>{leaves(b,si,14,12,14,20,17,200);leaves(b,si,14,350,14,20,17,260);if(L.length<5)goose(b,60,55.500,.62)})}});
+// a black house still has to show against the dark: its cloth goes to a deep purple. The shield keeps its own colours
+function clothCol(){const k=houseCol();return [1,3,5].reduce((a,i)=>a+parseInt(k.slice(i,i+2),16),0)<230?mix(k,'#6a5a9a',.5):k}
+OVER.phouse=[[180,85,21]]})();
 /* Contents of 10-place.js: Work as a place, the land outside the gate with everyone where they work (his pick, 2026-12-24; looks only, no rule or number is its own).
    Opened by the hall's Work door and by every jump to a job; the tray of faces under it and what a tap does are workHTML and its acts (10-screen.js).
    - the layout: PLACE.lay (every place for any size of screen, in units; LOW the lowest scene that still reads, FULL his mock-up's), the spots people stand on (SPOT) and what they do there (DOES)
@@ -19008,8 +19327,8 @@ return {J,CAPN,lay,spots,html,mount,step,ahead,poses,dusk,light,seat,crewOf,outW
    - the hold up close (painted by HOLDART, 04-valley.js): what stood and who (holdSnap, snapOf, snapFolk), a neighbour's (nbLook, nbLookAt, nbLookG and nbSty for newcomers (rv.gen), nbFolk, nbSnap, nbPageSnap without the lord), holdPic (the painting and what moves over it: smoke, hpSnow, windows at dusk; dusk p.dk, style p.st, seat p.se, life p.lf, war p.war), holdAhead (made ready while nothing happens); nbPageHTML as picture tiles (NBART, nbTile, nbSay, nbMedals) with Declare war among them and, from valley scheming part 1, the titles line (nbTitles), allies by wedding (nbAllies) and one card per great family (nbFamsHTML, vFamCard, vFeel, VAGL); nbCrop (the round picture on a neighbour row) and a neighbour's page (ATTL, NBHX, NBCI, openNb, nbSide their side of it, nbPageHTML; the bond on it: loyBar, nbBondHTML; a burned seat's page ashPageHTML; Declare independence on your overlord's page)
    - the share card (after legacy): shareSVG, shareBlob, openShare (the picture with the hold code, for itch.io comments)
    - the start screen, its three pages in the page template (frame in body.html; hpHall and the founder-look hpThrone give the sigil and founder headers): the title page (prepHold paints the saved hold's map ahead; renderStartPic, stCardHTML, stIconsHTML, stWarnHTML: a browser that will not keep the hold, the houses that were: pastAdd, achPastHTML: a section of the Feats page), the sigil maker, the founder page, startPage, renderDiffs, showStart
-   - the House tab pages' header pictures (hpFolk, HPC, hpFlag, hpTorch, hpWin, hpFloor, HPREL, hpRelic, hpLook, hpCast, HPFOC, hpWinS, hpWinT, hpSet, hpChand, hpRug, hpCouncil, hpThrone, hpCourt, hpKnight, hpHost, hpRat, hpDungeon, HPDEF, hpTree, hpBarrel, hpTent, hpImg, HPBG, HPSC, hpScene), after landPic
-   - colonies part 1: the drawn place and the Send a crew page (CLS, CLMAP, clArt, clWall, CLPOS, clLane, clImg, clPlot, clCrew, clTufts, PALP, LANDBK, landPic, CRW, crewFix, crewSwap, crewPageHTML; acts crewpg, crewsw, crewgo; BI.crew)
+   - the House tab's windows on its pictures (HPFOC, hpWinS, hpWinT; painted in 10-house.js); the start screen's header pictures (hpFolk, HPC, hpTorch, hpWin, hpFloor, hpChand, hpRug, hpBan, hpHall, hpBricks, hpThrone, HPDEF, HPSC, hpScene), after landPic
+   - colonies part 1: the drawn place and the Send a crew page (CLS, CLMAP, clArt, clWall, landPic, painted in 10-house.js, CRW, crewFix, crewSwap, crewPageHTML; acts crewpg, crewsw, crewgo; BI.crew)
    - Families of the Hold (Notable families part B): FAMALL, FAMCOL, famPic, famHomePic (FHPIC), famCol, FAMPW, FAMFL, famChip, famLine, famRowHTML, FAMMAUD2, famListHTML, famTree, famPageHTML, FAMPG, famDemHTML, famRaiseHTML (part D: a waiting demand, Raise them up), famCardLine (the person card's "of the Brannocks")
    - a look back at each season: seasonSnap, levelGains, silverLine, skillGains, SSNQ, seasonReport
    - input; map zoom gestures (and the way into the hall past 3x: HZWG, 10-hall.js hzBand); tap a building: bldAt, openBinfo, sheets
@@ -19496,7 +19815,7 @@ function rankSheetHTML(){const nx=RANKS[G.rank+1],I=G.inh,lt=nx&&I?I.gl.find(g=>
   if(I&&I.gl.length)h+=inhMedals(G.aim.g||'')+(left.length?`<div class="sub">${inhWhereL()}${left.length>1?' Tap another to swear to that instead.':''}</div>`:'');
   const say=lt?`${nx.n} is the very title ${I.anc} lost. I should like it back while I still have ink.`:nx&&left.length?`Renown and folk for the ${nx.n}, ${myL()}. What ${I.anc} lost will not walk home by itself.`
     :nx?`Renown and folk, ${myL()}. Both come to a hold that builds, weds and keeps its head.`:left.length?`The crown is ours. What ${I.anc} lost is still out there.`:'The crown is ours, and all that was lost besides. I may take a nap.';
-  return illumPage({kind:'Your rank: '+RANKS[G.rank].n,title:nx?`Next: ${nx.n}`:RANKS[G.rank].n,seal:waxSeal('renown'),pic:hpScene('crown'),body:h,maud:['smile',say]})}
+  return illumPage({kind:'Your rank: '+RANKS[G.rank].n,title:nx?`Next: ${nx.n}`:RANKS[G.rank].n,seal:waxSeal('renown'),pic:HOUSEART.svg('crown'),body:h,maud:['smile',say]})}
 function projCard(){
   const p=G.proj;if(!p)return nq().length?`<div class="parch card bcard">${nextLine()}</div>`:'';
   const f=Math.min(100,Math.round(p.done/p.need*100)),n=G.settlers.filter(s=>active(s,'build')).length,r=buildRate(),left=r>0?Math.max(1,Math.ceil((p.need-p.done)/r)):0,all=p.done/p.need<.1;
@@ -19590,22 +19909,22 @@ function renderHold(){
    hangs long with a gilded edge and a small dot at its tip, red when critical (stays down when the page scrolls) or gold when it wants a look (tucks up
    with the rest). The house banner (#ribbon) is a button too, with a small gold dot counting your moves. A tap opens a short list in the page-template
    look (penListHTML): a painted strip, the wax seal and drop-letter title below it, red-gem headings, cut gems (red, amber, pearl; gold for moves),
-   the existing jump buttons (goFix), and Maud's line at the foot (an introduction the first time each is opened, PENI, then how it stands, PENSAY). sy: where its painted strip is cut, as a share of the scene's height, so the subject stays in view.
+   the existing jump buttons (goFix), and Maud's line at the foot (an introduction the first time each is opened, PENI, then how it stands, PENSAY). scene: its picture (10-pens.js; War's in 10-cards.js), shown whole; fit: how much to leave off the top of a taller one.
    Lists pause time while open (as menus do, honouring the menu-pause setting) and close on a tab switch or a tap outside (not on an event card).
    On a computer screen they hang over the map, on every tab; on a phone the five show on the Hold tab only.
    Every alerts() kind has a home (alertHome): a pennant or the house banner's list. Play counts: pen-<k> per pennant tap, mv-<kind> per move opened. */
 const PENS=[
-  {k:'war',n:'War',col:'#8e2316',sy:.74,fit:38,scene:()=>CARDART.war()||hpScene('crus'),seal:'barracks',
+  {k:'war',n:'War',col:'#8e2316',fit:38,scene:()=>CARDART.war()||HOUSEART.svg('crus'),seal:'barracks',
     ic:'<svg viewBox="0 0 24 24" fill="none" stroke="#fbe9c0" stroke-width="2.1" stroke-linecap="round"><path d="M5 5l11 11M19 5L8 16"/><path d="M13.5 18.5l5-5M5.5 13.5l5 5" stroke-width="2.4"/><path d="M17 17l2.5 2.5M7 17l-2.5 2.5"/></svg>'},
-  {k:'cru',n:'Crusade',col:'#a9801f',sy:.3,scene:()=>hpScene('crus'),seal:'chapel',
+  {k:'cru',n:'Crusade',col:'#a9801f',scene:()=>HOUSEART.svg('pcru'),seal:'chapel',
     ic:'<svg viewBox="0 0 24 24"><path d="M4 3.5h16v7.5c0 5.2-3.6 8.6-8 10-4.4-1.4-8-4.8-8-10z" fill="#fbe9c0"/><path d="M10.6 6h2.8v4.2h4.1v2.7h-4.1v5.4h-2.8v-5.4H6.5v-2.7h4.1z" fill="#a5271b"/></svg>'},
-  {k:'plot',n:'Plot',col:'#2c4a78',sy:.62,scene:()=>hpScene('council'),seal:'eye',
+  {k:'plot',n:'Plot',col:'#2c4a78',scene:()=>HOUSEART.svg('pplot'),seal:'eye',
     ic:'<svg viewBox="0 0 24 24" fill="none" stroke="#fbe9c0" stroke-width="2"><path d="M2 12c3-5 6.5-7 10-7s7 2 10 7c-3 5-6.5 7-10 7S5 17 2 12z"/><circle cx="12" cy="12" r="3.2" fill="#fbe9c0" stroke="none"/></svg>'},
-  {k:'store',n:'Stores',col:'#3d6a2c',sy:.78,fit:46,scene:()=>hpScene('store'),seal:'food',
+  {k:'store',n:'Stores',col:'#3d6a2c',scene:()=>HOUSEART.svg('pstore'),seal:'food',
     ic:'<svg viewBox="0 0 24 24" fill="none" stroke="#fbe9c0" stroke-width="1.8" stroke-linecap="round"><path d="M12 21V9M12 13c-3-1-5-3-5.5-6M12 13c3-1 5-3 5.5-6M12 17c-3-1-5.5-3-6.5-6M12 17c3-1 5.5-3 6.5-6"/><ellipse cx="12" cy="5.5" rx="1.6" ry="2.8" fill="#fbe9c0" stroke="none"/><path d="M8.5 20.5h7" stroke-width="2.4"/></svg>'},
-  {k:'folk',n:'Folk',col:'#2b6a68',sy:.8,fit:62,scene:()=>hpScene('folk'),seal:'folk',
+  {k:'folk',n:'Folk',col:'#2b6a68',scene:()=>HOUSEART.svg('pfolk'),seal:'folk',
     ic:'<svg viewBox="0 0 24 24" fill="#fbe9c0"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16" cy="9" r="2.7"/><path d="M2.5 20c.4-4.2 2.8-6.6 6-6.6s5.6 2.4 6 6.6z"/><path d="M15.2 20c-.2-2.3-.9-4.1-2-5.3.9-.6 1.8-.9 2.8-.9 2.8 0 4.8 2.1 5.2 6.2z"/></svg>'}];
-const PENH={k:'house',n:'House',sy:.42,scene:()=>hpScene('crown'),seal:'renown'};
+const PENH={k:'house',n:'House',scene:()=>HOUSEART.svg('phouse'),seal:'renown'};
 const penOf=k=>k==='house'?PENH:PENS.find(p=>p.k===k);
 // which list an alert lives in, by its jump (a[2]), else by its words: never none (the house banner takes what nothing else claims)
 const ALHOME={j:{farm:'store',wood:'store',stone:'store',guard:'war',build:'folk',rest:'folk'},f:{farm:'store',unhappy:'folk'},
@@ -19688,13 +20007,13 @@ function penListHTML(k){const p=penOf(k),sc=PENSC&&PENSC.k===k?PENSC.h:(PENSC={k
   const body=k==='house'?(d.mv.length?illumH('Your moves')+d.mv.map(row).join(''):'')+illumH('The house')+d.rows.map(row).join('')
     :d.rows.length?d.rows.map(row).join(''):`<div class="plit none"><span class="g i"></span><span class="pltx">${({war:'All quiet on the walls.',cru:'No crusade under way.',plot:'Nothing afoot that we know of.',store:'Nothing wants doing in the stores.',folk:'Nobody needs you just now.'})[k]}</span></div>`;
   const dl=title.replace(/^(House )?(.)/,(m,h,c)=>(h||'')+`<span class="dl">${c}</span>`);
-  return `<div class="plin"><div class="plstrip${p.fit?' fit':''}" style="--sy:${p.sy}">${sc}</div><div class="plttl">${waxSeal(p.seal)}<h3><span>${dl}</span></h3><button class="ix" data-act="penx" aria-label="Close">&times;</button></div>`
+  return `<div class="plin"><div class="plstrip">${sc}</div><div class="plttl">${waxSeal(p.seal)}<h3><span>${dl}</span></h3><button class="ix" data-act="penx" aria-label="Close">&times;</button></div>`
     +`<div class="plbody">${body}</div><div class="plmaud">${penMaud(d.lv==='bad'&&!first?'sigh':'smile')}<span><b>${MAUD}:</b> <i>${first?PENI[k]+' ':''}${PENSAY(k,d)}</i></span></div>`
     +(k==='house'?'<button class="plft" data-act="penfix" data-k="hp:">Open the House tab ›</button>':'')+'</div>'}
 function renderPenList(){const L=$('#penl');if(!L||!PENO)return;if(PENO==='person'&&!(PERS&&byId(PERS.id)))return closePen();const i=L.querySelector&&L.querySelector('.plin'),y=i?i.scrollTop:0;setH(L,PENO==='person'?personHTML():penListHTML(PENO));const j=L.querySelector&&L.querySelector('.plin');if(j&&y)j.scrollTop=y;penFit()}// the person page (10-hall.js) shares the frame; a redraw keeps its place
 // on a computer screen they hang at the map's top right corner (his pick B, 2026-12-11): --pr on #top is the gap from the map's right edge to the bar's
 function penSide(){const t=$('#top'),m=$('#mapwrap');if(!t||!t.style||!t.style.setProperty||!m||!m.getBoundingClientRect)return;const v=wide()?Math.max(0,Math.round(t.getBoundingClientRect().right-m.getBoundingClientRect().right))+'px':'';if(t.dataset.pr!==v){t.dataset.pr=v;t.style.setProperty('--pr',v)}}
-// keep the list above the tab bar (phone) or the screen's foot (computer); the strip goes thin on short screens and grows on tall ones
+// keep the list above the tab bar (phone) or the screen's foot (computer)
 function penFit(){const L=$('#penl');if(!L||L.hidden||!L.getBoundingClientRect)return;const top=L.getBoundingClientRect().top,tb=$('#tabs'),foot=wide()?window.innerHeight-10:tb.getBoundingClientRect().top-14;
   L.style.maxHeight=Math.max(160,foot-top)+'px';L.classList.toggle('thin',!wide()&&window.innerHeight<740);L.classList.toggle('mid',wide()&&window.innerHeight<740);
   const i=PENO==='house'?0:PENS.findIndex(p=>p.k===PENO)+1;L.style.setProperty('--si',i)}
@@ -20203,10 +20522,10 @@ function greatState(t){const b=BUILD[t],nm=G.gwn&&G.gwn[t];let a,s;if(G.built[t]
 const hpArt=(t,w,h)=>{const big=t==='hall'||t==='keep'||t==='palace',u=bPic(t,big?null:0,w||64,h||52);return u?`<img src="${u}" alt="" width="${w||64}" height="${h||52}">`:ic(t,30)};
 const hpSeat=()=>G.built.palace?'palace':G.built.keep?'keep':'hall';
 // every tile a little window on its page's scene (his pick A of three mock-ups, 2026-11-25; "tidy it up so there's consistency"): hpWinT(k) crops the page's
-// header scene (hpScene) round its focal point (HPFOC: x, y, size), hpWinS(svg) shows a whole picture (a neighbour's hold, your own, a farmstead) the same way
-const HPFOC={land0:[190,112,120],crown:[180,62,110],laws:[180,66,110],council:[180,88,120],heir:[130,100,110],crus:[150,82,120],cellar:[268,84,100],hall:[180,88,120],legacy:[180,92,110],set:[180,82,120]};
-const hpWinS=svg=>`<span class="hpwin">${svg.replace('width="100%"','width="100%" height="100%" preserveAspectRatio="xMidYMid slice"')}</span>`;
-const hpWinT=k=>{const [x,y,z]=HPFOC[k];return hpWinS(hpScene(k).replace(/viewBox="[^"]*"/,`viewBox="${x-z*.9} ${y-z*.38} ${z*1.8} ${z*.76}"`))};
+// picture (HOUSEART, 10-house.js) round its focal point (HPFOC: middle x, middle y, how much of its 360 across), hpWinS(svg) fills the window with a picture (a neighbour's hold, your own, a place)
+const HPFOC={crown:[180,56,206],laws:[196,58,222],council:[180,84,222],heir:[180,62,196],crus:[180,60,250],cellar:[196,76,290],land0:[180,82,250],legacy:[180,62,236],set:[196,76,250]};
+const hpWinS=svg=>`<span class="hpwin">${svg.replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</span>`;
+const hpWinT=k=>{const [x,y,w]=HPFOC[k],h=w/1.95;return hpWinS(HOUSEART.svg(k).replace(/viewBox="[^"]*"/,`viewBox="${x-w/2} ${Math.max(0,Math.min(150-h,y-h/2)).toFixed(1)} ${w} ${h.toFixed(1)}"`))};
 const hpCn=()=>Object.keys(COUNCIL).map(councillor).filter(Boolean);
 const hpLands=()=>lands().filter(landOn);
 const hpLandNow=()=>{const L=hpLands();return G.crew&&L.find(l=>l.id===G.crew.lid)||L[L.length-1]};
@@ -20306,34 +20625,34 @@ function valWebFoot(){const rs=rivals();if(!rs.length)return '';const ags=rs.map
 const HPT=[
   {k:'crown',sec:'Rule',n:'Crown & repute',on:()=>1,pic:()=>hpWinT('crown'),
     st:()=>{const L=crownLevel(crownThreats());return [CROWNL[L.i][0],L.i>=2?'bad':L.i===0?'good':'']},
-    title:'Crown and repute',pic2:()=>hpScene('crown'),maud:['sigh','A crown sits easier on a head the hold likes. I have written that down for the next one too.'],body:()=>rpHTML()+crownHTML()},
+    title:'Crown and repute',pic2:()=>HOUSEART.svg('crown'),maud:['sigh','A crown sits easier on a head the hold likes. I have written that down for the next one too.'],body:()=>rpHTML()+crownHTML()},
   {k:'laws',sec:'Rule',n:'Laws',on:()=>1,note:'laws',pic:()=>hpWinT('laws'),st:()=>[lawsW(),''],
-    title:'Laws of the hold',pic2:()=>hpScene('laws'),maud:['smile','Five laws, and every one of them argued over at supper. I keep the minutes. Nobody reads them.'],body:()=>houseNote('laws')+lawsHTML()},
+    title:'Laws of the hold',pic2:()=>HOUSEART.svg('laws'),maud:['smile','Five laws, and every one of them argued over at supper. I keep the minutes. Nobody reads them.'],body:()=>houseNote('laws')+lawsHTML()},
   {k:'council',sec:'Rule',n:'Council',on:()=>hpCn().length>0,later:'a council, once four grown-ups besides the ruler live here',note:'council',pic:()=>hpWinT('council'),
     st:()=>{const n=hpCn().length,cross=hpCn().filter(s=>getOp(s,ruler())<=-20).length;return [cross?`${cross} cross with you`:`${n} seat${n>1?'s':''} filled`,cross?'bad':'']},
-    title:'The council',pic2:()=>hpScene('council'),maud:['smile','Four advisers and one table. The spymaster sits with his back to the wall, which tells you everything.'],body:()=>houseNote('council')+councilHTML()+spyHTML()},
+    title:'The council',pic2:()=>HOUSEART.svg('council'),maud:['smile','Four advisers and one table. The spymaster sits with his back to the wall, which tells you everything.'],body:()=>houseNote('council')+councilHTML()+spyHTML()},
   {k:'heir',sec:'Rule',n:'Heir & matches',on:()=>1,note:'heir',pic:()=>hpWinT('heir'),
     st:()=>{const r=ruler(),h=heirOf(r)||bloodHeir(r);return h?[`${firstName(h)}, ${age(h)<1?'a babe':age(h)}`,'']:['No heir','bad']},
-    title:'Heir and matches',pic2:()=>hpScene('heir'),maud:['smile','An heir, a spare and a sensible match. Two out of three is usual.'],body:()=>houseNote('heir')+heirHTML()+matchHTML()},
+    title:'Heir and matches',pic2:()=>HOUSEART.svg('heir'),maud:['smile','An heir, a spare and a sensible match. Two out of three is usual.'],body:()=>houseNote('heir')+heirHTML()+matchHTML()},
   {k:'crus',sec:'Rule',n:'Crusades',on:()=>!!G.crus,pic:()=>hpWinT('crus'),
     st:()=>['The host is away','good'],
-    title:'Crusades',pic2:()=>hpScene('crus'),maud:['sigh','They march off singing and come back limping, with a relic and a tan. Every time.'],
+    title:'Crusades',pic2:()=>HOUSEART.svg('crus'),maud:['sigh','They march off singing and come back limping, with a relic and a tan. Every time.'],
     body:()=>crusadeHTML()||'<div class="sub">No call to crusade has come yet. It will, once the King remembers you.</div>'},
   {k:'cellar',sec:'Rule',n:'The Cellar',on:()=>prisoners().length>0,pic:()=>hpWinT('cellar'),st:()=>{const n=prisoners().length;return [`${n} to judge`,'bad',n]},
-    title:'The Cellar',pic2:()=>hpScene('cellar'),maud:['sigh','They eat half rations and complain at full volume.'],body:()=>cellarHTML()},
+    title:'The Cellar',pic2:()=>HOUSEART.svg('cellar'),maud:['sigh','They eat half rations and complain at full volume.'],body:()=>cellarHTML()},
   {k:'nb',sec:'Court',n:'Neighbours',on:()=>rivals().length>0,note:'rivals',pic:()=>{const i=hpNb();return i>=0?hpWinS(holdPic(Object.assign(nbSnap(i),{lf:0}))):hpArt('palisade')},
     st:()=>{const R=rivals(),w=R.filter(r=>r.war||r.pend).length,h=R.filter(r=>r.att<=-50).length;return w?['At war','bad']:h?[`${h} hostile`,'warn']:[R.some(r=>r.att>=50)?'Friends nearby':'At peace','']},
     title:'Neighbours',pic2:valWebHTML,foot:valWebFoot,maud:['smile','Three houses, three opinions of us, and all of them wrong in different ways.'],
     body:()=>{G.rk=1;return houseNote('rivals')+rivalsHTML()}},
   {k:'lands',sec:'Court',n:'Your lands',on:()=>hpLands().length>0||!!G.crew||G.day>=DPY&&!ACTS.settle.need()||rivals().some(r=>r.held),later:'your lands, once a family goes out to settle',
-    pic:()=>{const l=hpLandNow();return l?hpWinS(landPic(l,1)):hpWinT('land0')},
+    pic:()=>{const l=hpLandNow();return l?hpWinS(landPic(l,1).replace(/viewBox="[^"]*"/,'viewBox="98 56 212 108"')):hpWinT('land0')},
     st:()=>{const n=hpLands().length;return G.crew?['Crew out','good']:hpLands().some(l=>l.hold&&!l.free&&(l.loy==null?70:l.loy)<25)?['Restless','bad']:[n?`${n} place${n>1?'s':''}`:'Found one','']},
-    title:'Your lands',pic2:()=>{const l=hpLandNow();return l?landPic(l,1):hpScene('land0')},maud:['smile','They write mostly about the goat. I file the letters under Goat.'],body:()=>landsHTML()},
+    title:'Your lands',pic2:()=>{const l=hpLandNow();return l?landPic(l,1):HOUSEART.svg('land0')},maud:['smile','They write mostly about the goat. I file the letters under Goat.'],body:()=>landsHTML()},
   {k:'blood',sec:'Story',n:'Bloodline',on:()=>1,pic:()=>hpWinS(holdPic(holdSnap())),st:()=>['Dynasty tapestry',''],
     title:'Bloodline',pic2:()=>tapestryHTML({embedded:1}),foot:()=>dynPlaqueHTML(),maud:['smile','Every name on the tree, spelled right, which is more than the family manages.'],body:()=>bloodHTML()},
   {k:'legacy',sec:'Story',n:'Legacy & Annals',on:()=>1,note:'hall',pic:()=>hpWinT('legacy'),st:()=>[fmt(legacy()),''],
-    title:'Legacy and Annals',pic2:()=>hpScene('legacy'),maud:['smile','The great moments of the house. I have left out the one with the goose.'],body:()=>legacyHTML()},
-  {k:'set',sec:'Story',n:'Settings',on:()=>1,pic:()=>hpWinT('set'),st:()=>['Sound, saves',''],title:'Settings',pic2:()=>hpScene('set'),body:()=>setHTML()}];
+    title:'Legacy and Annals',pic2:()=>HOUSEART.svg('legacy'),maud:['smile','The great moments of the house. I have left out the one with the goose.'],body:()=>legacyHTML()},
+  {k:'set',sec:'Story',n:'Settings',on:()=>1,pic:()=>hpWinT('set'),st:()=>['Sound, saves',''],title:'Settings',pic2:()=>HOUSEART.svg('set'),body:()=>setHTML()}];
 const hpOf=k=>HPT.find(p=>p.k===k);
 // the waiting House lesson's tile (its id is the tile's note)
 const hpNoteK=()=>{const n=noteOn();const p=n&&HPT.find(x=>x.note===n.id&&x.on());return p?p.k:null};
@@ -20543,7 +20862,7 @@ function holdPic(p,o){const si=Math.floor((p.d%DPY)/DPS)%4,q=Object.assign({},p,
   if(p.lf&&si===3)g+=hpSnow();
   return g+'</svg>'}
 // the pictures the House tab opens with, and the neighbours' pages, made ready while nothing is happening (looked at once a day; one already painted is left alone)
-let HAD='';function holdAhead(){if(!G||G.over)return;const k=G.seed+'|'+G.day;if(k===HAD)return;HAD=k;const R0=(G.rivals||[])[0],nb=!!(R0&&R0.born!=null&&R0.vh),n=nb?hpNb():-1;/* never the first to ask for the neighbours: rivals() gives them their lords, with the game's dice */for(const p of [holdSnap(),n>=0&&nbSnap(n),...(nb?rivals():[]).map((r,i)=>nbPageSnap(i))])if(p)holdPic(p,{ahead:1})}
+let HAD='';function holdAhead(){if(!G||G.over)return;const k=G.seed+'|'+G.day;if(k===HAD)return;HAD=k;const R0=(G.rivals||[])[0],nb=!!(R0&&R0.born!=null&&R0.vh),n=nb?hpNb():-1;/* never the first to ask for the neighbours: rivals() gives them their lords, with the game's dice */for(const p of [holdSnap(),n>=0&&nbSnap(n),...(nb?rivals():[]).map((r,i)=>nbPageSnap(i))])if(p)holdPic(p,{ahead:1});HOUSEART.ready(hpLandNow())}
 // a neighbour's hold, round, on its House tab row: a window on the valley picture above it (VALE.crop); a tap opens its page (nbPageHTML)
 function nbCrop(i,sz){return `<button class="nbcrop" data-act="nbpic" data-i="${i}" aria-label="See the hold of House ${rivals()[i].house}" style="width:${sz}px;height:${sz}px"><i style="${VALE.crop(vwLd(i))}"></i></button>`}
 const NBSEA=['','in high summer','in autumn','snowed in'],NBLD={river:'by the river',hills:'under the crags',forest:'in the deep wood'};
@@ -21338,12 +21657,9 @@ function famPic(cols){const n=cols.length,w=360,step=Math.min(80,(w-40)/n),x0=(w
       +`<rect x="${x+17}" y="${y+12}" width="10" height="16" fill="#5a3a20"/><line x1="${x+40}" y1="${y-22}" x2="${x+40}" y2="${y-48}" stroke="#4a3520" stroke-width="2"/><path d="M${x+40} ${y-48} L${x+62} ${y-43} L${x+40} ${y-37}Z" fill="${c}"/>`});
   return h+`<circle cx="320" cy="28" r="12" fill="#f4d66a"/></svg>`}
 const famCol=L=>FAMCOL[L.id%FAMCOL.length];
-/* ---------- colonies: the drawn place (landPic, his pick C) and the Send a crew page (crewPageHTML); rules in 09-rule.js ----------
-   One picture per place: its land's backdrop (landKind: shore, forest, hills, moor, river), the farmstead's cottage (two and a wall once a hold), six fixed
-   spots in three rows on the ground, built ones in the map's own art (bPic), the one the crew is raising faded in scaffolding with the crew at work, the rest a staked plot
-   of bare earth (redrawn 2026-11-25). Everything in this season's colours. clArt draws one building for the Send a crew list. */
-// the six and the cottages use the map's own building art (bPic, bare: no ground patch; his call 2026-11-25 "the buildings to look like other buildings in the game"),
-// standing on the ground in three rows (back, middle, front) so nearer ones are bigger. CLMAP: which map building draws each.
+/* ---------- colonies: the drawn place (landPic, painted by HOUSEART, 10-house.js) and the Send a crew page (crewPageHTML); rules in 09-rule.js ----------
+   clArt draws one building for the Send a crew list, in the map's own building art (bPic; his call 2026-11-25 "the buildings to look like other buildings in the game").
+   CLMAP: which map building draws each. */
 const CLS='#4a3520';
 const CLMAP={clmill:'mill',clmarket:'market',clchapel:'chapel',clhall:'hall',clpal:'palisade',clmuster:'barracks'};
 // the palisade as a stretch of wall (his ask 2026-11-25: "look like a wall instead of a few pieces of wood"): sharpened stakes side by side, drawn on its own
@@ -21352,354 +21668,55 @@ const clWall=(x,y,h,op)=>{const k=h/46,st=[];for(let i=-6;i<=6;i++){if(Math.abs(
   return `<g transform="translate(${x} ${y}) scale(${k})"${op?` opacity="${op}"`:''}><ellipse cx="0" cy="2" rx="58" ry="5" fill="rgba(18,28,10,.25)"/>${st.join('')}<path d="M-56 -10 H-13 M13 -10 H56" stroke="#4a2f1a" stroke-width="2.5"/><rect x="-9" y="-30" width="18" height="30" fill="#3b2614"/><path d="M-9 0 L-15 -4 V-30 L-9 -30Z" fill="#8a6238" stroke="#3b2614"/>`
     +[-13,13].map(gx=>`<rect x="${gx-5}" y="-42" width="10" height="42" fill="#5a3a20" stroke="#2a190c" stroke-width="1.4"/><circle cx="${gx}" cy="-44" r="3" fill="#e0b954"/>`).join('')+'</g>'};
 const clArt=(k,w)=>{if(k==='clpal')return `<svg viewBox="-62 -50 124 58" width="${w}" height="${Math.round(w*.8)}" aria-hidden="true" style="display:block">${clWall(0,0,46)}</svg>`;const h=Math.round(w*.8),u=bPic(CLMAP[k],0,w,h,1);return u?`<img src="${u}" alt="" width="${w}" height="${h}" style="display:block">`:ic('build',w*.6)};
-// [x middle, y ground line, height]: back row small, front row big (the hall is big on the map too, so it gets more height)
-const CLPOS={clchapel:[42,108,48],clmill:[306,106,50],clhall:[124,134,66],clmarket:[150,164,56],clpal:[52,166,40],clmuster:[312,164,58]};
-// one map building in the picture: its foot on the ground line at (x,y), h tall; op: faded (the one the crew is raising)
-const clImg=(t,x,y,h,op)=>{const w=Math.round(h*1.25),u=bPic(t,0,w,h,1);return u?`<image href="${u}" x="${x-w/2}" y="${y-h*.94}" width="${w}" height="${h}"${op?` opacity="${op}"`:''}/>`:''};
-// an empty spot: a patch of bare earth with four stakes and a rope; s scales it with its row
-const clPlot=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-3" rx="16" ry="5" fill="#9a7a4a" opacity=".75"/><g stroke="#6a4525" stroke-width="1.4"><path d="M-13 -2 V-10 M13 -2 V-10 M-7 -6 V-13 M7 -6 V-13"/></g><path d="M-13 -9 L-7 -12 L7 -12 L13 -9" stroke="#d8c8a0" stroke-width=".8" fill="none"/></g>`;
-const clCrew=(x,y)=>`<g transform="translate(${x} ${y})">`+[[-16,'#6a4525'],[0,'#3d6b2e'],[16,'#2b4a8a']].map(([px,col])=>`<circle cx="${px}" cy="-11" r="3" fill="#e8c8a0" stroke="${CLS}"/><rect x="${px-3}" y="-8" width="6" height="8" fill="${col}"/>`).join('')+`<line x1="2" y1="-15" x2="8" y2="-5" stroke="${CLS}" stroke-width="2"/></g>`;
-// grass tufts and a few flowers on the near ground (none in winter snow)
-const clTufts=g=>`<g stroke="${g[1]}" stroke-width="1.4" fill="none">`+[[18,128],[96,104],[140,122],[180,150],[268,118],[350,132],[104,160],[246,166],[10,150],[332,112]].map(([x,y])=>`<path d="M${x-3} ${y} l2 -5 l1 5 l2 -6 l1 6"/>`).join('')+'</g>'+(seasonIdx()===3?'':[[30,140,'#f2d76a'],[176,128,'#e05a6a'],[284,154,'#c9b6ec'],[350,150,'#f2d76a'],[96,148,'#fbf6ea']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="${c}"/>`).join(''));
-// the far woods' pines, in this season's shades
-const PALP=i=>PAL.pine[seasonIdx()][i%3];
-// the backdrop by the land's kind (his note 2026-11-25: "the backgrounds make sense/look nice like the beach revamp"), in this season's colours (PAL, as the map):
-// each draws what stands far off, behind the ground the buildings stand on. g: [grass, dark grass, light grass, path]
-const LANDBK={
-  // shore (his pick A, 2026-11-24): a calm bay to the horizon, headlands either side, a boat, a gull, a sandy beach, then the grass the hold stands on
-  shore:g=>`<rect x="0" y="58" width="360" height="30" fill="#4f86a3"/><rect x="0" y="72" width="360" height="16" fill="#6fa6bd"/><path d="M0 64 Q40 50 90 58 T150 64 V70 H0Z" fill="${g[1]}"/><path d="M250 62 Q300 48 360 54 V70 H250Z" fill="${g[1]}"/>`
-    +`<g stroke="#e8f2f4" stroke-width="2" fill="none" stroke-linecap="round"><path d="M170 68 h14"/><path d="M60 76 h16"/><path d="M215 80 h12"/><path d="M300 74 h14"/></g>`
-    +`<path d="M200 70 h22 l-4 5 h-14Z" fill="#6a4525"/><line x1="211" y1="70" x2="211" y2="57" stroke="#4a3520"/><path d="M211 57 L221 68 H211Z" fill="#ecdcb2"/><path d="M262 36 q4 -3 8 0 q4 -3 8 0" stroke="#4a3520" fill="none"/>`
-    +`<path d="M0 86 Q90 90 180 85 T360 86 V104 H0Z" fill="#dcc890"/><path d="M0 86 Q90 90 180 85 T360 86" stroke="#f4efe0" stroke-width="3" fill="none"/><path d="M0 98 Q100 92 200 97 T360 94 V170 H0Z" fill="${g[0]}"/>`
-    +`<g stroke="${g[1]}" stroke-width="1.5" fill="none"><path d="M22 97 l3 -7 l2 7 M232 96 l3 -8 l3 8 M340 95 l2 -6 l3 6"/></g>`,
-  // forest: blue far woods, then a dark wall of pines along the hill, a few big trees standing at the edges of the clearing
-  forest:g=>`<path d="M0 74 Q60 60 130 70 T260 64 T360 70 V90 H0Z" fill="#7f9aa0" opacity=".7"/>`
-    +[...Array(27)].map((_,i)=>{const x=i*14+(i%3)*3,t=70-(i*7%11);return `<path d="M${x-9} 96 L${x} ${t} L${x+9} 96Z" fill="${PALP(i)}"/>`}).join('')
-    +`<path d="M0 92 Q90 86 180 92 T360 88 V170 H0Z" fill="${g[0]}"/>`
-    +[[6,150,1.5],[352,148,1.6],[338,108,1],[18,110,1.1]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="2" cy="0" rx="9" ry="2.5" fill="rgba(18,28,10,.25)"/><rect x="-1.5" y="-8" width="3" height="8" fill="#5a3a20"/><path d="M-10 -6 L0 -34 L10 -6Z" fill="${PALP(0)}"/><path d="M-8 -16 L0 -38 L8 -16Z" fill="${PALP(2)}"/></g>`).join(''),
-  // hills: a blue mountain far off with snow, green rolling hills in front of it, drystone walls on them
-  hills:g=>`<path d="M150 82 L200 34 L222 52 L252 26 L300 80Z" fill="#8b98a8"/><path d="M190 44 l10 -10 l8 9 l-8 -3Z M244 34 l8 -8 l8 10 l-8 -4Z" fill="#eef2f4"/>`
-    +`<path d="M0 80 Q70 58 150 74 T300 70 T360 74 V100 H0Z" fill="${g[2]}"/><path d="M0 92 Q80 76 170 88 T360 82 V170 H0Z" fill="${g[1]}"/>`
-    +`<g stroke="#9a9484" stroke-width="2" fill="none" stroke-dasharray="3 1.5"><path d="M20 80 Q60 70 110 78"/><path d="M230 76 Q280 68 340 74"/><path d="M120 92 Q170 86 220 90"/></g>`
-    +`<path d="M0 100 Q100 92 200 99 T360 95 V170 H0Z" fill="${g[0]}"/>`,
-  // moor: a long purple heather ridge with grey tors, a lone wind-bent tree, sheep on the grass
-  moor:g=>`<g fill="#8f8c84" stroke="#66635c"><path d="M58 82 L64 66 L74 60 L86 62 L92 70 L98 82Z"/><path d="M236 80 L242 62 L254 56 L266 60 L272 70 L278 80Z"/></g><path d="M66 66 l8 -4 M246 62 l8 -4" stroke="#b4b0a6" stroke-width="2"/>`
-    +`<path d="M0 78 Q90 64 180 74 T360 70 V100 H0Z" fill="#8a6a86"/><path d="M0 84 Q100 74 200 82 T360 80" stroke="#a283a0" stroke-width="5" fill="none"/>`
-    +`<path d="M0 96 Q100 88 200 95 T360 92 V170 H0Z" fill="${g[0]}"/><g stroke="#a283a0" stroke-width="3" stroke-linecap="round"><path d="M14 104 h6 M228 100 h7 M346 106 h5"/></g>`
-    +`<path d="M352 98 Q350 80 342 70 M348 84 q-10 -6 -18 -6 M346 78 q-8 -10 -16 -10" stroke="#5a3a20" stroke-width="2" fill="none"/><ellipse cx="338" cy="70" rx="12" ry="5" fill="${g[1]}"/>`
-    +[[236,132],[250,136],[20,128]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#f0ead8" stroke="#4a3520"/><circle cx="${x+6}" cy="${y-2}" r="2" fill="#4a3520"/>`).join(''),
-  // river: a river winding from the far hills across the fields to the front, reeds on its banks
-  river:g=>`<path d="M0 82 Q90 60 180 76 T360 70 V100 H0Z" fill="${g[2]}"/><path d="M0 94 Q100 84 200 92 T360 88 V170 H0Z" fill="${g[0]}"/>`
-    +`<path d="M-4 90 Q60 84 120 92 T240 90 T364 94 V101 Q300 98 240 99 T120 101 T-4 98Z" fill="#6a9ab8"/><path d="M40 92 h10 M150 95 h12 M270 95 h10" stroke="#cfe4ee" stroke-width="1.5"/>`
-    +`<g stroke="${g[1]}" stroke-width="1.5"><path d="M20 104 v-7 M23 104 v-9 M178 105 v-8 M181 105 v-6 M340 106 v-8 M343 106 v-6"/></g>`};
-// the lanes (his ask 2026-11-25: "connected to the other buildings or varied slightly so they don't all look exactly the same"): the main lane comes in from the
-// front at a place of its own (by the place's id) and bends up to the cottage door; a narrower branch runs to each building (the back two rows from the cottages, the front row from a fork on the lane) that stands or is
-// going up (narrower still to the back row, as it is farther off). Each lane is drawn twice, a dark edge under the path colour.
-function clLane(l,g,c){const r=n=>(l.id*n+7)%97/97,x0=120+Math.round(r(37)*150),bx=Math.round((r(53)-.5)*50),jx=Math.round(x0*.4+206*.6),jy=152+Math.round(r(71)*6);
-  const ln=[[`M${x0} 174 Q${(x0+jx)/2+bx} ${(174+jy)/2} ${jx} ${jy} T206 136`,10]];if(l.hold)ln.push([`M${jx} ${jy} Q238 ${jy-2} 252 142`,7]);
-  for(const k of CLKS){if(!clHas(l,k)&&k!==c)continue;const [x,y]=CLPOS[k],far=y<120,ex=k==='clpal'?x+14:x,[ox,oy]=y<150?[206+(ex>206?14:-14),137]:[jx,jy];
-    ln.push([`M${ox} ${oy} Q${Math.round((ox+ex)/2+(r(k.length*11)-.5)*24)} ${Math.round((oy+y)/2+(far?6:3))} ${ex} ${y+1}`,far?4:5])}
-  return ln.map(([d,w])=>`<path d="${d}" stroke="${g[1]}" stroke-width="${w+3}" fill="none" stroke-linecap="round" opacity=".5"/>`).join('')+ln.map(([d,w])=>`<path d="${d}" stroke="${g[3]}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`).join('')}
-function landPic(l,bare){const si=seasonIdx(),g=[PAL.base[si],PAL.dark[si],PAL.light[si],PAL.path[si]],kd=LANDBK[landKind(l)]||LANDBK.river,c=G.crew&&G.crew.lid===l.id?G.crew.k:null;
-  let v=`<svg class="${bare?'':'lpicb'}" viewBox="0 0 360 170" width="100%" role="img" aria-label="${l.nm}"><defs><linearGradient id="clsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${si===3?'#c8d2da':'#a9c8dc'}"/><stop offset="1" stop-color="#efe3c2"/></linearGradient></defs>`
-    +`<rect width="360" height="170" fill="url(#clsk)"/><circle cx="325" cy="22" r="11" fill="#f4d66a"/><g fill="#fbf6ea" opacity=".85"><ellipse cx="70" cy="26" rx="22" ry="6"/><ellipse cx="86" cy="22" rx="14" ry="6"/><ellipse cx="200" cy="36" rx="18" ry="4.5"/></g>${kd(g)}`
-    // the lanes (clLane): from the front up to the cottages, a branch to each building that stands or is going up
-    +clLane(l,g,c)+clTufts(g);
-  // what stands in the picture, sorted back to front so nearer things cover farther ones
-  const it=[[134,()=>clImg('hut',206,134,54)]];if(l.hold)it.push([140,()=>clImg('hut',252,140,54)]);
-  // a farmstead being founded (G.crew k 'found'): a second cottage half up beside the first, the crew at work by it (colonies part 2)
-  if(c==='found')it.push([140,()=>clImg('hut',252,140,54,.5)+`<path d="M232 140 V100 M272 140 V100 M228 118 H276 M228 104 H276" stroke="#6a4525" stroke-width="1.5"/>`+clCrew(252,156)]);
-  for(const k of CLKS){const [x,y,h]=CLPOS[k],b=clHas(l,k),gg=k===c;
-    const im=(o)=>k==='clpal'?clWall(x,y,h,o):clImg(CLMAP[k],x,y,h,o);
-    it.push([y,()=>b?im():gg?im(.5)+`<path d="M${x-h*.5} ${y} V${y-h*.75} M${x+h*.5} ${y} V${y-h*.75} M${x-h*.6} ${y-h*.35} H${x+h*.6} M${x-h*.6} ${y-h*.7} H${x+h*.6}" stroke="#6a4525" stroke-width="1.5"/>`+clCrew(x,Math.min(y+10,166)):clPlot(x,y,h/40)])}
-  it.sort((a,b)=>a[0]-b[0]);for(const [,f] of it)v+=f();
-  // a finished place (colonies part 3, clFinish): the house's banner on a tall pole by the cottages, and its title on a ribbon across the sky
-  if(l.ttl){const hc=houseCol(),T=clTown(l);
-    v+=`<path d="M222 140 V74" stroke="#5a3a20" stroke-width="2.5"/><circle cx="222" cy="73" r="2.5" fill="#d9b24a"/><path d="M223 76 H256 L248 86 L256 96 H223Z" fill="${hc}" stroke="${CLS}"/>${banSig(236,86,12)}`
-      +`<g transform="translate(180 17)"><path d="M-118 -11 H118 L110 0 L118 11 H-118 L-110 0Z" fill="#f3e6c4" stroke="#8a6a3a"/><text y="4" text-anchor="middle" font-size="12" font-family="serif" font-style="italic" fill="#5a3a20">${T[0].toUpperCase()+T.slice(1)}</text></g>`}
-  return v+'</svg>'}
-/* ---------- the House tab pages' header pictures (hpScene, his ask 2026-11-25: "apply some TLC like this to the other header images"; then "we need some
-   variance in these"): each page its own small scene, the way landPic draws a farmstead. A setting (HPBG: hills, a castle hill, a town, an orchard, the road,
-   a yard at dusk, a paved square) behind, then the page's own picture (HPSC: a map building via bPic, or a scene of its own) with folk and things that fit.
-   Neighbours, Bloodline and Your lands draw their own. */
-// who stands in the pictures (his ask 2026-11-25: "use real folk"): hpLook reads a person's skin, hair (greying from 42, as snapFolk), beard, sex, child and
-// tunic (their job's cloak; the ruler the house colour); hpCast(i) the i-th of the hold's folk, the same ones all year (not the ruler, not away), null when
-// the hold is too small
-const hpLook=p=>{const a=p.born!=null?age(p):30,ch=p.born!=null&&isChild(p),q=p.id!=null||p.lk!=null?p:{lk:p.lk,id:(p.name||'x').length*7},h=hairOf(q)||HAIR[1];return {sk:skinOf(q)||SKIN[1],bd0:beardOf(q),hr:a>=42?mixHex(h,'#d2cfc6',clamp((a-42)/18,0,1)):h,f:p.sex==='f',bd:p.sex!=='f'&&!ch&&beardOf(q),lb:p.sex!=='f'&&!ch?longBeard({sex:'m',id:q.id,lk:q.lk},a):0,ch,c:p.ruler?houseCol():ch?'#8a6a36':(CLOAK[p.job]||'#7a6a52')}};
-const hpCast=i=>{const y=Math.floor(G.day/DPY),L=G.settlers.filter(s=>!s.ruler&&!away(s)&&age(s)>=2).sort((a,b)=>((a.id*2654435761+y*97)>>>0)%1009-((b.id*2654435761+y*97)>>>0)%1009);return L.length>i?L[i]:null};
-// a small person: x,y the feet; c the tunic (null: the person's own); up: arms raised (cheering); i a stranger's look, or which of the cast; s the size;
-// p who (a settler, or null for a stranger; left out: hpCast(i))
-const hpFolk=(x,y,c,up,i,s,p,nap)=>{const au=p===undefined;if(au)p=hpCast(i);const L=p?hpLook(p):null,k=(s||1)*(L&&L.ch?.78:1),sk=L?L.sk:SKIN[i%5],hr=L?L.hr:HAIR[(i*3+1)%6],lh=L?L.f:i%3===1;c=L&&(au||c==null)?L.c:(c||HPC[i%7]);const ln='rgba(50,30,15,.55)',arm=up?['M-3.6 -9.4 Q-6 -13 -6.8 -17.5','M3.6 -9.4 Q6 -13 6.8 -17.5']:['M-3.8 -9.2 Q-5.2 -6 -4.8 -3.6','M3.8 -9.2 Q5.2 -6 4.8 -3.6'],hd=up?[[-6.8,-17.8],[6.8,-17.8]]:[[-4.8,-3.3],[4.8,-3.3]];
+const landPic=(l,bare)=>HOUSEART.landSvg(l,bare);
+/* ---------- the start screen's header pictures (hpScene: the sigil page's hall, the founder's throne; no hold in memory). The House tab's own are in 10-house.js since 2026-12-29 ---------- */
+// a small person on the start screen (no hold yet, so a stranger): x,y the feet; c the tunic; up: arms raised (cheering); i which stranger; s the size
+const hpFolk=(x,y,c,up,i,s)=>{const k=s||1,sk=SKIN[i%5],hr=HAIR[(i*3+1)%6],lh=i%3===1;const ln='rgba(50,30,15,.55)',arm=up?['M-3.6 -9.4 Q-6 -13 -6.8 -17.5','M3.6 -9.4 Q6 -13 6.8 -17.5']:['M-3.8 -9.2 Q-5.2 -6 -4.8 -3.6','M3.8 -9.2 Q5.2 -6 4.8 -3.6'],hd=up?[[-6.8,-17.8],[6.8,-17.8]]:[[-4.8,-3.3],[4.8,-3.3]];
   return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="0" rx="5.5" ry="1.6" fill="rgba(18,28,10,.3)"/><path d="M-2.4 -.4 V-3 M2.4 -.4 V-3" stroke="#3b2a1e" stroke-width="1.9" stroke-linecap="round"/>`
     +arm.map(p=>`<path d="${p}" stroke="${c}" stroke-width="2.3" stroke-linecap="round" fill="none"/>`).join('')+hd.map(([hx,hy])=>`<circle cx="${hx}" cy="${hy}" r="1.1" fill="${sk}"/>`).join('')
     +`<path d="M-4.6 -2 Q-5 -7 -4.2 -9.5 Q-2.5 -11.2 0 -11.2 Q2.5 -11.2 4.2 -9.5 Q5 -7 4.6 -2 Q0 -.6 -4.6 -2Z" fill="${c}" stroke="${ln}" stroke-width=".45"/><path d="M0 -11.2 Q2.5 -11.2 4.2 -9.5 Q5 -7 4.6 -2 Q2 -1.2 0 -1.3Z" fill="rgba(0,0,0,.16)"/><path d="M-4.7 -5.2 Q0 -4.4 4.7 -5.2" stroke="rgba(40,25,10,.55)" stroke-width=".9" fill="none"/>`
     +(lh?`<path d="M-3.5 -13.5 Q-4.4 -9.5 -2.4 -8.8 L-2.2 -12Z M3.5 -13.5 Q4.4 -9.5 2.4 -8.8 L2.2 -12Z" fill="${hr}"/>`:'')
-    +`<circle cx="0" cy="-13.6" r="3.2" fill="${sk}" stroke="${ln}" stroke-width=".4"/><path d="M1 -11 A3.2 3.2 0 0 0 3.1 -14.4 Q2.2 -12 1 -11Z" fill="rgba(0,0,0,.1)"/><path d="M-3.4 -14 Q-3 -17.6 0 -17.4 Q3 -17.6 3.4 -14 Q1.6 -15.8 -3.4 -14Z" fill="${hr}"/>`+(nap?'<path d="M-1.8 -13.6q.65 .7 1.3 0M.5 -13.6q.65 .7 1.3 0" stroke="#2a1b10" stroke-width=".45" fill="none" stroke-linecap="round"/>':'<path d="M-1.15 -13.5h.01M1.15 -13.5h.01" stroke="#2a1b10" stroke-width=".95" stroke-linecap="round"/>')+(L&&L.bd?picBeard(0,-13.6,3.2,sk,hr,L.lb,1):'')+'</g>'};
+    +`<circle cx="0" cy="-13.6" r="3.2" fill="${sk}" stroke="${ln}" stroke-width=".4"/><path d="M1 -11 A3.2 3.2 0 0 0 3.1 -14.4 Q2.2 -12 1 -11Z" fill="rgba(0,0,0,.1)"/><path d="M-3.4 -14 Q-3 -17.6 0 -17.4 Q3 -17.6 3.4 -14 Q1.6 -15.8 -3.4 -14Z" fill="${hr}"/>`+'<path d="M-1.15 -13.5h.01M1.15 -13.5h.01" stroke="#2a1b10" stroke-width=".95" stroke-linecap="round"/>'+'</g>'};
 const HPC=['#5f7f3a','#8a5a2a','#2b4a8a','#8e2b1d','#c9a24a','#6c7a80','#7a4a8a'];
 // the house sigil on a painted banner (his rule 2026-12-19: a banner of your hold always carries your sigil, never a stock emblem): a shield sz wide
 // centred on x,y; sg a sigil object (the start screen's, before the house exists) or a house name, else your own house
 const banSig=(x,y,sz,sg)=>shield(sg==null?(G?G.house:null):sg,sz).replace('<svg ',`<svg x="${+(x-sz/2).toFixed(1)}" y="${+(y-sz*.575).toFixed(1)}" `);
-// a swallowtail flag on a pole, with the house sigil on it
-const hpFlag=(x,y,h,c)=>`<path d="M${x} ${y} V${y-h}" stroke="#5a3a20" stroke-width="2"/><circle cx="${x}" cy="${y-h-1}" r="2" fill="#d9b24a"/><path d="M${x+1} ${y-h+2} H${x+30} L${x+23} ${y-h+12} L${x+30} ${y-h+22} H${x+1}Z" fill="${c}" stroke="${CLS}"/>${banSig(x+13,y-h+12,13)}`;
-const hpTree=(x,y,s)=>{if(seasonIdx()===3){const b='M0 -12 L-9 -22 M-5 -18 L-11 -17 M-7 -20 L-6 -27 M0 -14 L9 -23 M5 -19 L12 -19 M7 -21 L6 -28 M0 -16 L-2 -28 M-1 -23 L3 -31 M-2 -28 L-5 -33';return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="3" cy="0" rx="14" ry="3.2" fill="rgba(18,28,10,.22)"/><path d="M-2.6 0 Q-1.6 -8 -1.6 -18 H1.6 Q1.6 -8 2.8 0Z" fill="#5a3a20"/><path d="${b}" stroke="#5a3a20" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M-9 -22.8 L-6 -19.6 M9 -23.8 L5 -20 M-6 -27 L-6.4 -24 M6 -28 L6.4 -25 M3 -31 L1 -27" stroke="#f6f8fa" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`}const L=PAL.leaf[seasonIdx()],c=[[0,-24,10,1],[-8,-18,8,0],[8,-19,8,1],[-4,-30,7,2],[5,-29,7,0],[0,-16,8,1]];return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="3" cy="0" rx="14" ry="3.2" fill="rgba(18,28,10,.28)"/><path d="M-2.4 0 Q-1.6 -8 -2 -16 H2 Q1.6 -8 2.6 0Z" fill="#5a3a20"/><path d="M.6 0 Q1 -8 .6 -16 H2 Q1.6 -8 2.6 0Z" fill="rgba(0,0,0,.2)"/>`+c.map(([cx,cy,rr,i])=>`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="${L[i]}"/>`).join('')+`<path d="M2 -14 Q12 -16 11 -24 Q8 -14 2 -14Z" fill="rgba(0,0,0,.14)"/><circle cx="-5" cy="-30" r="3" fill="#fff" opacity=".18"/></g>`};
-const hpBarrel=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-6" y="-14" width="12" height="14" rx="3" fill="#9a6a3a" stroke="#4a3220"/><path d="M-6 -10 H6 M-6 -4 H6" stroke="#4a3220"/></g>`;
-const hpTent=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 L0 -20 L14 0Z" fill="#efe6cf" stroke="#8a7a5a"/><path d="M0 -20 L-3 0 H3Z" fill="#8a7a5a"/><path d="M0 -20 V-28" stroke="#5a3a20"/><path d="M0 -28 L8 -26 L0 -24Z" fill="${c}"/></g>`;
-// level 0 art (the upgrade foundations read as pallets in a scene)
-const hpImg=(t,x,y,h,wf)=>{const w=Math.round(h*(wf||1.6)),u=bPic(t,0,w,h,1);return u?`<image href="${u}" x="${x-w/2}" y="${y-h*.94}" width="${w}" height="${h}"/>`:''};
-// the settings behind: sky colours [top, bottom] and what stands far off (g: [grass, dark grass, light grass, path])
-const HPBG={
-  hills:{sky:['#a9c8dc','#efe3c2'],far:g=>`<path d="M0 72 Q60 54 130 66 T260 58 T360 66 V96 H0Z" fill="#8ea6ae" opacity=".7"/><path d="M0 84 Q90 64 180 78 T360 74 V110 H0Z" fill="${g[2]}"/>`+[14,34,318,338,352].map((x,i)=>`<path d="M${x-8} ${88-i%2*3} L${x} ${64-i%3*4} L${x+8} ${88-i%2*3}Z" fill="${PALP(i)}"/>`).join('')},
-  // a castle on its hill behind (the seat, small), the house's bunting strung across the front
-  castle:{sky:['#9cc2e0','#f2e6c6'],far:g=>`<path d="M0 80 Q60 66 120 74 T240 70 T360 76 V110 H0Z" fill="${g[2]}"/><path d="M110 92 Q180 46 250 92Z" fill="${g[1]}"/>`+hpImg(KIT.seat(),180,72,46,2.6)},
-  // a town: a row of houses close together behind
-  town:{sky:['#b0cce0','#f0e2c0'],far:g=>`<path d="M0 84 Q90 70 180 80 T360 76 V110 H0Z" fill="${g[2]}"/>`+[30,66,102,258,294,330].map((x,i)=>hpImg('hut',x,98-i%2*3,34,1.4)).join('')},
-  // an orchard: round trees on the hill instead of pines
-  orchard:{sky:['#a6cce4','#f4ead0'],far:g=>`<path d="M0 78 Q90 60 180 74 T360 70 V110 H0Z" fill="${g[2]}"/>`+[20,52,300,334].map((x,i)=>hpTree(x,92-i%2*4,.8)).join('')},
-  // the road out: a road winding to the far hills, where the host camps
-  road:{sky:['#a0c4e0','#f2e2bc'],far:g=>`<path d="M0 70 Q70 50 150 62 T300 54 T360 60 V96 H0Z" fill="#8ea6ae" opacity=".75"/><path d="M0 84 Q90 66 180 78 T360 74 V110 H0Z" fill="${g[2]}"/><path d="M178 80 Q170 90 186 100 T160 150 H220 Q232 120 200 104 T186 80Z" fill="${g[3]}" opacity=".9"/>`},
-  // the march (the Crusades): a red-gold sky, a big low sun, purple hills far off, the road running to them
-  march:{sky:['#c8583a','#f6d49a'],far:g=>`<circle cx="250" cy="74" r="40" fill="#fbe08a" opacity=".35"/><circle cx="250" cy="74" r="24" fill="#fbe6a0"/><g fill="#fbf0d0" opacity=".5"><ellipse cx="70" cy="30" rx="40" ry="5"/><ellipse cx="280" cy="36" rx="36" ry="4"/></g><path d="M0 76 Q60 58 140 70 T300 60 T360 66 V100 H0Z" fill="#7a5a7a" opacity=".8"/><path d="M0 86 Q90 70 180 80 T360 76 V110 H0Z" fill="${g[1]}"/>`},
-  // dusk: a low orange sky, a lamp lit
-  dusk:{sky:['#5a5a86','#e8a868'],far:g=>`<circle cx="60" cy="30" r="10" fill="#f4e2b0" opacity=".8"/><path d="M0 80 Q90 64 180 76 T360 72 V110 H0Z" fill="${g[1]}"/>`+[300,330,352].map((x,i)=>`<path d="M${x-8} ${86-i%2*3} L${x} ${62-i%3*4} L${x+8} ${86-i%2*3}Z" fill="${PALP(i)}" opacity=".85"/>`).join('')},
-  // a paved square
-  plaza:{sky:['#a9c8dc','#efe3c2'],far:g=>`<path d="M0 84 Q90 68 180 78 T360 74 V110 H0Z" fill="${g[2]}"/>`+[40,320].map(x=>hpImg('hut',x,100,36,1.4)).join('')}};
-// each page: bg its setting, and draw(g,hc) its picture (main building, folk, things)
-const HPSC={
-  // crown and repute: the throne room (hpThrone); the laws: the courtroom (hpCourt)
-  crown:{inside:1,draw:(g,hc,x)=>hpThrone(hc,x)},
-  // the start screen's sigil page: the great hall with your banner (x is the chosen shield, hung on the middle banner)
-  startHall:{inside:1,draw:(g,hc,x)=>hpHall(hc,x)},
-  laws:{inside:1,draw:(g,hc)=>hpCourt(hc)},
-  // the council: the council chamber (hpCouncil)
-  council:{inside:1,draw:(g,hc)=>hpCouncil(hc)},
-  // heir and matches: the hall in an orchard, a tree with a child on the swing, another on a wooden horse
-  heir:{bg:'orchard',draw:g=>hpImg('hall',172,138,104)+(()=>{const h=heirOf(ruler()),grown=h&&!isChild(h),sp=grown&&byId(h.spouse);return `<g transform="translate(104 136)"><path d="M-16 0 V-30 Q0 -48 16 -30 V0" stroke="#6a4525" stroke-width="2.2" fill="none"/>${[...Array(13)].map((_,i)=>{const t=i/12,a=Math.PI*(1-t),x=Math.cos(a)*16,y=t<.15||t>.85?-30+(1-Math.min(t,1-t)/.15)*20:-30-Math.sin(a)*14;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${PAL.leaf[seasonIdx()][1]}"/><circle cx="${(x+1).toFixed(1)}" cy="${(y-1).toFixed(1)}" r="1.3" fill="${seasonIdx()===3?'#f4f8fa':['#e05a6a','#f2a0b0','#fbf6ea'][i%3]}"/>`}).join('')}</g>`+(grown?hpFolk(sp?96:104,136,null,0,1,1.3,h)+(sp?hpFolk(112,136,null,0,2,1.3,sp):''):'')})()+hpTree(296,138,1.5)+`<path d="M290 106 V124 M302 106 V124" stroke="#6a4525" stroke-width="1"/><rect x="288" y="123" width="16" height="3" fill="#8a5a2a"/>`+(()=>{const K=G.settlers.filter(x=>isChild(x)&&!away(x)),h=heirOf(ruler());return hpFolk(296,123,'#c9a24a',1,2,1,h&&isChild(h)?h:K[0]||null)})()
-    +`<g transform="translate(54 140)"><path d="M-8 -6 H6 L10 -14 L13 -12 L9 -4 V-2 H-8Z" fill="#b8863e" stroke="#4a2f1a"/><circle cx="-5" cy="0" r="2.5" fill="#5a3a20"/><circle cx="5" cy="0" r="2.5" fill="#5a3a20"/><path d="M10 -14 l-3 -2" stroke="#b3261e" stroke-width="2"/></g>`+(()=>{const K=G.settlers.filter(x=>isChild(x)&&!away(x)),h=heirOf(ruler()),k=K.filter(x=>x!==h)[0];return hpFolk(52,134,'#2b4a8a',1,4,1,k||null)})()},
-  // crusades: the knight on the road out, the host's tents on the far hill
-  // crusades: the knight at the gallop on the road out (hpKnight), the host marching off behind him to the camp on the far hill, at sunset
-  crus:{bg:'march',draw:g=>hpTent(300,86,1,'#b3261e')+hpTent(324,90,.8,'#f2ecdc')+hpTent(342,88,.9,'#b3261e')+hpHost()+`<g transform="translate(118 144) scale(1.15)">${hpKnight()}</g>`+hpFolk(330,148,'#8a5a2a',1,3,1.2)+hpFolk(346,150,'#5f7f3a',1,1,1.2)},
-  // your lands before the first farmstead (hunt 17, 2026-11-25: the tile was a bare cottage icon among framed windows): open land past the far woods,
-  // a plot staked out with string, a signpost "Land to be had", a cart with a family's bundles waiting by it
-  land0:{bg:'hills',draw:g=>hpTree(40,104,1.1)+hpTree(70,100,.9)+hpTree(330,102,1)
-    +`<path d="M196 130 L266 120 L304 134 L232 145Z" fill="${g[1]}" opacity=".35"/><path d="M196 130 L266 120 L304 134 L232 145Z" fill="none" stroke="#efe6cf" stroke-width=".8" stroke-dasharray="3 2"/>`+[[196,130],[266,120],[304,134],[232,145]].map(([x,y])=>`<path d="M${x} ${y+1} V${y-6}" stroke="#6a4525" stroke-width="2.2" stroke-linecap="round"/>`).join('')
-    +`<g stroke="#4a3020" stroke-width=".6"><path d="M164 142 V100" stroke="#6a4525" stroke-width="3.2"/><path d="M140 98 H184 L192 105 L184 112 H140Z" fill="#c9a26a"/><text x="162" y="108" font-size="7.5" font-family="serif" font-style="italic" text-anchor="middle" fill="#4a3020" stroke="none">Land to be had</text></g>`
-    +`<g transform="translate(104 140)"><path d="M-18 -14 H18 L16 -4 H-16Z" fill="#8a5a2a" stroke="#4a3020" stroke-width=".6"/><path d="M18 -10 L34 -6" stroke="#6a4525" stroke-width="2"/><ellipse cx="-6" cy="-18" rx="8" ry="5" fill="#d8c49a" stroke="#8a7a5a" stroke-width=".6"/><ellipse cx="7" cy="-17" rx="6" ry="4" fill="#b8a06a" stroke="#8a7a5a" stroke-width=".6"/><circle cx="-8" cy="-3" r="5" fill="none" stroke="#4a3020" stroke-width="1.6"/><circle cx="9" cy="-3" r="5" fill="none" stroke="#4a3020" stroke-width="1.6"/></g>`
-    +hpFolk(222,136,null,0,3,1.2)+hpFolk(236,138,null,1,4,1.2)},
-  cellar:{inside:1,draw:()=>hpDungeon()},
-  // the Stores and Folk pennants' own scenes (hpStore, hpGreen); nf: no floor haze (it striped the casks)
-  store:{inside:1,nf:1,draw:()=>hpStore()},
-  folk:{bg:'town',draw:(g,hc)=>hpGreen(g,hc)},
-  // settings: a scribe's corner (hpSet): the book of your saves, a lute for the sound, a candle, a window
-  set:{inside:1,draw:()=>hpSet()},
-  // the Lord's Hall: the seat on its rise, the house's banners, cottages around it
-  hall:{bg:'hills',draw:(g,hc)=>[44,320].map(x=>hpImg('hut',x,104,36,1.4)).join('')+hpImg('hut',84,114,40,1.4)+hpImg('hut',278,114,40,1.4)+`<path d="M150 152 Q170 140 180 134" stroke="${g[3]}" stroke-width="14" fill="none" stroke-linecap="round"/>`+hpImg(KIT.seat(),180,138,112,2.6)+hpFlag(98,140,40,hc)+hpFlag(250,140,40,hc)+hpFolk(156,146,'#2b4a8a',0,1,1.2)+hpFolk(206,148,'#8a5a2a',0,4,1.2)+hpFolk(222,144,'#5f7f3a',1,2,1.1)},
-  // legacy: the statue on a paved square, flower beds, trees, and folk come to look
-  legacy:{bg:'plaza',draw:g=>`<ellipse cx="180" cy="136" rx="110" ry="14" fill="#c8bca0" stroke="#a89a7a"/><path d="M90 134 H270 M110 140 H250 M140 129 H220" stroke="#b0a486" stroke-width=".8"/>`+hpTree(76,138,1.3)+hpTree(286,138,1.3)
-    +(seasonIdx()===3?'':[[128,138],[232,138]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="4" fill="#6a4a2a"/>`+[-8,-3,2,7].map((dx,i)=>`<circle cx="${x+dx}" cy="${y-2}" r="2" fill="${['#e05a6a','#f2d76a','#c9b6ec','#fbf6ea'][i]}"/>`).join('')).join(''))
-    +hpImg('statue',180,138,128)+[[176,52,1],[188,96,-1],[166,98,1]].map(([x,y,d])=>`<g transform="translate(${x} ${y}) scale(${d} 1)"><ellipse cx="0" cy="-2" rx="3.2" ry="2.2" fill="#8a8e96"/><circle cx="2.6" cy="-4" r="1.5" fill="#7a7e86"/><path d="M4 -4 l1.4 .4" stroke="#c88a3a"/></g>`).join('')+hpFolk(150,148,'#2b4a8a',0,2,1.25)+hpFolk(214,150,'#c9a24a',1,5,1.25)}};
-// indoors (his ask 2026-11-25: "can the crown & repute one look like a Throne Room & the Courthouse look like...well the inside of a courthouse"):
-// a stone or timber back wall, a flagstone floor, light from tall windows, torches (hpWall, hpTorch); hpScene skips the sky and grass for these
+const HPSC={crown:(hc,x)=>hpThrone(hc,x),startHall:(hc,x)=>hpHall(hc,x)};
+// a stone or timber back wall, a flagstone floor, light from tall windows, torches (hpWall, hpTorch)
 const hpTorch=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-1.5" y="0" width="3" height="10" fill="#5a3a20"/><path d="M-3 0 H3 L2 -2 H-2Z" fill="#3b2614"/><path d="M0 -12 Q5 -5 2 -2 H-2 Q-5 -5 0 -12Z" fill="#f4a43a"/><path d="M0 -8 Q2 -4 1 -2 H-1 Q-2 -4 0 -8Z" fill="#fbe08a"/><circle cx="0" cy="-5" r="34" fill="url(#hptg)"/></g>`;
 const hpWin=(x,y,w,h)=>`<path d="M${x} ${y+h} V${y+w/2} A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2} V${y+h}Z" fill="#cfe2ee" stroke="#5a5048" stroke-width="2"/><path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h*.6} H${x+w}" stroke="#5a5048" stroke-width="1.2"/>`;
 // the floor: flagstones going back to the wall at y0
 const hpFloor=(y0,c1,c2)=>`<rect x="0" y="${y0}" width="360" height="${150-y0}" fill="${c1}"/>`+[0,1,2,3].map(i=>{const y=y0+(150-y0)*(i*i+1)/17;return `<path d="M0 ${y} H360" stroke="${c2}" stroke-width=".8"/>`}).join('')+[-4,-3,-2,-1,0,1,2,3,4].map(i=>`<path d="M${180+i*34} ${y0} L${180+i*70} 150" stroke="${c2}" stroke-width=".8"/>`).join('');
-// a relic on its stand (his ask 2026-11-25, from the CK3 court: "you can add the relics/items you get in there"): a stone pedestal with a soft glow, and on it
-// by turn a gold casket, a jewelled cross, a chalice, and a saint's knucklebone under glass
-const HPREL=[
-  `<rect x="-6" y="-8" width="12" height="7" fill="#d9b24a" stroke="#8a6a1a" stroke-width=".6"/><path d="M-7 -8 L0 -12 L7 -8Z" fill="#e8c24a" stroke="#8a6a1a" stroke-width=".6"/><path d="M0 -7 V-2 M-2 -5 H2" stroke="#b3261e" stroke-width="1"/>`,
-  `<path d="M0 -1 V-14 M-4 -10 H4" stroke="#e8c24a" stroke-width="2.2"/><circle cx="0" cy="-10" r="1.2" fill="#3a7ab8"/>`,
-  `<path d="M-4 -12 H4 Q4 -6 0 -6 Q-4 -6 -4 -12Z M0 -6 V-2 M-3 -1 H3" fill="#e8c24a" stroke="#8a6a1a" stroke-width=".7"/>`,
-  `<path d="M-5 -1 V-11 Q0 -15 5 -11 V-1Z" fill="#dfeef4" opacity=".7" stroke="#8a8a86" stroke-width=".6"/><path d="M-2 -5 Q0 -8 2 -5" stroke="#f2ecdc" stroke-width="2" stroke-linecap="round"/>`];
-const hpRelic=(x,y,i)=>`<g transform="translate(${x} ${y})"><circle cx="0" cy="-22" r="10" fill="#fbe08a" opacity=".25"/><rect x="-5" y="-14" width="10" height="14" fill="#9a9284" stroke="#5a5048"/><rect x="-7" y="-16" width="14" height="3" fill="#aaa294" stroke="#5a5048"/><rect x="-7" y="-1" width="14" height="2" fill="#aaa294"/><g transform="translate(0 -16)">${HPREL[i%4]}</g></g>`;
-// the throne room: stone walls, tall windows, banners in the house colour, a red carpet to the dais, the ruler crowned on the throne, courtiers either side
-// who cheer as hard as your repute is good (one more cheering for each good word on the three scales), and the relics brought home (G.relics) on stands, four at most
 // a hanging chandelier (after the CK3 courts he shared): a chain, an iron ring, candles with their glow; x,y the ring, w its half-width
 const hpChand=(x,y,w)=>`<path d="M${x} 0 V${y-6} M${x} ${y-6} L${x-w} ${y} M${x} ${y-6} L${x+w} ${y}" stroke="#3a3028" stroke-width="1"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.28}" fill="none" stroke="#3a3028" stroke-width="2"/>`
   +[-1,-.5,0,.5,1].map(t=>{const cx=x+t*w*.9,cy=y+(1-Math.abs(t))*w*.2;return `<rect x="${cx-1.2}" y="${cy-6}" width="2.4" height="6" fill="#f4efe2"/><path d="M${cx} ${cy-11} Q${cx+2.4} ${cy-8} ${cx} ${cy-6} Q${cx-2.4} ${cy-8} ${cx} ${cy-11}Z" fill="#fbd06a"/>`}).join('')+`<circle cx="${x}" cy="${y-6}" r="${w*2}" fill="url(#hptg)"/>`;
 // a rug in perspective down the middle of a hall (after the CK3 courts): red with a gold border and a row of diamonds; y0 its far end
 const hpRug=(y0)=>{const P=t=>[180-16-t*30,y0+t*(150-y0)];let v=`<path d="M164 ${y0} H196 L226 150 H134Z" fill="#9a2a22"/><path d="M167 ${y0+3} H193 L220 148 H140Z" fill="none" stroke="#d9b24a" stroke-width="1.2"/><path d="M170 ${y0+6} H190 L214 146 H146Z" fill="none" stroke="#5a1410" stroke-width=".8"/>`;
   for(const t of [.12,.34,.6,.86]){const y=y0+t*(150-y0),h=4+t*7,w=3+t*6;v+=`<path d="M180 ${y-h} L${180+w} ${y} L180 ${y+h} L${180-w} ${y}Z" fill="#d9b24a" opacity=".85"/><path d="M180 ${y-h/2} L${180+w/2} ${y} L180 ${y+h/2} L${180-w/2} ${y}Z" fill="#5a1410"/>`}return v};
-// the council chamber (his note: "we need some variance"): timber and plaster walls, a painted map of the valley, a chandelier, the long table with a map
-// and candles on it, the ruler at its head, and the four councillors down its sides, the spymaster with his back to the wall as Maud says
-function hpCouncil(hc){const r=ruler(),C=['steward','marshal','chaplain','spymaster'].map(councillor);
-  let v=`<rect width="360" height="150" fill="#e6d6b4"/>`+[0,60,120,240,300,360].map(x=>`<path d="M${x} 0 V100" stroke="#4a2f1a" stroke-width="5"/>`).join('')+`<path d="M0 8 H360 M0 98 H360" stroke="#4a2f1a" stroke-width="5"/><path d="M0 60 L30 30 L60 60 M300 60 L330 30 L360 60" stroke="#4a2f1a" stroke-width="3" fill="none"/>`
-    +`<rect x="128" y="16" width="104" height="58" fill="#8a6a3a"/><rect x="132" y="20" width="96" height="50" fill="#b8c88a"/><path d="M132 50 Q160 40 180 52 T228 44" stroke="#5a8ab0" stroke-width="3" fill="none"/>${[[150,32],[196,30],[212,58],[158,62]].map(([x,y],i)=>`<path d="M${x-4} ${y+3} L${x} ${y-4} L${x+4} ${y+3}Z" fill="${i?'#8a6a3a':hc}"/>`).join('')}<path d="M140 28 l6 4 M220 24 l-4 6" stroke="#5f7d36" stroke-width="2"/>`
-    +hpWin(22,26,22,44)+hpWin(316,26,22,44)+hpTorch(84,58)+hpTorch(276,58)
-    +hpFloor(98,'#9a8a70','#7e6e56')+hpChand(180,30,22)
-    // the ruler's high chair at the head of the table, and the ruler
-    +`<path d="M168 98 V64 Q180 56 192 64 V98Z" fill="#6a3418" stroke="#3b2614"/>`+hpFolk(180,100,null,0,0,1.5,r||null)
-    // the councillors at the far side, then the table over their laps, then the near two
-    +hpFolk(140,108,null,0,1,1.4,C[0]||null)+hpFolk(220,108,null,0,2,1.4,C[2]||null)
-    +`<path d="M128 96 H232 L262 132 H98Z" fill="#7a4a24" stroke="#3b2614"/><path d="M98 132 H262 V138 H98Z" fill="#5a3418"/><path d="M146 104 H214 L222 122 H138Z" fill="#efe0b8" stroke="#8a6a3a" stroke-width=".6"/><path d="M150 116 Q170 108 186 116 T214 110" stroke="#5a8ab0" stroke-width="1.6" fill="none"/>${[[162,110],[196,112],[176,118]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#b3261e"/>`).join('')}`
-    +[[118,100],[242,100]].map(([x,y])=>`<rect x="${x-1.5}" y="${y-8}" width="3" height="8" fill="#f4efe2"/><path d="M${x} ${y-13} Q${x+2.4} ${y-10} ${x} ${y-8} Q${x-2.4} ${y-10} ${x} ${y-13}Z" fill="#fbd06a"/><circle cx="${x}" cy="${y-10}" r="14" fill="url(#hptg)"/>`).join('')
-    +hpFolk(96,148,null,0,3,1.6,C[1]||null)+`<g>${hpFolk(272,148,'#3a3440',0,4,1.6,C[3]||null)}</g><path d="M266 126 Q272 116 278 126 L277 130 H267Z" fill="#3a3440" opacity=".9"/>`;
-  return v}
 // hpHall(hc,sh): a stone hall, a banner each side and a big one in the middle, in the house colour; sh is a shield svg for the middle one, which sways (.bsway)
 const hpBan=(x,y,w,h,c)=>`<path d="M${x-w/2} ${y} H${x+w/2} V${y+h} L${x} ${y+h-12} L${x-w/2} ${y+h}Z" fill="${c}" stroke="#3b2614"/><rect x="${x-w/2-3}" y="${y-4}" width="${w+6}" height="4" fill="#6a4525"/><rect x="${x-w/2+3}" y="${y+3}" width="${w-6}" height="2.5" fill="#d9b24a"/>`;
 function hpHall(hc,sh){return hpBricks()+hpWin(30,16,26,56)+hpWin(304,16,26,56)+hpTorch(82,52)+hpTorch(278,52)+hpFloor(100,'#a89c88','#8c806c')+hpBan(110,14,40,70,hc)+hpBan(250,14,40,70,hc)
   +`<g class="bsway">${hpBan(180,10,70,104,hc)}${(sh||'').replace('<svg','<svg x="158" y="38"')}</g>`}
-// hpBricks: the throne room's and the great hall's stone wall. hpThrone(hc,fd): fd is a founder's look ({sk,hr,f,bd,sex}) for the start screen, where no game is in memory (then no repute, relics or ruler are read; two courtiers cheer)
+// hpBricks: the throne room's and the great hall's stone wall. hpThrone(hc,fd): fd is a founder's look ({sk,hr,f,bd,sex}) for the start screen, where no game is in memory
 const hpBricks=()=>`<rect width="360" height="150" fill="#8c8478"/>`+[...Array(9)].map((_,j)=>[...Array(12)].map((_,i)=>`<rect x="${i*32-(j%2)*16}" y="${j*12}" width="32" height="12" fill="none" stroke="#7a7266" stroke-width=".8"/>`).join('')).join('');
-function hpThrone(hc,fd){const R=fd?0:rp(),n=fd?2:RPS.reduce((a,k)=>a+rpBand(k,R),0),r=fd?null:ruler(),rc=(fd?fd.sex==='f':r&&r.sex==='f')?'#7a3a8a':'#8e2b1d';
+function hpThrone(hc,fd){const n=2,rc=fd.sex==='f'?'#7a3a8a':'#8e2b1d';
   let v=hpBricks()
     +hpWin(36,14,26,56)+hpWin(298,14,26,56)+`<path d="M36 70 L10 150 H90 L62 70Z M298 70 L270 150 H350 L324 70Z" fill="url(#hpsh)"/>`
-    +[110,250].map(x=>`<rect x="${x-14}" y="8" width="28" height="62" fill="${hc}" stroke="#3b2614"/><path d="M${x-14} 70 L${x} 80 L${x+14} 70" fill="${hc}" stroke="#3b2614"/><rect x="${x-14}" y="8" width="28" height="4" fill="#d9b24a"/>${banSig(x,38,20,fd?stSig():null)}`).join('')
+    +[110,250].map(x=>`<rect x="${x-14}" y="8" width="28" height="62" fill="${hc}" stroke="#3b2614"/><path d="M${x-14} 70 L${x} 80 L${x+14} 70" fill="${hc}" stroke="#3b2614"/><rect x="${x-14}" y="8" width="28" height="4" fill="#d9b24a"/>${banSig(x,38,20,stSig())}`).join('')
     +hpTorch(82,52)+hpTorch(278,52)
     +hpFloor(96,'#a89c88','#8c806c')+hpRug(96)
-    +hpChand(180,22,26)+(fd?`<circle cx="180" cy="54" r="30" fill="url(#hptg)"/>`:'')
+    +hpChand(180,22,26)+`<circle cx="180" cy="54" r="30" fill="url(#hptg)"/>`
     // the dais and the throne
     +`<path d="M132 96 H228 V88 H132Z" fill="#7a6e5e" stroke="#4a4238"/><path d="M144 88 H216 V80 H144Z" fill="#8a7e6c" stroke="#4a4238"/>`
     +`<path d="M164 80 V34 Q180 22 196 34 V80Z" fill="#6a3418" stroke="#3b2614"/><path d="M168 76 V38 Q180 30 192 38 V76Z" fill="${hc}"/><circle cx="180" cy="30" r="3" fill="#d9b24a"/><rect x="160" y="64" width="40" height="8" fill="#5a3a20"/><rect x="158" y="56" width="6" height="18" fill="#6a3418"/><rect x="196" y="56" width="6" height="18" fill="#6a3418"/>`
-    +`<g transform="translate(180 78)"><path d="M-9 0 L-7 -22 H7 L9 0Z" fill="${rc}" stroke="${CLS}" stroke-width=".6"/><path d="M-7 -22 H7 L5 -14 H-5Z" fill="#f2ecdc"/>${(()=>{const L=fd||(r?hpLook(r):{sk:SKIN[1],hr:HAIR[1],f:0,bd:0});return `${L.f?`<path d="M-5.6 -29 Q-7 -20 -4 -19 L-3 -27Z M5.6 -29 Q7 -20 4 -19 L3 -27Z" fill="${L.hr}"/>`:''}<circle cx="0" cy="-27" r="5" fill="${L.sk}" stroke="${CLS}" stroke-width=".5"/><path d="M-5 -28 Q-5 -33 0 -33 Q5 -33 5 -28 Q2 -30.5 -5 -28Z" fill="${L.hr}"/><path d="M-1.8 -26.7h.01M1.8 -26.7h.01" stroke="#2a1b10" stroke-width="1.45" stroke-linecap="round"/>${L.bd?picBeard(0,-27,5,L.sk,L.hr,L.lb|0,1):''}`})()}<path d="M-5 -31 L-5 -37 L-2.5 -33 L0 -38 L2.5 -33 L5 -37 L5 -31Z" fill="#e8c24a" stroke="#8a6a1a" stroke-width=".6"/><rect x="5" y="-20" width="2" height="18" fill="#d9b24a"/><circle cx="6" cy="-21" r="2.5" fill="#d9b24a"/></g>`
-    +[[142,100],[218,100],[112,96],[248,96]].slice(0,fd?0:Math.min(4,G.relics||0)).map(([x,y],i)=>hpRelic(x,y,i)).join('')
-    +[[118,124],[96,138],[136,140],[242,124],[264,138],[224,140],[74,146],[286,146]].map(([x,y],i)=>hpFolk(x,y,HPC[i%7],i<n+1&&n>1,i,1.35,fd?null:undefined)).join('')
+    +`<g transform="translate(180 78)"><path d="M-9 0 L-7 -22 H7 L9 0Z" fill="${rc}" stroke="${CLS}" stroke-width=".6"/><path d="M-7 -22 H7 L5 -14 H-5Z" fill="#f2ecdc"/>${(()=>{const L=fd;return `${L.f?`<path d="M-5.6 -29 Q-7 -20 -4 -19 L-3 -27Z M5.6 -29 Q7 -20 4 -19 L3 -27Z" fill="${L.hr}"/>`:''}<circle cx="0" cy="-27" r="5" fill="${L.sk}" stroke="${CLS}" stroke-width=".5"/><path d="M-5 -28 Q-5 -33 0 -33 Q5 -33 5 -28 Q2 -30.5 -5 -28Z" fill="${L.hr}"/><path d="M-1.8 -26.7h.01M1.8 -26.7h.01" stroke="#2a1b10" stroke-width="1.45" stroke-linecap="round"/>${L.bd?picBeard(0,-27,5,L.sk,L.hr,L.lb|0,1):''}`})()}<path d="M-5 -31 L-5 -37 L-2.5 -33 L0 -38 L2.5 -33 L5 -37 L5 -31Z" fill="#e8c24a" stroke="#8a6a1a" stroke-width=".6"/><rect x="5" y="-20" width="2" height="18" fill="#d9b24a"/><circle cx="6" cy="-21" r="2.5" fill="#d9b24a"/></g>`
+    +[[118,124],[96,138],[136,140],[242,124],[264,138],[224,140],[74,146],[286,146]].map(([x,y],i)=>hpFolk(x,y,HPC[i%7],i<n+1&&n>1,i,1.35)).join('')
   return v}
-// the courtroom: timber walls, the high bench with the ruler judging under the scales, the law book, a clerk with his quill, the accused in the dock with a
-// guard, and the gallery's heads in front
-function hpCourt(hc){const r=ruler(),rc=r&&r.sex==='f'?'#7a3a8a':'#8e2b1d';
-  let v=`<rect width="360" height="150" fill="#7a5632"/>`+[...Array(13)].map((_,i)=>`<path d="M${i*30} 0 V100" stroke="#5a3a20" stroke-width="2"/>`).join('')+`<path d="M0 26 H360 M0 62 H360" stroke="#4a2f1a" stroke-width="3"/>`
-    +hpWin(30,8,24,46)+hpWin(306,8,24,46)
-    // the scales of justice on the wall, in gold, and the house banner either side
-    +`<g transform="translate(180 18)" stroke="#d9b24a" stroke-width="2" fill="none"><path d="M0 0 V22 M-16 6 H16 M-16 6 L-22 16 M-16 6 L-10 16 M16 6 L10 16 M16 6 L22 16"/><path d="M-23 16 Q-16 22 -9 16 M9 16 Q16 22 23 16" fill="#d9b24a"/><path d="M-6 24 H6"/></g>`
-    +[120,240].map(x=>`<rect x="${x-10}" y="6" width="20" height="40" fill="${hc}" stroke="#3b2614"/><path d="M${x-10} 46 L${x} 53 L${x+10} 46" fill="${hc}" stroke="#3b2614"/><rect x="${x-10}" y="6" width="20" height="3" fill="#d9b24a"/>${banSig(x,27,15)}`).join('')
-    +hpTorch(82,48)+hpTorch(278,48)
-    +hpFloor(100,'#9a8a70','#7e6e56')+hpChand(76,20,16)+hpChand(284,20,16)
-    // the bench: the ruler behind it, the law book open on top
-    +hpFolk(180,66,rc,0,1,1.5,r||null)+`<path d="M175.5 40 L175.5 35 L177.8 38 L180 34 L182.2 38 L184.5 35 L184.5 40Z" fill="#e8c24a" stroke="#8a6a1a" stroke-width=".5"/>`
-    +`<rect x="120" y="62" width="120" height="38" fill="#6a4525" stroke="#3b2614"/><rect x="120" y="62" width="120" height="6" fill="#8a5a2a" stroke="#3b2614"/><path d="M140 72 V96 M220 72 V96" stroke="#4a2f1a"/><circle cx="180" cy="82" r="8" fill="#d9b24a" opacity=".8"/>`
-    +`<g transform="translate(206 62)"><path d="M-12 0 L0 -3 L12 0 L12 -6 L0 -9 L-12 -6Z" fill="#f3e6c4" stroke="#8a6a3a" stroke-width=".7"/><path d="M0 -3 V-9" stroke="#8a6a3a" stroke-width=".6"/><path d="M-9 -5 h6 M3 -5 h6" stroke="#8a6a3a" stroke-width=".5"/></g><rect x="150" y="55" width="6" height="7" fill="#5a3a20"/><path d="M152 55 l2 -3" stroke="#3b2614"/>`
-    // the clerk at his little desk, quill up
-    +hpFolk(262,116,'#6c7a80',0,4,1.2,councillor('steward'))+`<rect x="250" y="104" width="26" height="14" fill="#6a4525" stroke="#3b2614"/><rect x="254" y="101" width="10" height="3" fill="#f3e6c4"/><path d="M270 102 L276 92" stroke="#f2ecdc" stroke-width="1.5"/>`
-    // the dock: the accused behind a rail, a guard with his spear
-    +hpFolk(84,122,'#8a7a5a',0,6,1.3,prisoners()[0]||null)+`<rect x="64" y="106" width="42" height="4" fill="#8a5a2a" stroke="#3b2614"/><path d="M68 110 V124 M80 110 V124 M92 110 V124 M102 110 V124" stroke="#6a4525" stroke-width="2"/><rect x="64" y="122" width="42" height="4" fill="#8a5a2a" stroke="#3b2614"/>`
-    +hpFolk(44,126,'#8e2b1d',0,2,1.35,councillor('marshal'))+`<path d="M52 126 V86" stroke="#5a3a20" stroke-width="2"/><path d="M52 86 L49 92 H55Z" fill="#9aa0a6"/>`
-    // the gallery: a bench and the backs of heads in front
-    +`<rect x="0" y="136" width="360" height="5" fill="#6a4525" stroke="#3b2614"/>`+[30,62,96,140,168,212,246,288,322].map((x,i)=>`<path d="M${x-9} 150 Q${x-9} 136 ${x} 136 Q${x+9} 136 ${x+9} 150Z" fill="${(()=>{const p=hpCast(i+8);return p?hpLook(p).c:HPC[i%7]})()}"/><circle cx="${x}" cy="131" r="6" fill="${(()=>{const p=hpCast(i+8);return p?hpLook(p).hr:HAIR[i%6]})()}"/>`).join('');
-  return v}
-// the crusader (his ask 2026-11-25: "more dramatic and the horse have some armor or crusader coloring"): a knight at the gallop, lance couched with a red-cross pennon,
-// great helm with a red plume, white surcoat and kite shield with the red cross; the horse in a white caparison with red crosses and a steel chanfron; feet at 0,0
-const hpKnight=()=>`<g stroke="#4a3020" stroke-width=".55" stroke-linejoin="round">`
-  // dust under the hooves
-  +`<g fill="#d8c49a" opacity=".55" stroke="none"><ellipse cx="-44" cy="-4" rx="16" ry="5"/><ellipse cx="-60" cy="-8" rx="10" ry="4"/><ellipse cx="-26" cy="-2" rx="10" ry="3"/></g><ellipse cx="0" cy="0" rx="44" ry="4.5" fill="rgba(18,28,10,.32)" stroke="none"/>`
-  // legs (far ones darker), hooves
-  +`<g stroke="#5a3e2a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M14 -30 L22 -14 L18 -2" stroke="#4a3220"/><path d="M-18 -30 L-12 -14 L-18 -2" stroke="#4a3220"/><path d="M22 -30 L36 -18 L46 -10"/><path d="M-22 -30 L-34 -16 L-46 -10"/></g>`
-  +`<g fill="#2a1d14" stroke="none"><circle cx="18" cy="-1" r="3"/><circle cx="-18" cy="-1" r="3"/><circle cx="47" cy="-9" r="3"/><circle cx="-47" cy="-9" r="3"/></g>`
-  // tail, body, neck and head
-  +`<path d="M-32 -46 Q-52 -48 -58 -30 Q-50 -40 -36 -38Z" fill="#4a3220"/><ellipse cx="0" cy="-42" rx="34" ry="15" fill="#e2d8c4"/><path d="M18 -54 Q22 -68 34 -78 Q40 -83 46 -82 L60 -68 Q61 -63 56 -61 L47 -64 Q40 -60 36 -48Z" fill="#e2d8c4"/><path d="M20 -56 Q26 -72 38 -82 L42 -84" stroke="#4a3220" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M42 -84 L44 -89 L46 -83Z" fill="#e2d8c4"/>`
-  // the caparison: white cloth from neck to tail with a scalloped red hem and red crosses, the chanfron on the head
-  +`<path d="M-36 -48 Q0 -62 30 -56 L36 -26 Q30 -21 24 -26 Q18 -21 12 -26 Q6 -21 0 -26 Q-6 -21 -12 -26 Q-18 -21 -24 -26 Q-30 -21 -36 -26 L-40 -38Z" fill="#f4efe2"/><path d="M36 -26 Q30 -21 24 -26 Q18 -21 12 -26 Q6 -21 0 -26 Q-6 -21 -12 -26 Q-18 -21 -24 -26 Q-30 -21 -36 -26" fill="none" stroke="#b3261e" stroke-width="2.5"/>`
-  +`<g stroke="none" fill="rgba(90,70,50,.13)"><path d="M-32 -47 Q-34 -36 -33 -26 L-27 -26 Q-29 -38 -28 -49Z M-8 -55 Q-10 -40 -8 -26 L-2 -26 Q-4 -42 -3 -56Z M12 -57 Q14 -42 13 -26 L19 -26 Q20 -42 17 -57Z"/><path d="M-38 -32 Q0 -36 36 -32 L36 -26 Q0 -22 -36 -26Z"/></g><path d="M-22 -48 V-32 M-29 -40 H-15 M18 -50 V-34 M11 -42 H25" stroke="#b3261e" stroke-width="3.2"/>`
-  // the neck cover (tidied 2026-11-25, his ask "can you tidy up that piece"): follows the neck from mane to throat, a red hem behind the head, the cross centred
-  +`<path d="M19 -55 Q24 -69 34 -78 L41 -82 Q44 -73 45 -64 Q40 -60 36 -49 Q28 -50 19 -55Z" fill="#f4efe2"/><path d="M41 -82 Q44 -73 45 -64" stroke="#b3261e" stroke-width="2.2" fill="none"/><path d="M34 -72 V-58 M29 -66 H39" stroke="#b3261e" stroke-width="2.4"/><path d="M20 -56 Q26 -72 38 -82 L42 -84" stroke="#4a3220" stroke-width="3" fill="none" stroke-linecap="round"/>`
-  +`<path d="M44 -81 L60 -68 Q61 -63 56 -61 L47 -64Z" fill="#a8b0b8"/><path d="M46 -79 L58 -68" stroke="#e8eef2" stroke-width=".8" fill="none"/><path d="M48 -74 L50 -80 L52 -73" fill="#b3261e"/><circle cx="50" cy="-70" r="1.2" fill="#2a1d14" stroke="none"/><path d="M54 -63 Q34 -66 9 -82" stroke="#c8a83a" stroke-width="1.2" fill="none"/>`
-  // the knight: surcoat, mailed arm, great helm with a plume
-  +`<path d="M-8 -54 L8 -54 L6 -86 L-6 -86Z" fill="#f4efe2"/><path d="M0 -82 V-60 M-6 -72 H6" stroke="#b3261e" stroke-width="3"/><path d="M-2 -54 L6 -32 L12 -34 L6 -54" fill="#9aa0a6"/><path d="M-8 -86 H8 V-98 Q0 -104 -8 -98Z" fill="#a8b0b8"/><path d="M-8 -92 H8" stroke="#2a1d14" stroke-width="1.6"/><path d="M-6 -97 Q-3 -101 3 -101" stroke="#eef3f6" stroke-width="1" fill="none"/><path d="M4 -86 V-98 Q6 -99 8 -98 V-86Z" fill="rgba(0,0,0,.15)" stroke="none"/><path d="M0 -92 V-86" stroke="#2a1d14"/><path d="M-6 -101 Q-16 -112 -22 -100 Q-12 -104 -6 -98Z" fill="#b3261e"/>`
-  // the lance couched under the arm, pennon forked with the red cross
-  // (raised 2026-11-25 so it rides clear above the horse's ears, not through its head)
-  +`<path d="M-20 -78 L96 -104" stroke="#7a5632" stroke-width="3" stroke-linecap="round"/><path d="M96 -104 L104 -106 L96 -102Z" fill="#a8b0b8"/><path d="M78 -100 L96 -104 L92 -96 L96 -90 L80 -92Z" fill="#f4efe2"/><path d="M85 -99 V-91 M81 -95 H90" stroke="#b3261e" stroke-width="1.8"/>`
-  +`<rect x="2" y="-84" width="7" height="5" fill="#9aa0a6"/>`
-  // the kite shield on the near arm
-  +`<path d="M-14 -80 H4 V-68 Q4 -56 -5 -50 Q-14 -56 -14 -68Z" fill="#f4efe2" stroke-width="1"/><path d="M-5 -78 V-54 M-12 -70 H2" stroke="#b3261e" stroke-width="3"/></g>`;
-// the host marching down the road behind: small spearmen two by two, a red-cross banner
-const hpHost=()=>[[206,96,.5],[200,102,.6],[194,110,.72],[186,120,.86]].map(([x,y,s],i)=>`<g transform="translate(${x} ${y}) scale(${s})">${[-6,6].map(dx=>`<path d="M${dx-3} 0 L${dx-2} -10 H${dx+2} L${dx+3} 0Z" fill="${i%2?'#f4efe2':'#8e2b1d'}" stroke="#3b2614" stroke-width=".5"/><circle cx="${dx}" cy="-12" r="2.6" fill="#a8b0b8"/><path d="M${dx+4} 0 V-24" stroke="#5a3a20"/>`).join('')}${i===1?`<path d="M0 -10 V-30" stroke="#5a3a20" stroke-width="1.2"/><path d="M0 -30 H12 V-20 H0Z" fill="#f4efe2" stroke="#3b2614" stroke-width=".5"/><path d="M6 -29 V-21 M2 -25 H10" stroke="#b3261e" stroke-width="1.5"/>`:''}</g>`).join('');
-// the cellar inside (his ask 2026-11-25: "more like the inside of a dungeon"): dark stone and arches, a barred window with a moonbeam, chains on the wall, a torch,
-// the cell behind its bars with your prisoners in it (prisoners(), three at most; none: the rats have it), the jailer asleep on his stool with the keys, a rat
-const hpRat=(x,y,f)=>`<g transform="translate(${x} ${y}) scale(${f||1} 1)"><ellipse cx="0" cy="-3" rx="6" ry="3.5" fill="#6a625a"/><circle cx="6" cy="-4" r="2.4" fill="#6a625a"/><circle cx="5" cy="-6.5" r="1.2" fill="#8a7a72"/><circle cx="7.4" cy="-4.4" r=".6" fill="#111"/><path d="M-6 -2 Q-14 -2 -16 -8" stroke="#8a7a72" fill="none"/></g>`;
-function hpDungeon(){const n=Math.min(3,prisoners().length);
-  let v=`<rect width="360" height="150" fill="#4a4440"/>`+[...Array(10)].map((_,j)=>[...Array(13)].map((_,i)=>`<rect x="${i*30-(j%2)*15}" y="${j*11}" width="30" height="11" fill="none" stroke="#3a3430" stroke-width=".9"/>`).join('')).join('')
-    +[[20,90],[110,170]].map(([a,b])=>`<path d="M${a} 108 V40 Q${(a+b)/2} 4 ${b} 40 V108" fill="#3a3430" stroke="#2a2420" stroke-width="2"/>`).join('')
-    +`<rect x="158" y="12" width="20" height="14" fill="#2a3448"/><path d="M163 12 V26 M168 12 V26 M173 12 V26" stroke="#1a1410" stroke-width="1.5"/><path d="M158 26 H178 L230 118 H190Z" fill="url(#hpmn)"/>`
-    +[38,64].map(x=>`<path d="M${x} 34 ${[...Array(6)].map((_,i)=>`a2 3 0 0 1 0 6`).join(' ')}" stroke="#7a7a7a" stroke-width="1.6" fill="none"/><path d="M${x-4} 72 a4 4 0 1 0 8 0" stroke="#8a8a8a" stroke-width="2" fill="none"/>`).join('')
-    +hpTorch(140,52)+``
-    +hpFloor(108,'#5a524a','#463e38')+`<ellipse cx="208" cy="130" rx="16" ry="3" fill="#6a7a86" opacity=".6"/>`
-    // the cell: a dark recess behind iron bars, straw, its folk
-    // (2026-11-25: the prisoners drawn big, standing against the back wall in the gaps between fewer, thinner bars, the middle one gripping them)
-    +`<rect x="216" y="40" width="128" height="74" fill="#2e2824"/><ellipse cx="280" cy="84" rx="60" ry="32" fill="url(#hptg)" opacity=".4"/><path d="M218 114 Q232 106 246 114Z M314 114 Q328 105 342 114Z" fill="#b8a05a"/>`
-    +(n?[[248,0],[280,1],[312,0]].slice(0,n).map(([x,up],i)=>hpFolk(x,111,['#7a7266','#6a6258','#8a8070'][i],up,i+2,2.2,prisoners()[i]||null)).join(''):hpRat(262,112)+hpRat(300,113,-1))
-    +`<g stroke="#2a2a2a" stroke-width="2.6">${[...Array(8)].map((_,i)=>`<path d="M${224+i*16} 38 V116"/>`).join('')}<path d="M216 52 H344 M216 104 H344" stroke-width="3"/></g><rect x="214" y="36" width="132" height="5" fill="#3a3a3a"/><rect x="332" y="72" width="8" height="10" fill="#8a7a3a" stroke="#2a2a2a"/>`
-    // the jailer asleep on his stool, keys on his belt, a bowl of gruel; z's
-    +`<g transform="translate(110 142)"><rect x="-10" y="-12" width="20" height="4" fill="#7a5632"/><path d="M-8 -8 V0 M8 -8 V0" stroke="#5a3a20" stroke-width="2.5"/></g>`+hpFolk(110,131,'#5a4a3a',0,5,1.9,councillor('marshal')||hpCast(5),1)
-    +`<circle cx="122" cy="124" r="4" fill="none" stroke="#d9b24a" stroke-width="1.5"/><path d="M122 128 l2 5 M120 128 l-1 5" stroke="#d9b24a" stroke-width="1.2"/><ellipse cx="80" cy="142" rx="8" ry="3" fill="#8a6a42"/><ellipse cx="80" cy="140" rx="6" ry="1.8" fill="#c8b890"/>`
-    +`<g fill="#e8e0d0" font-family="serif" font-style="italic"><text x="124" y="102" font-size="9">z</text><text x="131" y="94" font-size="11">z</text><text x="140" y="84" font-size="13">Z</text></g>`
-    +hpRat(176,146);
-  return v}
-// the Stores and Folk pennants' own scenes (2026-12-19, his ask after Gemini's flat clip-art tries: "the originals look so much better"; same soft look as the
-// throne room and council: light falling on one subject, depth front to back, thin soft lines, the vignette). Before, Stores borrowed the Lord's Hall and Folk the statue.
-// hpSack: a grain sack, tied at the neck, feet at x,y; hpCask: a cask lying end-on, centre x,y
-const hpSack=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 0 Q-11.5 -9 -6 -14 L-3 -16.5 Q0 -18 3 -16.5 L6 -14 Q11.5 -9 9 0 Q0 2 -9 0Z" fill="${c||'#d8c08e'}" stroke="rgba(60,40,20,.5)" stroke-width=".5"/><path d="M2 -16.5 Q11.5 -9 9 0 Q4.5 1.4 1 1.1 Q6.5 -8 2 -16.5Z" fill="rgba(60,35,10,.2)"/><path d="M-2.2 -16.6 L-3.2 -20.6 Q0 -22.4 3.2 -20.6 L2.2 -16.6" fill="${c||'#d8c08e'}" stroke="rgba(60,40,20,.5)" stroke-width=".5"/><path d="M-3.6 -16.4 Q0 -14.8 3.6 -16.4" stroke="#8a5a2a" stroke-width="1.4" fill="none"/><path d="M-6.4 -8.6 Q-5.4 -12 -3.4 -13.2" stroke="#fff6dc" stroke-width="1.1" opacity=".5" fill="none" stroke-linecap="round"/></g>`;
-const hpCask=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#8a5a32"/><circle r="${(r*.84).toFixed(1)}" fill="#b07c4a"/>${[-.5,-.17,.17,.5].map(t=>`<path d="M${(t*r).toFixed(1)} ${(-r*.76).toFixed(1)} V${(r*.76).toFixed(1)}" stroke="#8a5a30" stroke-width=".8"/>`).join('')}<circle r="${(r*.84).toFixed(1)}" fill="none" stroke="#4a3a2a" stroke-width="${(r*.13).toFixed(1)}"/><circle cx="${(r*.34).toFixed(1)}" cy="${(r*.3).toFixed(1)}" r="${(r*.1).toFixed(1)}" fill="#3b2614"/><path d="M${(-r*.95).toFixed(1)} ${(r*.3).toFixed(1)} A${r} ${r} 0 0 0 ${(r*.95).toFixed(1)} ${(r*.3).toFixed(1)} A${(r*1.05).toFixed(1)} ${(r*1.2).toFixed(1)} 0 0 1 ${(-r*.95).toFixed(1)} ${(r*.3).toFixed(1)}Z" fill="rgba(0,0,0,.25)"/></g>`;
-// the cat, curled asleep (on the sacks); the mouse at the spilled grain is hpRat small
-const hpCat=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="-3.4" rx="8" ry="4" fill="#c8823a"/><path d="M-8 -3 Q-10 2 -2 1.6 Q4 1.4 6 -1" stroke="#c8823a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-3 -6.6 Q0 -7.6 3 -6.6 M-1 -7.4 V-4" stroke="#a0602a" stroke-width=".8" fill="none"/><circle cx="6.4" cy="-4.4" r="3.4" fill="#d08a40"/><path d="M4 -6.6 L4.6 -9.6 L6.4 -7.4Z M7.4 -7.4 L9.4 -9.4 L9.4 -6.2Z" fill="#d08a40"/><path d="M5.2 -4.4q.6 .5 1.2 0M7.4 -4.6q.6 .5 1.2 0" stroke="#3b2614" stroke-width=".5" fill="none"/><ellipse cx="1" cy="-1" rx="8" ry="1.6" fill="rgba(60,35,10,.18)"/></g>`;
-function hpStore(){const si=seasonIdx(),yd=[PAL.light[si],PAL.base[si]],st=councillor('steward'),nd=G?Math.max(1,foodNeed()):1,f=G?G.food:nd*DPS,n=f<nd*5?3:6+Math.round(4*Math.min(1,f/(nd*DPS)));
-  // the heap: bottom row first, as many sacks as the stores hold (a season's food fills it; under five days' food, three forlorn sacks), drawn back to front
-  const S=[];for(const [k,y] of [[4,134],[3,117],[2,101],[1,86]])for(let i=0;i<k;i++)S.push([176+(i-(k-1)/2)*22,y]);const P=S.slice(0,n),top=P[P.length-1];
-  let v=`<defs><linearGradient id="hpbm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff1c8" stop-opacity="0"/></linearGradient></defs>`
-    // plaster and timber, the dark roof space above the tie beam, rafters going up out of sight
-    +`<rect width="360" height="150" fill="#dcc7a0"/><rect y="70" width="360" height="32" fill="#cdb68c"/><path d="M0 0 H360 V26 H0Z" fill="#5a3c22"/>`+[6,13,20].map(y=>`<path d="M0 ${y} H360" stroke="#4a3018" stroke-width="1"/>`).join('')+`<path d="M0 30 L180 -14 L360 30" stroke="#3e2814" stroke-width="6" fill="none"/><path d="M180 0 V26" stroke="#3e2814" stroke-width="5"/>`
-    +[0,96,264,360].map(x=>`<path d="M${x} 26 V102" stroke="#4a2f1a" stroke-width="5"/>`).join('')+`<path d="M0 26 H360" stroke="#3e2814" stroke-width="7"/><path d="M0 102 H360" stroke="#4a2f1a" stroke-width="4"/><path d="M96 46 L116 28 M264 46 L244 28" stroke="#4a2f1a" stroke-width="4"/>`
-    // the great doors open at the back on the yard (sky, the hill, a cart waiting), daylight falling in across the floor
-    +`<rect x="140" y="38" width="80" height="64" fill="${si===3?'#c8d2da':'#a9c8dc'}"/><path d="M140 80 Q180 70 220 78 V102 H140Z" fill="${yd[0]}"/><path d="M140 92 Q180 86 220 90 V102 H140Z" fill="${yd[1]}"/><g transform="translate(196 98)"><path d="M-10 -8 H10 L9 -2 H-9Z" fill="#8a5a2a"/><circle cx="-5" cy="-1" r="3.4" fill="none" stroke="#4a3020" stroke-width="1.2"/><path d="M10 -6 L18 -3" stroke="#6a4525" stroke-width="1.4"/></g><path d="M140 38 H220 V102 H140Z" fill="none" stroke="#3e2814" stroke-width="5"/><path d="M140 40 L118 34 V108 L140 102Z M220 40 L242 34 V108 L220 102Z" fill="#7a5230" stroke="#3e2814" stroke-width="1.2"/><path d="M125 38 V106 M132 39 V104 M235 38 V106 M228 39 V104" stroke="#5a3a20" stroke-width=".8"/><path d="M140 102 H220 L262 150 H98Z" fill="#fff4d0" opacity=".28"/>`
-    // the high window and its sunbeam onto the heap, motes in it
-    +hpWin(36,34,26,40)+`<path d="M38 42 L62 50 L178 150 H80Z" fill="url(#hpbm)"/><ellipse cx="196" cy="140" rx="62" ry="9" fill="#fff1c8" opacity=".22"/>`
-    +[[70,66],[84,80],[96,74],[110,96],[92,98],[124,114],[78,92],[118,86]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?.7:1}" fill="#fffbe8" opacity=".8"/>`).join('')
-    // the shelf of cheeses and crocks over the casks
-    +`<rect x="272" y="50" width="80" height="4" fill="#6a4525"/><path d="M278 54 l4 6 M346 54 l-4 6" stroke="#4a2f1a" stroke-width="2"/>`+[[284,'#e6c25a'],[300,'#d9b24a'],[340,'#e6c25a']].map(([x,c])=>`<ellipse cx="${x}" cy="45" rx="7" ry="5" fill="${c}" stroke="rgba(60,40,20,.5)" stroke-width=".5"/><path d="M${x} 40 A7 5 0 0 1 ${x+7} 45 H${x}Z" fill="rgba(90,50,10,.15)"/>`).join('')+`<path d="M314 50 V40 Q318 36 322 40 V50Z" fill="#9a4a2a"/><rect x="316" y="36" width="4" height="3" fill="#7a3a1a"/><path d="M328 50 Q326 42 331 41 Q336 42 334 50Z" fill="#5a6a7a"/>`
-    // hams, onions and herbs from the beam; a lantern
-    +[[112,0],[256,1]].map(([x,k])=>`<path d="M${x} 29 V36" stroke="#6a4525"/><path d="M${x} 36 Q${x+7} 42 ${x+5} 52 Q${x} 58 ${x-5} 52 Q${x-7} 42 ${x} 36Z" fill="${k?'#a0483a':'#9a4030'}"/><path d="M${x+1} 38 Q${x+6} 44 ${x+4} 51" stroke="#e8c8a0" stroke-width="1" opacity=".5" fill="none"/><rect x="${x-1.5}" y="34" width="3" height="3" fill="#e8dcc0"/>`).join('')
-    +[100,268].map(x=>`<path d="M${x} 29 V58" stroke="#8a6a3a" stroke-width=".8"/>`+[0,1,2,3,4].map(j=>`<circle cx="${x+(j%2?2:-2)}" cy="${36+j*5}" r="2.6" fill="${j%2?'#c88a4a':'#d89a58'}"/>`).join('')).join('')
-    +[282,292].map(x=>`<path d="M${x} 29 V34" stroke="#6a4525"/><path d="M${x-3} 34 H${x+3} L${x+5} 46 H${x-5}Z" fill="#7a8a4a"/><path d="M${x-2} 46 L${x-3} 50 M${x+2} 46 L${x+3} 50" stroke="#5f7f3a"/>`).join('')
-    +`<path d="M80 29 V40" stroke="#3a3028"/><rect x="76" y="40" width="8" height="11" rx="1" fill="#3a3028"/><rect x="77.5" y="42" width="5" height="7" fill="#fbd06a"/><circle cx="80" cy="46" r="30" fill="url(#hptg)"/>`
-    // the plank floor
-    +hpFloor(102,'#8f6e48','#76583a')
-    // left: a tub of apples, a broom; right: the casks stacked end-on
-    +`<g transform="translate(40 134)"><ellipse cx="2" cy="1" rx="16" ry="3" fill="rgba(18,10,4,.3)"/><path d="M-13 -16 H13 L11 0 H-11Z" fill="#9a6a3a" stroke="rgba(60,40,20,.5)" stroke-width=".5"/><path d="M-12 -11 H12 M-11.5 -5 H11.5" stroke="#4a3a2a" stroke-width="1.6"/><path d="M2 -16 H13 L11 0 H4Z" fill="rgba(0,0,0,.16)"/>${[-8,-3,2,7,-5,0,5].map((x,i)=>`<circle cx="${x}" cy="${i<4?-17:-20.5}" r="3" fill="${i%3?'#c8402a':'#d8a03a'}"/>`).join('')}</g><path d="M66 140 L80 86" stroke="#7a5632" stroke-width="2"/><path d="M62 140 Q66 128 72 132 L70 142Z" fill="#c8a860"/>`
-    +[[290,132],[314,132],[338,132],[302,109],[326,109],[314,86]].map(([x,y])=>hpCask(x,y,12)).join('')
-    // the heap in the sun, the cat asleep on top, spilled grain and the mouse
-    +P.slice().sort((a,b)=>a[1]-b[1]).map(([x,y])=>hpSack(x,y,1.3)).join('')+hpCat(top[0]+1,top[1]-24)
-    +`<ellipse cx="138" cy="142" rx="12" ry="2.4" fill="#d8c08e"/>`+[...Array(9)].map((_,i)=>`<circle cx="${128+i*2.6}" cy="${141+i%3}" r=".7" fill="#b89a5a"/>`).join('')+`<g transform="translate(124 145) scale(.55)">${hpRat(0,0,-1)}</g>`
-    // a carrier bringing in a sack on his shoulder, and the Steward with his tally board
-    +hpFolk(100,146,'#8a5a2a',0,3,1.7,hpCast(3))+hpSack(100,143,.78)
-    +hpFolk(252,146,'#6c7a80',0,4,1.7,st||undefined)+`<g transform="translate(258 136) rotate(-12)"><rect x="0" y="-8" width="7" height="12" fill="#c8a870" stroke="#6a4525" stroke-width=".6"/><path d="M1.5 -5 h4 M1.5 -2 h4 M1.5 1 h3" stroke="#6a4525" stroke-width=".6"/></g>`;
-  return v}
-// the village green: cottages behind (bg town), an old oak with a bench and two old folk sat under it, the well in the middle with a woman drawing water and two
-// gossips, washing out on a line (a shirt in the house colour), a child chasing a goose, the dog; more folk about the green the bigger the hold
-const hpGoose=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="6.5" ry="1.4" fill="rgba(18,28,10,.28)"/><path d="M-2 0 V-3 M2 0 V-3" stroke="#e08a2a" stroke-width="1"/><ellipse cx="0" cy="-6" rx="7" ry="4.4" fill="#f6f2e8"/><path d="M-6 -6 L-11 -9 L-9 -4Z" fill="#e8e2d2"/><path d="M-1 -8 Q-7 -17 3 -11Z" fill="#e2dccb"/><path d="M4 -8 Q6.6 -13 8.6 -15.4" stroke="#f6f2e8" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M9.4 -16.4 L13.6 -15.2 L9.4 -14.4Z" fill="#e08a2a"/><circle cx="9" cy="-16.2" r=".55" fill="#111"/><path d="M-6 -4.4 Q0 -1 6 -4.4" stroke="rgba(80,70,50,.25)" stroke-width="1.6" fill="none"/></g>`;
-const hpDog=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="8" ry="1.6" fill="rgba(18,28,10,.28)"/><path d="M-5 -1 V-6 M-2 -1 V-6 M3 -1 V-6 M6 -1 V-6" stroke="#7a4a24" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="0" cy="-7.6" rx="8" ry="3.8" fill="#a8703c"/><circle cx="-2" cy="-8.4" r="2" fill="#f0e2c6"/><path d="M-7.4 -9 Q-12 -14 -10 -16" stroke="#a8703c" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="8" cy="-11" r="3.6" fill="#a8703c"/><path d="M10 -10.6 h3.6 v2.6 h-3.6Z" fill="#a8703c"/><path d="M6 -13.6 Q4.6 -10 6.4 -9" stroke="#6a3e1a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="9.4" cy="-12" r=".6" fill="#111"/><circle cx="13.6" cy="-9.6" r=".8" fill="#2a1b10"/></g>`;
-function hpGreen(g,hc){const pop=G?G.settlers.filter(s=>!away(s)).length:12,m=Math.max(0,Math.min(3,Math.floor((pop-8)/8)));
-  let v=`<ellipse cx="186" cy="128" rx="80" ry="22" fill="#fff4c0" opacity=".14"/><ellipse cx="190" cy="136" rx="104" ry="13" fill="${g[3]}" opacity=".75"/><ellipse cx="190" cy="134" rx="70" ry="7" fill="${g[3]}"/>`
-    // folk about the far green, more in a bigger hold (small, so they read as further off)
-    +[[112,112],[258,111],[236,113]].slice(0,m).map(([x,y],i)=>hpFolk(x,y,null,0,8+i,.95)).join('')
-    // the oak and its bench, two old folk sat
-    +hpTree(56,132,1.7)+hpFolk(56,138,null,0,6,1.35)+hpFolk(76,138,null,0,7,1.35)+`<rect x="44" y="133" width="44" height="3.4" fill="#7a5632"/><path d="M48 136 V142 M84 136 V142" stroke="#5a3a20" stroke-width="2.2"/><rect x="44" y="136" width="44" height="1.4" fill="rgba(0,0,0,.2)"/>`
-    // the washing line on the right, a shirt in the house colour
-    +`<path d="M286 132 V100 M344 134 V102" stroke="#6a4525" stroke-width="2"/><path d="M286 102 Q315 110 344 104" stroke="#e8dcc0" stroke-width=".6" fill="none"/>`
-    +[[293,104,'#f2ecdc',0],[306,106.5,hc,1],[320,107,'#9ab0c8',0],[333,105.5,'#f2ecdc',2]].map(([x,y,c,k])=>k===1?`<path d="M${x-6} ${y} H${x+6} L${x+9} ${y+5} L${x+5} ${y+6} V${y+15} H${x-5} V${y+6} L${x-9} ${y+5}Z" fill="${c}" stroke="rgba(40,25,10,.4)" stroke-width=".4"/>`:k===2?`<path d="M${x-4} ${y} H${x+4} L${x+5} ${y+16} H${x+1} L${x} ${y+6} L${x-1} ${y+16} H${x-5}Z" fill="#7a6a5a"/>`:`<path d="M${x-5} ${y} H${x+5} V${y+11} Q${x} ${y+13} ${x-5} ${y+11}Z" fill="${c}" stroke="rgba(40,25,10,.3)" stroke-width=".4"/>`).join('')
-    // the well: stone drum, posts, a shingled roof, the windlass and bucket
-    +`<g transform="translate(184 132)"><ellipse cx="2" cy="1" rx="22" ry="4" fill="rgba(18,28,10,.32)"/><path d="M-17 0 V-15 H17 V0 Q0 4 -17 0Z" fill="#a9a194"/>${[-10,-5].map(y=>`<path d="M-17 ${y} Q0 ${y+3.4} 17 ${y}" stroke="#878074" stroke-width=".7" fill="none"/>`).join('')}${[[-11,-12],[-2,-12],[7,-12],[-7,-7],[3,-7],[12,-7],[-12,-2],[-1,-2],[9,-2]].map(([x,y])=>`<path d="M${x} ${y} v4" stroke="#878074" stroke-width=".6"/>`).join('')}<path d="M4 -15 H17 V0 Q10 2.4 4 2.6Z" fill="rgba(0,0,0,.16)"/>`
-      +`<ellipse cx="0" cy="-15" rx="17" ry="4.4" fill="#bdb5a6"/><ellipse cx="0" cy="-15" rx="13" ry="2.9" fill="#2c3640"/><path d="M-14 -44 V-15 M14 -44 V-15" stroke="#6a4525" stroke-width="2.6"/><path d="M-14 -32 H14" stroke="#5a3a20" stroke-width="2"/><path d="M14 -32 h4 v4" stroke="#5a3a20" stroke-width="1.4" fill="none"/><path d="M2 -32 V-22" stroke="#d8c8a0" stroke-width=".6"/><path d="M-1 -22 H5 L4 -17 H0Z" fill="#7a5632"/>`
-      +`<path d="M-24 -42 L0 -57 L24 -42 L20 -40 L0 -52 L-20 -40Z" fill="#8a4a2a"/><path d="M0 -57 L24 -42 L20 -40 L0 -52Z" fill="rgba(0,0,0,.18)"/><path d="M-12 -49.6 L-8 -47 M-4 -54 L0 -51 M8 -51 L12 -48.6" stroke="#6a3418" stroke-width=".7"/></g>`
-    // at the well: one drawing water, two gossiping at the side
-    +hpFolk(218,136,null,0,0,1.55)+`<path d="M224.6 131 h5 l-.8 5 h-3.4Z" fill="#7a5632"/>`+hpFolk(128,138,null,0,1,1.55)+hpFolk(144,140,null,0,2,1.55)
-    // in front: a child chasing a goose, the dog after both
-    +hpGoose(272,147)+hpFolk(250,148,null,1,5,1.25)+hpDog(222,149);
-  return v}
-// the finish (his note 2026-11-25: "clean them up so they're not cheap looking"): gradients for torchlight (hptg), window light (hpsh), moonlight (hpmn),
-// a vignette, and outdoors a sun glow, haze on the far hills and a darker foreground; drawn last over the scene, or under it where noted
+// the finish (his note 2026-11-25: "clean them up so they're not cheap looking"): gradients for torchlight, window light, a darker foreground and a vignette
 const HPDEF=`<radialGradient id="hptg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="hpsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".32"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient><linearGradient id="hpmn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f0" stop-opacity=".3"/><stop offset="1" stop-color="#cfe0f0" stop-opacity="0"/></linearGradient><radialGradient id="hpvi" cx=".5" cy=".45" r=".72"><stop offset=".5" stop-color="#1a120a" stop-opacity="0"/><stop offset="1" stop-color="#1a120a" stop-opacity=".6"/></radialGradient><radialGradient id="hpvo" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#2a1a0a" stop-opacity="0"/><stop offset="1" stop-color="#2a1a0a" stop-opacity=".28"/></radialGradient><linearGradient id="hphz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="hpfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2a10" stop-opacity="0"/><stop offset="1" stop-color="#1a2a10" stop-opacity=".22"/></linearGradient><radialGradient id="hpsg"><stop offset="0" stop-color="#fff4c0" stop-opacity=".7"/><stop offset="1" stop-color="#fff4c0" stop-opacity="0"/></radialGradient>`;
-// the settings scene: plaster and timber, a window, a shelf of books, the desk with the great book open (your saves), quill and inkpot, a candle, a lute against it
-function hpSet(){return `<rect width="360" height="150" fill="#e6d6b4"/>`+[0,90,270,360].map(x=>`<path d="M${x} 0 V104" stroke="#4a2f1a" stroke-width="5"/>`).join('')+`<path d="M0 10 H360 M0 102 H360" stroke="#4a2f1a" stroke-width="5"/>`
-  +hpWin(30,24,30,56)+hpWin(300,24,30,56)+`<rect x="112" y="22" width="136" height="6" fill="#6a4525"/>`+[...Array(14)].map((_,i)=>`<rect x="${116+i*9}" y="${8+i%3*2}" width="7" height="${14-i%3*2}" fill="${['#8e2b1d','#2b4a8a','#5f7f3a','#9a7a2a','#6a3a6a'][i%5]}" stroke="#3b2614" stroke-width=".5"/>`).join('')
-  +hpFloor(102,'#9a8a70','#7e6e56')+hpTorch(96,64)+hpTorch(264,64)
-  +`<path d="M108 92 H252 L262 116 H98Z" fill="#7a4a24" stroke="#3b2614"/><path d="M98 116 H262 V122 H98Z" fill="#5a3418"/><path d="M106 122 V146 M254 122 V146" stroke="#5a3418" stroke-width="5"/>`
-  +`<path d="M140 98 Q160 92 180 98 Q200 92 220 98 L224 112 Q202 106 180 112 Q158 106 136 112Z" fill="#f3e6c4" stroke="#8a6a3a" stroke-width=".8"/><path d="M180 98 V112" stroke="#8a6a3a" stroke-width=".8"/><path d="M146 102 h26 M146 105 h22 M146 108 h24 M186 102 h26 M186 105 h20 M186 108 h24" stroke="#8a6a3a" stroke-width=".6"/><rect x="176" y="112" width="8" height="10" fill="#b3261e"/>`
-  +`<rect x="228" y="96" width="8" height="8" fill="#2a1d14"/><path d="M232 96 L244 74" stroke="#f2ecdc" stroke-width="2"/><rect x="118" y="88" width="6" height="12" fill="#f4efe2"/><path d="M121 80 Q124 84 121 88 Q118 84 121 80Z" fill="#fbd06a"/><circle cx="121" cy="84" r="20" fill="url(#hptg)"/>`
-  +`<g transform="translate(286 146) rotate(-18)"><ellipse cx="0" cy="-14" rx="13" ry="16" fill="#b8863e" stroke="#5a3a20"/><circle cx="0" cy="-12" r="4" fill="#3b2614"/><rect x="-2.5" y="-62" width="5" height="34" fill="#7a5632" stroke="#3b2614" stroke-width=".6"/><rect x="-4" y="-70" width="8" height="9" fill="#6a4525"/><path d="M-1 -62 V-6 M1 -62 V-6" stroke="#f2ecdc" stroke-width=".4"/></g>`}
 // each copy gets its own gradient ids: the same picture shows as a page header and a tile, and a first copy in a hidden tab left the sky unpainted (navy; hunt 19)
 var HPSN=0;function hpScene(k,hcol,x){const n=++HPSN;return hpScene0(k,hcol,x).replace(/id="(hp[a-z]+)"/g,`id="$1${n}"`).replace(/url\(#(hp[a-z]+)\)/g,`url(#$1${n})`)};
-function hpScene0(k,hcol,x){const o=HPSC[k];if(o.inside)return `<svg viewBox="0 0 360 150" width="100%" role="img" aria-hidden="true"><defs>${HPDEF}</defs>${o.draw(null,hcol||houseCol(),x)}${o.nf?'':'<rect y="98" width="360" height="14" fill="url(#hpfg)" opacity=".8"/>'}<rect width="360" height="150" fill="url(#hpvi)"/></svg>`;const B=HPBG[o.bg],si=seasonIdx(),g=[PAL.base[si],PAL.dark[si],PAL.light[si],PAL.path[si]],hc=houseCol(),sky=si===3&&o.bg!=='dusk'?['#c8d2da','#efe3c2']:B.sky;
-  return `<svg viewBox="0 0 360 150" width="100%" role="img" aria-hidden="true"><defs><linearGradient id="hpsk${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>${HPDEF}</defs>`
-    +`<rect width="360" height="150" fill="url(#hpsk${k})"/>`+(o.bg==='dusk'||o.bg==='march'?'':`<circle cx="326" cy="22" r="11" fill="#f4d66a"/><g fill="#fbf6ea" opacity=".85"><ellipse cx="62" cy="24" rx="22" ry="6"/><ellipse cx="78" cy="20" rx="14" ry="6"/><ellipse cx="214" cy="30" rx="18" ry="4.5"/></g>`)
-    +(o.bg==='march'?`<circle cx="250" cy="74" r="80" fill="url(#hpsg)"/>`:o.bg==='dusk'?'':`<circle cx="326" cy="22" r="46" fill="url(#hpsg)"/>`)+B.far(g)+`<rect y="50" width="360" height="50" fill="url(#hphz)"/><path d="M0 98 Q100 88 200 96 T360 92 V150 H0Z" fill="${g[0]}"/><rect y="100" width="360" height="50" fill="url(#hpfg)"/>`+(o.bg==='road'||o.bg==='march'?`<path d="M186 100 Q206 112 196 126 T214 152 H162 Q178 130 172 118 T180 100Z" fill="${g[3]}"/>`:'')+clTufts(g)+o.draw(g,hc)+`<rect width="360" height="150" fill="url(#hpvo)"/></svg>`}
+function hpScene0(k,hcol,x){return `<svg viewBox="0 0 360 150" width="100%" role="img" aria-hidden="true"><defs>${HPDEF}</defs>${HPSC[k](hcol,x)}<rect y="98" width="360" height="14" fill="url(#hpfg)" opacity=".8"/><rect width="360" height="150" fill="url(#hpvi)"/></svg>`}
 // Send a crew (his pick "C with list"): what is left to raise, each with its picture, kind and cost; Maud's crew with a Change each; Not now.
 // CRW {lid, ids, no}: the crew on the page (no: those swapped out, so a second Change brings someone new); checked again on Send (crewSend)
 let CRW=null;
