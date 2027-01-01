@@ -1809,62 +1809,25 @@ button.wtx{font:italic 14px var(--f-body);min-height:36px;cursor:pointer}button.
   #modal .sheet.halfsheet>*{flex:none}
   body:has(#modal .sheet.halfsheet) .roller.troller{visibility:hidden}
 }
-/* Living Dynasty Tapestry (08-story.js tapestryHTML, 08-dynasty-art.js DYNBG/DYNPT) */
-.ihead:has(.dyntap){width:min(100%,440px)!important}
+/* The Family Oak (OAKART, 10-oak.js): one painting, its words in svg and a clear button over everyone and every mark; its plaque under it (08-story.js dynPlaqueHTML). img.dyn-pt: the rulers’ portraits in the Chronicle */
+.ihead:has(.oak){width:min(100%,440px)!important}
 .bookwrap{max-width:416px!important}
+.bookwrap,.bookwrap .unroll{display:block}
 .sheet.tree-sheet.booktap{display:block!important;width:100%!important;background:linear-gradient(180deg,#f3e8ce 0%,#e7d6b2 100%)!important;border:2px solid #9c793a!important;border-radius:10px!important;padding:0!important;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.6)!important;color:#2a1b10}
 .bthead{width:100%;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:linear-gradient(180deg,#efe0bd,#e1cba0);border-bottom:1.5px solid #b59252}
 .btttl{font:700 15.5px/1.1 var(--f-head);color:#7e2219;letter-spacing:.04em}
 .btx{width:26px;height:26px;border-radius:50%;background:#7c6449;color:#f7ebd2;border:0;font:700 15px/1 sans-serif;cursor:pointer;display:grid;place-items:center}
-.dyntap-box{width:100%;box-sizing:border-box;padding:8px 8px 4px}
-.btfoot{width:100%;box-sizing:border-box;padding:8px 10px 11px;display:flex;flex-direction:column;gap:8px}
-.btbtns{display:flex;gap:8px}
-.btbtn{flex:1;text-align:center;padding:8px 10px;border-radius:6px;font:700 13px/1.15 var(--f-head);letter-spacing:.03em;border:1.5px solid #967238;background:linear-gradient(180deg,#fbf3df,#e8d5ac);color:#3a2312;cursor:pointer;box-shadow:0 2px 4px rgba(42,27,16,.14)}
-.btbtn.pri{background:linear-gradient(180deg,#982b20,#751e16);border-color:#5a1510;color:#fae9c8}
-.btmaud{background:rgba(255,248,232,.72);border:1px solid #c5a66c;border-radius:6px;padding:7px 10px;font:13px/1.3 var(--f-body);color:#4a311e;text-align:left}
-.btmaud b{font:700 12.5px/1 var(--f-head);color:#7e2219;font-style:normal}
-.dyntap{position:relative;width:100%;aspect-ratio:3/4;background:#e8d6b2 center/cover no-repeat;border-radius:6px;border:1.5px solid #a88342;overflow:hidden;box-sizing:border-box;box-shadow:0 4px 14px rgba(42,27,16,.24)}
-.dyntitle{position:absolute;top:2.4%;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;padding:2px 12px 3px;border-radius:4px;background:linear-gradient(180deg,#fbf1d6,#e8d3a2);border:1.5px solid #7a5219;box-shadow:inset 0 0 0 1px rgba(196,150,53,.65),0 2px 6px rgba(30,18,8,.28);white-space:nowrap;pointer-events:none}
-.dyntitle b{font:700 11.5px/1.1 var(--f-head);color:#2a180d;letter-spacing:.03em}
-.dyntitle small{font:italic 600 8.5px/1.1 var(--f-body);color:#5e4228}
-.dynsky-w{position:absolute;top:21.5%;left:21%;right:21%;z-index:3;display:flex;flex-direction:column;gap:0}
-.dynsky-r1,.dynsky-r2{display:flex;align-items:flex-end;justify-content:center;gap:14px}
-.dynsky-r1.two{justify-content:space-between;padding:0 4px}
-.dynsky-r2{margin-top:-14px}
-.dynsky-r2.two{justify-content:center;gap:16px}
-.dynterr-back{position:absolute;bottom:29.8%;left:18.5%;right:18.5%;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
-.dynterr-back.one{justify-content:flex-start}
-.dynterr-back>*{pointer-events:auto}
-.dynterr-w{position:absolute;bottom:14.2%;left:18.5%;right:18.5%;z-index:3}
-.dynterr-front{display:flex;align-items:flex-end;justify-content:center;gap:10px}
-.dyncloud,.dynkin{flex:none;background:none;border:0;padding:0;margin:0;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s}
-.dyncloud:active,.dynkin:active{transform:scale(.95)}
-.dyncf{position:relative;width:48px;height:48px;display:grid;place-items:center}
-.dyncf::before{content:"";position:absolute;inset:-18px -22px -16px;background:radial-gradient(closest-side at 50% 52%,rgba(252,246,232,.86) 0%,rgba(246,236,214,.55) 45%,rgba(240,228,202,.18) 74%,transparent 100%);pointer-events:none;z-index:0}
-.dynbad .dyncf::before{background:radial-gradient(closest-side at 50% 52%,rgba(78,70,78,.68) 0%,rgba(72,64,72,.38) 44%,rgba(64,56,64,.12) 74%,transparent 100%)}
-.dyngold .dyncf::before{background:radial-gradient(closest-side at 50% 52%,rgba(255,232,140,.78) 0%,rgba(242,196,74,.40) 46%,rgba(240,192,70,.12) 74%,transparent 100%)}
-.dyncf img.dyn-pt{position:relative;z-index:1;width:45px;height:45px;border-radius:50%;object-fit:cover;transform:scale(1.22) translateY(4%);filter:drop-shadow(0 2px 3px rgba(42,27,16,.34))}
-.dyncloud.sel .dyncf img.dyn-pt{box-shadow:0 0 0 2.5px #e8be4a,0 0 10px rgba(240,192,64,.8)}
-.dynhalo{position:absolute;inset:-8px;width:64px;height:64px;z-index:0;pointer-events:none;filter:drop-shadow(0 0 4px rgba(248,214,96,.85))}
-.dynmark{position:absolute;right:-3px;bottom:0;width:16px;height:16px;padding:1.5px;border-radius:50%;background:#3a2214;border:1.2px solid #e0b954;z-index:3;box-shadow:0 1px 3px rgba(0,0,0,.5)}
-.dynoak{position:absolute;left:50%;top:61.5%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(25,14,6,.42))}
-.dynmed{position:relative;display:inline-grid;place-items:center;border-radius:50%;box-sizing:border-box;border:2.5px solid #c99a38;box-shadow:0 0 0 1.2px #3b2416,0 3px 8px rgba(34,20,10,.38)}
-.dynmed.roy{background:var(--paper),radial-gradient(circle at 24% 26%,rgba(245,214,126,.55) 1.5px,transparent 2px),radial-gradient(circle at 76% 28%,rgba(245,214,126,.55) 1.5px,transparent 2px),radial-gradient(circle at 18% 58%,rgba(245,214,126,.45) 1.2px,transparent 1.8px),radial-gradient(circle at 82% 58%,rgba(245,214,126,.45) 1.2px,transparent 1.8px),radial-gradient(circle at 50% 35%,#416598 0%,#233f68 72%,#1a2e4d 100%);border-width:3px;box-shadow:inset 0 0 0 2px #264878,0 0 0 1.3px #3b2416,0 4px 10px rgba(34,20,10,.44)}
-.dynmed.hr{background:var(--paper),radial-gradient(circle at 26% 28%,rgba(245,214,126,.5) 1.3px,transparent 1.8px),radial-gradient(circle at 74% 30%,rgba(245,214,126,.5) 1.3px,transparent 1.8px),radial-gradient(circle at 50% 35%,#a83d2f 0%,#6d1f18 75%,#501510 100%);border-width:2.5px;box-shadow:inset 0 0 0 1.8px #862119,0 0 0 1.2px #3b2416,0 3px 8px rgba(34,20,10,.4)}
-.dynmed.kin{background:var(--paper),radial-gradient(circle at 50% 35%,#f5e8ca 0%,#dec99c 68%,#c5ad7c 100%)}
-.dynmed.dyngold{box-shadow:inset 0 0 0 2px #264878,0 0 0 1.3px #3b2416,0 0 12px 2px rgba(242,196,74,.8)}
-.dynmp{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center}
-.dynmp img.dyn-pt{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.30) translateY(5%)}
-.dynhbadge{position:absolute;right:-3px;top:-3px;z-index:4;width:16px;height:16px;border-radius:50%;background:#9e231a;border:1.3px solid #edd07b;display:grid;place-items:center;color:#faecc0;font:700 9.5px/1 Georgia,serif;box-shadow:0 1px 3px rgba(0,0,0,.45)}
-.dynrib{display:flex;flex-direction:column;align-items:center;max-width:64px;padding:1.5px 5px;border-radius:3px;background:linear-gradient(180deg,#fbf1d6,#e6d1a4);border:1.1px solid #4a2e18;box-shadow:0 1.5px 3px rgba(30,18,8,.28);text-align:center;line-height:1.08;margin-top:2px}
-.dynrib.roy{max-width:76px;padding:2px 6px;border-color:#7a5219;box-shadow:inset 0 0 0 1px #c49635,0 2px 4px rgba(30,18,8,.36)}
-.dynrib.hr{border-color:#8f241c}
-.dynrib b{font:700 9.5px/1.1 var(--f-head);color:#2b180c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56px}
-.dynrib.roy b{font-size:10.5px;max-width:66px}
-.dynrib small{font:italic 600 8px/1.05 var(--f-body);color:#6a4626;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56px}
-.dynrib.roy small{font-size:8.5px;max-width:66px}
-.dynbad .dynrib{background:linear-gradient(180deg,#ebe0d2,#d3c2b4);border-color:#4e3a3c}
-.dynempty{font:italic 600 10.5px/1.2 var(--f-body);color:#3b2416;background:rgba(248,238,210,.88);border:1px solid rgba(107,70,22,.5);border-radius:4px;padding:3px 9px;box-shadow:0 2px 4px rgba(20,10,4,.2)}
+.btfoot{width:100%;box-sizing:border-box;padding:0 10px 11px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.btfoot .vend{align-items:center;margin:0 2px}
+/* the two wooden signs hung under the oak (oakSign, 08-story.js): each swings a little as it is pressed */
+.oaksigns{display:flex;gap:8px}
+.oaksign{flex:1;min-width:0;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 0;transition:transform .12s ease-out;filter:drop-shadow(0 3px 2px rgba(40,20,6,.35));-webkit-tap-highlight-color:transparent}
+.oaksign svg{display:block;width:100%;height:auto;overflow:visible}
+.oaksign:active{transform:translateY(1px) rotate(1.6deg);filter:drop-shadow(0 1px 1px rgba(40,20,6,.4)) brightness(1.06)}
+.oaksign:focus-visible{outline:2px solid #2f5596;outline-offset:1px;border-radius:6px}
+.oaksign text{text-anchor:middle;paint-order:stroke;stroke:#e9c594;stroke-linejoin:round}
+.oaksign .ot{font:700 16px var(--f-head);fill:#3b1f0c;stroke-width:2.4px}
+.oaksign .os{font:italic 600 11.5px var(--f-body);fill:#43250d;stroke-width:0}
 img.dyn-pt.dyn-wait{background:radial-gradient(circle,#f3e5c2,#dcc594);opacity:.75}
 .dynplaque{margin:8px 2px 4px;padding:9px 11px;border-radius:6px;background:linear-gradient(180deg,#fbf2da,#ebd8ae);border:1.5px solid #8a5e22;box-shadow:inset 0 0 0 1px rgba(224,185,84,.45),0 3px 8px rgba(20,10,4,.28);color:#2b190c;text-align:left}
 .dynph{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
@@ -1873,12 +1836,18 @@ img.dyn-pt.dyn-wait{background:radial-gradient(circle,#f3e5c2,#dcc594);opacity:.
 .dynpx{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #8a5e22;background:#f4e6c2;color:#3b2416;font:700 15px/1 sans-serif;cursor:pointer;display:grid;place-items:center}
 .dynplaque p{margin:6px 0 0;font:italic 13px/1.35 var(--f-body);color:#3a2414}
 .cnpt img.dyn-pt{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover}
-@media (max-width:420px){
-  .dyntap{padding:9% 4% 6%}
-  .dyncf{width:56px;height:56px}
-  .dyncf img.dyn-pt{width:52px;height:52px}
-  .dynhalo{inset:-8px;width:72px;height:72px}
-}
+.dynplaque p.dynls{font-style:normal;line-height:1.5}
+.oak{position:relative;width:100%;aspect-ratio:360/530}
+.oak>svg{display:block;width:100%;height:100%;border-radius:4px}
+.oak text{text-anchor:middle}
+.oak .oh{font-family:var(--f-head);font-weight:700}
+.oak .ob{font-family:var(--f-body);font-weight:600;font-style:italic}
+.oakb{position:absolute;margin:0;padding:0;border:0;background:none;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.oakb:active{background:rgba(255,236,160,.28)}
+.oakb.sel{box-shadow:0 0 0 2px #f0c850,0 0 12px 2px rgba(255,222,110,.75);background:rgba(255,236,160,.16)}
+.oakb:focus-visible{outline:2px solid #2f5596}
+.oakmore{position:absolute;right:7%;bottom:6.4%;min-height:32px;padding:4px 12px;border:1.5px solid #8a5e22;border-radius:16px;background:linear-gradient(180deg,#fbf1d6,#e6d1a4);color:#3b2416;font:700 13px/1 var(--f-head);cursor:pointer;box-shadow:0 2px 4px rgba(20,10,4,.3)}
+.oakmore::after{content:"";position:absolute;inset:-7px -4px}
 
 /* the birth card: a painting, the parents either side of the shield, no drop capital (it fought the name) */
 #namer .bpic{display:block;width:100%;height:auto;aspect-ratio:16/9;flex:none;border:2px solid #e0b954;border-radius:3px;box-shadow:0 0 0 1.5px #7a1e14,0 3px 8px rgba(0,0,0,.35)}
@@ -2291,7 +2260,7 @@ function dateStr(){return `${SEASONS[seasonIdx()]} ${doy()%DPS+1}, ${yearNum()}`
 // 2026-12-18; its counts start with app- so the two stay apart), so never in tests, the phone link or a local copy; a lost ping is fine
 const CNT=typeof location==='undefined'?'':/(^|[.])itch[.](zone|io)$/.test(location.hostname||'')?'itch':/^emberholt[.]github[.]io$/.test(location.hostname||'')?'app':'';
 // the version being made, stamped by build.js (newest in docs/versions.md + 1); sent as each count's referrer, so goat.js --by-version splits counts by version
-const GAMEV='123';
+const GAMEV='124';
 // b: send as a beacon, which still goes out while the page is being hidden or closed
 function tally(p,b){if(!CNT)return;try{const c=window.screen||{},u='https://seratur.goatcounter.com/count?e=true&p='+encodeURIComponent((CNT==='app'?'app-':'')+p)+'&r='+encodeURIComponent('v'+GAMEV)+'&s='+encodeURIComponent([c.width|0,c.height|0,window.devicePixelRatio||1].join(','))+'&rnd='+Math.random();if(b&&navigator.sendBeacon&&navigator.sendBeacon(u))return;new Image().src=u}catch(e){}}
 // once per hold (kept in the save as G.tl): the first time a tab is opened, the hold starves or freezes, or a kind of event card shows
@@ -2645,7 +2614,7 @@ function usurpHeir(old,h){G.exile=exileRec(old,unrest().length);h.ruler=true;G.r
   return `${h.name} and ${hisW(h)} friends bar the hall doors and put ${old.name} out on the road. The blood keeps the seat; the valley keeps the story.${fall} You play on as ${h.name}.`}
 // losing the seat by force: the house drops a rank and half the gold goes to the victors
 function seatFalls(keep){
-  const was=G.rank;if(was>0){G.rank--;G.renown=Math.min(Math.floor(G.renown*.7),RANKS[was].r-1)}else G.renown=Math.floor(G.renown*.7);
+  const was=G.rank;if(was>0){G.oakR=Math.max(G.oakR||0,was);G.rank--;G.renown=Math.min(Math.floor(G.renown*.7),RANKS[was].r-1)}else G.renown=Math.floor(G.renown*.7);
   const lg=keep?0:Math.floor(G.gold/2);G.gold-=lg;// keep: the heir's own coup, the gold stays in the family
   return {lg,fall:was>0?` House ${G.house} falls to ${aRank(RANKS[G.rank].n)}.`:''};
 }
@@ -3308,7 +3277,7 @@ function harbourSpot(){
 }
 // once there is a fishery and until the harbour stands, its riverbank square is kept free: other buildings go there only when nothing else is left
 function hbKeep(){if(G.built.harbour||!G.built.fishery)return null;const h=harbourSpot();return h&&G.map[h[1]][h[0]]==='g'?h:null}
-function occupied(x,y){return G.bld.some(b=>b.x===x&&b.y===y)||(G.proj&&G.proj.x===x&&G.proj.y===y)||!!(G.yard&&G.yard[0]===x&&G.yard[1]===y)}
+function occupied(x,y){return G.bld.some(b=>b.x===x&&b.y===y)||(G.proj&&G.proj.x===x&&G.proj.y===y)||!!(G.yard&&G.yard[0]===x&&G.yard[1]===y)||!!(G.oak&&G.oak[0]===x&&G.oak[1]===y)}
 // the tiles below the hall are kept clear for the main road to the gate; Organic Neighbours (2026-12-24) clusters related buildings inside the walls
 function takeSlot(t){
   const hk=hbKeep(),f0=G.slots.filter(s=>!occupied(s[0],s[1])&&!(s[0]===HX&&s[1]>HY)),f1=hk?f0.filter(s=>s[0]!==hk[0]||s[1]!==hk[1]):f0,free=f1.length?f1:f0;
@@ -3335,14 +3304,14 @@ function takeSlot(t){
   return best;
 }
 function takeOuter(t){
-  const c=[],hk=hbKeep();
+  const c=[],hk=hbKeep(),ok=oakPlant();
   for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
     if(G.map[y][x]!=='g'||(x===HX&&y>HY))continue;const d=Math.hypot(x-HX,y-HY);if(d<4.6||d>8||occupied(x,y))continue;
     let k=d;if(t==='mine'){let m=9;for(const r of G.rocks)m=Math.min(m,Math.hypot(r[0]-x,r[1]-y));k=m*2+d*.2}
     if(t==='fishery'){let m=9;for(let yy=0;yy<ROWS;yy++)for(let xx=0;xx<COLS;xx++)if(G.map[yy][xx]==='w')m=Math.min(m,Math.hypot(xx-x,yy-y));k=m*3+d*.2}
     if(t==='orchard')k=-d+th(x,y,600)*2;if(t==='lists')k=-d;
     // never drawn on the wall line (built or not), unless no other spot is left
-    c.push([x,y,k+(wallClash(x,y)?100:0)+(hk&&hk[0]===x&&hk[1]===y?200:0)]);
+    c.push([x,y,k+(wallClash(x,y)?100:0)+(hk&&hk[0]===x&&hk[1]===y?200:0)+(ok&&Math.abs(x-ok[0])<2&&y<=ok[1]&&y>ok[1]-3?60:0)]);// nor behind the family's oak (04-art.js)
   }
   c.sort((a,b)=>a[2]-b[2]);return c[0]||null;
 }
@@ -4002,7 +3971,7 @@ function drawNight(ctx,now,W,H){
 
 /* Contents of 04-art.js: How the map looks: buildings, terrain, roads, people (drawing only; the monsters are in 05-beasts.js).
    - map art: th, house styles (HSTY, hstyPermFor, hstyPerm, hstyI), (everything that stands on the map is drawn in 04-kit.js), where the statue stands (STATX, STATY), harvest, turning (the last days of a season), meltFrom (one day's map fading into the next), buildTerrain (mapItems; put together by KIT, 04-kit.js), roads, homes that show who lives there (homeLooks, homeKey, homeTool, homeSign), building wear (wearSt, wearKey), the graves (graveXY, graveYrs, flowerAge, yardKey; painted by the kit), clothes (garb, jobHat, feasting, GHATS, JHAT, gDraw, gSvg), drawPerson, think, drawMonster
-   - the woods: treeSpec (where a tree stands and its kind), oldOak, bankWillow; FELL (felled trees growing back)
+   - the woods: treeSpec (where a tree stands and its kind), the family's oak (oakStage, oakAt, oakPlant, oakHit), bankWillow; FELL (felled trees growing back)
    - the wall: wallShape, wallR, inWallPx, byWall, wallTree, workTrees (trees on the wall line left as stumps), wallClash (an outer tile the drawn wall would touch), wallPlan (the wall laid out for painting and for guards on it), palisadeItems
    - More: docs/map.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
@@ -4099,13 +4068,18 @@ function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.qu
 
 // trees on the map: where each of a tile's two trees stands, how big (sz; h: the height it is drawn at) and its kind (GROVE.pick, 04-trees.js): half are of the pines, the rest leafy, willows and their kin close to the water
 const treeSpec=(x,y,k)=>{const cx=(x+(k?.72:.3)+th(x,y,k+1)*.14)*TS,by=(y+(k?.97:.66)+th(x,y,k+4)*.1)*TS,near=[[-46,0],[46,0],[0,-40],[0,40]].some(q=>wetPx(cx+q[0],by+q[1]));const sz=TS*(k?1.12:.96)*(.9+th(x,y,k+7)*.3),fam=near&&th(y,x,k+21)<.7?'willow':th(x,y,k+11)<.5?'pine':th(y,x,k+31)<.36?'birch':'oak';return {cx,by,sz,h:sz*(fam==='pine'?1.165:1.23),kind:GROVE.pick(fam,cx,by,G.seed)}};
-// one old oak in every valley, twice the size of the rest: a tile of trees with open ground (or the map's edge) before it, well off the seat and the wall line (null: no room)
-let OLDK='',OLDO=null;
-function oldOak(){const key=G.seed+'|'+G.trees.length;if(key===OLDK)return OLDO;OLDK=key;let b=-9;OLDO=null;for(const [x,y] of G.trees){const at=(a,b)=>(G.map[b]||'')[a],dx=x+.72-HX-.5,dy=y+.9-HY-.5,d=Math.hypot(dx,dy);
-  if(x<1||x>COLS-3||y<3||y>ROWS-1||d<3.4||Math.abs(d-wallR(Math.atan2(dy,dx)))<1.2||y<ROWS-1&&at(x,y+1)!=='g')continue;
-  // its crown stands a tile and more above its foot: never before the gate and its towers, and off the wall where there is a choice
-  const over=[[0,-1.2],[-.8,-1.2],[.8,-1.2],[0,-2.1]].some(q=>{const u=dx+q[0],v=dy+q[1];return Math.abs(Math.hypot(u,v)-wallR(Math.atan2(v,u)))<.45});if(over&&dy>0&&Math.abs(dx)<2.9)continue;
-  const s=th(x,y,77)-(over?2.5:0)+(at(x+1,y)==='g'?1:0)+(y<ROWS-1&&at(x+1,y+1)==='g'?1:0);if(s>b){b=s;OLDO=[x,y]}}return OLDO}
+/* The family's oak (his pick "B, it grows", 2026-12-31): the founder's sapling, a young oak, then the great one, on one spot outside the wall for the whole game. It grows with the house's rank, never shrinks, and nobody builds on it or fells it.
+   G.oak [x,y] its tile (null: no room at all), G.oakR the highest rank held before a fall, G.oakS the family news already seen (oakNews, 10-oak.js). A tap opens the family tree (mapTap). */
+const oakStage=()=>[0,1,1,2,2][clamp(Math.max(G.rank||0,G.oakR||0),0,4)];
+// where its foot is, in map pixels
+const oakAt=()=>G.oak?{cx:(G.oak[0]+.5)*TS,by:Math.min((G.oak[1]+.86)*TS,ROWS*TS-9),st:oakStage()}:null;
+// picks the spot, once: by the gate if it can be, clear of the river, the rocks, the bridge, every building and the wall, with little of the hold behind its crown to hide. The wild trees around it go, so the sapling can be seen
+function oakPlant(){if(G.oak!==undefined)return G.oak;const no=new Set([bridgeSpot(),harbourSpot()].filter(Boolean).map(String)),back=G.bld.map(b=>[b.x,b.y]).concat(G.slots);let best=null,b0=1e9;
+  for(let y=5;y<ROWS;y++)for(let x=2;x<COLS-2;x++){const dx=x-HX,dy=y+.4-HY,m=G.map[y][x];if(Math.abs(dx)<3||m==='w'||m==='r'||occupied(x,y)||no.has(x+','+y)||[[-.6,0],[1.6,0]].some(q=>wetPx((x+q[0])*TS,(y+.8)*TS))||Math.hypot(dx,dy)-wallR(Math.atan2(dy,dx))<.75)continue;
+    const s=Math.abs(dx)+(ROWS-1-y)*.9+(dx<0?.1:0)+back.filter(([u,v])=>Math.abs(u-x)<1.6&&v<y&&v>y-2.6).length*.35;if(s<b0){b0=s;best=[x,y]}}
+  G.oak=best;if(best){const near=t=>Math.abs(t[0]-best[0])<2&&t[1]>=best[1]-1,T=G.trees.filter(t=>!near(t));G.trees=T.length>3?T:G.trees.filter(t=>t[0]!==best[0]||t[1]!==best[1])}return best}
+// is this spot on the map (pixels) on the oak? The sapling answers a little beyond its fence, for a thumb
+function oakHit(px,py){const o=oakAt();if(!o)return false;const dx=Math.abs(px-o.cx),up=o.by-py;return o.st===2?up>-10&&(up<50?dx<36:up<152&&dx<66):o.st?up>-12&&up<98&&dx<42:up>-16&&up<82&&dx<40}
 // a willow on the river bank where the woods have none there: free ground beside the water, clear of buildings, roads and the wall (null: no room)
 function bankWillow(){if(G.trees.some(t=>[0,1].some(k=>treeSpec(t[0],t[1],k).kind==='willow')))return null;const L=roads().lanes;let best=null,b=-1;for(let y=2;y<ROWS;y++){let x=0;while(G.map[y][x]==='w')x++;if(!x||G.map[y][x]!=='g'||occupied(x,y)||occupied(x,y-1)||occupied(x+1,y)||G.map[y-1][x]==='r')continue;const cx=x*TS+21,by=(y+.86)*TS,s=th(x,y,79);
   if(s<=b||G.built.palisade&&[[0,0],[30,0],[30,-30],[0,-62],[-24,-30]].some(q=>byWall(cx+q[0],by+q[1]))||L.some(l=>l.pts.some(q=>Math.hypot(q[0]-cx,q[1]-by)<22)))continue;b=s;best={cx,by,h:81}}return best}
@@ -4300,7 +4274,7 @@ function roads(){
   if(G.yard)bset.set(G.yard[0]+','+G.yard[1],G.yard[1]*COLS+G.yard[0]);
   for(let i=0;i<NC;i++){const gx=i%GW,gy=(i-gx)/GW,cx=(gx+.5)*CS,cy=(gy+.5)*CS,tx=Math.floor(cx/TS),ty=Math.floor(cy/TS),ch=G.map[ty][tx],fx=cx/TS-tx,fy=cy/TS-ty;
     if(pal){const dx=(cx-WCX())/TS,dy=(cy-WCY())/TS,e=(Math.hypot(dx,dy)-wallR(Math.atan2(dy,dx)))*TS;sd[i]=Math.abs(e)<5?2:e>0?1:0}
-    base[i]=1+th(gx,gy,901)*.35+(ch==='w'?700:ch==='t'||ch==='r'?.6:0);
+    base[i]=1+th(gx,gy,901)*.35+(ch==='w'?700:G.oak&&G.oak[0]===tx&&G.oak[1]===ty?9:ch==='t'||ch==='r'?.6:0);
     const k=bset.get(tx+','+ty);if(k!=null&&fx>.15&&fx<.85&&fy>.15&&fy<.85)bt[i]=k}
   // and keep a little off the water's edge, so a smoothed lane does not clip the bank
   for(let i=0;i<NC;i++){if(base[i]>99)continue;const gx=i%GW,gy=(i-gx)/GW;for(let d=0;d<8;d++){const X=gx+CDX[d],Y=gy+CDY[d];if(X>=0&&Y>=0&&X<GW&&Y<GH&&base[Y*GW+X]>99){base[i]+=2;break}}}
@@ -4419,7 +4393,7 @@ function mapItems(si){
   const items=[],FR=[];
   // the back tree of a woodcutter's tile can be felled: a stump, then a sapling that grows back (FELL, memory only)
   WORKT=new Set(nearList(workTrees(),6).filter(([x,y])=>![-1,0,1].some(d=>occupied(x+d,y+1))).map(t=>t[0]+','+t[1]));
-  const OO=oldOak();
+  oakPlant();{const o=oakAt();if(o){const i=KIT.oakItem(o.cx,o.by,si,o.st);items.push(i);if(o.st&&si<3)FR.push({x:o.cx,y:o.by,w:o.st>1?96:54,h:o.st>1?138:84,f:c=>KIT.put(c,i.o)})}}
   for(const t of G.trees){
     const x=t[0],y=t[1],f=FELL.get(x+','+y),fs=f?fellStage(f):3;
     for(let k=0;k<2;k++){
@@ -4427,7 +4401,6 @@ function mapItems(si){
       // a tree on the wall line was felled when the wall went up: only its stump is left
       if(G.built.palisade&&byWall(cx,by-sz*.3)){items.push(KIT.stump(cx,by,si));continue}
       if(!k&&fs<3){items.push(KIT.stump(cx,by,si));if(fs)items.push(KIT.treeItem(kind,cx+5,by+2,h*g,si));continue}
-      if(k&&OO&&OO[0]===x&&OO[1]===y){const b=Math.min(by,ROWS*TS-8),i=KIT.oldOakItem(cx,b,si);items.push(i);if(si<3)FR.push({x:cx,y:b,w:96,h:138,f:c=>KIT.put(c,i.o)});continue}
       {const i=KIT.treeItem(kind,cx,by,h,si),[w,t]=GROVE.size(kind,h);items.push(i);if(si<3||GROVE.ever(kind)&&kind!=='snag')FR.push({x:cx,y:by,w:w*1.6,h:t,f:i.f})}
     }
   }
@@ -4778,7 +4751,7 @@ function drawThought(c,x,y,ic,t){
    - the quill hand (his reference sheets): corner, roof, pane, entry, beam, stones, plaster, stack, bed and foot (seated on the ground), FAR (calmer when zoomed out); shell, storeys, canopy, spire, taper, tower (hat, crown), bulk (teeth, butt), vault, books build whole
      houses from them; so far the first hall, tavern, tower, granary, cottages (HUTS, hutTurn), smithy, infirmary, chapel, bakery, library, fishery, brewery, guildhall, barracks, market, mine, well, windmill, sawmill, stables, dungeon, the seats, the cathedral and the wall's towers and gate; what moves on them (saw, horse); where each door stands (DOORS, doorX)
    - what is drawn with it so far: every building and the seat (BLD, the iron level's weathervanes VANE, the stone foot plinth), cottages (hut),
-     trees (tree, treeItem, oldOakItem, litter: the painting itself is GROVE, 04-trees.js), rocks (rock, boulder), the wall and its gates (wallRun, turret, wallStair, sideGate, gate), cloud shadows (clouds)
+     trees (tree, treeItem, litter, the family's oak: oakItem, sapling, arms: the painting itself is GROVE, 04-trees.js), rocks (rock, boulder), the wall and its gates (wallRun, turret, wallStair, sideGate, gate), cloud shadows (clouds)
    - the rest of what stands on the map: box3, slab, kerb, pavilion; the bridge, harbour, lists and statue (in BLD), roads (laneArt, along, paved), things that are not buildings (thing: wayside, stump, wellItem,
      splendours, yardItem with graves), quarry, and what is painted afresh on a building site (plot, scaffold, crane) or in the river (deck)
    - the opening hold: the first camp (campAt, camp, campFire) and what grows on open ground (wild, wilds, wildKey)
@@ -5493,8 +5466,18 @@ function rock(c,cx,by,sz,si,pet){seed(cx,by,29);const s=sz/59,big=sz>30;castPoly
 function outline(q){const s=q.canvas,t=document.createElement('canvas');t.width=s.width;t.height=s.height;const c=t.getContext('2d');for(let i=0;i<8;i++){const a=i/8*6.28;c.drawImage(s,Math.cos(a)*1.7,Math.sin(a)*1.7)}c.globalCompositeOperation='source-in';c.fillStyle=S.ink;c.fillRect(0,0,s.width,s.height);q.save();q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-over';q.globalAlpha=S.ia;q.drawImage(t,0,0);q.restore()}
 // trees: each kind and shape (GROVE, 04-trees.js) is painted once a season, and once a day while it turns, and stamped at any size. h: how high a full grown one is, w: which shape
 function tree(c,kind,cx,by,h,si,w){const v=w==null?GROVE.shape(cx,by):w,f=h*(GROVE.SZ[kind]||1)/200,t=GROVE.ever(kind)&&kind!=='goldspruce'?0:turning(si),p=piece({id:'t'+kind+v+(t?'f'+t:'')+'|'+si,k:'',soft:1,box:[0,0,100,95],f:q=>{q.translate(50,86.4);q.scale(.4,.4);GROVE.treeArt(q,kind,si,t,v,INK)}});if(p.cv)c.drawImage(p.cv,cx-125*f,by-216*f,250*f,237.5*f)}
-// the old oak: a thick trunk on spread roots, an owl at home in the hollow
-const oldOakItem=(cx,by,si)=>{const t=turning(si),e=thing('oldoak'+(t?'f'+t:''),[cx|0,by|0],cx,by,[90,156,90,16],si,c=>{if(SHD)SHD.push(treeShade(cx,by,TS*2.1));c.save();c.translate(cx,by);c.scale(.7125,.7125);GROVE.treeArt(c,'ancient',si,t,0,INK);c.restore()});e.o.turns=e.o.soft=1;e.un=c=>litter(c,cx,by,108,si,'ancient',0);return e};
+// the house's arms on a small shield, hung with its top at y
+function arms(c,x,y,w){const g=sigOf(),k=w/60,P=()=>{c.beginPath();c.moveTo(5,5);c.lineTo(55,5);c.lineTo(55,35);c.bezierCurveTo(55,51,43,61,30,66);c.bezierCurveTo(17,61,5,51,5,35);c.closePath()},d=SIGP[g.p%SIGP.length].d;c.save();c.translate(x-w/2,y);c.scale(k,k);P();c.fillStyle=houseCol();c.fill();
+  if(d&&typeof Path2D!=='undefined'){c.save();P();c.clip();c.fillStyle=SARG;c.fill(new Path2D(d));c.restore()}drawEmblem(c,g.e,30,34,g.p?34:42);P();c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=9;c.stroke();P();c.strokeStyle=SGOLD;c.lineWidth=3.6;c.stroke();c.restore()}
+// the family's oak (oakAt, 04-art.js), st how tall: 0 the founder's sapling, staked and fenced; 1 a young oak; 2 the great one, a thick trunk on spread roots, an owl at home in the hollow
+const oakItem=(cx,by,si,st)=>{const g=sigOf(),t=st?turning(si):0,e=thing('hoak'+st+(t?'f'+t:''),[cx|0,by|0,houseCol(),g.e,g.p],cx,by,[[40,76,40,14],[60,104,60,14],[90,156,90,16]][st],si,c=>{if(SHD)SHD.push(treeShade(cx,by,TS*[.55,1.2,2.1][st]));c.save();c.translate(cx,by);
+    if(!st)sapling(c,si);else{c.save();const k=st>1?.7125:.43*(GROVE.SZ.oak||1);c.scale(k,k);GROVE.treeArt(c,st>1?'ancient':'oak',si,t,0,INK);c.restore();arms(c,0,st>1?-44:-27,st>1?19:14)}c.restore()});
+  e.o.turns=st?1:0;e.o.soft=1;if(st)e.un=c=>litter(c,cx,by,st>1?108:78,si,st>1?'ancient':'oak',0);return e};
+function sapling(c,si){const ln=(P,k,w)=>{c.strokeStyle=k;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()},wood=(P,w,k)=>{ln(P,INK,w+2);ln(P,k,w)};c.scale(1.4,1.4);
+  disc(c,0,0,13,5,INK);disc(c,0,0,11.6,3.9,SN(si)?'#eef3f7':'#8a6238');
+  for(const X of [-19,-6.5,6.5,19])wood([[X,-3],[X,-14]],2.4,'#b98650');wood([[-19,-10],[19,-10]],2,'#c99a63');wood([[8,0],[8,-30]],2.6,'#a5794a');wood([[0,0],[1,-20],[0,-38]],2.8,'#7a4f2c');ln([[0,-22],[8,-22]],'#e0cb95',2);
+  const K=[['#c3e56a','#9fd04e'],['#b9e063','#95c94a'],['#e0952f','#c8702a']][si];if(K)[[0,-44,-1.57,11],[-1,-38,-2.6,11],[1,-38,-.5,11],[0,-30,-2.9,10],[1,-31,-.2,10],[0,-25,-2.5,8]].forEach(([x,y,a,l],i)=>{c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(l*.5,-l*.5,l*1.1,0);c.quadraticCurveTo(l*.5,l*.5,0,0);c.fillStyle=K[i%2];c.strokeStyle=INK;c.lineWidth=2;c.stroke();c.fill();c.restore()});
+  arms(c,8,-22,12);for(const X of [-19,19])wood([[X,1],[X,-9]],1.8,'#c99a63');for(const X of [-19,19])wood([[X,6],[X,-5]],2.4,'#b98650')}
 // what a tree has shed, lying round its foot and blown a little to the lee: one picture a stage, stamped on the ground before the shadows. Leaves lie
 // there until the snow covers them (the bare winter map), and are nearly gone when it melts. In late spring the same with fallen blossom
 function litter(c,cx,by,sz,si,kind,w){const d=turning(si),t=si===4?5-d:si===2||!si?d:0,v=w==null?GROVE.shape(cx,by):w,C=t&&GROVE.fallen(kind,si?2:0,v);if(!C)return;const f=sz/72,p=piece({id:'tlit'+kind+v+'f'+t+'|'+si,k:'',box:[0,0,170,96],f:q=>{seed(v*17+3,9,38);
@@ -5962,7 +5945,7 @@ function make(ss,hv,z,ms,k){k+='|'+ss+'|'+z;if(!JOB||JOB.k!==k)JOB={k,i:0,q:null
     for(const g of turning(s)?[s,nextMap(s)]:[s]){const b=baseOf(g);while(b.it){step(b);if(!on())return false}const l=landOf(g);while(l.it){step(l);if(!on())return false}}
     if(!JOB.q){// worked from the end: what a picture is made of (first: an orchard's trees) goes on after it, one step each
       const jobs=i=>i.pre?[i.pre]:i.o?[()=>piece(i.o),...i.o.first||[]]:[];JOB.q=mapItems(s).items.flatMap(jobs);
-      // the season's last days: tomorrow's trees too (the old oak and the orchards with them: turns), or each of those days would start with a stall
+      // the season's last days: tomorrow's trees too (the family's oak and the orchards with them: turns), or each of those days would start with a stall
       if(!JOB.i&&!ss.includes(curMap())){FNEXT=1;try{for(const i of mapItems(curMap()).items)if(i.pre||i.o&&i.o.turns)for(const f of jobs(i))JOB.q.push(()=>{FNEXT=1;try{f()}finally{FNEXT=0}})}finally{FNEXT=0}}}
     while(JOB.q.length){JOB.q.pop()();if(!on())return false}}
     return JOB.done=true}finally{ZS=0;HARV=h0}}
@@ -6015,7 +5998,7 @@ let CLD=null;
 function clouds(c,now){const W=COLS*TS,H=ROWS*TS;if(WXI>.35||DARK>.6)return;
   if(!CLD){CLD=document.createElement('canvas');CLD.width=256;CLD.height=128;const q=CLD.getContext('2d');for(const [x,y,r] of [[70,66,58],[118,52,50],[164,62,56],[196,74,44],[128,82,48]]){const g=q.createRadialGradient(x,y,2,x,y,r);g.addColorStop(0,'rgba(26,32,72,.5)');g.addColorStop(1,'rgba(26,32,72,0)');q.fillStyle=g;q.fillRect(0,0,256,128)}}
   c.save();c.globalAlpha=seasonIdx()===3?.13:.24;for(let i=0;i<3;i++){const w=330+i*70;c.drawImage(CLD,((now/(70+i*14)+i*W*.55)%(W*1.8))-W*.45,H*(.02+i*.32),w,w*.5)}c.restore()}
-return {doorX,saw,horse,quintain,STALLS,campAt,campKey,campFire,flame,boat,duck,camp,wilds,wildKey,stump,wellItem,splendours,wayside,yardItem,scaffold,crane,plot,deck,shown:()=>GAME===G,half:()=>HALF,hut,tree,treeItem,oldOakItem,WK,wallPic,turretItem,stairItem,sideItem,gateItem,wallFoot,clouds,paint,tidy,opened,ahead,seasons,hutItem,wallItem,rockItem,put(c,o){const p=piece(o);stamp(c,p);still(c,p.live)},bldItem,bldEntry,draw,frame,has,seat,solid:(x,y)=>SOLID.get(x+','+y),
+return {doorX,saw,horse,quintain,STALLS,campAt,campKey,campFire,flame,boat,duck,camp,wilds,wildKey,stump,wellItem,splendours,wayside,yardItem,scaffold,crane,plot,deck,shown:()=>GAME===G,half:()=>HALF,hut,tree,treeItem,oakItem,WK,wallPic,turretItem,stairItem,sideItem,gateItem,wallFoot,clouds,paint,tidy,opened,ahead,seasons,hutItem,wallItem,rockItem,put(c,o){const p=piece(o);stamp(c,p);still(c,p.live)},bldItem,bldEntry,draw,frame,has,seat,solid:(x,y)=>SOLID.get(x+','+y),
   clear(){for(const m of [PIC,LAY]){for(const e of m.values())e.cv.width=e.cv.height=0;m.clear()}JOB=GAME=OPG=null;HALF=0},
   stats:()=>{let px=0;for(const m of [PIC,LAY])for(const e of m.values())px+=e.cv.width*e.cv.height;return {pics:PIC.size,layers:LAY.size,mb:+(px*4/1048576).toFixed(1),err:ERR,ready:!!(JOB&&JOB.done)}}};
 })();
@@ -7169,6 +7152,7 @@ function sentry(c,x,y,f){
 /* Contents of 05-life.js: Life on the map: who walks where and why, and the scenes (memory only, never saved).
    - life on the map: AN, POPB (a finished building's squash and pop: popBuild, popDraw), SCLK, weather, funerals, births, weddings, crusaders marching, crew walk-out (CRWOUT, crewWalkOut), coin & perk bursts (COINQ, coinPuff, PERKQ, perkPuff), animals, bells, chats, trait habits, river, night, festivals (drawFestivals, the maypole: mayArt, mayPole, mayRibbon), zoom (MZ), HOUR, route (walk, wetLen, keepDry, blocks, BXH, clearOf, segIn, stepRound: round buildings, the wall and the river), boatReach, fishSpots, monX (beasts outside the wall), behind/clipBehind (folk hidden behind a building; trees and wall pieces in FRONT, 04, painted again over them), guards on top of the wall (wallTrip, drawUp)
    - households: hhKey, households, homeOf, sceneNow, bucketLine (fire), mournSpots (funeral), drySpots, trialRoles, riotRoles (REVB), roleOf, plan, room for everyone (settleIn, setOff, feastSpots, keepRoom), open ground (greenMap, greenSpot, lawn, ringSpots; drySpots: a place in plain sight for each) and who dances at the maypole (mayCast), animate, drawSite, Great Works on the map (drawOpening, drawQuintain, drawCathLife, drawPigeon, hboat, drawHarbourLife, drawWorks), drawMap, frontOver, mapHid, mapGap, frame
+   - the family's oak: mzOak (the opening view takes it in), oakGlow (its gold light while there is family news)
    - More: docs/map.md
    Names: docs/where.md. Keep this list true when a section is added or moved. */
 /* ---------- life on the map (cosmetic only, kept in memory, never saved) ----------
@@ -7744,7 +7728,7 @@ function drawRiver(c,now,si,dt){
 // night: the moon and stars on the water, an owl in a tree, a shooting star now and then, wolves' eyes at the forest edge in winter
 const isWetT=(x,y)=>!!(G.map[y]&&G.map[y][x]==='w');
 // where an owl can sit in a tree tile: the top of a tree that still stands (null: both are felled)
-const perch=t=>{for(const k of [1,0]){const s=treeSpec(t[0],t[1],k);if(!k&&FELL.has(t[0]+','+t[1])||G.built.palisade&&byWall(s.cx,s.by-s.sz*.3))continue;const o=oldOak();return k&&o&&o[0]===t[0]&&o[1]===t[1]?[s.cx-10,s.by-132]:[s.cx,s.by-GROVE.size(s.kind,s.h)[1]]}return null};
+const perch=t=>{const o=oakAt();if(o&&t===G.oak)return o.st>1?[o.cx-10,o.by-132]:null;for(const k of [1,0]){const s=treeSpec(t[0],t[1],k);if(!k&&FELL.has(t[0]+','+t[1])||G.built.palisade&&byWall(s.cx,s.by-s.sz*.3))continue;return [s.cx,s.by-GROVE.size(s.kind,s.h)[1]]}return null};
 function drawNightLife(c,now,si,dt,W,H){
   if(DARK<.35){SHOOT=null;return}const a=Math.min(1,(DARK-.35)/.35);
   c.save();c.globalCompositeOperation='lighter';
@@ -7767,7 +7751,7 @@ function drawNightLife(c,now,si,dt,W,H){
     c.fillStyle=`rgba(210,255,120,${.85*k})`;c.beginPath();c.arc(x-3,y,1.5,0,7);c.arc(x+3,y,1.5,0,7);c.fill()}}
   c.restore();
   // the owl
-  const ot=G.trees.filter(perch);if(ot.length){if(!OWL||!OWL.fly&&!perch(OWL.t)){const tr=nearList(ot.filter(t=>Math.hypot(t[0]-HX,t[1]-HY)>3.5),2)[0]||ot[0];OWL={t:tr,fly:0,x:0,y:0}}
+  const ot=G.trees.concat(G.oak?[G.oak]:[]).filter(perch);if(ot.length){if(!OWL||!OWL.fly&&!perch(OWL.t)){const tr=nearList(ot.filter(t=>Math.hypot(t[0]-HX,t[1]-HY)>3.5),2)[0]||ot[0];OWL={t:tr,fly:0,x:0,y:0}}
     const o=OWL,P=perch(o.t)||[o.x,o.y];if(!o.fly&&rnd()<dt*.025){o.fly=1;o.x=P[0];o.y=P[1];o.vx=(rnd()<.5?-1:1)*90}
     let x=P[0],y=P[1];
     if(o.fly){o.x+=o.vx*dt;o.y+=Math.sin(o.x/40)*.6;x=o.x;y=o.y;if(x<-40||x>W+40){o.fly=0;o.t=ot[Math.floor(rnd()*ot.length)]}
@@ -7907,13 +7891,14 @@ let BXK='',BX=[];
 const BXOPEN=['palisade','gwall','field','orchard','bridge','lists','harbour','statue','fishery','mine'],BXWIDE={hall:20,keep:28,palace:40,cathedral:-4,market:-6,pasture:-3};
 let BXH=[];
 function blocks(){
-  const k=G.seed+'|'+G.bld.map(b=>b.type[0]+b.x+','+b.y).join(';')+'|'+(G.yard||'')+'|'+G.trees.length+'|'+G.rocks.length+'|'+KIT.campKey()+(MAYV?'|m'+MAYV.at:'')+(BONV?'|b'+BONV.at:'');if(k===BXK)return BX;BXK=k;
+  const k=G.seed+'|'+G.bld.map(b=>b.type[0]+b.x+','+b.y).join(';')+'|'+(G.yard||'')+'|'+G.trees.length+'|'+(G.oak?oakStage():'')+'|'+G.rocks.length+'|'+KIT.campKey()+(MAYV?'|m'+MAYV.at:'')+(BONV?'|b'+BONV.at:'');if(k===BXK)return BX;BXK=k;
   BX=G.bld.filter(b=>!BXOPEN.includes(b.type)).map(b=>{const w=BXWIDE[b.type]!=null?-BXWIDE[b.type]:8;return {x0:b.x*TS+w,x1:b.x*TS+TS-w,y0:b.y*TS+(w<0?4:12),y1:b.y*TS+44,t:b.type,bx:b.x,by:b.y}});
   BXH=BX.filter(B=>B.t!=='pasture');
   if(G.yard)BX.push({x0:G.yard[0]*TS+4,x1:G.yard[0]*TS+TS-4,y0:G.yard[1]*TS+10,y1:G.yard[1]*TS+44,yard:1});
   {const a=KIT.campAt()||{},add=(p,w,e,n,s)=>{if(p)BX.push({x0:p[0]-w,x1:p[0]+e,y0:p[1]-n,y1:p[1]+s,camp:1})};add(a.tent,17,25,9,3);add(a.wagon,18,20,9,6);add(a.fire,11,11,6,6)}// the first camp
   // nobody walks through the holiday fire or the maypole
   for(const [V,w,h] of [[MAYV,11,5],[BONV,18,8]])if(V){const f=footOf(V.at);BX.push({x0:f[0]-w,x1:f[0]+w,y0:f[1]-h,y1:f[1]+h})}
+  {const o=oakAt(),w=o&&[30,10,26][o.st];if(o)BX.push({x0:o.cx-w,x1:o.cx+w,y0:o.by-(o.st?8:16),y1:o.by+(o.st?6:10),soft:1})}// the family's oak
   for(const t of G.trees)BX.push({x0:t[0]*TS+16,x1:t[0]*TS+40,y0:t[1]*TS+30,y1:t[1]*TS+52,soft:1});
   for(const t of G.rocks)BX.push({x0:t[0]*TS+10,x1:t[0]*TS+46,y0:t[1]*TS+30,y1:t[1]*TS+54,soft:1});
   return BX;
@@ -8302,7 +8287,7 @@ let GREEN=null,GREENK='';
 const GSTEP=.3,greenAt=(x,y)=>{const i=Math.round(x/GSTEP),j=Math.round(y/GSTEP);return j>=0&&j<GREEN.length&&i>=0&&i<GREEN[j].length?GREEN[j][i]:0};
 function greenMap(){blocks();const wall=G.built.palisade>0,W=wall?wallShape().pts:[],flat=['field','orchard','pasture'],key=BXK+'|'+(G.built.palisade||0)+(G.built.gwall||0);if(GREEN&&key===GREENK)return;GREENK=key;GREEN=[];const crop=G.bld.filter(b=>b.type==='field'||b.type==='orchard'),tall=G.bld.filter(b=>b.type!=='palisade'&&b.type!=='gwall'&&!crop.includes(b)),on=(b,px,py)=>px>b.x*TS-5&&px<b.x*TS+TS+5&&py>b.y*TS-(flat.includes(b.type)?0:8)&&py<b.y*TS+TS+4;
   for(let y=0;y<ROWS;y+=GSTEP){const R=[];for(let x=0;x<COLS;x+=GSTEP){const [px,py]=footOf([x,y]);let ok=px>16&&px<COLS*TS-16&&py>50&&py<ROWS*TS-8&&!wetPx(px-10,py)&&!wetPx(px+10,py)&&roomAt(x,y,{x,y});
-    if(ok)ok=!tall.some(b=>on(b,px,py))&&!G.trees.some(t=>Math.abs(t[0]*TS+28-px)<40&&t[1]*TS+44-py>-16&&t[1]*TS+44-py<62)&&!G.rocks.some(t=>Math.abs(t[0]*TS+28-px)<30&&Math.abs(t[1]*TS+44-py)<24)&&!W.some(q=>Math.abs(q.x-px)<17&&q.y-py>-10&&q.y-py<34);
+    if(ok)ok=!tall.some(b=>on(b,px,py))&&!G.trees.concat(G.oak?[G.oak]:[]).some(t=>Math.abs(t[0]*TS+28-px)<40&&t[1]*TS+44-py>-16&&t[1]*TS+44-py<62)&&!G.rocks.some(t=>Math.abs(t[0]*TS+28-px)<30&&Math.abs(t[1]*TS+44-py)<24)&&!W.some(q=>Math.abs(q.x-px)<17&&q.y-py>-10&&q.y-py<34);
     R.push(ok?(wall&&inWallPx(px,py)?2:1)*(crop.some(b=>on(b,px,py))?-1:1):0)}GREEN.push(R)}}
 function greenSpot(r,least,inn){greenMap();let best=null,bs=-1e9;for(let j=0;j<GREEN.length;j++)for(let i=0;i<GREEN[j].length;i++){const k=GREEN[j][i];if(!(k>0)||inn&&k!==2&&G.built.palisade>0)continue;const x=i*GSTEP,y=j*GSTEP;let n=0;for(let q=0;q<16;q++){const a=q/16*6.283;if(greenAt(x+Math.cos(a)*r,y+Math.sin(a)*r*.55)===k)n++}
     let m=0;if(n<least)continue;for(let q=0;q<14;q++){const a=2.8+q/13*3.8;if(greenAt(x+Math.cos(a)*(r+1.1),y+Math.sin(a)*(r+1.1)*.62)===k)m++}// room to watch from, behind and to the sides
@@ -8795,9 +8780,13 @@ function mzGlide(dt){const g=MZ.g;if(!g)return;MZ.z+=(g.z-MZ.z)*Math.min(1,dt*(g
   MZ.x=g.wx-g.fx*COLS*TS/MZ.z;MZ.y=g.wy-g.fy*ROWS*TS/MZ.z;mzClamp()}
 // a small hold is shown closer: the view fits the buildings with a margin (at most 1.5x), centred on them, and eases out as the hold
 // spreads; it stops for good once the player zooms (mzSet), and it does not pan or block page scrolling (mzOn is false)
+// that view moved just enough to show the family's oak too, as long as every building stays in it
+function mzOak(wx,wy,z,[x0,x1,y0,y1]){const o=oakAt(),w=COLS*TS/z/2,h=ROWS*TS/z/2;if(!o||z<=1)return [wx,wy];const fit=(c,r,lo,hi,a,b)=>clamp(c,Math.max(hi-r,Math.min(b-r,lo+r)),Math.min(lo+r,Math.max(a+r,hi-r)));
+  return [fit(wx,w,(x0-.4)*TS,(x1+1.4)*TS,o.cx-84,o.cx+84),fit(wy,h,(y0-.7)*TS,(y1+1.2)*TS,o.by-70,o.by+9)]}
 function mzAuto(){if(!MZ.a||!G||!G.bld)return;const k=G.bld.length+'|'+(G.rank||0);if(k===MZ.ak)return;const first=MZ.ak==null;MZ.ak=k;
   let x0=HX,x1=HX,y0=HY,y1=HY;for(const b of G.bld){x0=Math.min(x0,b.x);x1=Math.max(x1,b.x);y0=Math.min(y0,b.y);y1=Math.max(y1,b.y)}
-  const z=clamp(Math.min(COLS/(x1-x0+4),ROWS/(y1-y0+4)),1,1.5),wx=(x0+x1+1)/2*TS,wy=(y0+y1+1)/2*TS;
+  let z=clamp(Math.min(COLS/(x1-x0+4),ROWS/(y1-y0+4)),1,1.5),wx,wy;const o=oakAt(),out=()=>o&&z>1&&(Math.abs(o.cx-wx)+40>COLS*TS/z/2||o.by-wy>ROWS*TS/z/2||wy-o.by+40>ROWS*TS/z/2);
+  for(;;z=Math.max(1,z-.03)){[wx,wy]=mzOak((x0+x1+1)/2*TS,(y0+y1+1)/2*TS,z,[x0,x1,y0,y1]);if(!out())break}// and a little further out where it still would not fit
   if(first){MZ.g=null;MZ.z=z;MZ.x=wx-COLS*TS/z/2;MZ.y=wy-ROWS*TS/z/2;mzClamp()}else MZ.g={z,wx,wy,fx:.5,fy:.5,s:2}}
 const mzOn=()=>MZ.z>1&&!MZ.a;// zoomed by the player: pans with one finger, keeps the page from scrolling, shows the 1x chip
 // everything the look of the painted map depends on
@@ -8907,12 +8896,16 @@ function drawMap(now){
   ctx.globalAlpha=1;KIT.clouds(ctx,now);
   drawNight(ctx,now,W,H);if(DARK>.3)drawBeast(ctx,now,1);
   drawNightLife(ctx,now,si,dt,W,H);
+  oakGlow(ctx,now);
   drawFlash(ctx,dt,W,H);
   if(G.modal&&G.modal.monster==='wraith')drawMonster(ctx,'wraith',now,G.modal);
   if(!VIGN){VIGN=document.createElement('canvas');VIGN.width=W;VIGN.height=H;const v=VIGN.getContext('2d'),vg=v.createRadialGradient(W/2,H/2,H*.38,W/2,H/2,W*.62);vg.addColorStop(0,'rgba(20,10,0,0)');vg.addColorStop(1,'rgba(20,10,0,.42)');v.fillStyle=vg;v.fillRect(0,0,W,H)}
   ctx.setTransform(bs,0,0,bs,0,0);ctx.drawImage(VIGN,0,0);
   if(JTQ.length)jobPic();else KIT.ahead(si);
 }
+// family news (oakNews, 10-oak.js: and until its first tap in a new hold): a soft gold light on the family's oak and a few sparks drifting up. Not while the guide points elsewhere
+function oakGlow(c,now){if(G.tut>=0||!oakNews())return;const o=oakAt();if(!o)return;const h=[46,58,104][o.st],r=[62,74,118][o.st],y=o.by-h*.62,a=.68+.32*Math.sin(now/620),g=c.createRadialGradient(o.cx,y,r*.12,o.cx,y,r);g.addColorStop(0,`rgba(214,160,30,${.62*a})`);g.addColorStop(.55,`rgba(190,128,14,${.36*a})`);g.addColorStop(1,'rgba(150,90,0,0)');
+  c.save();c.globalCompositeOperation="lighter";c.fillStyle=g;c.fillRect(o.cx-r,y-r,r*2,r*2);c.globalCompositeOperation="source-over";for(let i=0;i<9;i++){const t=(now/3400+i*.618)%1,x=o.cx+Math.sin(i*2.4)*r*.62+Math.sin(now/700+i)*4,Y=o.by-8-t*h*1.15,s=(4.2+i%3*1.6)*Math.sin(t*Math.PI);if(s<.3)continue;c.fillStyle=i%2?'#fff4bf':'#ffd95a';c.beginPath();for(let k=0;k<8;k++){const q=k*Math.PI/4,d=k%2?s*.34:s*1.5;c[k?'lineTo':'moveTo'](x+Math.cos(q)*d,Y+Math.sin(q)*d)}c.closePath();c.strokeStyle="rgba(120,66,8,.55)";c.lineWidth=1;c.stroke();c.fill()}c.restore()}
 // a tree or a stretch of wall just in front of someone is painted again over them, but only inside their own outline (a box
 // round the figure), with every FRONT piece that reaches into that box painted back to front: painting one whole piece again
 // set it over its neighbours in the wall (they overlap) and over folk beside it, so the wall and crowds by it blinked as
@@ -12931,7 +12924,7 @@ function ptTier(s,dead){
 /* Contents of 08-story.js: The hold's long memory: echoes, life stories, crusades, the family tree, achievements, naming.
    - choices that come back: REM, remember, memPass, evEcho, ECHO; life stories: life, lifeHints; the House tab's folded rows (HO) and neighbours card (rivalsHTML: one line per house, a tap opens its page, nbPageHTML in 10; your own war on top, pwCardHTML; one badge per row, rvBadge: at war, your vassal, held by you, your overlord, ashes); Your lands (the House tab's lands page: landsHTML, crewCard, landTile, landStat, LANDO; farmsteads from G.lands in 09); ECHO.warfoe, the grudge from joining a war next door; ECHO.rp, a big deed of the house repute come back (rpEcho in 09-repute.js; long memories, m.long, kept 16 years); the horned knight (BKNIGHTO, evBlackKnight, ECHO.bknight)
    - crusades: CRUSO, evCrusade, crusSeason, crusEnd, crusAct
-   - succession and the family tree: syncKin, takeSeat, evSuccession, BADEP, dynPortraitSpec, dynPortraitHTML, hydrateDyn, tapestryHTML, dynPlaqueHTML, dynFit, treeHTML
+   - succession and the family tree: syncKin, takeSeat, evSuccession, BADEP, dynPortraitSpec, dynPortraitHTML, hydrateDyn, dynPlaqueHTML, markPlaque, oakSign (the picture itself: 10-oak.js), treeHTML
    - achievements: ACH, gainAch, checkAch
    - naming: BIRTHSAY, birthKind, birthHTML (the birth card), fitFrame (its painted leaves), cleanName, openNamer
    - the rolled inheritance (G.inh, made in makeHold): INHNICK, INHNICKW, INHHOW, INHLEFT, INHWANT, INHGL, inhLim, INHREL, rollInherit, inhRow, inhGlTrue;
@@ -13827,7 +13820,7 @@ function succLine(n){const K=kinBook(),out=[],gone=new Set();let r=ruler();if(!r
 // died, faded), spouses beside them, vines from parents down to children (an SVG drawn after layout by treeVines; the crown line is thick
 // gold), a crown badge for those who ruled, an Heir ribbon and places in the line. Wide families scroll sideways (.ftbox) or shrink to fit
 // (treeZ). Tap the living to open their Folk card (not at game over or over a card), the dead to read their story under the tree (treeOpen).
-// Painted Book of Hours dynasty portraits (08-dynasty-art.js: DYNSZ, DYNBG, DYNPT): deterministic compositor for the Living Dynasty Tapestry and Chronicle.
+// Painted Book of Hours dynasty portraits (08-dynasty-art.js: DYNSZ, DYNBG, DYNPT): deterministic compositor for the Chronicle's rulers.
 const BADEP=['the Cruel','the Poisoner','the Unjust','the Forsworn','the Kinslayer','the Bloody','the Butcher','the Bane of the Valley','the Scourge of the Valley','the Grasping'];
 const DYN_HAIR={blonde:null,auburn:[[74,27,12],[158,62,28],[209,112,56]],brown:[[51,29,16],[109,67,37],[156,108,68]],black:[[20,17,18],[44,38,40],[78,72,76]],grey:[[88,84,78],[168,163,154],[228,224,216]]};
 const DYN_SKIN=[null,[.95,.91,.86],[.89,.82,.72],[.77,.66,.55],[.65,.54,.44]];
@@ -13959,8 +13952,7 @@ function kinFate(k,live){
   if(G.exile&&G.exile.sid===k.id)return k.br?'Off founding a lesser branch, and brooding':'In exile, and brooding';
   return k.br?'Rode off to found a lesser branch':k.ex?'Went into exile':'Left the hold'}
 const ORD=['','Heir','2nd in line','3rd in line'];
-// Living Dynasty Tapestry: Book of Hours painted backdrop (DYNBG), squandering ancestor + past rulers in clouds above (halos, horns, badges, golden glow),
-// House shield on the oak trunk, and living ruler + spouse + heir + kin in ornate medallions on the terrace below. Sideways swipe when crowded.
+// The Family Oak (OAKART, 10-oak.js) is the picture; here is its plaque: who was tapped (dynSel: an id of the kin book, 'anc' for the squandering ancestor), or what a mark on the oak is for ('m:scar', 'm:wed', 'm:lost')
 let treeMode='tap',dynSel=null;
 function dynPlaqueHTML(){
   if(dynSel==null||!G)return '';
@@ -13969,6 +13961,7 @@ function dynPlaqueHTML(){
     const how=(typeof INHHOWT!=='undefined'&&INHHOWT[I.how])?inhFill(INHHOWT[I.how],I):'Squandered the house\'s former glory.';
     return `<div class="dynplaque"><div class="dynph"><div><b>${I.anc}${I.nick?' '+I.nick:''}</b><small>The ancestor who left you this mess</small></div><button class="dynpx" data-act="dyntap-close" aria-label="Close">×</button></div><p>${how}</p></div>`;
   }
+  if(String(dynSel).startsWith('m:'))return markPlaque(dynSel.slice(2));
   const K=kinBook(),k=K[dynSel];if(!k)return '';
   const live=byId(k.id),span=k.rf!=null&&k.rt!=null?`${yearOf(k.rf)}–${yearOf(k.rt)}`:(k.died!=null?`${yearOf(k.born)}–${yearOf(k.died)}`:`b. ${yearOf(k.born)}`);
   const fate=k.died!=null?(KINCAUSE[k.cause]||'Died'):kinFate(k,live);
@@ -13976,95 +13969,25 @@ function dynPlaqueHTML(){
   const line=hl||ls[0]||'';
   return `<div class="dynplaque"><div class="dynph"><div><b>${k.name}${k.ep?' '+k.ep:''}</b><small>${span} · ${fate}</small></div><button class="dynpx" data-act="dyntap-close" aria-label="Close">×</button></div>${line?`<p>“${line}”</p>`:''}</div>`;
 }
-function tapestryHTML(o){
-  o=o||{};syncKin();if(typeof ptCssInit==='function')ptCssInit();
-  const K=kinBook(),r=ruler(),tap=!G.over&&!G.modal;
-  const past=Object.values(K).filter(k=>k.ruled&&(!r||k.id!==r.id)).sort((a,b)=>(a.rf||a.born||0)-(b.rf||b.born||0));
-  const skyIds=new Set(past.map(k=>k.id));
-  const skyAll=[];
-  if(G.inh)skyAll.push({anc:1,id:'anc',name:G.inh.anc,ep:G.inh.nick||''});
-  past.forEach(k=>skyAll.push(k));
-  const sky=skyAll.slice(-4);
-  const lastId=past.length?past[past.length-1].id:null;
-  const HALO='<svg class="dynhalo" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="36" r="29" fill="none" stroke="#f0c850" stroke-width="2.6" stroke-dasharray="3 2" opacity=".9"/><circle cx="40" cy="36" r="24" fill="none" stroke="#fff2b2" stroke-width="1.4" opacity=".8"/></svg>';
-  const CRACK='<svg class="dynmark" viewBox="0 0 24 24" aria-hidden="true" title="Deposed"><path d="M3 17l2-9 5 4 2-6 2 6 5-4 2 9z" fill="#c9a240" stroke="#3b2416" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 5l-2 5 3 2-2 6" fill="none" stroke="#7a1610" stroke-width="2" stroke-linecap="round"/></svg>';
-  const SWORD='<svg class="dynmark" viewBox="0 0 24 24" aria-hidden="true" title="Slain"><path d="M5 19L19 5M15 5h4v4M5 5l14 14M9 5H5v4" fill="none" stroke="#e8e2d5" stroke-width="2" stroke-linecap="round"/><path d="M7 13l4 4M17 13l-4 4" stroke="#c9a240" stroke-width="2" stroke-linecap="round"/></svg>';
-  const skyItem=k=>{
-    const isAnc=!!k.anc,ep=k.ep||'';
-    const isBad=isAnc||BADEP.includes(ep);
-    const isGood=!isBad&&typeof GOODEP!=='undefined'&&GOODEP.includes(ep);
-    const isGold=!isAnc&&!!(k.gold||k.lov||(G.over&&(G.endWhy==='golden'||G.endWhy==='valley')&&k.id===lastId));
-    const isDep=!isAnc&&(k.how==='deposed'||k.how==='cast');
-    const isSlain=!isAnc&&['war','raid','crusade','murder','feud'].includes(k.cause);
-    const sel=dynSel===(isAnc?'anc':k.id);
-    const cls=`dyncloud${isGood?' dyngood':''}${isBad?' dynbad':''}${isGold?' dyngold':''}${sel?' sel':''}`;
-    const yr=isAnc?(ep||'The squanderer'):(k.rf!=null&&k.rt!=null?`${yearOf(k.rf)}–${yearOf(k.rt)}`:(ep||'Past ruler'));
-    const act=isAnc?'data-act="dyntap-anc"':`data-act="dyntap-past" data-id="${k.id}"`;
-    return `<button class="${cls}" ${act} aria-pressed="${sel}"><span class="dyncf">${isGood?HALO:''}${dynPortraitHTML(isAnc?{anc:1}:k,54,{ruled:1,ep})}${isDep?CRACK:isSlain?SWORD:''}</span><span class="dynrib"><b>${firstName(k)}</b><small>${yr}</small></span></button>`;
-  };
-  let skyHTML='<div class="dynsky-r1"><div class="dynempty">The first of the line</div></div>';
-  if(sky.length===1)skyHTML=`<div class="dynsky-r1 one">${skyItem(sky[0])}</div>`;
-  else if(sky.length===2)skyHTML=`<div class="dynsky-r1 two">${skyItem(sky[0])}${skyItem(sky[1])}</div>`;
-  else if(sky.length===3)skyHTML=`<div class="dynsky-r1 two">${skyItem(sky[0])}${skyItem(sky[2])}</div><div class="dynsky-r2 one">${skyItem(sky[1])}</div>`;
-  else if(sky.length>=4)skyHTML=`<div class="dynsky-r1 two">${skyItem(sky[0])}${skyItem(sky[3])}</div><div class="dynsky-r2 two">${skyItem(sky[1])}${skyItem(sky[2])}</div>`;
-
-  // Living terrace: true 2-row pyramid matching the approved mock-up (2 outer kids above + 3 front: Consort, Ruler centered, Heir)
-  const terr=[],seenT=new Set(skyIds);
-  const addT=(s,role,royal,heir)=>{if(!s||seenT.has(s.id))return;seenT.add(s.id);terr.push({s,role,royal,heir})};
-  if(r){
-    const sp=byId(r.spouse),hr=heirOf(r),kids=livingKids(r);
-    addT(r,RANKS[G.rank||0][r.sex==='f'?'tf':'tm'],1,0);
-    if(sp)addT(sp,'Consort',0,0);
-    if(hr)addT(hr,'Heir',0,1);
-    kids.forEach(k=>addT(k,age(k)<1?'Babe':String(age(k)),0,0));
-    if(!sp&&!kids.length){const bh=bloodHeir(r);if(bh)addT(bh,'Heir',0,1)}
-  }
-  const terrItem=({s,role,royal,heir,outer})=>{
-    const sz=royal?58:heir?46:outer?42:45;
-    const gold=royal&&(G.golden||G.lov)?' dyngold':'';
-    const badge=heir?`<span class="dynhbadge" title="Heir">★</span>`:'';
-    const medCls=`dynmed${royal?' roy':heir?' hr':' kin'}${gold}`;
-    const inner=`<span class="${medCls}" style="width:${sz}px;height:${sz}px"><span class="dynmp">${dynPortraitHTML(s,sz,{ruled:royal,blood:1})}</span>${badge}</span><span class="dynrib${royal?' roy':heir?' hr':''}"><b>${firstName(s)}</b><small>${role}</small></span>`;
-    const kCls=`dynkin${royal?' roy':''}${outer?' outer':''}`;
-    return tap?`<button class="${kCls}" data-act="dyntap-live" data-id="${s.id}">${inner}</button>`:`<div class="${kCls}">${inner}</div>`;
-  };
-  let backRow=[],frontRow=[];
-  if(terr.length>=3){
-    frontRow=[terr[1],terr[0],terr[2]];
-    if(terr[3])backRow.push({...terr[3],outer:1});
-    if(terr[4])backRow.push({...terr[4],outer:1});
-  }else if(terr.length===2){
-    frontRow=[terr[0],terr[1]];
-  }else if(terr.length===1){
-    frontRow=[terr[0]];
-  }
-  const backHTML=backRow.length?`<div class="dynterr-back${backRow.length===1?' one':''}">${backRow.map(terrItem).join('')}</div>`:'';
-  const frontHTML=frontRow.length?`<div class="dynterr-front">${frontRow.map(terrItem).join('')}</div>`:'<div class="dynterr-front"><div class="dynempty">The high seat stands empty</div></div>';
-  const bgStyle=typeof DYNBG!=='undefined'?`background-image:url(${DYNBG})`:'';
-  const yrNow=Math.floor((G.day||0)/DPY)+1;
-  return `<div class="dyntap${o.embedded?' emb':''}" style="${bgStyle}">`
-    +`<div class="dyntitle"><b>House ${G.house}</b><small>The Living Tapestry · Year ${yrNow}</small></div>`
-    +`<div class="dynsky-w">${skyHTML}</div>`
-    +`<div class="dynoak" aria-hidden="true">${shield(G.house,34)}</div>`
-    +`${backHTML}<div class="dynterr-w">${frontHTML}</div>`
-    +`</div>`;
-}
-function dynFit(root){
-  if(!root||!root.querySelectorAll)return;
-  hydrateDyn(root);
-  for(const w of root.querySelectorAll('.dynsky-w,.dynterr-w')){
-    const sc=w.querySelector('.dynsky,.dynterr');if(!sc)continue;
-    const ov=sc.scrollWidth>sc.clientWidth+4;
-    w.classList.toggle('has-swipe',ov);
-    if(ov&&sc.classList.contains('dynsky'))sc.scrollLeft=sc.scrollWidth;
-  }
-}
+// what the dagger, the arrows, the horn, the ribbons and the lanterns are for
+function markPlaque(k){const M=OAKART.marksOf(),yr=x=>x.died!=null?`, ${yearOf(x.died)}`:'',few=(L,f)=>L.slice(-5).map(f).join('<br>')+(L.length>5?`<br>And ${numW(L.length-5)} before them.`:''),
+  one=x=>`<b>${x.name}</b>: ${(KINCAUSE[x.cause]||'Died').toLowerCase()}${yr(x)}`;
+  const [t,s,h]=k==='wed'?['Wedding ribbons','One is tied for every match, good or otherwise',few(M.wed,([a,b])=>`<b>${firstName(a)}</b> and <b>${firstName(b)}</b>`)]
+    :k==='lost'?['Lanterns at the roots','Lit for the family who never sat in the high seat',few(M.lost,one)]
+    :['The marks on the trunk','The oak remembers, even when the family would rather not',[M.mur.length?'<i>The dagger</i><br>'+few(M.mur,one):'',M.bat.length?`<i>The arrow${M.bat.length>1?'s':''}</i><br>`+few(M.bat,one):'',M.hunt.length?'<i>The hunting horn</i><br>'+few(M.hunt,one):''].filter(Boolean).join('<br>')];
+  return h?`<div class="dynplaque"><div class="dynph"><div><b>${t}</b><small>${s}</small></div><button class="dynpx" data-act="dyntap-close" aria-label="Close">×</button></div><p class="dynls">${h}</p></div>`:''}
+// a wooden sign on two ropes under the oak's frame: a way on to another page (his pick "B, hanging signs", 2026-12-31; only here)
+function oakSign(act,t,s,tilt){const K='#2d1a0e',R=[22,142],rope=(c,w,d)=>`<path d="${R.map(x=>`M${x} -1V20`).join('')}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/>`;
+  return `<button class="oaksign" ${act} aria-label="${t}, ${s}"><svg viewBox="0 0 164 64" aria-hidden="true"><defs><linearGradient id="oakwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf9a5f"/><stop offset=".55" stop-color="#b98048"/><stop offset="1" stop-color="#9d6935"/></linearGradient></defs>`
+    +`<g transform="rotate(${tilt} 82 0)" fill="none" stroke-linecap="round" stroke-linejoin="round">${rope(K,5)+rope('#dcc08a',2.4,'3 1.6')}<path d="M4 17L50 15.5L114 17.5L161 15.5L163 27L160 38L162 58L98 60L41 58.5L3 60.5L2 44L5 34Z" fill="url(#oakwood)" stroke="${K}" stroke-width="2.6"/>`
+    +`<path d="M7 20L157 19.5" stroke="#e7bd85" stroke-width="2" opacity=".8"/><path d="M4 37.5Q82 39.5 160 37M14 28q14 -3 26 0M118 53q16 3 30 -1M128 26q9 -2 20 0M12 52q10 2 20 0" stroke="#6b421f" stroke-width="1.2" opacity=".55"/>${R.map(x=>`<circle cx="${x}" cy="21" r="3.1" fill="#8b8f96" stroke="${K}" stroke-width="1.5"/>`).join('')}`
+    +`<text class="ot" x="82" y="40">${t}</text><text class="os" x="82" y="53">${s}</text></g></svg></button>`}
 function treeTapHTML(){
   syncKin();const K=kinBook(),all=Object.values(K),seen=new Set();let gens=0;
   const walk=(k,d)=>{if(seen.has(k.id))return;seen.add(k.id);gens=Math.max(gens,d);all.filter(c=>!c.inlaw&&c.parents.includes(k.id)).forEach(c=>walk(c,d+1))};
   all.filter(k=>!k.inlaw&&!k.parents.some(p=>K[p]&&!K[p].inlaw)).forEach(k=>walk(k,1));
   const maudLine=treeTally(K,Math.max(1,gens));
-  return `<div class="start-in tapwrap bookwrap"><div class="unroll fresh"><div class="sheet tree-sheet booktap"><div class="bthead"><span class="btttl">The Line of House ${G.house}</span><button class="btx" data-act="treeclose" aria-label="Close">×</button></div><div class="dyntap-box">${tapestryHTML({embedded:0})}${dynPlaqueHTML()}</div><div class="btfoot"><div class="btbtns"><button class="btbtn pri" data-act="treemode" data-m="tree">Full Tree &amp; Claims ›</button><button class="btbtn" data-act="chron">Chronicle ›</button></div><div class="btmaud"><b>Sister Maud:</b> <i>“${maudLine}”</i></div></div></div></div></div>`;
+  return `<div class="start-in tapwrap bookwrap"><div class="unroll fresh"><div class="sheet tree-sheet booktap"><div class="bthead"><span class="btttl">The Line of House ${G.house}</span><button class="btx" data-act="treeclose" aria-label="Close">×</button></div><div class="oakbox">${OAKART.view()}${dynPlaqueHTML()}</div><div class="btfoot"><div class="oaksigns">${oakSign('data-act="treemode" data-m="tree"','The whole tree','and who has claims',-.9)}${oakSign('data-act="chron"','The Chronicle','how it all happened',1)}</div><div class="vend">${maudPic(34,'smile')}<i>${maudLine}</i></div></div></div></div></div>`;
 }
 function treeHTML(){
   syncKin();const K=kinBook(),all=Object.values(K),seen=new Set(),r=ruler(),line=G.over?[]:succLine(3),tap=!G.over&&!G.modal;let gens=0;
@@ -14135,8 +14058,8 @@ function treeFit(x){const b=$('#tree .ftbox');if(!b||!b.getBoundingClientRect)re
 function treeZoom(on,fx,el){const b=$('#tree .ftbox');treeZ=on?1:0;const t=$('#tree .ftzoom');if(t)t.textContent=on?'Close up':'Whole tree';if(b){b[on?'setAttribute':'removeAttribute']('data-act','treein');b.classList.toggle('ftz',!!on)}
   treeFit(on?null:0);if(!on&&fx!=null&&b)b.scrollLeft=fx*b.scrollWidth-b.clientWidth/2;if(!on&&el&&el.scrollIntoView)el.scrollIntoView({block:'center'})}
 function treeAt(e){const b=$('#tree .ftbox');if(!b||!e)return .5;const r=b.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width,0,1)}
-function redrawTree(){const sc=$('#tree').scrollTop,bx=$('#tree .ftbox'),sx=bx?bx.scrollLeft:null;const html=(treeMode==='tree'?treeHTML():treeTapHTML()).replace('unroll fresh','unroll');$('#tree').innerHTML=html;$('#tree').scrollTop=sc;if(treeMode==='tree')treeFit(sx);else dynFit($('#tree'))}
-function openTree(mode){if(!G)return;auPlay('scroll');treeSpeed=speed;setSpeed(0);treeZ=0;treeMode=mode==='tree'?'tree':'tap';dynSel=null;if(treeMode==='tree')tally1('tree-branches');else tally1('tree-open');$('#tree').innerHTML=treeMode==='tree'?treeHTML():treeTapHTML();$('#tree').hidden=false;$('#tree').scrollTop=0;if(treeMode==='tree')treeFit();else dynFit($('#tree'));
+function redrawTree(){const sc=$('#tree').scrollTop,bx=$('#tree .ftbox'),sx=bx?bx.scrollLeft:null;const html=(treeMode==='tree'?treeHTML():treeTapHTML()).replace('unroll fresh','unroll');$('#tree').innerHTML=html;$('#tree').scrollTop=sc;if(treeMode==='tree')treeFit(sx)}
+function openTree(mode){if(!G)return;auPlay('scroll');treeSpeed=speed;setSpeed(0);treeZ=0;treeMode=mode==='tree'?'tree':'tap';dynSel=null;if(treeMode==='tree')tally1('tree-branches');else{tally1('tree-open');oakSeen()}$('#tree').innerHTML=treeMode==='tree'?treeHTML():treeTapHTML();$('#tree').hidden=false;$('#tree').scrollTop=0;if(treeMode==='tree')treeFit();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!$('#tree').hidden&&treeMode==='tree'&&$('#tree .ftbox'))treeFit(treeZ?null:$('#tree .ftbox').scrollLeft)})}
 function closeTree(){treeOpen=null;dynSel=null;treeZ=0;$('#tree').hidden=true;$('#tree').innerHTML='';if(G&&!G.over&&!G.modal)setSpeed(treeSpeed)}
 /* ---------- achievements ---------- */
@@ -17220,7 +17143,7 @@ function makeHold(house,diff,f,sig){
   syncKin();reign();
   retarget();
   G.settlers.forEach(s=>{s.x=s.tx;s.y=s.ty});
-  G.snaps=[Object.assign(holdSnap(),{f0:1})];
+  oakPlant();G.snaps=[Object.assign(holdSnap(),{f0:1})];
 }
 
 /* Contents of 09-scheme.js: Intrigue: spies, the Spymaster, agents, schemes and secrets, neighbours doing it back, the dark side and plots at home.
@@ -18961,7 +18884,196 @@ function askLand(l,o){const c=G.crew&&G.crew.lid===l.id?G.crew.k:null,L=c?cast(2
 function landSvg(l,bare,o){const [u,k]=askLand(l,o),T=l.ttl&&clTown(l);return `<svg class="${bare?'':'lpicb'}" viewBox="0 0 360 170" role="img" aria-label="${l.nm}">${img(k,u,170)}${T?banSig(240,88,14)+`<g transform="translate(180 17)"><path d="M-118 -11 H118 L110 0 L118 11 H-118 L-110 0Z" fill="#f3e6c4" stroke="#8a6a3a"/><text y="4" text-anchor="middle" font-size="12" font-family="serif" font-style="italic" fill="#5a3a20">${T[0].toUpperCase()+T.slice(1)}</text></g>`:''}</svg>`}
 // the pictures the House tab opens with, made while nothing is happening
 const ready=l=>{if(!ruler())return;for(const k of ['crown','laws','heir','legacy','set',...(councillor('steward')||councillor('marshal')||councillor('chaplain')||councillor('spymaster')?['council']:[]),...((G.prison||[]).length?['cellar']:[]),...(G.crus?['crus']:[]),'phouse','pcru','pplot','pstore','pfolk'])ask(k,{ahead:1});if(l)askLand(l,{ahead:1})};
-return {svg,landSvg,ready,SCENES,NEEDS,OVER,cast,goose,cask,founder}})();
+return {svg,landSvg,ready,SCENES,NEEDS,OVER,cast,goose,cask,founder,look,asAt}})();
+/* Contents of 10-oak.js: the Family Oak (his picks, 2026-12-30 and 31: "yes, mock up the code-drawn tree", "Add its history", "The dagger", "B, it grows", "Glow and Maud's tip"; looks only: nothing here throws the game's dice).
+   The ruling family in an oak, painted with the event cards' kit (CARDART.kit) and the real folk, a piece at a time in HOLDART's queue (04-valley.js). It took the place of the painted tapestry.
+   - OAKART: the brushes (leaves, limb, sun, cloud, ghost, dangle, flower, acorn, squirrel, cat, margin), its history (dagger, arrow, horn, bow, lantern, crown, heart, nest, scorch),
+     lay (who sits where, every ribbon and every tap: no canvas needed, so a tap always meets what is painted), paint (the painter), view (the picture, its words and its buttons), marksOf (who each mark is for), ready (made before it is asked for)
+   - how tall it stands: oakStage (04-art.js, by the highest rank the house has held: the same for this screen and the oak on the map)
+   - news: oakSig, oakNews (something to see since it was last opened: the oak on the map glows), oakSeen
+   The oak on the map: oakPlant, oakAt, oakHit (04-art.js), oakGlow, mzOak (05-life.js), its picture KIT.oakItem (04-kit.js). More: docs/screens.md The Family Oak. Names: docs/where.md. */
+const OAKART=(()=>{
+const S={W:360,H:530,Z:2.6},{W,H}=S,CX=180,GY=482,M=19,X=CARDART.kit,{sm,el,mix,box,sky,hills,turf,road,homeAt,tree}=X;
+const ink=(q,f)=>X.inkOn(q,b=>f({c:b.c,...FOLK.brush(b.c,q.Z,1,0,W/2,[-90,-90,540,720])}));
+/* ---- the brushes ---- */
+const R=n=>{const v=Math.sin(n*127.1+31.7)*43758.5;return v-Math.floor(v)};
+const LEAF=[['#3d7034','#8cc05c','#6aa84a','#52913f','#437d38'],['#35662f','#7db552','#5f9c43','#4a873a','#3c7333'],['#94501f','#f0b84a','#de8f34','#c86f2a','#a9552a']];
+const leaves=(b,si,n,cx,cy,rx,ry,seed)=>{const k=LEAF[si];if(!k)return;for(let i=0;i<n/3;i++){const a=R(i+seed)*6.283,d=Math.sqrt(R(i+seed+50));b.piece(el(cx+Math.cos(a)*d*rx,cy+Math.sin(a)*d*ry,15,12),k[0],{sh:0,e:0,d:.01,w:400})}
+  for(let i=0;i<n*4;i++){const a=R(i*1.7+seed)*6.283,d=Math.sqrt(R(i*2.3+seed+50))*1.08,x=cx+Math.cos(a)*d*rx,y=cy+Math.sin(a)*d*ry,h=(y-cy)/ry+(x-cx)/rx*.35+R(i+seed+5)*.9-.45;b.c.fillStyle=si===0&&i%9===4?'#f7d3dc':h<-.45?k[1]:h<.1?k[2]:h<.6?k[3]:k[4];b.c.save();b.c.translate(x,y);b.c.rotate(R(i+seed+9)*3);b.c.fill(el(0,0,3.9+R(i+3)*1.8,2.5));b.c.restore()}};
+const limb=(b,x,y,X,Y,w,n,sd)=>{const mx=(x+X)/2+(R(sd)-.5)*5,my=(y+Y)/2;b.soft([[x,y],[mx,my],[X,Y]],'#5d4130',w,1);b.soft([[x-w*.2,y],[mx-w*.25,my-.4],[X-w*.2,Y]],n>1?'#8a6748':'#f4f8fa',w*.34,.9);if(n)for(const d of [-1,1]){const a=Math.atan2(Y-y,X-x)+d*(.42+R(sd+d)*.3),l=Math.hypot(X-x,Y-y)*(.62+R(sd+d*2)*.16);limb(b,X,Y,X+Math.cos(a)*l,Y+Math.sin(a)*l,w*.62,n-1,sd+d*3+7)}};
+const goose=HOUSEART.goose,BARK='#7a4f2c',BD='#4a2c16';
+const lit=(g,x,y,r,c,a)=>{const w=g.createRadialGradient(x,y,0,x,y,r);w.addColorStop(0,`rgba(${c},${a})`);w.addColorStop(1,`rgba(${c},0)`);g.fillStyle=w;g.fillRect(x-r,y-r,2*r,2*r)};
+// the storybook sun, rays and a sleepy face
+const sun=(q,x,y,r)=>ink(q,b=>{for(let i=0;i<16;i++){const a=i*Math.PI/8,l=i%2?1.75:1.45,w=.17;b.piece(sm([[x+Math.cos(a-w)*r,y+Math.sin(a-w)*r,1],[x+Math.cos(a)*r*l,y+Math.sin(a)*r*l,1],[x+Math.cos(a+w)*r,y+Math.sin(a+w)*r,1]]),i%2?'#e9b93a':'#f6d874',{w:r*2,x,sh:0,e:.4})}b.piece(el(x,y,r),'#f8d765',{w:r,x,d:.16});for(const d of [-1,1])b.soft([[x+d*r*.5,y-r*.08],[x+d*r*.32,y+r*.06],[x+d*r*.14,y-r*.08]],'#8a5a1c',1.1,1);b.soft([[x-r*.3,y+r*.38],[x,y+r*.52],[x+r*.3,y+r*.38]],'#8a5a1c',1.1,1)});
+// a cloud someone leans on: its flat top at y
+const cloud=(b,x,y,w,k)=>{const P=[[-.36,11,.15,9],[-.2,5,.17,10],[.02,8,.2,11],[.22,4,.17,10],[.38,11,.14,8.5],[-.16,15,.2,8],[.16,15,.22,8]];for(const [a,c,p,h] of P)b.soft(el(x+a*w,y+c,p*w,h),mix(k,'#39425a',.62),1.7,1);for(const [a,c,p,h] of P){b.c.fillStyle=mix(k,'#6f7c96',.3);b.c.fill(el(x+a*w,y+c,p*w,h))}for(const [a,c,p,h] of P){b.c.fillStyle=k;b.c.fill(el(x+a*w-1,y+c-2,p*w*.93,h*.84))}b.soft([[x-w*.32,y+9],[x-w*.22,y+4],[x-w*.1,y+8]],mix(k,'#39425a',.4),1,.7);b.soft([[x+w*.1,y+8],[x+w*.2,y+3],[x+w*.32,y+8]],mix(k,'#39425a',.4),1,.7)};
+const person=(q,s,x,y,k,o)=>s&&CARDART.folk(q,x,y,k,s,{f:1,fr:true,hold:'stand',mood:84,glad:1,...o});
+const ghost=(q,s,x,y,k)=>{const rr=FOLK.guise(s,50),kk=k*rr.k/.91,p=FOLK.figure(s,{pose:'idle',f:1,face:1,fr:true,st:null,sg:null,w:0,plain:1,mood:50,k:rr.k,hold:'stand',dead:1,z:Math.min(9,q.Z*kk)}),c=p.cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(176,182,196,.34)';c.fillRect(0,0,p.cv.width,p.cv.height);q.g.drawImage(p.cv,x+p.x*kk,y+p.y*kk,p.w*kk,p.h*kk)};
+const SKYX={1:[[92,0]],2:[[80,0],[280,0]],3:[[74,16],[180,-4],[286,16]],4:[[58,24],[140,-4],[220,-4],[302,24]]};
+// seats in the great oak's own measure (foot of the trunk at 180,432); the smaller oak is the same one, scaled
+const OAK={2:{s:1.08,k:2.25,pair:[[154,206],[206,206]],bough:[[66,229],[294,229],[96,327],[258,328]],swing:[306,394],grass:[[50,464],[101,466]]},
+ 1:{s:.86,k:2.2,pair:[[150,206],[210,206]],bough:[[62,230],[298,230]],swing:null,grass:[[54,466],[306,466],[108,472],[252,472]]}};
+// legs in hose and boots, hanging over the bough from a seat at x,y
+const dangle=({piece},x,y,k,c)=>{for(const d of [-1,1]){const X=x+d*2.7*k,f=d*.5*k;piece(sm([[X-1.5*k,y-3*k,1],[X+1.5*k,y-3*k,1],[X+1.2*k+f,y+4.6*k],[X-1.2*k+f,y+4.6*k]]),c,{w:2*k,x:X});piece(sm([[X-1.5*k+f,y+3.4*k,1],[X+1.5*k+f,y+3.4*k,1],[X+(1.7+d*.9)*k+f,y+6.6*k],[X+(-1.7+d*.9)*k+f,y+6.6*k]]),'#5d3a22',{w:2*k,x:X})}};
+const flower=(b,x,y,r,k,m)=>{for(let i=0;i<5;i++){const a=i/5*6.283-1.57;b.piece(el(x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6,r*.52),k,{w:r,x,e:.45,sh:0})}b.piece(el(x,y,r*.38),m||'#f0cf62',{w:2,x,e:.35,sh:0})};
+const acorn=(b,x,y,s,gd)=>{b.piece(sm([[x-2*s,y],[x+2*s,y],[x+1.6*s,y+3*s],[x,y+5*s,1],[x-1.6*s,y+3*s]]),gd?'#ffd23f':'#c8963e',{w:2*s,x,sh:0});b.piece(sm([[x-2.5*s,y+.6*s],[x-1.6*s,y-1.5*s],[x+1.6*s,y-1.5*s],[x+2.5*s,y+.6*s]]),'#7d5432',{w:2*s,x,sh:0});b.soft([[x,y-1.5*s],[x+.6*s,y-3.4*s]],'#5d4130',.9*s,1)};
+const shroom=(b,x,y,s)=>{b.piece(sm([[x-1.8*s,y,1],[x-1.2*s,y-6*s],[x+1.2*s,y-6*s],[x+1.8*s,y,1]]),'#f1e6cc',{w:2*s,x});b.piece(sm([[x-5.5*s,y-5*s,1],[x-4*s,y-9*s],[x,y-11*s],[x+4*s,y-9*s],[x+5.5*s,y-5*s,1]]),'#c03a2c',{w:5*s,x});for(const [a,c] of [[-2.4,-7.4],[.6,-9],[3,-6.8]]){b.c.fillStyle='#f8eeda';b.c.fill(el(x+a*s,y+c*s,.9*s))}};
+const squirrel=(b,x,y,s,f)=>{const {c,piece,soft}=b;c.save();c.translate(x,y);c.scale(s*f,s);piece(sm([[-3,0],[-8,-2],[-10,-9],[-7,-15],[-3,-14],[-4.6,-10],[-3,-5]]),'#a9562a',{w:6,x:-6});piece(sm([[-4,0,1],[-4.4,-5],[-1,-9],[3,-8],[4,-3],[3.4,0,1]]),'#b9652f',{w:5,x:0});piece(el(3,-11,3.2,2.9),'#b9652f',{w:4,x:3});piece(sm([[1,-13,1],[1.4,-16.4,1],[3.4,-13.6,1]]),'#b9652f',{w:2,x:2,sh:0});c.fillStyle='#1c120a';c.fill(el(4,-11.5,.7));soft([[6,-10.4],[6.2,-10.2]],'#5a2a14',1,1);acorn(b,5.4,-6,.62);c.restore()};
+const cat=(b,x,y,s)=>{const {c,piece,soft}=b;c.save();c.translate(x,y);c.scale(s,s);soft([[8,-3],[12,1],[11,8],[14,11]],'#d9842f',2.6,1);piece(sm([[-9,0],[-8,-6],[0,-8],[8,-6],[10,0],[0,1.5]]),'#df8d38',{w:9,x:0,in:()=>{for(const a of [-1,3,7])soft([[a,-8],[a+.6,-3]],'#a85a1c',1.1,.8)}});piece(el(-8,-6,4.6,4),'#df8d38',{w:5,x:-8});for(const d of [-1,1])piece(sm([[-8+d*3.6,-8,1],[-8+d*3.4,-12,1],[-8+d*.8,-9.4,1]]),'#df8d38',{w:2,x:-8,sh:0});for(const d of [-1,1])soft([[-8+d*2.6,-6.6],[-8+d*1.7,-6],[-8+d*.8,-6.6]],'#3a2010',.7,1);c.restore()};
+// the margin: cream vellum, a vine in the season's leaves with roses and blue flowers, a band of blue and gold round the picture
+ function margin(q){const {g,si}=q,v=g.createLinearGradient(0,0,W,H);v.addColorStop(0,'#f7ecd0');v.addColorStop(1,'#e9d6a8');g.save();g.beginPath();g.rect(0,0,W,H);g.rect(M,M,W-2*M,H-2*M);g.fillStyle=v;g.fill('evenodd');g.restore();
+ const pq=AIMART.SEA[si],alt=['#2f5f8e','#a8352b'];ink(q,b=>{const run=(L,pt,sd)=>{const n=Math.round(L/46),e=L/n,wave=t=>Math.sin(t/e*Math.PI)*4.2;const P=[];for(let t=0;t<=L;t+=e/4)P.push(pt(t,wave(t)));b.soft(P,'#6f5a26',1.5,1);
+   for(let i=0;i<n*4;i++){const t=(i+.5)*e/4,s=i%2?1:-1,[x,y]=pt(t,wave(t)),[x1,y1]=pt(t+3,wave(t)+s*3.4),a=Math.atan2(y1-y,x1-x);AIMART.leaf(b,x,y,a,8.6+R(i+sd)*2.6,i%7===3?alt[0]:i%7===6?alt[1]:pq[i%2])}
+   for(let i=0;i<n;i++){const t=(i+.5)*e,[x,y]=pt(t,wave(t)*.9);flower(b,x,y,i%2?3.9:4.6,i%2?'#3f6fa8':'#c2382f')}};
+  const c=9.4;for(const y of [1.5,H-M+1.5])b.piece(box(17,y,W-17,y+M-4),'#dcb968',{w:W/2,x:CX,d:.1,e:.7});run(H-36,(t,w)=>[c+w,18+t],3);run(H-36,(t,w)=>[W-c-w,18+t],4);for(const x of [c,W-c])for(const y of [c,H-c])flower(b,x,y,8.4,'#c2382f')});
+ for(const [k,w] of [['#432c1b',5.6],['#d9ab45',4.4],['#2f5596',2.2]]){g.strokeStyle=k;g.lineWidth=w;g.strokeRect(M,M,W-2*M,H-2*M)}g.strokeStyle='#432c1b';g.lineWidth=1.2;g.strokeRect(.6,.6,W-1.2,H-1.2);}
+const crown=(b,x,y,s,an)=>{const {c,piece}=b;c.save();c.translate(x,y);c.rotate(an);c.scale(s,s);piece(sm([[-9,0,1],[-10.4,-11,1],[-5,-5.4,1],[0,-13,1],[5,-5.4,1],[10.4,-11,1],[9,0,1]]),'#ecc04a',{w:10,x:0});for(const [X,k] of [[-5,'#2c599d'],[0,'#b8251a'],[5,'#2c599d']]){c.fillStyle=k;c.fill(el(X,-2.6,1.4))}c.restore()};
+// one who died, not a ruler: a small light at the roots
+const lantern=(b,x,y,s)=>{b.soft(el(x,y-15*s,2.4*s,2.2*s),'#4a3a2c',1*s,1);b.piece(box(x-4.2*s,y-12*s,x+4.2*s,y-1.5*s),'#ffdf7e',{w:5*s,x,d:.12,sh:0});b.piece(sm([[x,y-10.5*s,1],[x+1.8*s,y-6*s],[x,y-3*s],[x-1.8*s,y-6*s]]),'#f08a2c',{w:2*s,x,sh:0,e:0});for(const d of [-4.2,0,4.2])b.soft([[x+d*s,y-12*s],[x+d*s,y-1.5*s]],'#5a3c22',.9*s,1);b.piece(sm([[x-5.4*s,y-11.5*s,1],[x-2*s,y-14.5*s,1],[x+2*s,y-14.5*s,1],[x+5.4*s,y-11.5*s,1]]),'#6b4426',{w:5*s,x});b.piece(box(x-5.2*s,y-2*s,x+5.2*s,y+.4*s),'#6b4426',{w:5*s,x})};
+// a wedding ribbon tied on a bough, its knot at x,y
+const bow=(b,x,y,s,k)=>{const d=mix(k,'#2a160e',.28);b.piece(sm([[x-1*s,y,1],[x-5*s,y+9*s],[x-4*s,y+20*s,1],[x-7*s,y+17.5*s,1],[x-9*s,y+20*s,1],[x-8.5*s,y+9*s],[x-3*s,y-1*s,1]]),d,{w:5*s,x:x-5*s});b.piece(sm([[x+1*s,y,1],[x+4*s,y+10*s],[x+3*s,y+23*s,1],[x+6*s,y+20.5*s,1],[x+8.5*s,y+23*s,1],[x+8*s,y+10*s],[x+3*s,y-1*s,1]]),k,{w:5*s,x:x+5*s});for(const q of [-1,1])b.piece(sm([[x,y,1],[x+q*5*s,y-5.5*s],[x+q*10*s,y-4*s],[x+q*9.5*s,y+2.5*s],[x+q*4*s,y+2.5*s]]),k,{w:6*s,x:x+q*5*s});b.piece(el(x,y-.4*s,2.5*s,2.7*s),d,{w:3*s,x})};
+const arrow=(b,x,y,s,an)=>{const {c,piece,soft}=b;c.save();c.translate(x,y);c.rotate(an);c.scale(s,s);soft([[-2,0],[23,0]],'#c9a368',1.9,1);for(const d of [-1,1])piece(sm([[15,0,1],[19,d*4.2,1],[26,d*4.2,1],[23,0,1]]),d>0?'#b3302a':'#efe4c8',{w:5,x:20,sh:0});piece(el(-1,0,2.4,3.4),'#3a2214',{w:3,x:-1,sh:0,e:.3});c.restore()};
+const horn=(b,x,y,s)=>{const {c,piece,soft}=b;c.save();c.translate(x,y);c.scale(s,s);soft([[-9,2],[-2,-16],[8,0]],'#7a2a1e',1.3,1);piece(sm([[-12,-1,1],[-10,7],[-2,11],[6,8],[10,1,1],[8,-1,1],[4,4],[-2,5],[-6,2],[-6,-4,1]]),'#efe0bb',{w:11,x:0});soft([[-12.4,-1],[-5.8,-4.2]],'#d9a93c',2.4,1);soft([[7.5,-1],[10.4,1]],'#d9a93c',1.9,1);c.restore()};
+// a murdered ruler: the dagger, still in the trunk (his pick, 2026-12-30)
+const dagger=b=>{const {c,piece,soft}=b;c.save();c.translate(190,318);c.rotate(-.34);c.scale(1.1,1.1);piece(el(0,2,6.5,2.8),'#2f1a10',{w:6,x:0,sh:0,e:.2});piece(sm([[-3.6,-19,1],[3.6,-19,1],[2.9,2.5,1],[-2.9,2.5,1]]),'#cfd6de',{w:4,x:0,d:.3});soft([[0,-18],[0,1]],'#8b96a3',.9,1);piece(sm([[-10.5,-20.5,1],[-9,-23.5],[0,-22.8],[9,-23.5],[10.5,-20.5,1],[0,-18.5]]),'#d9a93c',{w:10,x:0});piece(box(-2.7,-36,2.7,-22.5),'#7a1f18',{w:3,x:0});for(const y of [-33,-29.5,-26])soft([[-2.7,y],[2.7,y-1.5]],'#d9a93c',.9,1);piece(el(0,-38.5,4,4),'#d9a93c',{w:4,x:0});piece(el(0,-38.5,1.7,1.7),'#b8251a',{w:2,x:0,sh:0});c.restore()};
+const heart=(b,x,y,s,t,F)=>{const P=sm([[x,y+9*s,1],[x-10*s,y-1*s],[x-8*s,y-9*s],[x-3*s,y-9.5*s],[x,y-5.5*s,1],[x+3*s,y-9.5*s],[x+8*s,y-9*s],[x+10*s,y-1*s]]);b.soft(P,'#3a2010',2.1*s,.9);b.c.save();b.c.translate(.7,.8);b.soft(P,'#d2a268',.8*s,.9);b.c.restore();b.c.fillStyle='#f0cf98';b.c.textAlign='center';b.c.font=`700 ${7.6*s}px ${F}`;b.c.fillText(t,x,y+1.6*s)};
+// all in the great oak's own measure
+ function marks(b,h,r,sp,F){const K=['#c8342c','#2f62a8','#e0a52e','#5f8f3e','#8a4a94'];
+ if(h.mur.length)dagger(b);h.bat.slice(0,3).forEach((k,i)=>arrow(b,207+i%2*1.5,288+i*13,1,-.42+i*.16));if(h.hunt.length)horn(b,138,284,1);
+ [[124,243],[240,268],[102,255],[140,350],[222,350]].slice(0,h.wed.length).forEach(([x,y],i)=>bow(b,x,y,1.05,K[i]));if(sp)heart(b,186,416,1,firstName(r)[0]+'+'+firstName(sp)[0],F)}
+// little ones in a nest, its rim's middle at x,y
+ function nest(q,x,y,L,k,si){const n=L.length,w=9+n*8.5;ink(q,b=>b.piece(el(x,y+1,w,5),'#5d4130',{w,x}));L.forEach((s,i)=>person(q,s,x+(i-(n-1)/2)*16.5,y+(isChild(s)&&age(s)<6?8:14)*k*.8,k*(age(s)<6?1:.92),{mood:92,hold:'stand',f:i<n/2?1:-1}));
+ ink(q,b=>{b.piece(sm([[x-w-2,y,1],[x-w*.5,y+3],[x,y+4],[x+w*.5,y+3],[x+w+2,y,1],[x+w*.8,y+10],[x+w*.3,y+14.5],[x-w*.3,y+14.5],[x-w*.8,y+10]]),'#a47a42',{w,x,in:()=>{for(let i=0;i<n*9+6;i++){const X=x-w+R(i+x)*2*w,Y=y+2+R(i+40)*11;b.soft([[X-5,Y+R(i)*3],[X,Y-1],[X+6,Y+R(i+9)*3]],i%3?'#6b4a26':'#d6b072',.9,.85)}}});const pq=AIMART.SEA[si];for(const d of [-1,1]){AIMART.leaf(b,x+d*(w-1),y+5,d>0?-.5:3.64,9,pq[0]);AIMART.leaf(b,x+d*(w-3),y+9,d>0?.5:2.64,8,pq[1])}})}
+// singed off the tree: a smoking hole, a crooked crown, and somebody still in there
+ function scorch(b,x,y,sd){const ring=(r,j)=>sm(Array.from({length:18},(_,i)=>{const a=i/18*6.283,q=r+(R(i*3+sd)-.5)*j;return [x+Math.cos(a)*q*1.06,y+Math.sin(a)*q,i%2]}));b.c.save();b.c.globalAlpha=.4;b.c.fillStyle='#6b3a1c';b.c.fill(ring(32,9));b.c.restore();b.piece(ring(27,8),'#8a4a1e',{w:26,x,sh:0,e:0});b.piece(ring(24.5,8),'#f08a2c',{w:60,x,sh:0,e:0,d:.05});b.piece(ring(22.5,7),'#1c120e',{w:60,x,sh:0,e:0,d:.02});
+ for(const d of [-1,1]){b.c.fillStyle='#fff6dc';b.c.fill(el(x+d*6.4,y+1,4.3,4.9));b.c.fillStyle='#1c120a';b.c.fill(el(x+d*6.4+1.5,y+2,2));b.soft([[x+d*10.5,y-6.5],[x+d*3,y-5]],'#d9a070',1.5,1)}crown(b,x-3,y-19,1.55,-.3);
+ for(const [X,Y,s] of [[x+17,y-22,1],[x+25,y-14,.7]])b.soft([[X,Y],[X+4*s,Y-6*s],[X-2*s,Y-12*s],[X+4*s,Y-19*s]],'#8d8a92',2.2*s,.7)}
+// the ribbon a name is written on (the words lie over the painting, in svg), its top at y
+ function ribbon(b,{x,y,c,hw}){const w=hw-8.5,h=c==='roy'?24:22.5,k=c==='roy'?'#f6d98a':c==='hr'?'#f3c3b0':c==='bad'?'#cfc6cc':c==='burnt'?'#c9a67c':'#f8ecca',d=mix(k,'#7a4a22',.42);
+ for(const s of [-1,1]){b.piece(sm([[x+s*(w-5),y+4.5,1],[x+s*(w+8),y+5.5,1],[x+s*(w+4),y+4.5+h*.45,1],[x+s*(w+8.5),y+h+4,1],[x+s*(w-5),y+h+2,1]]),d,{w:8,x:x+s*w});b.piece(sm([[x+s*(w-5),y+h,1],[x+s*w,y+h-.5,1],[x+s*(w-5),y+h+3,1]]),mix(k,'#3a1e0e',.7),{w:3,x:x+s*w,sh:0})}
+  b.piece(sm([[x-w,y+1.5,1],[x-w*.5,y-.2],[x,y-.8],[x+w*.5,y-.2],[x+w,y+1.5,1],[x+w,y+h,1],[x+w*.5,y+h-1.7],[x,y+h-2.3],[x-w*.5,y+h-1.7],[x-w,y+h,1]]),k,{w,x,d:.14,e:.7})}
+const DO=[{hold:'wave'},{hold:'cheer'},{hold:'mug',mug:1},{hold:'stand'},{hold:'wave'}],doing=(s,i)=>isChild(s)&&i%5===2?DO[0]:DO[i%5];
+/* ---- who sits where: worked out without a canvas ---- */
+const fam=n=>{try{return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'serif'}catch(e){return 'serif'}};
+// how wide some words are; kept, and measured again once the lettering has loaded
+let RULE=null;const WID=new Map(),wide1=(t,z,f)=>{const k=t+'|'+z+f;if(!WID.has(k)){if(WID.size>400)WID.clear();WID.set(k,wide0(t,z,f))}return WID.get(k)},wide0=(t,z,f)=>{let w=0;try{RULE=RULE||document.createElement('canvas').getContext('2d');RULE.font=`${f} ${z}px ${fam(f==='700'?'--f-head':'--f-body')}`;w=RULE.measureText(t).width}catch(e){}return w>0?w:t.length*z*.5};
+try{document.fonts.addEventListener('loadingdone',()=>WID.clear())}catch(e){}
+// who each mark on the oak is for, out of the kin book
+ function marksOf(){const K=kinBook(),A=Object.values(K),pairs=new Map();for(const k of A)for(const i of k.sp||[])if(K[i])pairs.set([k.id,i].sort((a,b)=>a-b).join(),[k,K[i]]);
+  return {wed:[...pairs.values()],mur:A.filter(k=>k.ruled&&k.cause==='murder'),bat:A.filter(k=>['war','raid','crusade'].includes(k.cause)),hunt:A.filter(k=>k.cause==='hunt'),lost:A.filter(k=>k.died!=null&&!k.ruled)}}
+ function lay(){
+  const st=oakStage(),si=seasonIdx(),r=ruler()||null,K=kinBook(),mk=marksOf(),past=Object.values(K).filter(k=>k.ruled&&(!r||k.id!==r.id)).sort((a,b)=>(a.rf||a.born||0)-(b.rf||b.born||0)),all=[];
+  if(G.inh)all.push({anc:1,id:'anc',name:G.inh.anc,ep:G.inh.nick||'',sex:G.inh.ax||'m',lk:hhash((G.seed||1)+'anc'+G.inh.anc)%30});all.push(...past);
+  const T=st?OAK[st].s:1,m=([x,y])=>[CX+(x-CX)*T,GY+(y-432)*T],tags=[],seats=[],hits=[],nests=[];
+  const plate=(x,y,n,t,c,o)=>{const hw=Math.round(Math.max(wide1(n,c==='roy'?11.4:10.4,'700'),wide1(t,8.8,'italic 600'))/2+14.5),g={x,y,n,t,c:c||'',hw,...o};tags.push(g);return g};
+  /* the rulers before, on their clouds */
+  const SK=all.slice(-4),sk=(SKYX[SK.length]||[]).map(([x,y0],i)=>{const k=SK[i],bad=!!k.anc||BADEP.includes(k.ep),good=!bad&&GOODEP.includes(k.ep),out=k.how==='cast'||k.how==='deposed',y=94+y0;
+    const a=k.anc?56:clamp(Math.floor(((k.died!=null?k.died:k.rt!=null?k.rt:G.day)-k.born)/DPY),18,78),yrs=k.anc?k.ep||'The squanderer':k.rf!=null&&k.rt!=null?`${yearOf(k.rf)}–${yearOf(k.rt)}`:k.ep||'Ruled before';
+    const g=plate(x,y+(out?12:19),firstName(k),out?'Thrown out':yrs,out?'burnt':bad?'bad':'');hits.push({act:k.anc?'dyntap-anc':'dyntap-past',id:k.anc?null:k.id,sel:k.id,x:x-34,y:y-60,w:68,h:82,tag:g,say:`${firstName(k)}${k.ep&&k.ep!==yrs?' '+k.ep:''}, ${out?'thrown out':yrs}`});
+    return {k,x,y,bad,good,out,a}});
+  /* the living */
+  const title=r?RANKS[G.rank||0][r.sex==='f'?'tf':'tm']:'',sp=r&&byId(r.spouse)||null,hr=r&&(heirOf(r)||bloodHeir(r))||null,kin=r?[...new Set([hr,...livingKids(r).sort((a,b)=>a.born-b.born)])].filter(s=>s&&s!==sp&&s!==r):[];
+  const role=s=>s===hr?'Heir':age(s)<1?'Babe':String(age(s)),cls=s=>s===r?'roy':s===hr?'hr':'';
+  // someone in their place: their box is from the top of the head to the foot of their ribbon
+  const sit=(s,x,y,k,t,o)=>{const R=FOLK.guise(s,50),kk=k*R.k/.91,top=y+R.hy*kk-(o.sit?0:10)*kk,f={s,x,y,k,...o};seats.push(f);f.tag=o.tag||plate(x+(o.dx||0),o.ty,firstName(s),t,cls(s));const hw=Math.max(22,8*kk);hits.push({act:'dyntap-live',id:s.id,x:x-hw,y:top,w:hw*2,h:y-top,tag:o.tag?null:f.tag,say:`${firstName(s)}, ${t}`});return f};
+  const on=(s,[x,y],i,k,t,dx)=>{const q=k*(isChild(s)?1.08:1);return sit(s,x,y,q,t,{i,sit:1,dx,ty:y+q*(isChild(s)?4.3:5.9)+1})};
+  let swing=null,babes=null,left=0;const KK=st?OAK[st].k:0;
+  if(r&&st){const B=OAK[st],[pa,pb]=B.pair.map(m),Y=kin.slice(),bb=st===2?Y.filter(s=>age(s)<2&&s!==hr).slice(0,2):[];bb.forEach(s=>Y.splice(Y.indexOf(s),1));
+    const sw=B.swing&&Y.filter(s=>isChild(s)&&s!==hr).pop();if(sw)Y.splice(Y.indexOf(sw),1);const tots=Y.filter(s=>s!==hr&&age(s)<4),up=Y.filter(s=>!tots.includes(s)),Q=up.slice(0,B.bough.length),rest=up.slice(Q.length).concat(tots),gr=rest.slice(0,B.grass.length);left=rest.length-gr.length;
+    if(sp){on(sp,pb,1,KK,'Consort',12);on(r,pa,0,KK*1.06,title,-12)}else on(r,[CX,pa[1]],0,KK*1.12,title);
+    Q.forEach((s,i)=>on(s,m(B.bough[i]),i+2,KK*.96,role(s)));
+    if(bb.length){const [x,y]=m([262,243]),g=plate(x-2,y+13,bb.map(firstName).join(' & '),bb.length>1?'Babes':'Babe');babes={x,y,L:bb};bb.forEach((s,i)=>hits.push({act:'dyntap-live',id:s.id,x:x+(i-bb.length/2)*22,y:y-24,w:22,h:38,tag:bb.length>1?null:g,say:`${firstName(s)}, Babe`}))}
+    if(sw){swing=B.swing;on(sw,[swing[0],swing[1]+45],1,KK,role(sw))}
+    gr.forEach((s,i)=>{const [x,y]=B.grass[i];sit(s,x,y,isChild(s)?2.3:2.15,role(s),{i:i+1,ty:y+3})})}
+  else if(r){const xs=[108,268,54,322],put=(s,x,k,o,t)=>sit(s,x,472,k,t,{i:0,o,ty:475});if(sp)put(sp,xs[1],3.3,{f:-1,hold:'wave'},'Consort');put(r,xs[0],3.6,{hold:'item',thing:'bucket',load:'bucket',full:1},title);
+    kin.slice(0,2).forEach((s,i)=>put(s,xs[2+i],isChild(s)?3:2.9,{f:i?-1:1,...doing(s,i+1)},role(s)));left=Math.max(0,kin.length-2)}
+  else plate(CX,st?m([CX,206])[1]:470,'The high seat','stands empty','bad');
+  // grandchildren, in a nest in their parent's lap
+  for(const f of seats){if(f.s===r||f.s===sp)continue;const L=livingKids(f.s).sort((a,b)=>a.born-b.born);if(L.length)nests.push({tag:f.tag,L:L.slice(0,3),n:L.length-3})}
+  // names never cross: kept on the page, then pushed apart
+  {const L=tags.slice().sort((a,b)=>a.x-b.x),pg=()=>{for(const t of L)t.x=clamp(t.x,t.hw+4,W-t.hw-4)};pg();for(let n=0;n<6;n++,pg())for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j],o=a.x+a.hw+1-(b.x-b.hw);if(o>0&&Math.abs(a.y-b.y)<24){const l=Math.min(o/2,Math.max(0,a.x-a.hw-4));a.x-=l;b.x+=o-l}}}
+  /* what the marks tell, under the people (who are tapped first) */
+  const mh=[],mark=(k,x,y,w,h,say)=>{const [a,b]=m([x,y]);mh.push({act:'dyntap-mark',k,sel:'m:'+k,x:a,y:b,w:w*T,h:h*T,say})};
+  if(st){if(mk.mur.length||mk.bat.length||mk.hunt.length)mark('scar',122,262,116,82,'The marks on the trunk');if(mk.wed.length)mark('wed',100,238,62,46,'The wedding ribbons');if(mk.lost.length){mh.push({act:'dyntap-mark',k:'lost',sel:'m:lost',x:112,y:464,w:146,h:44,say:'The lanterns at the roots'})}}
+  return {st,si,r,sp,hr,sk,tags,seats,hits:mh.concat(hits),nests,swing,babes,mk,left,T}}
+const keyOf=p=>{const lk=HOUSEART.look;return 'oak'+hhash(JSON.stringify([p.st,p.si,G.seed,houseCol(),G.rank|0,hpSeat(),G.built.cathedral?2:G.built.chapel?1:0,G.golden?1:0,G.lov?1:0,lv('hut'),lv('chapel'),p.sk.map(e=>[e.k.id,e.k.lk,e.k.sex,e.a,e.bad,e.good,e.out,e.k.scar,e.k.eye]),p.seats.map(f=>[lk(f.s),f.x,f.y]),p.babes&&p.babes.L.map(lk),p.nests.map(n=>[n.L.map(lk),n.n]),p.tags.map(t=>[Math.round(t.x),t.hw,t.c]),
+  ['wed','mur','bat','hunt','lost'].map(k=>p.mk[k].length),p.sp?firstName(p.r)[0]+firstName(p.sp)[0]:''])).toString(36)};
+/* ---- the painter: a yield between pieces, so nothing holds the game up ---- */
+const note=(k,a)=>HOUSEART.asAt(k.anc?{id:777,lk:k.lk,sex:k.sex}:{id:k.id,lk:k.lk,sex:k.sex,scar:k.scar,eye:k.eye},a,{ruler:true});
+ function* paint(q,p){const {g,si}=q,{st,r,sp,sk,mk,T}=p,m=([x,y])=>[CX+(x-CX)*T,GY+(y-432)*T],atT=f=>ink(q,b=>{b.c.save();b.c.translate(CX,GY);b.c.scale(T,T);b.c.translate(-CX,-432);f(b);b.c.restore()});
+  /* the land, inside the frame */
+  const land=f=>{g.save();g.beginPath();g.rect(M,M,W-2*M,H-2*M);g.clip();f();g.restore()};
+  land(()=>{sky(q);const sl=g.createLinearGradient(0,0,0,q.hz);for(const [t,k] of [[[0,'#6fb0cf'],[.5,'#bfdedd'],[1,'#fbeec2']],[[0,'#4f9cc8'],[.5,'#acd6e0'],[1,'#fdefc0']],[[0,'#c98a5e'],[.45,'#efc182'],[1,'#fdeab4']],[[0,'#7f9cba'],[.5,'#c3d2dc'],[1,'#f7ecd8']]][si])sl.addColorStop(t,k);g.fillStyle=sl;g.fillRect(0,0,W,q.hz);
+    const n=sk.length,SX=n===2?180:st?290:282,SY=n===2?78:n>2?150:92;g.save();g.globalAlpha=.16;g.fillStyle='#fff6cf';for(let i=0;i<12;i++){const a=i*Math.PI/6+.2;g.beginPath();g.moveTo(SX,SY);g.lineTo(SX+Math.cos(a-.09)*520,SY+Math.sin(a-.09)*520);g.lineTo(SX+Math.cos(a+.09)*520,SY+Math.sin(a+.09)*520);g.fill()}g.restore();lit(g,SX,SY,150,'255,244,190',.75);if(n<3)sun(q,SX,SY,23)});yield;
+  land(()=>{const s=HOLDART.SEA[si],y0=q.hz-(st?6:2),z=st?.52:.66;g.save();g.translate(CX-300*z,y0-232*z);g.scale(z,z);g._s=q.Z*z;g.lineJoin='round';VALE.with(77,()=>VALE.part.range(g,s,si));g.restore();g._s=q.Z;const hz=g.createLinearGradient(0,q.hz-60,0,q.hz);hz.addColorStop(0,'rgba(255,246,220,0)');hz.addColorStop(1,'rgba(255,246,220,.6)');g.fillStyle=hz;g.fillRect(0,q.hz-60,W,60);hills(q)});yield;
+  land(()=>{for(const [k,x,h] of [['spruce',28,50],['fir',48,56],['birch',128,38],['oak',232,40],['spruce',314,54],['fir',334,48]])tree(q,k,x,q.hz+5,h*(st?1:1.3));turf(q,q.hz+2);road(q,q.hz+6,st?180:218,st?150:238,7,st?70:60)});yield;
+  land(()=>{homeAt(q,hpSeat(),st?104:98,st?450:424,st?.84:1.2);homeAt(q,G.built.cathedral?'cathedral':G.built.chapel?'chapel':'hut',st?258:282,st?446:418,st?.76:1.05);
+    if(st){const w=g.createRadialGradient(CX,GY,10,CX,GY,150*T);w.addColorStop(0,'rgba(34,44,24,.42)');w.addColorStop(1,'rgba(34,44,24,0)');g.save();g.translate(0,GY*.72);g.scale(1,.28);g.fillStyle=w;g.fillRect(0,GY-200,W,400);g.restore()}});yield;
+  land(()=>{ink(q,b=>{for(let i=0;i<(si===3?0:18);i++){const x=30+R(i+5)*300,y=q.hz+44+R(i+40)*(H-M-q.hz-48);if(st&&Math.abs(x-CX)<56)continue;const k=si===2?['#d98f2c','#b5482a','#e8c25a'][i%3]:['#f4f0e0','#e2688a','#f2c94c','#6f8fd0'][i%4];if(si===2){AIMART.leaf(b,x,y,R(i)*6,5,k);continue}b.soft([[x,y],[x+.6,y-4]],'#4f7a34',.8,1);flower(b,x+.6,y-4.6,1.9,k,'#f6d874')}});
+    // while the house is young: the oak it means to be, a dream in the sky
+    if(!st){g.save();g.strokeStyle='rgba(255,250,226,.95)';g.fillStyle='rgba(255,250,226,.2)';g.lineWidth=1.8;g.lineCap='round';g.setLineDash([.1,5]);g.beginPath();const n=13;for(let i=0;i<n;i++){const a=2.15+i/(n-1)*(6.283-1.16),b=a+(6.283-1.16)/(n-1),e=t=>[190+Math.cos(t)*124,236+Math.sin(t)*74],[x,y]=e(a),[u,v]=e(b);if(!i)g.moveTo(x,y);if(i<n-1)g.quadraticCurveTo((x+u)/2+Math.cos((a+b)/2)*26,(y+v)/2+Math.sin((a+b)/2)*26,u,v)}g.moveTo(122,298);g.quadraticCurveTo(160,318,166,372);g.moveTo(258,298);g.quadraticCurveTo(222,318,214,372);g.moveTo(150,262);g.quadraticCurveTo(182,284,190,318);g.quadraticCurveTo(198,284,232,262);g.stroke();g.restore();ink(q,b=>{for(const [x,y,s] of [[196,86,1],[214,74,.8],[172,98,.7]])b.soft([[x-8*s,y-3*s],[x-3*s,y-5*s],[x,y],[x+3*s,y-5*s],[x+8*s,y-3*s]],'#4a4450',1.5*s,1)})}});yield;
+  margin(q);yield;
+  /* the oak, its crown and boughs reaching out over the frame */
+  if(st){atT(b=>{for(const [n,x,y,w,h] of [[30,92,174,58,34],[30,268,174,58,34],[34,136,144,60,32],[34,224,144,60,32],[38,180,160,70,38],[26,180,126,56,22],[22,46,204,26,24],[22,314,204,26,24],[13,64,300,30,15],[13,296,300,30,15]])leaves(b,si,n,x,y,w,h,x*3+y);
+    if(G.golden&&si<3)for(let i=0;i<90;i++){const t=R(i+3)*6.283,d=Math.sqrt(R(i+61)),x=180+Math.cos(t)*d*132,y=164+Math.sin(t)*d*48;b.c.save();b.c.translate(x,y);b.c.rotate(R(i)*3);b.c.fillStyle=i%3?'#f9d64f':'#fff0a0';b.c.fill(el(0,0,4.6,2.7));b.c.restore()}
+    if(si===3)for(const [x,y,d,h,w] of [[42,224,-.25,52,4],[86,226,.1,66,5],[126,206,-.25,80,6],[166,186,-.1,86,7],[198,186,.14,84,7],[236,206,.25,78,6],[276,226,-.05,66,5],[318,224,.25,50,4],[62,322,-.3,34,3],[298,322,.3,34,3]])limb(b,x,y,x+d*h,y-h*.55,w,3,x+y)});yield;
+   atT(b=>{const bark=(P,w)=>b.piece(sm(P),BARK,{w:w||70,x:CX-10});
+    for(const d of [-1,1]){const k=p=>p.map(([x,y,z])=>z?[CX+d*x,y,z]:[CX+d*x,y]);
+     bark(k([[10,304],[34,276],[60,252],[88,250],[112,236],[140,236],[170,222,1],[171,228,1],[142,246],[116,248],[92,264],[66,270],[44,296],[16,330]]));bark(k([[96,243],[108,230],[116,214,1],[120,216,1],[116,234],[112,244]]),30);
+     bark(k([[10,376],[36,346],[62,342],[86,330],[132,321,1],[134,327,1],[90,343],[66,355],[44,366],[12,402]]));bark(k([[74,338],[84,322],[96,312,1],[99,315,1],[90,328],[86,338]]),24)}
+    // trunk and roots
+    b.piece(sm([[96,450,1],[124,441],[146,424],[155,398],[151,368],[159,336],[154,300],[146,262],[134,232],[112,206],[96,190,1],[102,185,1],[128,202],[150,214],[166,208],[168,180],[160,152,1],[170,149,1],[183,182],[190,206],[208,212],[230,200],[256,184,1],[262,189,1],[240,214],[220,248],[209,292],[205,330],[212,362],[206,398],[216,424],[238,440],[266,450,1],[236,449],[222,458,1],[204,447],[192,458,1],[176,448],[156,460,1],[146,448],[122,453]]),BARK,{w:46,x:184,in:()=>{for(const [e,a,w] of [[-20,.55,1.4],[-12,.7,1.9],[-4,.5,1.3],[5,.65,1.8],[13,.5,1.3],[20,.6,1.6]])b.soft([[CX+e*1.9,446],[CX+e*1.05,408],[CX+e*1.15-3,372],[CX+e*.9+2,330],[CX+e*1.15-2,290],[CX+e*1.6,246],[CX+e*2.4,212]],BD,w,a);
+      for(const [x,y,s] of [[166,346,1.2],[199,384,1],[170,412,1.1]]){b.soft(el(x,y,6*s,4*s),BD,1.3,.75);b.soft(el(x,y,3*s,1.8*s),BD,1,.75)}for(const [x,y] of [[163,300],[160,392],[172,262]])b.soft([[x,y],[x-2,y+9],[x,y+18]],'#b98652',1.4,.5)}});
+    for(const d of [-1,1]){b.soft([[CX+d*38,290],[CX+d*66,262],[CX+d*92,257],[CX+d*122,242]],BD,1.3,.55);b.soft([[CX+d*36,360],[CX+d*62,349],[CX+d*88,336]],BD,1.2,.55)}
+    if(si===3)for(const d of [-1,1]){b.soft([[CX+d*58,255],[CX+d*88,249],[CX+d*113,235],[CX+d*140,235],[CX+d*166,223]],'#f4f8fa',3.4,.95);b.soft([[CX+d*40,345],[CX+d*62,341],[CX+d*86,329.5],[CX+d*130,320.5]],'#f4f8fa',3,.95)}
+    // ivy up one side, the owl, the two of them carved in the bark
+    if(si<3){b.soft([[150,446],[157,410],[154,372],[163,338],[158,306]],'#4f6a2c',1.4,1);for(let i=0;i<15;i++){const t=i/14,y=446-t*142,x=154+Math.sin(t*9)*4.5;AIMART.leaf(b,x,y,(i%2?-.5:3.5)+R(i)*.5,7.4,['#4f8a3c','#3f7432'][i%2])}}
+    if(st===2){b.piece(el(193,262,8,10),'#2e1c10',{w:8,x:193,e:.9});b.piece(el(193,265.5,5.4,6.600),'#a98250',{w:6,x:193,sh:0});for(const d of [-1,1]){b.c.fillStyle='#fff3cf';b.c.fill(el(193+d*2.3,263,2.2));b.c.fillStyle='#1c120a';b.c.fill(el(193+d*2.3,263.2,1.2))}b.soft([[192,265.600],[193,267.4],[194,265.600]],'#d8862c',1.2,1)}
+    if(si<3||G.golden){const big=st===2;for(const [x,y] of big?[[36,236],[120,258],[244,256],[326,234],[66,340],[290,338]]:[[40,236],[322,236]])acorn(b,x,y,G.golden?2.1:1.5,G.golden)}
+    marks(b,mk,r,sp,fam("--f-head"))});yield;
+   if(G.lov&&sk.length<3){const [x,y]=m([180,104]);lit(g,x,y-10,46,'255,232,130',.9);ink(q,b=>crown(b,x,y+9,2.1,0))}
+   mk.lost.slice(0,4).forEach((k,i)=>{const [x,y]=[[142,486],[226,488],[126,491],[243,491]][i];lit(g,x,y-9,24,'255,206,96',.85);ink(q,b=>lantern(b,x,y,1.05))});
+   ink(q,b=>{if(si<3&&si!==0){const [x,y]=m([250,450]);shroom(b,x,y+2,1.1);shroom(b,x+11,y+4,.75)}const [cx,cy]=st===2?[276,490]:m([118,338]);cat(b,cx,cy-1,1.15);const [ax,ay]=st===2?m([226,349]):m([256,334]);if(st===1||mk.wed.length<4)squirrel(b,ax,ay,1.15,st===2?-1:1)})}
+  else ink(q,b=>{b.c.translate(190,474);b.c.scale(1.85,1.85);b.c.translate(-180,-426);b.piece(el(180,425,21,4),'#8a6238',{w:22,x:180});b.piece(box(191,362,194.6,426),'#a5794a',{w:4,x:193});b.piece(sm([[176.5,426,1],[178.4,392],[175.600,352],[180,312,1],[182.4,312,1],[180,352],[183,392],[184,426,1]]),BARK,{w:6,x:180});b.soft([[178,374],[186,372],[193,375]],'#d8c08a',2,1);
+    const pq=AIMART.SEA[si];for(const [x,y,a,l] of [[181,316,-1.5,18],[181,320,-.7,17],[180,322,-2.4,17],[178,336,-2.9,17],[181,338,-.25,17],[177,352,-2.6,15],[180,356,-.5,15],[179,372,-2.9,11],[181,346,-1.1,13]].slice(0,si===3?3:9))AIMART.leaf(b,x,y,a,l,l%2?pq[1]:pq[0])});yield;
+  /* those who ruled before */
+  for(const {k,x,y,bad,good,out,a} of sk){if(out){ink(q,b=>scorch(b,x,y-20,+k.id||7));yield;continue}
+    if(good)lit(g,x,y-22,54,'255,226,120',.9);ink(q,b=>{if(good)b.soft(el(x,y-59,13,3.6),'#eec24e',2.6,1);cloud(b,x,y-3,96,bad?'#8b8798':'#e9edf0')});ghost(q,note(k,a),x,y+25,2.25);yield;
+    ink(q,b=>{cloud(b,x,y+7,88,bad?'#9c98a8':'#fbfaf4');if(bad)b.piece(sm([[x+33,y+18,1],[x+25,y+31,1],[x+30,y+30,1],[x+26,y+42,1],[x+39,y+27,1],[x+33,y+28,1],[x+38,y+18,1]]),'#f2c33e',{w:6,x:x+31,e:.6})});yield}
+  /* the living */
+  if(p.swing)ink(q,b=>{const [x,y]=p.swing,[,by]=m([300,326]),Y0=y+44;for(const d of [-15,15])b.soft([[x+d*.8-3,by],[x+d,Y0]],'#d8c08a',1.7,1);b.piece(box(x-20,Y0,x+20,Y0+4.5),'#a5794a',{w:20,x})});
+  const hose=['#8a6f4e','#5f6f86','#7a4f4a','#6f7a4c'];
+  for(const f of p.seats){const {s,x,y,k}=f;if(f.sit){person(q,s,x,y,k,{legs:'sit',f:x<CX?1:-1,mood:90,...doing(s,f.i)});ink(q,b=>dangle(b,x,y,k*(isChild(s)?.66:.9)*.92,hose[(s.id|0)%4]))}else person(q,s,x,y,k,f.o||{f:x<CX?1:-1,...doing(s,f.i)});yield}
+  if(p.babes){nest(q,p.babes.x,p.babes.y,p.babes.L,1.45,si);yield}
+  if(r){const grass=p.seats.filter(f=>!f.sit).length;if(st)ink(q,b=>goose(b,grass>1?314:78,494,.95));else if(!sp)ink(q,b=>goose(b,268,474,1.5))}
+  // near leaves over the ends of the boughs, hanging out of the frame
+  if(st)ink(q,b=>{for(const [x,y,n] of [[16,222,9],[344,222,9],[44,322,6],[316,322,6]])leaves(b,si,n,...m([x,y]),11,9,x+y)});yield;
+  if(si===3)for(let i=0;i<80;i++){g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(M+R(i)*(W-2*M),M+R(i+90)*(H-2*M),.9+R(i+9)*1.2,0,7);g.fill()}
+  for(const n of p.nests){nest(q,n.tag.x,n.tag.y-17,n.L,.98,si);yield}
+  ink(q,b=>{for(const t of p.tags)ribbon(b,t)});yield;
+  const more=p.nests.filter(n=>n.n>0);if(more.length)ink(q,b=>{for(const n of more)b.piece(el(n.tag.x+37,n.tag.y-12,8),'#e9bf50',{w:8,x:n.tag.x+37})})}
+/* ---- on the page ---- */
+const mk=p=>()=>{const cv=document.createElement('canvas');cv.width=W*S.Z;cv.height=H*S.Z;const g=cv.getContext('2d',{willReadFrequently:true});g.scale(S.Z,S.Z);return [cv,paint({g,...S,k:4,w:0,hz:p.st?418:382,cx:CX,by:H+20,b0:434,si:p.si,at:{}},p)]};
+const ask=(p,o)=>HOLDART.url({key:keyOf(p),mk:mk(p)},o),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const word=(x,y,z,t,c,f)=>`<text x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" font-size="${+z.toFixed(1)}" fill="${c}" class="${f}">${esc(t)}</text>`;
+// o.embedded: on the Bloodline page (else the pop-up). Everyone is a button over the painting, and so is every mark
+ function view(o){o=o||{};const p=lay(),[u,key]=ask(p,o),tap=!G.over&&!G.modal,N={roy:['#f6d98a',24],hr:['#f3c3b0',22.5]},pc=(v,w)=>(v/w*100).toFixed(2)+'%';let words='';try{words=G.over?'':aimNow().line}catch(e){}
+  const rim=(t,y)=>{const z=Math.min(12,12*(W-62)/wide1(t,12,'700'));return word(CX,y,z,t,'#4a1a12','oh')};
+  let s=`<rect width="${W}" height="${H}" fill="#e9d6a8"/><rect x="${M}" y="${M}" width="${W-2*M}" height="${H-2*M}" fill="${['#cfe3d2','#cbe2d6','#ecd3a2','#dbe2e2'][p.si]}"/>`+p.tags.map(t=>`<rect x="${+(t.x-t.hw+8).toFixed(1)}" y="${+t.y.toFixed(1)}" width="${t.hw*2-16}" height="${(N[t.c]||[0,22.5])[1]}" fill="${(N[t.c]||['#f8ecca'])[0]}"/>`).join('')
+    +`<image data-hp="${key}"${u?` href="${u}"`:''} width="${W}" height="${H}"/>`+rim(`House ${G.house}${words?` ◆ ${words}`:''}`,13.3)+rim(`The Family Oak ◆ Year ${Math.floor((G.day||0)/DPY)+1}`,H-5.6);
+  for(const t of p.tags){const y=t.c==='roy';s+=word(t.x,t.y+(y?10.8:10),y?11.4:10.4,t.n,'#2b180c','oh')+word(t.x,t.y+(y?19.3:18.2),8.8,t.t,'#6a3f1e','ob')}
+  for(const n of p.nests)if(n.n>0)s+=word(n.tag.x+37,n.tag.y-8.8,9,'+'+n.n,'#3b1a0c','oh');
+  {const [x,y]=p.st?[CX,GY+((p.st===2?372:380)-432)*p.T]:[213,424];s+=banSig(x,y,(p.st===2?40:p.st?34:26))}
+  const b=h=>{const t=h.tag,x0=t?Math.min(h.x,t.x-t.hw+6):h.x,x1=t?Math.max(h.x+h.w,t.x+t.hw-6):h.x+h.w,y1=t?t.y+24:h.y+h.h,at=`style="left:${pc(x0,W)};top:${pc(h.y,H)};width:${pc(x1-x0,W)};height:${pc(y1-h.y,H)}"`,sel=h.sel!=null&&dynSel===h.sel;
+    return h.act==='dyntap-live'&&!tap?'':`<button class="oakb${sel?' sel':''}" ${at} data-act="${h.act}"${h.id!=null?` data-id="${h.id}"`:''}${h.k?` data-k="${h.k}"`:''}${h.sel!=null?` aria-pressed="${sel}"`:''} aria-label="${esc(h.say)}"></button>`};
+  return `<div class="oak${o.embedded?' emb':''}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The Family Oak of House ${esc(G.house)}">${s}</svg>${p.hits.map(b).join('')}${p.left?`<button class="oakmore" data-act="${o.embedded?'tree-branches':'treemode'}" data-m="tree">+${p.left} more</button>`:''}</div>`}
+// made ready once for each piece of family news, when the oak glows and a tap is likely: everyday changes (a hat, a cough) wait until it is opened, or a phone would paint it every few days for nobody
+let MADE='';const ready=()=>{const k=G.seed+'|'+oakSig();if(MADE===k||!ruler()||!oakNews())return;MADE=k;ask(lay(),{ahead:1})};
+return {view,lay,marksOf,ready}})();
+/* ---- news: what the oak shows that it did not when it was last opened (a birth, a wedding, a death, a new height) ---- */
+const oakSig=()=>{const K=Object.values(G.kin||{});return [K.length,K.reduce((n,k)=>n+(k.sp||[]).length,0),K.filter(k=>k.died!=null).length,oakStage()].join()};
+const oakNews=()=>!!G&&!G.over&&G.oakS!==oakSig();
+const oakSeen=()=>{syncKin();G.oakS=oakSig()};
 /* Contents of 10-pens.js: the pennant lists' own pictures (his picks 2026-12-29, one at a time after War's: "should the pennant banner images be more unique like the war one is now?"; looks only: nothing here throws the game's dice).
    One bold idea each, 360 x 112 as War's (CARDART.war, 10-cards.js), painted in HOUSEART's way (10-house.js) and added to its SCENES, NEEDS and OVER:
    - pcru the crusader's banner over the host, pplot the long shadow, pstore the steward on top of the heap, pfolk everybody in, phouse the family in its own tree
@@ -20652,8 +20764,8 @@ const HPT=[
     pic:()=>{const l=hpLandNow();return l?hpWinS(landPic(l,1).replace(/viewBox="[^"]*"/,'viewBox="98 56 212 108"')):hpWinT('land0')},
     st:()=>{const n=hpLands().length;return G.crew?['Crew out','good']:hpLands().some(l=>l.hold&&!l.free&&(l.loy==null?70:l.loy)<25)?['Restless','bad']:[n?`${n} place${n>1?'s':''}`:'Found one','']},
     title:'Your lands',pic2:()=>{const l=hpLandNow();return l?landPic(l,1):HOUSEART.svg('land0')},maud:['smile','They write mostly about the goat. I file the letters under Goat.'],body:()=>landsHTML()},
-  {k:'blood',sec:'Story',n:'Bloodline',on:()=>1,pic:()=>hpWinS(holdPic(holdSnap())),st:()=>['Dynasty tapestry',''],
-    title:'Bloodline',pic2:()=>tapestryHTML({embedded:1}),foot:()=>dynPlaqueHTML(),maud:['smile','Every name on the tree, spelled right, which is more than the family manages.'],body:()=>bloodHTML()},
+  {k:'blood',sec:'Story',n:'Bloodline',on:()=>1,pic:()=>hpWinS(holdPic(holdSnap())),st:()=>['The Family Oak',''],
+    title:'Bloodline',pic2:()=>{syncKin();return OAKART.view({embedded:1})},foot:()=>dynPlaqueHTML(),maud:['smile','Every name on the tree, spelled right, which is more than the family manages.'],body:()=>bloodHTML()},
   {k:'legacy',sec:'Story',n:'Legacy & Annals',on:()=>1,note:'hall',pic:()=>hpWinT('legacy'),st:()=>[fmt(legacy()),''],
     title:'Legacy and Annals',pic2:()=>HOUSEART.svg('legacy'),maud:['smile','The great moments of the house. I have left out the one with the goose.'],body:()=>legacyHTML()},
   {k:'set',sec:'Story',n:'Settings',on:()=>1,pic:()=>hpWinT('set'),st:()=>['Sound, saves',''],title:'Settings',pic2:()=>HOUSEART.svg('set'),body:()=>setHTML()}];
@@ -20707,7 +20819,7 @@ function hpPageHTML(p){const pic=p.pic2?p.pic2():'';
 function renderHouse(){
   const r=ruler();if(!r){$('#v-house').innerHTML='';return}
   const p=UI.hp&&hpOf(UI.hp);
-  if(p&&p.on()){$('#v-house').innerHTML=hpPageHTML(p);if(p.k==='blood'){tally1('tree-open');if(typeof dynFit==='function')dynFit($('#v-house'))}return}
+  if(p&&p.on()){$('#v-house').innerHTML=hpPageHTML(p);if(p.k==='blood'){tally1('tree-open');oakSeen()}return}
   UI.hp=null;
   if(rivals().length){VALE.show(seasonIdx(),vwList());holdAhead()}// ready before the Neighbours page, or one of theirs, is opened
   let h=rulerCard();
@@ -20866,7 +20978,7 @@ function holdPic(p,o){const si=Math.floor((p.d%DPY)/DPS)%4,q=Object.assign({},p,
   if(p.lf&&si===3)g+=hpSnow();
   return g+'</svg>'}
 // the pictures the House tab opens with, and the neighbours' pages, made ready while nothing is happening (looked at once a day; one already painted is left alone)
-let HAD='';function holdAhead(){if(!G||G.over)return;const k=G.seed+'|'+G.day;if(k===HAD)return;HAD=k;const R0=(G.rivals||[])[0],nb=!!(R0&&R0.born!=null&&R0.vh),n=nb?hpNb():-1;/* never the first to ask for the neighbours: rivals() gives them their lords, with the game's dice */for(const p of [holdSnap(),n>=0&&nbSnap(n),...(nb?rivals():[]).map((r,i)=>nbPageSnap(i))])if(p)holdPic(p,{ahead:1});HOUSEART.ready(hpLandNow())}
+let HAD='';function holdAhead(){if(!G||G.over)return;const k=G.seed+'|'+G.day;if(k===HAD)return;HAD=k;const R0=(G.rivals||[])[0],nb=!!(R0&&R0.born!=null&&R0.vh),n=nb?hpNb():-1;/* never the first to ask for the neighbours: rivals() gives them their lords, with the game's dice */for(const p of [holdSnap(),n>=0&&nbSnap(n),...(nb?rivals():[]).map((r,i)=>nbPageSnap(i))])if(p)holdPic(p,{ahead:1});HOUSEART.ready(hpLandNow());OAKART.ready()}
 // a neighbour's hold, round, on its House tab row: a window on the valley picture above it (VALE.crop); a tap opens its page (nbPageHTML)
 function nbCrop(i,sz){return `<button class="nbcrop" data-act="nbpic" data-i="${i}" aria-label="See the hold of House ${rivals()[i].house}" style="width:${sz}px;height:${sz}px"><i style="${VALE.crop(vwLd(i))}"></i></button>`}
 const NBSEA=['','in high summer','in autumn','snowed in'],NBLD={river:'by the river',hills:'under the crags',forest:'in the deep wood'};
@@ -21462,6 +21574,7 @@ document.addEventListener('click',e=>{
   else if(a==='dyntap-live'){const id=+t.dataset.id;if(!$('#tree').hidden)closeTree();if(byId(id)){closeBinfo();openPerson(id)}}
   else if(a==='dyntap-past'){auPlay('tap');const id=+t.dataset.id;dynSel=dynSel===id?null:id;if(!$('#tree').hidden)redrawTree();else renderHouse()}
   else if(a==='dyntap-anc'){auPlay('tap');dynSel=dynSel==='anc'?null:'anc';if(!$('#tree').hidden)redrawTree();else renderHouse()}
+  else if(a==='dyntap-mark'){auPlay('tap');const k='m:'+t.dataset.k;dynSel=dynSel===k?null:k;if(!$('#tree').hidden)redrawTree();else renderHouse()}
   else if(a==='dyntap-close'){auPlay('tap');dynSel=null;if(!$('#tree').hidden)redrawTree();else renderHouse()}
   else if(a==='chron'){if(!$('#tree').hidden)closeTree();openChron()}
   else if(a==='chronclose')closeChron();
@@ -21586,6 +21699,7 @@ function mapTap(cx,cy){
   let best=null,bd=.9;
   for(const s of G.settlers){const an=AN.get(s.id);if(an&&an.in)continue;const d=Math.hypot(s.x-px,s.y-(an&&an.el||0)/TS-py);if(d<bd){bd=d;best=s}}
   if(bd>=.3){const gi=graveAt(px+.5,py+.7);if(gi>=0){auPlay('tap');graveNote(gi);return}}
+  if(bd>=.3&&oakHit(w.wx,w.wy)){closeBinfo();openTree();return}// the family's oak: into the family tree
   const bl=bd<.3?null:bldAt(rx,ry);
   if(bl){if(bl.x===HX&&bl.y===HY&&MZ.z>=2.9&&!MZ.a){hzIn('tap');return}openBinfo(bl);return}// all the way in, the seat is its door: into the hall (A1b, 10-hall.js); its card opens from further out
   if(best){TUTF.map=1;UI.f='all';setView('folk');openPerson(best.id)}
@@ -21934,7 +22048,7 @@ const LESSONS=[
   {id:"banner",sk:1,ok:()=>houseMoves().length>0,k:"pen:house",t:()=>`Your <b>house banner</b> under the top bar wears a gold dot when a move is waiting. Tap it, ${myL()}.`},
   {id:"bubble",ok:()=>G.day>=DPS,t:"Tap anyone or any building on <b>the map</b> to see what they do and who lives there. A <b>thought bubble</b> over a head means something is on their mind."},
   {id:"laws",at:"rule",ok:()=>G.day>=DPS,t:"<b>The laws of the hold</b>: five standing laws set the taxes, rations, work, justice and arms. Each can change once a season. Most holds leave them be for years."},
-  {id:"blood",ok:()=>G.day>=DPY||G.settlers.some(s=>s.born>0&&bloodOf(s)),k:"tree",t:()=>{const r=ruler(),h=r&&heirOf(r);return `Your family is the heart of the game. When ${r?r.name:"your ruler"} dies, ${h?h.name:"the heir"} takes the seat. If no one of the blood is left, your house falls. Marry, have children and keep them safe.`}},
+  {id:"blood",ok:()=>G.day>=DPY||G.settlers.some(s=>s.born>0&&bloodOf(s)),k:"tree",t:()=>`Your founder planted <b>an oak</b> ${G.oak?'by the gate':'for the house'}, and the whole family is in it. ${G.oak?'Tap it':'Look'} to see who comes next. If no one of the blood is left, <b>your house falls</b>, so marry, have children and keep them safe.`},
   {id:"zoom",ok:()=>G.day>=DPY&&!UI.mz,t:"Double-tap or pinch <b>the map</b> to look closer."},
   {id:"heir",at:"rule",ok:()=>{const h=heirOf(ruler());return G.day>=2*DPS&&!!h&&age(h)>=5},t:()=>`${heirOf(ruler()).name} is old enough for <b>lessons</b>. A season of war, faith, coin or charm makes a stronger ruler, and colours how ${heW(heirOf(ruler()))} will rule.`},
   {id:"council",at:"rule",ok:()=>Object.keys(COUNCIL).some(councillor),t:"Your hold is big enough for <b>a council</b>. Four advisers now sit, and now and then one asks for a law to change. Heed them, or not. The fourth, your spymaster, keeps an ear on the neighbours (House, Court)."},
